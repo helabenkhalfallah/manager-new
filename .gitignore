@@ -49,3 +49,5 @@
 *.save
 *.nano*
 *-oles*
+*node_modules*
+*dist*
