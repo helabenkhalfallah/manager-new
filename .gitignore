@@ -1,0 +1,25 @@
+# Ignorer tout par défaut
+*
+
+
+# Autoriser uniquement les fichiers projet
+!prompt*.txt
+!*.sh
+!*.py
+!gre
+!aiapp/static
+!aiapp/frontend/public
+!aiapp/frontend/scripts
+!aiapp/frontend/src
+!/aiapp/scripts/D[1-3]*
+!new_manager_svg
+!old_manager_svg
+!target_manager_svg
+!mapping_nav.json
+!action-*/CLAUDE.md
+
+# Mais ignorer les backups
+*2026*
+*.bak
+*.save
+*.nano*
