@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.dashboard.svg
+Route:   /web-cloud/domain/{domainName}
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain → item                          |
+| Active                 | /domain/{d} → state                     |
+| 15/01/2020            | /domain/{d}/serviceInfos → creation     |
+| 15/01/2025            | /domain/{d}/serviceInfos → expiration   |
+| Activée (Protection)  | /domain/{d} → transferLockStatus        |
+| Activé (DNSSEC)       | /domain/{d}/dsRecord → status           |
+| hosting-example...    | Associated hosting from /hosting        |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Domains et DNS actif
+3. LEFT PANEL - Liste domains/zones
+   - Search bar
+   - Filter dropdown
+   - Service count
+   - Service items (selected, hover states)
+4. RIGHT PANEL - Dashboard domain
+   - Header: {domainName} + badge statut
+   - Tile "Informations generales"
+     - Statut, Serveurs DNS, Dates, Protection, DNSSEC
+   - Tile "Sécurité"
+     - Lock transfert, DNSSEC, AUTH/INFO, WHOIS, Anti-spam
+   - Tile "Hosting Web et e-mail"
+     - Hostings associés, Sous-domains
+   - Tile "Résumé des options"
+     - DNS Anycast status
+   - Actions rapides
+
+# INTERACTIONS
+- Clic service LEFT → Affiche dashboard
+- Clic "Voir les details →" → Page Infos generales
+- Clic "Edit" → Modal correspondante
+- Clic "Afficher" AUTH/INFO → Modal authinfo
+- Clic actions rapides → Navigation/Modal
+
+# API ENDPOINTS
+GET /domain - Liste domains
+GET /domain/{domain} - Details domain
+GET /domain/{domain}/serviceInfos - Infos facturation
+GET /domain/zone - Liste zones
+
+================================================================================

@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-ip-delete.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 550 300" (modal standalone)
+- Dimensions: 550x300px
+- Type: Modal de confirmation destructive
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond rouge (#FEE2E2) - action destructive
+[OK] Bouton fermeture (x) en rouge
+[OK] Zone contenu avec warning
+[OK] Message de confirmation irreversible
+[OK] Boutons action (Cancel / Delete)
+
+CONTENU FONCTIONNEL:
+- Titre: "Delete l'adresse IP"
+- Warning box rouge avec "Attention !"
+- Message action irreversible
+- Affichage IP concernee en gras
+- Actions: Cancel (outline), Delete (rouge)
+
+DESIGN:
+[OK] Couleurs appropriees pour action destructive
+[OK] Header rouge coherent
+[OK] Bouton Delete en rouge (#DC2626)
+[OK] Mise en evidence du caractere irreversible
+
+VERDICT: CONFORME (modal destructive standalone)
+================================================================================

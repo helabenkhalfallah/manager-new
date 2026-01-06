@@ -1,0 +1,64 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-ssl-san.svg
+Route:   /web-cloud/hosting/{serviceName}/ssl (modal order SAN certificatee)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Domains disponibles         | GET /hosting/web/{sn}/attachedDomain          |
+| Prix certificate              | GET /hosting/web/ssl/availableOffers          |
+| Types disponibles            | availableOffers → certificateeType             |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Header avec titre
+2. Bannière info SAN
+3. Liste domains avec checkboxes
+4. Sélection type certificate (radio)
+5. Résumé et prix
+6. Warning validation
+7. Footer avec boutons
+
+CERTIFICAT SAN
+| Avantage               | Description                    |
+|------------------------|--------------------------------|
+| Multi-domains         | Jusqu'à 100 domains           |
+| Un seul certificate     | Gestion simplifiée             |
+| Économique             | Moins cher que certificates séparés|
+| Flexible               | Add/delete domains     |
+
+TYPES CERTIFICAT
+| Type | Validation         | Délai      | Prix    |
+|------|-------------------|------------|---------|
+| DV   | Domain (DNS)     | Minutes    | 49€/an  |
+| OV   | Organisation      | 2-3 jours  | 149€/an |
+
+DOMAINES
+| Statut      | Badge     | Note                    |
+|-------------|-----------|-------------------------|
+| Principal   | Vert      | Domain de référence    |
+| Sélectionné | Checkbox  | Inclus dans certificate  |
+| Non inclus  | -         | Disponible à add    |
+
+BOUTONS FOOTER
+| Bouton    | Action                     |
+|-----------|----------------------------|
+| Cancel   | Close sans commander      |
+| Commander | POST ssl/san order         |
+
+INTERACTIONS
+- Checkboxes → Sélectionner domains
+- Radio → Choisir type certificate
+- Clic Commander → POST order
+
+API ENDPOINTS
+GET /hosting/web/{sn}/attachedDomain             → Domains
+GET /hosting/web/ssl/availableOffers             → Offres SSL
+POST /hosting/web/{sn}/ssl                       → Commander SSL SAN
+
+================================================================================

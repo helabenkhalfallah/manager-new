@@ -1,0 +1,55 @@
+{
+  "title": "Identités",
+  "description": "Gérez les utilisateurs et comptes de service",
+  "loading": "Chargement...",
+  "errors": {
+    "notAuthenticated": "Authentification requise",
+    "loadError": "Erreur lors du chargement"
+  },
+  "count": "{{count}} identité(s)",
+  "addButton": "Ajouter une identité",
+  "empty": {
+    "title": "Aucune identité",
+    "description": "Ajoutez votre première identité pour commencer"
+  },
+  "columns": {
+    "login": "Identifiant",
+    "email": "Email",
+    "group": "Groupe",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "disabled": "Désactivé",
+    "pending": "En attente",
+    "passwordChange": "Changement de mot de passe requis"
+  },
+  "tabs": {
+    "users": "Utilisateurs",
+    "serviceAccounts": "Comptes de service"
+  },
+  "field": {
+    "login": "Identifiant",
+    "email": "Email",
+    "status": "Statut",
+    "group": "Groupe",
+    "lastLogin": "Dernière connexion",
+    "createdAt": "Date de création",
+    "description": "Description"
+  },
+  "action": {
+    "add": "Ajouter",
+    "addUser": "Ajouter un utilisateur",
+    "addServiceAccount": "Ajouter un compte de service",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "resetPassword": "Réinitialiser le mot de passe"
+  },
+  "confirm": {
+    "delete": "Voulez-vous vraiment supprimer cette identité ?"
+  }
+}

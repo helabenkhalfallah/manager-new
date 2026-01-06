@@ -1,0 +1,9 @@
+DEVIATION: Non-standard canvas and structure
+- viewBox="0 0 1100 600" (expected: 0 0 1440 900)
+- Width 1100px, Height 600px (expected: 1440x900)
+- NAV1: Missing
+- NAV2: Missing
+- LEFT PANEL: Missing
+- RIGHT PANEL: Missing standard structure
+- Content area: Does not follow standard layout
+- Topology diagram component with different layout

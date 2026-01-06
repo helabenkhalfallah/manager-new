@@ -1,0 +1,40 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.modal-option-add.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions reduites attendues)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 600 550" width="600" height="550"
+- Attendu pour modal: Variable selon contenu
+- Statut: CONFORME (modal)
+
+STRUCTURE MODAL:
+- Overlay present: OUI (rect bg-overlay)
+- Modal container: OUI (rect x=50 y=30 width=500 height=490)
+- Header: OUI (rect x=50 y=30 height=50)
+- Titre: "Souscrire une option"
+- Bouton fermeture (x): OUI
+- Boutons action: OUI (Cancel + Souscrire)
+
+DESIGN SYSTEM:
+- Couleurs conformes: OUI
+- Police Source Sans Pro: OUI
+- Radius boutons (rx=4): OUI
+- Radius modal (rx=8): OUI
+
+CONTENU SPECIFIQUE:
+- Liste options radio: OUI (IP Fixe, IPv6, IP Failover, GTR)
+- Selection active avec bordure: OUI
+- Badges prix: OUI
+- Badge gratuit: OUI
+- Banniere info: OUI
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Type modal - ne s'applique pas aux criteres full-page
+================================================================================

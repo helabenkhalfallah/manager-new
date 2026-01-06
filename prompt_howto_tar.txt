@@ -1,0 +1,38 @@
+#####################################################################################################################################
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+#####################################################################################################################################
+#####################################################################################################################################
+#####################################################################################################################################
+#####################################################################################################################################
+1) initialisation
+pour economiser la taille de contexte et augmenter le nombre de prompts avant la compression
+il vaut mieux choisir ce qu'on upload. voici les prompts pour recuperer les bonnes commandes
+tar qui permettent de recuperer uniquement les fichiers necessaires pour le code du jour.
+
+upload:
+   prompt_tar.txt
+   new_manager_files.txt
+   old_manager_files.txt
+   mapping_nav.json
+   gen_tar_new_code.py
+   gen_tar_old_code.py
+
+prompt:
+"""
+lis les consignes et execute prompt_tar. propose moi une strategie pour mettre a jour
+le mapping_nav.json. attends mon go avant de regenerer.
+"""
+##########
+2) go
+
+prompt
+"""
+go pour regenerer les tars avec les scripts Python. dans un SEUL markdown, facile a copier coller.
+"""

@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dynhost-login-add.svg
+Route:   /web-cloud/domain/{domainName}/dynhost/logins/add
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain/zone → item                     |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Create un access DynHost" + bouton close (×)
+2. CONTENT
+   - Input suffixe identifiant (préfixe example.com-)
+   - Input sous-domain + suffixe .example.com
+   - Input mot de passe (min 8 caractères)
+3. FOOTER - Boutons Cancel / Create
+
+# CHAMPS OBLIGATOIRES
+- Suffixe de l'identifiant
+- Sous-domain
+- Mot de passe (minimum 8 caractères)
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/dynHost/login - Create access DynHost
+
+================================================================================

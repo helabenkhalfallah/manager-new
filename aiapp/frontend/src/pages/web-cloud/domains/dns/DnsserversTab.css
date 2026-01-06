@@ -1,0 +1,7 @@
+/* ============================================================
+   WEB-CLOUD DOMAINS DNS DNSSERVERSTAB - Tab styles
+   ============================================================ */
+
+.dnsservers-tab { padding: 0; }
+.dnsservers-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.dnsservers-tab .info-text { color: #666; }

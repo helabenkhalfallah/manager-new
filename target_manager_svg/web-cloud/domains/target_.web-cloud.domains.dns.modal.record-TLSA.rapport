@@ -1,0 +1,55 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.record-TLSA.svg
+Type: Modal Dialog (overlay)
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: PASS (Modal)
+
+CANVAS VERIFICATION:
+[OK] viewBox="0 0 1440 900" - Correct
+[OK] width="1440" height="900" - Correct
+
+MODAL STRUCTURE:
+[OK] Background overlay with rgba(0,0,0,0.4)
+[OK] Modal container with white background and shadow
+[OK] Modal header with OVH blue (#000E9C)
+[OK] Modal content area with form fields
+[OK] Modal footer with Cancel and primary action buttons
+
+MODAL SPECIFICATIONS:
+- Position: transform="translate(370, 80)"
+- Dimensions: 700px x 740px
+- Border radius: 8px
+- Header height: 50px
+
+DESIGN SYSTEM COMPLIANCE:
+[OK] Colors follow design tokens
+[OK] Typography uses Source Sans Pro
+[OK] Info banner with blue background
+[OK] Select fields for usage, selector, matching type
+[OK] Terminal-style command box
+[OK] Badge type indicator present (TLSA - green)
+
+CONTENT ELEMENTS:
+[OK] Info banner explaining TLSA/DANE purpose
+[OK] Port field
+[OK] Protocol selector (tcp/udp)
+[OK] Subdomain input
+[OK] Final name preview (_port._protocol.subdomain)
+[OK] TTL field
+[OK] Certificate usage selector (0-3)
+[OK] Selector field (0=full cert, 1=SPKI)
+[OK] Matching type selector (0-2)
+[OK] Certificate hash input
+[OK] OpenSSL command for hash generation
+[OK] Record preview
+
+NOTE: This is a modal overlay, not a full page layout.
+NAV1/NAV2/LEFT PANEL/RIGHT PANEL checks are not applicable.
+
+================================================================================
+RESULT: PASS
+================================================================================

@@ -1,0 +1,35 @@
+{
+  "title": "Utilisateurs",
+  "description": "Gérez les utilisateurs Ceph.",
+  "loading": "Chargement des utilisateurs...",
+  "empty": "Aucun utilisateur",
+  "create": "Créer un utilisateur",
+  "columns": {
+    "name": "Nom",
+    "key": "Clé",
+    "pools": "Pools autorisés",
+    "actions": "Actions"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "showKey": "Afficher la clé"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un utilisateur",
+      "name": "Nom de l'utilisateur",
+      "pools": "Pools autorisés",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer l'utilisateur",
+      "confirm": "Voulez-vous vraiment supprimer cet utilisateur ?"
+    },
+    "key": {
+      "title": "Clé de l'utilisateur",
+      "copy": "Copier",
+      "copied": "Copié !"
+    }
+  }
+}

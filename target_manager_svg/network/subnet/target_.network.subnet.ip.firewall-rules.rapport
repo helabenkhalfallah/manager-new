@@ -1,0 +1,72 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.firewall-rules.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Actual:   viewBox="0 0 1200 550"
+   Status:   [FAIL] Dimensions 1200x550 instead of 1440x900
+
+2. NAV1 HEADER (y=0, height=50px)
+   Expected: y=0, height=50px, background=#000E9C
+   Actual:   y=0, height=56px, background=#000E9C
+   Status:   [FAIL] Height is 56px instead of 50px
+
+3. NAV2 (y=50, height=40px)
+   Expected: y=50, height=40px
+   Actual:   Not present
+   Status:   [FAIL] NAV2 not implemented
+
+4. CONTENT AREA (y=105)
+   Expected: Content starts at y=105
+   Actual:   Content starts at y=80 (back button + title)
+   Status:   [FAIL] Content starts at y=80
+
+5. LEFT PANEL (x=24, width=280px)
+   Expected: x=24, width=280px
+   Actual:   Not present (no sidebar)
+   Status:   [FAIL] LEFT PANEL missing
+
+6. RIGHT PANEL (x=320, width=1096px)
+   Expected: x=320, width=1096px
+   Actual:   Full width content at x=40, width=1120px
+   Status:   [FAIL] No standard panel structure
+
+================================================================================
+SUMMARY
+================================================================================
+Total Checks: 6
+Passed: 0
+Failed: 6
+
+CONFORMITY: NON-COMPLIANT
+
+ISSUES:
+- Canvas dimensions wrong (1200x550 vs 1440x900)
+- NAV1 height is 56px instead of 50px
+- Missing LEFT PANEL sidebar
+- Missing NAV2 sub-header
+- Uses standalone content layout without navigation panels
+
+POSITIVE NOTES:
+- Good firewall rules table structure
+- Warning banner about missing deny-all rule
+- Add rule button present
+- Toggle for enabling/disabling rules
+- Rules table with proper columns: Position, Mode, Protocol, Source IP, Ports, Options, Status, Actions
+
+RECOMMENDATION:
+Redesign SVG to follow the standard OVH Manager layout:
+- Canvas: 1440x900
+- NAV1 at y=0, height=50px
+- NAV2 at y=50, height=40px (Network section)
+- LEFT PANEL at x=24, width=280px with IP navigation
+- RIGHT PANEL at x=320, width=1096px with firewall rules
+- Content starting at y=105
+================================================================================

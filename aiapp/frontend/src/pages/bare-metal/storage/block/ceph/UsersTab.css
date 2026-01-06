@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK CEPH USERSTAB - Tab styles
+   ============================================================ */
+
+.users-tab { padding: 0; }
+.users-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.users-tab .info-text { color: #666; }

@@ -1,0 +1,35 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.access.overthebox.warning-not-activated.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CORRECT
+[PASS] width: 1440 - CORRECT
+[PASS] height: 900 - CORRECT
+
+[PASS] NAV1: height=50px at y=0 - CORRECT
+       - rect width="1440" height="50" class="bg-header"
+
+[PASS] NAV2: height=40px at y=50 - CORRECT
+       - rect x="0" y="50" width="1440" height="40" class="bg-white"
+
+[PASS] Content starts at y=105 - CORRECT
+       - g transform="translate(0, 105)"
+
+[INFO] CENTERED LAYOUT (No LEFT/RIGHT PANEL)
+       - This is a warning/activation state page with centered content
+       - Content centered at x=420 with width=600px
+       - This is acceptable for warning/onboarding pages
+
+OVERALL STATUS: CONFORMANT
+================================================================================
+Notes:
+- Warning/activation state page uses centered layout (acceptable)
+- Design system colors correctly applied
+- Step-by-step activation flow clearly presented
+================================================================================

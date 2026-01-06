@@ -1,0 +1,58 @@
+# Cahier des Charges : bare-metal/housing - Storage backup
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Housing - Storage backup
+- **Type** : Page onglet
+- **Objectif** : Gérer le backup storage FTP du housing
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud + sidebar
+- Breadcrumb + titre
+- Onglets (Storage backup actif)
+- Infos backup + progress bar
+- Tableau des accès IP
+- Boutons actions à droite
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Bare Metal Cloud › Housing
+- **OdsTabs** : Storage backup actif
+- **OdsProgressBar** : Utilisation Disk
+- **OdsDatagrid** : Tableau des accès
+- **OdsBadge** : Activé (vert), En cours (jaune)
+- **OdsButton** : Ajouter accès, Mot de passe, Supprimer
+
+## 4. INFOS BACKUP
+| Champ | Valeur exemple |
+|-------|----------------|
+| Nom | ftpback-rbx1-123 |
+| Identifiant | ns1234567.ip-123-45-67.eu |
+| Utilisation | 35 GB / 100 GB (progress bar) |
+
+## 5. COLONNES TABLEAU
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Ip | Text | Bloc IP autorisé |
+| CIFS | Icon | ✓ autorisé, ⊘ refusé |
+| FTP | Icon | ✓ autorisé, ⊘ refusé |
+| NFS | Icon | ✓ autorisé, ⊘ refusé |
+| Statut | Badge | Activé (vert), En cours (jaune) |
+| Actions | Icons | ✎ modifier, 🗑 supprimer |
+
+## 6. BOUTONS ACTIONS
+| Bouton | Style |
+|--------|-------|
+| Ajouter un accès | Outline |
+| Mot de passe oublié ? | Outline |
+| Supprimer le backup storage | Outline |
+
+## 7. APIS & ENDPOINTS
+- GET /dedicated/housing/{serviceName}/features/backupFTP
+  - Infos backup storage
+- GET /dedicated/housing/{serviceName}/features/backupFTP/access
+  - Liste des accès IP
+- POST /dedicated/housing/{serviceName}/features/backupFTP/access
+  - Ajouter un accès
+- DELETE /dedicated/housing/{serviceName}/features/backupFTP/access/{ipBlock}
+  - Supprimer un accès
+- POST /dedicated/housing/{serviceName}/features/backupFTP/password
+  - Réinitialiser mot de passe

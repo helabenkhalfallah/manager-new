@@ -1,0 +1,38 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.ip.modal-byoip-aggregate.svg
+Date: 2026-01-04
+================================================================================
+
+ANALYSE STRUCTURE
+-----------------
+
+[MODAL] Ce fichier represente une modale autonome.
+        Les criteres de page complete ne s'appliquent pas.
+
+CRITERES MODALES:
+| Critere                  | Attendu        | Trouve         | Status |
+|--------------------------|----------------|----------------|--------|
+| viewBox                  | variable       | 0 0 550 450    | OK     |
+| Overlay                  | present        | present        | OK     |
+| Modal container          | present        | present        | OK     |
+| Modal header             | present        | present        | OK     |
+| Select field             | present        | present        | OK     |
+| Preview section          | present        | present        | OK     |
+| Boutons footer           | present        | present        | OK     |
+
+DETAILS:
+- Type: Modal d'agregation de bloc BYOIP
+- Dimensions: 550x450 (modal standalone)
+- Header style: #000E9C (conforme)
+- Font: Source Sans Pro (conforme)
+- Select: Taille du bloc parent
+- Preview: Liste des sous-reseaux a agreger
+- Resultat affiche
+
+CONFORMITE MODALE: CONFORME
+
+================================================================================
+VERDICT: CONFORME (Modal)
+================================================================================

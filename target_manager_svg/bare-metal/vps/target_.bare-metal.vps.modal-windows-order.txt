@@ -1,0 +1,95 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.modal-windows-order.svg
+Route: /bare-metal/vps/{serviceName}/options/windows/order
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Order page for the Windows license option. This is a full-page view with a
+stepper workflow. Once ordered, the user can reinstall their VPS with a
+Windows Server operating system.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| 12.00 € excl. VAT/month      | GET /order/cart/{cartId}/vps/windows          |
+|                              | → prices.withoutTax.text                      |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list (greyed out during order)
+4. RIGHT PANEL (1096px)
+   - Back button (← Back)
+   - Page title: "Windows Options"
+   - Stepper (2 steps):
+     - Step 1: Order (active, blue circle)
+     - Step 2: Confirmation (inactive, grey)
+   - Description box:
+     - Windows option explanation
+     - Allows Windows Server installation
+   - Pricing section:
+     - Monthly price display
+     - Billing information
+   - Order button (primary blue)
+
+================================================================================
+
+STEPPER
+| Step | Label        | State    | Visual                              |
+|------|--------------|----------|-------------------------------------|
+| 1    | Order        | Active   | Blue circle with white "1"          |
+| 2    | Confirmation | Inactive | White circle with grey border       |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| ← Back           | Return to VPS options tab                           |
+| Order button     | Proceed to step 2 (confirmation)                    |
+
+================================================================================
+
+API ENDPOINTS
+POST /order/cart
+- Create new cart for order
+
+POST /order/cart/{cartId}/vps/options
+- Add Windows license option to cart
+
+GET /order/cart/{cartId}/item
+- Get cart items with pricing
+
+POST /order/cart/{cartId}/checkout
+- Finalize order
+
+================================================================================
+
+STATES
+| State            | Visual                                              |
+|------------------|-----------------------------------------------------|
+| Step 1 (Order)   | Current view, Order button visible                  |
+| Step 2 (Confirm) | Confirmation page with order summary                |
+| Ordering         | Order button shows spinner                          |
+| Success          | Redirect to order confirmation                      |
+
+================================================================================
+
+NOTES
+- Windows license is billed monthly
+- After ordering, user must reinstall VPS with Windows OS
+- License price varies by VPS model
+- Windows Server versions available depend on VPS specifications
+- Stepper provides clear visual progress indication
+
+================================================================================

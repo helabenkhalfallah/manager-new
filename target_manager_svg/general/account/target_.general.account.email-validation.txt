@@ -1,0 +1,43 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.email-validation.svg
+Route:   /general/account/profile/identity/email-validation
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| old@email.com         | GET /me → email                 |
+| new@email.com         | GET /me/task/emailChange → newEmail |
+| ABC-123-XYZ           | User input (validation token)   |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: [Identite*]
+4. RIGHT PANEL
+   - Header: Email change validation
+   - Info banner: Current email, pending change
+   - Instructions
+   - Actions: I received the code / Resend email
+   - Token input form
+
+INTERACTIONS
+- I received the code → Show token input form
+- Resend email → POST /me/task/emailChange/resend
+- Accept → POST /me/task/emailChange/accept
+- Refuse → DELETE /me/task/emailChange
+
+API ENDPOINTS
+- GET /me/task/emailChange - Get pending email change
+- POST /me/task/emailChange/accept - Accept with token
+- POST /me/task/emailChange/resend - Resend validation email
+- DELETE /me/task/emailChange - Cancel email change
+
+================================================================================

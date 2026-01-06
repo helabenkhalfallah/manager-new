@@ -1,0 +1,6 @@
+DEVIATION: Canvas viewBox="0 0 900 550" (expected 0 0 1440 900)
+DEVIATION: NAV1 height=60px (expected 50px)
+DEVIATION: NAV2 missing
+DEVIATION: LEFT PANEL missing
+DEVIATION: RIGHT PANEL missing
+DEVIATION: Content area structure non-standard (wizard view)

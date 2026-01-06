@@ -1,0 +1,51 @@
+#!/bin/bash
+# old_manager.telecom.pack.list.txt
+# Liste des packs xDSL
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.list.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Liste
+
+DESCRIPTION:
+Liste de tous les packs xDSL du compte avec filtres et recherche.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack xDSL                                 │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📦 Mes Packs xDSL                          [+ Orderr pack]  │
+│                                                                 │
+│  🔍 [Rechercher un pack...                    ] [Filtrer ▼]     │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ Pack             │ Offre       │ Accès     │ Status │ ⚙️    ││
+│  ├──────────────────┼─────────────┼───────────┼────────┼───────┤│
+│  │ pack-xxx-001     │ xDSL Pro    │ VDSL2     │ 🟢 OK  │ [···] ││
+│  │ pack-xxx-002     │ xDSL Start  │ ADSL      │ 🟢 OK  │ [···] ││
+│  │ pack-xxx-003     │ Fibre       │ FTTH      │ 🟡 Cfg │ [···] ││
+│  │ pack-xxx-004     │ xDSL Pro    │ SDSL      │ 🔴 KO  │ [···] ││
+│  └──────────────────┴─────────────┴───────────┴────────┴───────┘│
+│                                                                 │
+│  [< Précédent] Page 1/3 [Suivant >]                             │
+│                                                                 │
+│  Légende: 🟢 Actif  🟡 En configuration  🔴 Incident            │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /pack/xdsl
+GET /pack/xdsl/{packName}
+
+COMPONENTS:
+- oui-datagrid (liste packs)
+- oui-search (recherche)
+- oui-select (filtres)
+- oui-action-menu (actions)
+- oui-pagination
+- oui-status (indicateurs)
+
+STATE: pack-list
+EOF

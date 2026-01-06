@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-license-enable-spla.svg
+Type: Component (Modal) - 1440x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal autonome avec overlay
+[OK] Dimensions: 1440x550 (overlay 600x390)
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal: Border-radius rx="8"
+[OK] Header: #F9FAFB
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Activation de la licence Windows SPLA"
+- Checkbox validation conditions
+- Liens contrats:
+  - Contrat licence Microsoft SPLA
+  - CGU OVHcloud
+  - Contrat Services VMware
+- Banniere info bleue #EFF6FF
+- Boutons Annuler / Confirmer
+
+================================================================================

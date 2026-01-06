@@ -1,0 +1,72 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.modal-alert-add.svg
+Route:   /web-cloud/access/line/{id}/alerts (modal)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| Types d'alerte           | GET /access/{id}/alert/types → types[]           |
+| Seuil disponible         | → types[].hasThreshold                           |
+| Options notification     | → notificationChannels (email, sms)              |
+
+================================================================================
+
+# STRUCTURE MODAL
+
+Modal de creation d'alerte pour une line d'access Internet.
+Dimensions: 550x480px
+
+1. HEADER:
+   - Titre "Create une alerte"
+   - Bouton close (×)
+
+2. DESCRIPTION:
+   - Texte explicatif
+
+3. FORMULAIRE:
+   - Type d'alerte (dropdown obligatoire)
+   - Seuil de déclenchement (conditionnel selon type)
+   - Canaux de notification (checkboxes)
+
+4. ACTIONS:
+   - Cancel → Ferme modal
+   - Create l'alerte → POST
+
+# TYPES D'ALERTE
+
+| Type | Icône | Description |
+|------|-------|-------------|
+| Coupure de service | 🔴 | Notification lors d'une panne |
+| Seuil bande passante | 📊 | Alerte si BP < X% |
+| Intervention technique | 🔧 | Notification maintenance |
+| Expiration contrat | 📅 | Rcall fin de contrat |
+
+# CANAUX NOTIFICATION
+
+- Email: Inclus gratuitement
+- SMS: Option payante supplémentaire
+
+# INTERACTIONS
+
+- Sélectionner type → Affiche/masque seuil
+- Cancel → Ferme sans save
+- Create → Valide et POST /alerts
+
+# API ENDPOINTS
+
+GET  /access/{id}/alert/types          - Liste types disponibles
+POST /access/{id}/alerts               - Create alerte
+PUT  /access/{id}/alerts/{alertId}     - Edit alerte
+DELETE /access/{id}/alerts/{alertId}   - Delete alerte
+
+# VALIDATION
+
+- Type obligatoire
+- Seuil: 1-100% si applicable
+- Au moins un canal de notification
+
+================================================================================

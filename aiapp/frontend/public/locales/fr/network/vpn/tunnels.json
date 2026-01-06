@@ -1,0 +1,43 @@
+{
+  "title": "Tunnels VPN",
+  "description": "Gérez vos tunnels VPN.",
+  "loading": "Chargement...",
+  "empty": "Aucun tunnel",
+  "create": "Créer un tunnel",
+  "columns": {
+    "name": "Nom",
+    "remoteIp": "IP distante",
+    "remoteGateway": "Passerelle distante",
+    "localSubnet": "Sous-réseau local",
+    "remoteSubnet": "Sous-réseau distant",
+    "subnets": "Sous-réseaux",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "up": "Connecté",
+    "down": "Déconnecté",
+    "connecting": "Connexion"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "restart": "Redémarrer",
+    "create": "Créer un tunnel"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un tunnel",
+      "name": "Nom du tunnel",
+      "remoteIp": "IP distante",
+      "psk": "Clé pré-partagée",
+      "localSubnet": "Sous-réseau local",
+      "remoteSubnet": "Sous-réseau distant",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le tunnel",
+      "confirm": "Voulez-vous vraiment supprimer ce tunnel ?"
+    }
+  }
+}

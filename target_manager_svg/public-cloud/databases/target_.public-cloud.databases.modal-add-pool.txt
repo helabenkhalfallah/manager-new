@@ -1,0 +1,56 @@
+# Cahier des Charges : public-cloud/databases - Modal Add pool de connexion
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Add un pool de connexion
+- **Type** : Modal formulaire
+- **Objectif** : Create un pool de connexion PostgreSQL (pgBouncer)
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 500x460px
+- Header avec titre et description
+- Formulaire avec 5 champs
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom, Taille
+- **OdsSelect** : Base de données, Mode, User
+- **OdsButton** : Cancel, Create un pool de connexion
+
+## 4. TITRE
+"Add un pool de connexion"
+
+## 5. DESCRIPTION
+"Create un nouveau pool de connexion pour une base de données de votre service."
+
+## 6. CHAMPS DU FORMULAIRE
+| Champ | Type | Placeholder/Valeur | Requis |
+|-------|------|-------------------|--------|
+| Nom du pool de connexion | Input | my_pool | Oui |
+| Base de données | Select | defaultdb | Oui |
+| Mode | Select | session | Oui |
+| Taille | Input | 10 | Oui |
+| Nom d'user | Select | Aucun user | Non |
+
+### Options Mode
+| Mode | Description |
+|------|-------------|
+| session | Une connexion par session client |
+| transaction | Une connexion par transaction |
+| statement | Une connexion par statement |
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Create un pool de connexion | Primary | Droite | POST pool |
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/postgresql/{serviceId}/database
+  - Liste des bases de données
+- GET /cloud/project/{projectId}/database/postgresql/{serviceId}/user
+  - Liste des users
+- POST /cloud/project/{projectId}/database/postgresql/{serviceId}/connectionPool
+  - Body: { name, database, mode, size, username? }
+  - Create un pool de connexion

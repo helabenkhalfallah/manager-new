@@ -1,0 +1,77 @@
+{
+  "title": "Carrier SIP",
+  "description": "Gérez vos trunks SIP et points de terminaison.",
+  "serviceUnit": "service(s)",
+  "noResults": "Aucun service trouvé",
+  "calls": "appel(s)",
+  "error": {
+    "title": "Erreur",
+    "loading": "Erreur lors du chargement du service"
+  },
+  "empty": {
+    "title": "Sélectionnez un service",
+    "description": "Choisissez un service Carrier SIP."
+  },
+  "tabs": {
+    "general": "Informations",
+    "endpoints": "Endpoints",
+    "cdr": "Historique d'appels",
+    "routing": "Routage",
+    "settings": "Paramètres"
+  },
+  "general": {
+    "title": "Informations générales",
+    "status": "Statut",
+    "billingAccount": "Compte de facturation",
+    "noDescription": "Aucune description",
+    "fields": {
+      "serviceName": "Nom du service",
+      "description": "Description",
+      "maxCalls": "Appels max",
+      "currentUsage": "Utilisation actuelle"
+    },
+    "sipConfig": {
+      "title": "Configuration SIP",
+      "server": "Serveur",
+      "port": "Port",
+      "transport": "Transport"
+    }
+  },
+  "endpoints": {
+    "title": "Points de terminaison SIP",
+    "description": "Gérez vos endpoints SIP.",
+    "add": "Ajouter un endpoint",
+    "ip": "IP",
+    "port": "Port",
+    "protocol": "Protocole",
+    "priority": "Priorité",
+    "weight": "Poids",
+    "empty": "Aucun endpoint",
+    "columns": {
+      "ip": "IP",
+      "priority": "Priorité",
+      "weight": "Poids",
+      "status": "Statut",
+      "actions": "Actions"
+    }
+  },
+  "cdr": {
+    "title": "Historique d'appels (CDR)",
+    "description": "Consultez l'historique des appels.",
+    "date": "Date",
+    "from": "De",
+    "to": "Vers",
+    "caller": "Appelant",
+    "callee": "Appelé",
+    "duration": "Durée",
+    "empty": "Aucun appel",
+    "status": "Statut",
+    "columns": {
+      "caller": "Appelant",
+      "callee": "Appelé",
+      "date": "Date",
+      "duration": "Durée",
+      "status": "Statut"
+    }
+  }
+}

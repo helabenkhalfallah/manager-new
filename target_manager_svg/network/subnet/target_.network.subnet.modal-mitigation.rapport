@@ -1,0 +1,57 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-mitigation.svg
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME (MODAL OVERLAY)
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[1] VIEWBOX & DIMENSIONS
+    Attendu: viewBox="0 0 1440 900" (page complete avec overlay)
+    Trouve:  viewBox="0 0 1440 900" width="1440" height="900"
+    Status:  CONFORME
+
+[2] PAGE BACKGROUND
+    Trouve:  rect 1440x900 bg-muted + header 60px + sidebar 240px
+    Status:  PRESENT (background dimmed)
+
+[3] MODAL OVERLAY
+    Trouve:  rect 1440x900 fill="rgba(0,0,0,0.5)"
+    Status:  CONFORME
+
+[4] MODAL CONTAINER
+    Trouve:  Modal a translate(420, 130), dimensions 600x580px
+    Status:  CONFORME - Modal centree
+
+[5] MODAL STRUCTURE
+    - Header: titre "Gerer la mitigation Anti-DDoS"
+    - Info box: IP + statut "Normal"
+    - Radio options: Automatique/Permanent/Force
+    - Warning box: avertissement latence
+    - Footer: boutons Cancel/Appliquer
+    Status:  CONFORME
+
+================================================================================
+NOTES
+================================================================================
+Ce fichier represente une modale de gestion mitigation Anti-DDoS
+superposee sur une page avec overlay.
+
+Structure modale:
+- Info IP avec badge statut
+- 3 options radio:
+  1. Automatique (recommande) - selectionne
+  2. Permanent
+  3. Forcer maintenant
+- Warning box jaune sur impact performance
+
+REMARQUE: Le background page utilise header 60px au lieu de 50px,
+mais c'est secondaire car dimmed sous overlay.
+
+CONFORMITE MODALE OVERLAY: OK
+================================================================================

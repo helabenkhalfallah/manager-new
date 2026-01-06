@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.network.cdn.modal-domain-add.svg
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK: MODAL (Non-standard layout expected)
+
+1. DIMENSIONS
+   [ ] viewBox: "0 0 1440 800" - PARTIELLEMENT CONFORME (hauteur 800 vs 900)
+   [ ] width/height: 1440x800 - PARTIELLEMENT CONFORME
+
+2. NAV1 (Header OVH)
+   [ ] Non visible - Modal overlay sur fond
+
+3. NAV2
+   [ ] Non visible - Modal overlay
+
+4. STRUCTURE LAYOUT
+   [ ] Type: Modal overlay centree
+   [ ] Modal dimensions: 700x620 a position (370, 80)
+   [ ] Background avec overlay semi-transparent
+
+5. CONTENU MODAL
+   - Header: "Add un domaine" avec bouton fermer
+   - Formulaire:
+     * Nom de domaine (input focus)
+     * Server backend (origin)
+     * Port du backend
+     * Certificat SSL (radio buttons: Let's Encrypt, Custom, Pas de SSL)
+   - Info box bleue: Configuration DNS requise
+   - Footer: Cancel/Add
+
+6. STYLES
+   [X] Classes CSS definies
+   [X] Couleurs design system respectees
+   [X] Radio buttons bien styles
+
+7. VERDICT
+   TYPE: Modal formulaire d'ajout domaine
+   STATUS: ACCEPTABLE - Structure modal correcte
+
+   NOTES:
+   - Modal d'ajout de domaine au CDN
+   - Formulaire complet avec options SSL
+   - Info box DNS appropriee
+   - Hauteur canvas 800 au lieu de 900 (mineur)
+
+================================================================================

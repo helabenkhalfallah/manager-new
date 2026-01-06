@@ -1,0 +1,74 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-rebuild.svg
+Route:   /bare-metal/vps/{serviceName}/reinstall (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| Debian 12                | GET /vps/{sn}/distribution → list             |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+VPS reinstallation wizard.
+
+1. Header: "Reinstall my VPS"
+2. Close button (×)
+3. Body:
+   - OS selection dropdown
+   - SSH key textarea (optional)
+   - Email notification checkbox
+   - Warning banner
+4. Footer: Cancel + Confirm buttons
+
+# FORM FIELDS
+
+| Field        | Type     | Required | Description                    |
+|--------------|----------|----------|--------------------------------|
+| OS           | Select   | Yes      | Operating system to install    |
+| SSH Key      | Textarea | No       | Public SSH key for access      |
+| No email     | Checkbox | No       | Skip email credential delivery |
+
+# AVAILABLE OS OPTIONS
+
+- Debian 11, 12
+- Ubuntu 22.04, 24.04
+- CentOS Stream 8, 9
+- AlmaLinux 8, 9
+- Rocky Linux 8, 9
+- Fedora 39, 40
+- Windows Server 2019, 2022
+
+# WARNING BANNER
+
+"Installation will format all server disks."
+Suggestion to create snapshot before continuing.
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Select OS → Required selection
+- Paste SSH key → Optional secure access
+- Check "No email" → Only if SSH key provided
+- Click Confirm → Start reinstallation
+- Click "View guide" → Opens documentation
+
+# API ENDPOINTS
+
+GET /vps/{serviceName}/distribution
+  → List available distributions
+
+POST /vps/{serviceName}/reinstall
+  → Reinstall VPS with new OS
+  Body: {
+    "templateId": "debian12",
+    "sshKey": "ssh-rsa AAAA...",
+    "sendMail": false
+  }
+
+================================================================================

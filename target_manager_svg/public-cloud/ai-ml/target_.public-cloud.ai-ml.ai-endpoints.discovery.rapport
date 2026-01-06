@@ -1,0 +1,44 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.ai-endpoints.discovery.svg
+Date: 2026-01-04
+================================================================================
+
+CRITERES DE CONFORMITE                                         STATUT
+--------------------------------------------------------------------------------
+viewBox="0 0 1440 900"                                         [OK]
+NAV1 height=50px at y=0, background=#000E9C                    [OK]
+  - Header height=50px (correct)
+  - Header y=0 (correct)
+  - Background=#000E9C (correct)
+NAV2 at y=50 height=40px                                       [OK]
+  - NAV2 present a y=50 height=40px
+  - Ligne de separation a y=89
+Content at y=105                                               [OK]
+  - Content demarre a y=105 (via translate(0, 105))
+LEFT PANEL x=24 width=280px                                    [OK]
+  - Panel a x=24 width=280px
+  - Border-radius 8px
+RIGHT PANEL x=320 width=1096px                                 [OK]
+  - Panel a x=320 width=1096px
+  - Border-radius 8px
+
+================================================================================
+RESUME
+================================================================================
+Conformite globale: CONFORME
+
+Ce fichier respecte toutes les specifications du design system:
+- viewBox correct (1440x900)
+- NAV1 correct (50px, #000E9C)
+- NAV2 correct (y=50, 40px)
+- Content area correct (y=105)
+- LEFT PANEL correct (x=24, width=280px)
+- RIGHT PANEL correct (x=320, width=1096px)
+
+Structure bien implementee avec:
+- Warning banner pour mode decouverte
+- Tabs (Cles API, Metriques)
+- Empty state avec illustration et CTA
+================================================================================

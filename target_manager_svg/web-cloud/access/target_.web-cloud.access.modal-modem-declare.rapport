@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.modal-modem-declare.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions reduites attendues)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 600 480" width="600" height="480"
+- Attendu pour modal: Variable selon contenu
+- Statut: CONFORME (modal)
+
+STRUCTURE MODAL:
+- Overlay present: OUI (rect bg-overlay)
+- Modal container: OUI (rect x=50 y=30 width=500 height=420)
+- Header: OUI (rect x=50 y=30 height=50)
+- Titre: "Declarer un modem personnel"
+- Bouton fermeture (x): OUI
+- Boutons action: OUI (Cancel + Declarer)
+
+DESIGN SYSTEM:
+- Couleurs conformes: OUI
+- Police Source Sans Pro: OUI
+- Radius boutons (rx=4): OUI
+- Radius modal (rx=8): OUI
+
+CONTENU SPECIFIQUE:
+- Banniere warning: OUI
+- Champs formulaire: OUI (Marque, Modele, MAC, PPPoE)
+- Bouton voir mot de passe: OUI
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Type modal - ne s'applique pas aux criteres full-page
+================================================================================

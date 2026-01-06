@@ -1,0 +1,107 @@
+# Cahier des Charges : web-cloud/access - Modal Alert Add
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Modal formulaire
+**Fonction:** Create une alerte de line
+**Contexte:** Configuration notifications email/SMS
+
+## 2. DIMENSIONS
+
+- Modal: 500x430px
+- Background page: overlay rgba(0,0,0,0.5)
+
+## 3. LAYOUT & STRUCTURE
+
+### Header modal
+- Background: #F9FAFB
+- Titre: "Create une alerte"
+- Bouton close: ×
+- Height: 50px
+
+## 4. DESCRIPTION
+
+- Texte: "Configurez une alerte pour être notifié lors d'événements sur votre line."
+- Font-size: 12px, text-muted
+
+## 5. FORMULAIRE
+
+### Champ Type d'alerte
+- Label: "Type d'alerte *"
+- Type: Select dropdown
+- Placeholder: "Sélectionner un type d'alerte"
+- Largeur: 410px
+
+### Options type (dropdown ouvert)
+| Option | Description |
+|--------|-------------|
+| 🔴 Coupure de service | Sélectionné (highlight) |
+| 📊 Seuil de bande passante | - |
+| 🔧 Intervention technique | - |
+
+### Champ Seuil (conditionnel)
+- Label: "Seuil de déclenchement (si applicable)"
+- Type: Input number
+- Largeur: 150px
+- Suffixe: "% de la bande passante"
+- Visible si: type = "bandwidth_threshold"
+
+### Checkboxes notifications
+- ☑ Notification par email (checked)
+- ☐ Notification par SMS (option payante)
+
+## 6. COMPOSANTS UI
+
+### Select dropdown
+- Height: 36px
+- Border: #E5E7EB
+- Border-radius: 4px
+
+### Checkbox checked
+- Background: #0050D7
+- Checkmark: blanc
+
+### Checkbox unchecked
+- Border: #E5E7EB
+
+## 7. FOOTER MODAL
+
+### Bouton Cancel
+- Style: btn-outline (100x36px)
+- Border: #E5E7EB
+
+### Bouton Create l'alerte
+- Style: btn-primary (130x36px)
+- Disabled si formulaire invalide
+
+## 8. APIS & ENDPOINTS
+
+```
+POST /xdsl/{serviceName}/monitoringNotifications
+Body: {
+  type: "down" | "bandwidth_threshold" | "intervention",
+  threshold: 80,
+  email: true,
+  sms: false
+}
+→ Crée l'alerte
+```
+
+## 9. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| modal_title | Create une alerte |
+| modal_description | Configurez une alerte pour être notifié lors d'événements sur votre line. |
+| field_type | Type d'alerte |
+| field_type_placeholder | Sélectionner un type d'alerte |
+| type_down | Coupure de service |
+| type_bandwidth | Seuil de bande passante |
+| type_intervention | Intervention technique |
+| field_threshold | Seuil de déclenchement |
+| threshold_suffix | % de la bande passante |
+| notify_email | Notification par email |
+| notify_sms | Notification par SMS |
+| sms_paid | (option payante) |
+| btn_cancel | Cancel |
+| btn_create | Create l'alerte |

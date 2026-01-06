@@ -1,0 +1,86 @@
+# Cahier des Charges : home/support - Formulaire de sélection des problèmes
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de formulaire wizard
+- **URL** : /support/tickets/new
+- **Objectif** : Guider l'User dans la création d'un ticket de support
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 700px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Mon compte / Support / Nouveau ticket
+- **OdsCard** : Container formulaire, Sidebar aide
+- **OdsSelect** : Catégorie, Type de service, Service
+- **OdsCheckbox** : Options filtrage
+- **OdsMessage** : Ressources suggérées
+- **OdsButton** : Non, Oui
+- **OdsLink** : Documentation, Forum
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Titre | "Créer un ticket de support" |
+
+## 5. FORMULAIRE PRINCIPAL (800px)
+
+### Champ 1 - Catégorie
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Catégorie" |
+| Type | Select |
+| Valeur exemple | "Problème technique" |
+| Description | "Problèmes liés au fonctionnement de vos services" |
+
+### Champ 2 - Type de service
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Type de service" |
+| Type | Select |
+| Valeur exemple | "Serveur dédié" |
+| Checkbox | "Afficher tous les types de service" |
+
+### Champ 3 - Service concerné
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Service concerné" |
+| Type | Select avec recherche |
+| Placeholder | "🔍 Rechercher un service..." |
+| Checkbox | "Mon service n'est pas dans la liste" |
+
+## 6. RESSOURCES SUGGÉRÉES
+| Type | Contenu |
+|------|---------|
+| Success (vert) | "💡 Ressources susceptibles de vous aider" |
+| | • Guide : Comment résoudre les problèmes de connexion SSH |
+| | • FAQ : Questions fréquentes sur les serveurs dédiés |
+
+### Question
+| Texte |
+|-------|
+| "Ces ressources vous ont-elles aidé à résoudre votre problème ?" |
+
+### Boutons réponse
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Non | Secondary | Continue vers formulaire détaillé |
+| Oui | Primary | Ferme le wizard |
+
+## 7. SIDEBAR AIDE (280px)
+| Élément | Description |
+|---------|-------------|
+| Titre | "Besoin d'aide ?" |
+| Description | "Consultez notre documentation ou contactez notre communauté." |
+| Lien 1 | 📖 Documentation |
+| Lien 2 | 💬 Forum communautaire |
+
+## 8. APIS & ENDPOINTS
+- GET /me/service - Liste des services de l'User
+- GET /support/tickets/categories - Catégories disponibles
+- GET /support/guides - Ressources d'aide contextuelles
+- POST /support/tickets - Créer ticket
+

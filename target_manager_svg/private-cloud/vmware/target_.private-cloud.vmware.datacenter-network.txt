@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-network.svg
+Route:   /private-cloud/vmware?id={sn}&dc={dc}&tab=network
+Version: v1.0 (2026-01-04)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG      | Source API                                      |
+|------------------|------------------------------------------------|
+| nsx-edge-01      | GET /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → name |
+| Medium           | GET ...nsxEdge/{id} → size |
+| Mensuel          | GET ...nsxEdge/{id} → billingType |
+| 192.168.1.1      | GET ...nsxEdge/{id} → publicIp |
+| VLAN-100         | GET ...nsxEdge/{id} → vlanId |
+| 10.0.0.1         | GET ...nsxEdge/{id} → gateway |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: dc-{location}-{id} - Network
+   - NAV4: Network tab actif
+   - Section NSX Edge avec table
+   - Section VLANs avec table
+
+# COLONNES TABLE NSX EDGE
+| Colonne | Width | Source |
+|---------|-------|--------|
+| Nom | 130px | nsxEdge.name |
+| Niveau | 110px | nsxEdge.size |
+| Facturation | 120px | nsxEdge.billingType |
+| État | 100px | nsxEdge.state |
+| IP publique | 140px | nsxEdge.publicIp |
+| VLAN | 130px | nsxEdge.vlanId |
+| Gateway | 150px | nsxEdge.gateway |
+| Interface | 100px | nsxEdge.interface |
+| Actions | 50px | ⋮ menu |
+
+# INTERACTIONS
+- Clic "+ Commander NSX Edge" → Modal commande
+- Clic ⋮ → Menu (Modifier niveau, Passer mensuel, Configuration, Supprimer)
+- Clic VLAN → Configuration réseau
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → liste NSX Edge
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → commander
+- PUT ...nsxEdge/{id} → modifier
+- DELETE ...nsxEdge/{id} → supprimer
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/network → liste VLANs
+
+================================================================================

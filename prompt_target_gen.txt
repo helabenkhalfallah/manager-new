@@ -1,0 +1,357 @@
+# PROMPT: prompt_target_gen.txt
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# Regeneration SVG/TXT: old_manager_svg → target_manager_svg
+# Version: v2.1 - Execution progressive par lots de 5 + Multi-instance safe
+
+---
+
+## MULTI-INSTANCE (8 instances paralleles max)
+
+**Ce script supporte l'execution parallele** a condition que chaque instance ait un NAV1 different.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-target/gen.{NAV1}.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Exemple d'execution parallele
+
+```bash
+# Terminal 1          # Terminal 2          # Terminal 3
+NAV1=web-cloud        NAV1=public-cloud     NAV1=bare-metal
+NAV2=hosting          NAV2=databases        NAV2=dedicated
+# → gen.web-cloud.lock  → gen.public-cloud.lock  → gen.bare-metal.lock
+```
+
+---
+
+## CONTEXTE
+
+**Objectif**: Regenerer les fichiers SVG et TXT depuis `old_manager_svg/` vers `target_manager_svg/`
+en respectant strictement les specifications de design.
+
+**Prompts de reference** (a charger obligatoirement):
+- `CLAUDE.md` - Regles globales du project
+- `prompt_target.txt` - Design system global
+- `prompt_target.NAV1.NAV2.txt` - Specs specifiques a la section
+- `prompt_target_check.txt` - Criteres de verification pixel-perfect
+- `prompt_target_sidecar_left.txt` - Specs du LEFT PANEL
+
+**Parametres**:
+- `NAV1` = univers (ex: web-cloud, public-cloud, bare-metal)
+- `NAV2` = produit (ex: hosting, domains, emails)
+
+---
+
+## MODE D'EXECUTION
+
+**IMPORTANT**: Ce prompt est concu pour une execution AUTONOME et PROGRESSIVE.
+
+- **Taille des lots**: 5 fichiers maximum par iteration
+- **Pas d'intervention humaine** entre les lots
+- **Auto-reprise**: Si interrompu, reprendre depuis le dernier lot non traite
+- **Duree estimee**: Plusieurs heures selon le volume
+
+---
+
+## PHASE 0: VERIFICATION ET LOCK
+
+### 0.1 Verifier qu'aucun process ne traite ce NAV1
+
+```bash
+LOCK_FILE="/home/ubuntu/action-target/gen.${NAV1}.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process traite deja NAV1=${NAV1}"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+```
+
+### 0.2 Creer le fichier lock
+
+```bash
+mkdir -p /home/ubuntu/action-target
+echo "PID=$$ NAV1=${NAV1} NAV2=${NAV2} START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+```
+
+### 0.3 Trap pour nettoyage
+
+```bash
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+**IMPORTANT**: Le lock est par NAV1 (pas NAV2) car on peut traiter plusieurs NAV2 du meme NAV1 sequentiellement.
+
+---
+
+## PHASE 1: INVENTAIRE ET DECOUPAGE
+
+### 1.1 Lister les SVG sources
+
+```
+Repertoire source: /home/ubuntu/old_manager_svg/{NAV1}/{NAV2}/
+Pattern: *.svg
+```
+
+Generer la liste complete dans:
+```
+/home/ubuntu/action-target/gen.{NAV1}.{NAV2}.txt
+```
+
+Format du fichier (un SVG par ligne):
+```
+old_.{NAV1}.{NAV2}.{nom1}.svg
+old_.{NAV1}.{NAV2}.{nom2}.svg
+...
+```
+
+### 1.2 Decouper en lots de 5
+
+Pour chaque groupe de 5 fichiers, creer:
+```
+/home/ubuntu/action-target/gen.{NAV1}.{NAV2}-lot-01.txt
+/home/ubuntu/action-target/gen.{NAV1}.{NAV2}-lot-02.txt
+/home/ubuntu/action-target/gen.{NAV1}.{NAV2}-lot-03.txt
+...
+```
+
+**Nommage des lots**: Utiliser un numero a 2 chiffres (01, 02, ... 99).
+
+---
+
+## PHASE 2: GENERATION PROGRESSIVE
+
+### Boucle principale
+
+```
+TANT QUE (il existe des fichiers gen.{NAV1}.{NAV2}-lot-*.txt):
+
+    2.1 Prendre le PREMIER lot disponible (ordre alphabetique)
+
+    2.2 Pour chaque SVG du lot (5 fichiers max):
+        a) Lire le SVG source dans old_manager_svg/
+        b) Generer le SVG target dans target_manager_svg/
+        c) Generer le TXT associe dans target_manager_svg/
+
+    2.3 Verifier la conformite du lot (voir PHASE 3)
+
+    2.4 Si CONFORME:
+        - Supprimer le fichier du lot traite
+        - Passer au lot suivant
+
+    2.5 Si NON CONFORME:
+        - Corriger les fichiers non conformes
+        - Re-verifier
+        - Ne supprimer le lot QUE si tout est conforme
+
+FIN BOUCLE
+```
+
+### Regles de generation STRICTES
+
+**Dimensions (tolerance: 0px)**:
+| Element | Valeur |
+|---------|--------|
+| NAV1 (header bleu) | height: 50px |
+| NAV2 (sous-header) | height: 40px |
+| Gap NAV2→Content | 15px |
+| LEFT PANEL (sidebar) | width: 280px |
+| Gap entre panels | 16px |
+| Margins | 24px |
+
+**Structure obligatoire**:
+```
+┌─────────────────────────────────────────────────────────────┐
+│ NAV1 - Header bleu (50px)                                   │
+├─────────────────────────────────────────────────────────────┤
+│ NAV2 - Sous-header blanc (40px)                             │
+├─────────────────┬───────────────────────────────────────────┤
+│ LEFT PANEL      │ RIGHT PANEL                               │
+│ (280px)         │ (flex: 1)                                 │
+│                 │                                           │
+│ [NAV3 tabs]     │ Titre + [NAV4 tabs]                       │
+│ [Recherche]     │ Contenu                                   │
+│ [Liste svc]     │                                           │
+└─────────────────┴───────────────────────────────────────────┘
+```
+
+**LEFT PANEL - Ordre des elements**:
+1. NAV3 (groupements) - EN HAUT, AU-DESSUS de la recherche
+2. Region (si applicable)
+3. Champ recherche
+4. Liste des services
+
+---
+
+## PHASE 3: VERIFICATION DE CONFORMITE
+
+### Criteres de validation (pour chaque fichier)
+
+| # | Critere | Methode |
+|---|---------|---------|
+| 1 | NAV1 presente et height=50px | Inspecter SVG |
+| 2 | NAV2 presente et height=40px | Inspecter SVG |
+| 3 | LEFT PANEL width=280px | Inspecter SVG |
+| 4 | NAV3 AU-DESSUS de [Rechercher] | Verifier position Y |
+| 5 | NAV4 dans RIGHT PANEL | Verifier presence |
+| 6 | Dimensions globales conformes | Comparer avec prompt_target_check.txt |
+| 7 | TXT genere sans hallucination | Verifier coherence SVG↔TXT |
+
+### Actions selon resultat
+
+**Si CONFORME**: Marquer comme valide, supprimer le lot.
+
+**Si NON CONFORME**:
+```
+1. Identifier le(s) fichier(s) en erreur
+2. Lister les ecarts constates
+3. Regenerer UNIQUEMENT les fichiers en erreur
+4. Re-verifier
+5. Maximum 3 tentatives par fichier
+6. Si echec apres 3 tentatives: logger l'erreur et continuer
+```
+
+---
+
+## PHASE 4: RAPPORT FINAL
+
+### 4.1 Analyse de completude
+
+Comparer:
+- Liste attendue: `action-target/gen.{NAV1}.{NAV2}.txt`
+- Fichiers generes: `target_manager_svg/{NAV1}/{NAV2}/`
+
+### 4.2 Generer rapport
+
+```
+/home/ubuntu/action-target/rapport.{NAV1}.{NAV2}.txt
+```
+
+Contenu:
+```
+=== RAPPORT GENERATION {NAV1}/{NAV2} ===
+Date: {timestamp}
+
+STATISTIQUES:
+- Total SVG sources: X
+- SVG generes: Y
+- TXT generes: Z
+- Echecs: W
+
+FICHIERS MANQUANTS:
+- {liste}
+
+FICHIERS EN TROP:
+- {liste}
+
+ERREURS RENCONTREES:
+- {details}
+```
+
+### 4.3 Supprimer le lock
+
+```bash
+rm -f "/home/ubuntu/action-target/gen.${NAV1}.lock"
+echo "[LOCK] Supprime - NAV1=${NAV1} termine"
+```
+
+---
+
+## REGLES ABSOLUES
+
+1. **AUCUNE HALLUCINATION** - Ne generer que ce qui existe dans le SVG source
+2. **PIXEL PERFECT** - Respecter les dimensions a 0px pres
+3. **AUTONOMIE** - Ne pas attendre d'intervention humaine entre les lots
+4. **TRACABILITE** - Logger chaque action dans la console
+5. **REPRISE** - Si interrompu, reprendre depuis le dernier lot non supprime
+6. **BACKUP** - Ne jamais ecraser sans verifier
+
+---
+
+## EXEMPLE D'EXECUTION
+
+```
+[START] Generation target_manager_svg pour web-cloud/hosting
+[PHASE0] Verification lock...
+[LOCK] Cree: /home/ubuntu/action-target/gen.web-cloud.lock
+[INIT] Chargement des prompts...
+[PHASE1] Inventaire: 47 SVG trouves dans old_manager_svg/web-cloud/hosting/
+[PHASE1] Decoupage: 10 lots crees (9x5 + 1x2)
+
+[LOT-01] Traitement de 5 fichiers...
+  - old_.web-cloud.hosting.dashboard.svg → OK
+  - old_.web-cloud.hosting.ftp.svg → OK
+  - old_.web-cloud.hosting.ssl.svg → OK
+  - old_.web-cloud.hosting.bdd.svg → OK
+  - old_.web-cloud.hosting.cron.svg → OK
+[LOT-01] Verification... CONFORME
+[LOT-01] Suppression du fichier lot
+
+[LOT-02] Traitement de 5 fichiers...
+  ...
+
+[LOT-10] Traitement de 2 fichiers...
+  ...
+
+[PHASE4] Rapport genere: action-target/rapport.web-cloud.hosting.txt
+[LOCK] Supprime - NAV1=web-cloud termine
+[END] Generation terminee. Duree: 2h34m
+```
+
+### Execution parallele de 8 instances
+
+```bash
+# Lancer 8 terminaux avec NAV1 differents:
+# T1: NAV1=web-cloud      NAV2=hosting
+# T2: NAV1=public-cloud   NAV2=databases
+# T3: NAV1=bare-metal     NAV2=dedicated
+# T4: NAV1=network        NAV2=vrack
+# T5: NAV1=iam            NAV2=general
+# T6: NAV1=license        NAV2=cpanel
+# T7: NAV1=private-cloud  NAV2=vmware
+# T8: NAV1=general        NAV2=billing
+
+# Verifier les locks actifs:
+ls -la /home/ubuntu/action-target/gen.*.lock
+
+# Resultat attendu (8 locks):
+# gen.web-cloud.lock
+# gen.public-cloud.lock
+# gen.bare-metal.lock
+# gen.network.lock
+# gen.iam.lock
+# gen.license.lock
+# gen.private-cloud.lock
+# gen.general.lock
+```
+
+---
+
+## DEMARRAGE
+
+Pour lancer la generation:
+```
+NAV1={univers}
+NAV2={produit}
+```
+
+Puis executer ce prompt en mode autonome.

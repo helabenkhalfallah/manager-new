@@ -1,0 +1,68 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.lines.click2call.svg
+Route:   /web-cloud/voip/sip/lines/{serviceName}/click2call
+Version: v1 (2025-12-31)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| 0033912345678            | Route param {serviceName}                     |
+| Poste Direction          | GET /telephony/{ba}/line/{sn} → description   |
+| History calls        | GET /telephony/{ba}/line/{sn}/click2CallUser  |
+| Contacts favoris         | Stockage local ou GET /telephony/{ba}/phonebook |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines du groupe
+4. RIGHT PANEL
+   - Header: Number + description + badge statut
+   - NAV3: Dashboard | ... | [Click2Call]
+   - Zone principale Click to Call:
+     * Input number à caller
+     * Bouton Caller (vert)
+   - History récent (tableau)
+   - Contacts favoris (sidebar droite)
+   - Bannière info "Comment ça marche"
+
+# FONCTIONNALITÉ CLICK2CALL
+Le Click to Call permet de lancer un call depuis l'interface web:
+1. L'user entre le number à caller
+2. Clique sur "Caller"
+3. Le phone physique associé à la line sonne
+4. L'user décroche
+5. L'call est lancé vers le destinataire
+
+# CONTACTS FAVORIS
+- Liste de contacts fréquents
+- Avatar avec initiales
+- Nom + number
+- Bouton call rapide (vert)
+- Possibilité d'add des favoris
+
+# HISTORIQUE
+- Date/heure de l'call
+- Number callé
+- Durée
+- Statut (Abouti/Échoué)
+- Action rcaller
+
+# INTERACTIONS
+- Saisie number dans input
+- Clic "Caller" → POST click2call
+- Clic "Rcaller" → Pré-remplit l'input
+- Clic contact favori → Lance l'call
+- Clic "Add favori" → Modal ajout
+
+# API ENDPOINTS
+POST /telephony/{ba}/line/{sn}/click2CallUser          → Lancer call
+GET  /telephony/{ba}/line/{sn}/click2CallUser          → History
+GET  /telephony/{ba}/phonebook                         → Annuaire
+POST /telephony/{ba}/phonebook                         → Add contact
+
+================================================================================

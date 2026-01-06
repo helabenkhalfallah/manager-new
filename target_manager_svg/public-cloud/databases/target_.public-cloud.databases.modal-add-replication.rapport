@@ -1,0 +1,45 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-add-replication.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (Dialog Large / Wizard)
+Note: Modale large avec wizard multi-etapes
+
+## DIMENSIONS
+- viewBox: "0 0 1440 950" (MODAL LARGE - dimensions etendues)
+- width: 1440
+- height: 950
+
+## STRUCTURE MODAL
+- Background: Page avec header OVH (opacity 0.7)
+- Overlay: OK (black opacity 0.5)
+- Container: 800x770px avec rx="8"
+- Header: Titre "Add une replication" avec close (x)
+- Form Fields:
+  - Description informative
+  - Service source (dropdown)
+  - Service cible (dropdown avec focus)
+  - Type de replication (radio cards: Async/Sync)
+  - Tables a repliquer
+- Info box: Information bleue (#E8F0FE)
+- Warning box: Avertissement jaune (#FEF3C7)
+- Footer: Boutons Cancel/Create la replication
+
+## CONFORMITE MODALE
+[OK] Overlay semi-transparent
+[OK] Container avec border-radius
+[OK] Modal shadow effect
+[OK] Header avec titre et close button
+[OK] Separateur ligne
+[OK] Radio cards avec selection visuelle (#0050D7 stroke)
+[OK] Info box bleu
+[OK] Warning box jaune
+[OK] Boutons d'action (Cancel/Create la replication)
+[OK] Couleurs conformes (#0050D7, #FFFFFF, #E5E7EB, #FEF3C7)
+[OK] Font-family: Source Sans Pro
+
+## VERDICT: CONFORME (Modal Large)
+================================================================================

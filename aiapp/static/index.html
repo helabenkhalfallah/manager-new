@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OVHcloud Manager - Prototype Statique</title>
+  <style>
+    body {
+      font-family: 'Source Sans Pro', -apple-system, sans-serif;
+      background: #F6F6F9;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 { color: #000E9C; margin-bottom: 10px; }
+    .subtitle { color: #6B7280; margin-bottom: 30px; }
+    .nav1-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .nav1-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .nav1-card:hover {
+      border-color: #0050D7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,80,215,0.15);
+    }
+    .nav1-card h2 {
+      color: #000E9C;
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+    .nav1-card p {
+      color: #6B7280;
+      margin: 0;
+      font-size: 14px;
+    }
+    .nav1-card .count {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #4F46E5;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>OVHcloud Manager</h1>
+  <p class="subtitle">Prototype statique - Navigation entre les univers</p>
+
+  <div class="nav1-grid">
+    <a href="/static/bare-metal/index.html" class="nav1-card">
+      <div class="icon">🖥️</div>
+      <h2>Bare Metal Cloud</h2>
+      <p>Serveurs dédiés, VPS, NAS-HA, Housing, Licences, vRack</p>
+      <span class="count">509 pages</span>
+    </a>
+
+    <a href="/static/dedicated/index.html" class="nav1-card">
+      <div class="icon">☁️</div>
+      <h2>Hosted Private Cloud</h2>
+      <p>VMware, Nutanix, SAP HANA, Infrastructure dédiée</p>
+      <span class="count">13 pages</span>
+    </a>
+
+    <a href="/static/public-cloud/index.html" class="nav1-card">
+      <div class="icon">🌐</div>
+      <h2>Public Cloud</h2>
+      <p>Instances, Kubernetes, Databases, Object Storage, AI Tools</p>
+      <span class="count">375 pages</span>
+    </a>
+
+    <a href="/static/web-cloud/index.html" class="nav1-card">
+      <div class="icon">🌍</div>
+      <h2>Web Cloud</h2>
+      <p>Hébergement web, Domaines, Emails, VoIP, WordPress</p>
+      <span class="count">274 pages</span>
+    </a>
+
+    <a href="/static/network/index.html" class="nav1-card">
+      <div class="icon">🔗</div>
+      <h2>Network</h2>
+      <p>IP, Load Balancer, CDN, vRack Services, Cloud Connect</p>
+      <span class="count">184 pages</span>
+    </a>
+
+    <a href="/static/iam/index.html" class="nav1-card">
+      <div class="icon">🔐</div>
+      <h2>IAM / Sécurité</h2>
+      <p>Identités, Politiques, Groupes, API Keys, Secret Manager</p>
+      <span class="count">95 pages</span>
+    </a>
+
+    <a href="/static/home/index.html" class="nav1-card">
+      <div class="icon">🏠</div>
+      <h2>Espace Client</h2>
+      <p>Compte, Facturation, Support, Catalogue, Procédures</p>
+      <span class="count">170 pages</span>
+    </a>
+  </div>
+
+  <p style="margin-top: 40px; color: #9CA3AF; font-size: 12px; text-align: center;">
+    Total: 2766 pages HTML • Généré le 30/12/2024
+  </p>
+</body>
+</html>

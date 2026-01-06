@@ -1,0 +1,36 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.dynhost-delete.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CONFORME
+[PASS] width/height: 1440x900 - CONFORME
+[N/A] NAV1: Modal overlay - no NAV1 visible (expected for modal)
+[N/A] NAV2: Modal overlay - no NAV2 visible (expected for modal)
+[N/A] LEFT/RIGHT PANEL: Modal centered - not applicable
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Type: Danger confirmation modal (DynHost delete)
+- Position: translate(470, 320) - centered
+- Size: 500x260px
+- Header: OVH blue (#000E9C) with "Delete un DynHost"
+- Content: Confirmation text with subdomain and IP
+- Footer: Cancel + Delete (danger button)
+
+MODAL CONFORMITY
+================================================================================
+[PASS] Overlay: rgba(0,0,0,0.4) - CONFORME
+[PASS] Modal shadow: drop-shadow effect - CONFORME
+[PASS] Border radius: rx=8 - CONFORME
+[PASS] Header: OVH blue style - CONFORME
+[PASS] Danger button: #DC2626 - CONFORME
+[PASS] Button styles: btn-outline, btn-danger - CONFORME
+
+VERDICT: CONFORME (Modal type)
+================================================================================

@@ -1,0 +1,68 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-environment-variable-edit.svg
+Route:   /web-cloud/hosting/{serviceName}/runtimes/envVar/{key} (modal edit)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Nom variable                 | GET /hosting/web/{sn}/envVar/{key}            |
+| Valeur actuelle              | envVar → value                                |
+| Option masquage              | envVar → hidden                               |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Header avec titre
+2. Nom variable (lecture seule)
+3. Valeur actuelle (masquée)
+4. Nouvelle valeur
+5. Options
+6. Warning redémarrage
+7. Zone deletion
+8. Footer avec boutons
+
+CHAMPS FORMULAIRE
+| Champ          | Type     | Modifiable |
+|----------------|----------|------------|
+| Nom            | Input    | Non        |
+| Valeur actuelle| Display  | Non        |
+| Nouvelle valeur| Textarea | Oui        |
+| Masquer        | Checkbox | Oui        |
+
+AFFICHAGE VALEUR
+- Masquée par défaut si option active
+- Bouton "Afficher" pour révéler
+- Sécurité pour les secrets
+
+IMPACT MODIFICATION
+- Redémarrage runtime requis
+- Brève interruption possible
+
+ZONE DANGEREUSE
+| Action    | Effet                      |
+|-----------|----------------------------|
+| Delete | DELETE envVar              |
+
+BOUTONS FOOTER
+| Bouton     | Action                     |
+|------------|----------------------------|
+| Cancel    | Close sans edit       |
+| Save| PUT envVar                 |
+
+INTERACTIONS
+- Clic Afficher → Révéler valeur
+- Textarea → Saisie nouvelle valeur
+- Toggle → Edit masquage
+- Clic Delete → Confirmation
+- Clic Save → PUT envVar
+
+API ENDPOINTS
+GET /hosting/web/{sn}/envVar/{key}               → Detail variable
+PUT /hosting/web/{sn}/envVar/{key}               → Edit
+DELETE /hosting/web/{sn}/envVar/{key}            → Delete
+
+================================================================================

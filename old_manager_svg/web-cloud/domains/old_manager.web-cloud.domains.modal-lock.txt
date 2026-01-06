@@ -1,0 +1,42 @@
+# Cahier des Charges : web-cloud/domains - Modal Verrouillage
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Verrouillage du Domain
+- **Type** : Modal formulaire simple
+- **Objectif** : Activer/désactiver le TransferLock
+
+## 2. STRUCTURE MODAL
+- Header avec titre + bouton fermer
+- Bandeau info explicatif
+- Champ Domain (lecture seule)
+- Checkbox TransferLock
+- Boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Modal principale
+- **OdsMessage** : Bandeau info (bleu)
+- **OdsInput** : Domain (disabled)
+- **OdsCheckbox** : Activer verrouillage
+- **OdsButton** : Annuler, Appliquer
+
+## 4. BANDEAU INFO
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Info (bleu) |
+| Texte | Le verrouillage protège votre Domain contre les transferts non autorisés |
+
+## 5. CHAMPS
+| Champ | Type | Description |
+|-------|------|-------------|
+| Domain | Input disabled | Nom du Domain |
+| TransferLock | Checkbox | Activer le verrouillage (TransferLock) |
+
+## 6. BOUTONS
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline | Gauche |
+| Appliquer | Primary | Droite |
+
+## 7. APIS & ENDPOINTS
+- PUT /domain/{serviceName}/lock - Modifier le verrouillage
+

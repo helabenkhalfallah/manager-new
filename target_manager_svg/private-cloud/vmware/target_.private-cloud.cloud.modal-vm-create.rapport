@@ -1,0 +1,35 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-vm-create.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 650 600"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 650px
+- Height: 600px
+- Modal Content: 550x540 at (50,30)
+- Background: Semi-transparent overlay (black, 0.5 opacity)
+- Header: #F9FAFB with title "Creer une machine virtuelle"
+- Close button: Present (x)
+
+STRUCTURE:
+- VM Name input field
+- Template OS dropdown selector
+- Resources section:
+  - vCPU dropdown (4)
+  - RAM dropdown (8 Go)
+  - Disk dropdown (100 Go) + type (SSD)
+- Network dropdown selector
+- Host target dropdown (Automatic DRS)
+- Action buttons: Cancel + Create
+
+CONFORMITY: OK (as modal)
+================================================================================

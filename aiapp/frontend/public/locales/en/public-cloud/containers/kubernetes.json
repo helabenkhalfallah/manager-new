@@ -1,0 +1,59 @@
+{
+  "title": "Managed Kubernetes",
+  "description": "Managed Kubernetes clusters.",
+  "loading": "Loading...",
+  "empty": "No clusters",
+  "create": "Create a cluster",
+  "columns": {
+    "name": "Name",
+    "version": "Version",
+    "region": "Region",
+    "nodes": "Nodes",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "table": {
+    "name": "Name",
+    "version": "Version",
+    "region": "Region",
+    "nodes": "Nodes",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "ready": "Ready",
+    "installing": "Installing",
+    "updating": "Updating",
+    "error": "Error",
+    "deleting": "Deleting"
+  },
+  "actions": {
+    "create": "Create a cluster",
+    "kubeconfig": "Download kubeconfig",
+    "dashboard": "Dashboard",
+    "addNode": "Add a node",
+    "upgrade": "Upgrade",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a Kubernetes cluster",
+      "name": "Cluster name",
+      "version": "Kubernetes version",
+      "region": "Region",
+      "nodePool": "Node Pool",
+      "flavor": "Node flavor",
+      "nodeCount": "Node count",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete cluster",
+      "confirm": "Do you really want to delete this cluster?",
+      "warning": "All workloads will be lost."
+    }
+  },
+  "empty": {
+    "message": "No Kubernetes clusters found",
+    "description": "Create your first cluster to start using Managed Kubernetes."
+  }
+}

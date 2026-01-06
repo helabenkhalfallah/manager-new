@@ -1,0 +1,65 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.stats.svg
+Route:   /web-cloud/voip/{billingAccount}/number/{serviceName}/statistics
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033912345680         | Route param {serviceName}                     |
+| 1,247                 | GET /telephony/{ba}/easyHunting/{sn}/statistics → callsTotal |
+| 1,089 (87%)           | statistics → callsAnswered                    |
+| 158 (13%)             | statistics → callsLost                        |
+| 0:42                  | statistics → averageWaitingTime               |
+| 4:23                  | statistics → averageTalkTime                  |
+| 3/5                   | statistics → agentsAvailable / agentsTotal    |
+| 78%                   | statistics → serviceLevel                     |
+| 52                    | statistics → callsPerHour                     |
+| Graph data            | GET /telephony/{ba}/easyHunting/{sn}/statistics/byDay |
+| Top agents            | GET /telephony/{ba}/easyHunting/{sn}/agent/statistics |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers
+4. RIGHT PANEL
+   - Header: Number + badge + breadcrumb /Statistics
+   - NAV3: General | Configuration | Consommation | [Statistics]
+   - Sélecteur période
+   - KPI Cards Row 1: Calls reçus | Traités | Perdus | Temps attente
+   - KPI Cards Row 2: Temps conversation | Agents dispo | Niveau service | Calls/heure
+   - Graphique volume calls par jour
+   - Top agents
+   - Boutons Export CSV + Rapport detaillé
+
+# KPI METRICS
+| Métrique              | Calcul                              |
+|-----------------------|-------------------------------------|
+| Calls reçus          | Total entrants sur la période       |
+| Calls traités        | Calls décrochés / Total * 100      |
+| Calls perdus         | Calls non décrochés (abandonné, timeout) |
+| Temps attente moyen   | Somme temps file / Nb calls        |
+| Temps conversation    | Somme durée calls / Nb calls      |
+| Niveau de service     | % calls répondus < seuil (ex: 20s) |
+| Calls/heure          | Moyenne horaire sur période         |
+
+# INTERACTIONS
+- Sélecteur période → Changer plage temporelle
+- Clic graphique → Detail journée
+- Clic "Voir toutes les stats agents →" → Page detail agents
+- Clic "Exporter CSV" → Téléloading données brutes
+- Clic "Rapport detaillé" → Génération rapport PDF
+
+# API ENDPOINTS
+GET /telephony/{ba}/easyHunting/{sn}/statistics            → Stats globales
+GET /telephony/{ba}/easyHunting/{sn}/statistics?from=&to=  → Stats période
+GET /telephony/{ba}/easyHunting/{sn}/statistics/byDay      → Stats par jour
+GET /telephony/{ba}/easyHunting/{sn}/statistics/byHour     → Stats par heure
+GET /telephony/{ba}/easyHunting/{sn}/agent/statistics      → Stats par agent
+
+================================================================================

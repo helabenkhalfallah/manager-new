@@ -1,0 +1,30 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-network-create.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 550 450"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 550px
+- Height: 450px
+- Modal Content: 450x390 at (50,30)
+- Background: Semi-transparent overlay (black, 0.5 opacity)
+- Header: #F9FAFB with title
+- Close button: Present (x)
+- Action buttons: Cancel + Create
+
+STRUCTURE:
+- Form fields: Network name, VLAN ID, Subnet, Gateway
+- Checkbox: Enable DHCP
+- Modal design: Correct OVH style
+
+CONFORMITY: OK (as modal)
+================================================================================

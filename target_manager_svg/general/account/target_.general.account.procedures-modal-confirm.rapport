@@ -1,0 +1,11 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.general.procedures.modal-confirm.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+Dimensions: viewBox="0 0 600 350" width="600" height="350" - OK for modal
+
+Note: This is a modal component, not a full page.
+Modal components have different dimension requirements.
+The overlay and modal structure is correct for this type of component.

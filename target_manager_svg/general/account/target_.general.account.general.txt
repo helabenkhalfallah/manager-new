@@ -1,0 +1,44 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.general.svg
+Route:   /general/account
+Version: v1 (2026-01-04)
+================================================================================
+
+⚠️ DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| Jean DUPONT               | GET /me → firstname, name               |
+| ab12345-ovh               | GET /me → nichandle                     |
+| jean.dupont@email.com     | GET /me → email                         |
+| +33 6 12 34 56 78         | GET /me → phone                         |
+| Francais (fr_FR)          | GET /me → language                      |
+| EUR                       | GET /me → currency                      |
+| Monsieur                  | GET /me → sex                           |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (General actif)
+2. NAV2 - Sous-header (Mon compte actif)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: [Identite*] [Documents] [Contacts] [Communications] [Expert]
+   - Resume utilisateur (avatar + infos)
+4. RIGHT PANEL
+   - Header: Informations personnelles
+   - NAV4: [Informations*] [Adresse] [Mot de passe]
+   - Contenu: Liste champs editables
+
+# INTERACTIONS
+- Clic NAV3a Securite → Change NAV3b vers Auth/Acces/Sessions
+- Clic NAV3b → Change NAV4 tabs
+- Clic NAV4 → Change contenu
+- Clic Modifier → Modal edition champ
+
+# API ENDPOINTS
+- GET /me - Informations compte
+- PUT /me - Modifier informations
+
+================================================================================

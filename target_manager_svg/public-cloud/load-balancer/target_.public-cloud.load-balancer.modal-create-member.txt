@@ -1,0 +1,44 @@
+# Cahier des Charges : public-cloud/load-balancer - Modal Create Membre Manuellement
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Add Manuellement
+- **Type** : Modal formulaire simple
+- **Objectif** : Add un membre manuellement à un pool
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 450x340px
+- Titre + description
+- Formulaire (nom, IP, port)
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container compact
+- **OdsText** : Titre, description, labels
+- **OdsInput** : Nom, Adresse IP, Port
+- **OdsButton** : Cancel, Add
+
+## 4. TITRE
+"Add Manuellement"
+
+## 5. DESCRIPTION
+"Add un membre manuellement"
+
+## 6. CHAMPS
+
+| Champ | Type | Width | Required |
+|-------|------|-------|----------|
+| Nom (optionnel) | Input | 390px | Non |
+| Adresse IP | Input | 390px | * |
+| Port | Input | 390px | * |
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline bleu | Gauche | Close modal |
+| Add | Primary bleu | Droite | POST membre |
+
+## 8. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/region/{regionName}/loadbalancing/pool/{poolId}/member
+  - Body: { name?, address, protocolPort }
+  - Add un membre au pool

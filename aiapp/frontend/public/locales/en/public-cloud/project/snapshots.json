@@ -1,0 +1,9 @@
+{
+  "title": "Snapshots",
+  "empty": "No snapshots",
+  "name": "Name",
+  "size": "Size",
+  "region": "Region",
+  "created": "Created",
+  "status": "Status"
+}

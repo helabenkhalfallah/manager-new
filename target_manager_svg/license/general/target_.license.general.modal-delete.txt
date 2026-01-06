@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-delete.svg
+Route: /license (modal: terminate license)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Destructive action modal to terminate a license immediately.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Error/danger modal with:
+   - Red header
+   - Confirmation question
+   - License details (server, ID)
+   - Warning text
+   - Action buttons (Cancel, Terminate)
+
+# MODAL STYLE
+- Header: bg-error (#FEE2E2), text-error (#DC2626)
+- Terminate button: Red (#DC2626)
+- Clear danger indicators
+
+# USER IMPACT
+- License is immediately terminated
+- This action is irreversible
+- No refund for remaining period
+- Associated services may be affected
+
+# API ENDPOINTS
+DELETE /license/{licenseType}/{serviceName}/terminate
+
+================================================================================

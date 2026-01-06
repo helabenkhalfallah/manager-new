@@ -1,0 +1,38 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-datastore-order-legacy.svg
+Type: Full Page Legacy (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME (legacy)
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[WARN] NAV1: Position et structure differente (y=0, h=50 OK mais layout simplifie)
+[WARN] NAV2: Structure simplifiee sans indicateur actif standard
+[OK] Design system colors: Correct (#000E9C, #0050D7, #E5E7EB)
+[WARN] Pas de LEFT PANEL / RIGHT PANEL structure standard
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page wizard "Commander des datastores"
+- Stepper 2 etapes (Selection du profil, Summary)
+- Table de selection datastores avec radio buttons
+- Profils: NFS 3To, NFS 6To, vSAN 1To NVMe, vSAN 2To NVMe
+- Selecteur de quantite
+- Typo "Orderr" dans le texte (erreur)
+
+================================================================================
+NOTES
+================================================================================
+
+Structure legacy acceptable - wizard full-page sans navigation laterale.
+
+================================================================================

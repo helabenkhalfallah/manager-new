@@ -1,0 +1,53 @@
+# Cahier des Charges : home/billing - Modal voir clé SSH
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de consultation
+- **Contexte** : Page clés SSH
+- **Objectif** : Afficher le contenu complet d'une clé SSH publique
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 550px |
+| Modal hauteur | 320px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Nom de la clé
+- **OdsCode** : Contenu clé (monospace, fond gris)
+- **OdsButton** : Copier, Close
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Voir la clé SSH" |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+
+### Nom de la clé
+| Texte |
+|-------|
+| "my-server-key" (gras) |
+
+### Zone clé
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 490x180px |
+| Fond | Gris clair (#F9FAFB) |
+| Police | Monospace, 11px |
+| Contenu | Clé SSH publique complète |
+
+### Action copie
+| Bouton | Style |
+|--------|-------|
+| 📋 Copier | Bleu clair (#DBEAFE) |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Close | Primary | Ferme modal |
+
+## 7. APIS & ENDPOINTS
+- GET /me/sshKey/{keyName} - Récupérer clé SSH
+

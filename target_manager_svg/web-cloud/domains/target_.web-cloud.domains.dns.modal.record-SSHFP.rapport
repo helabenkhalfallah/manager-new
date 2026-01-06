@@ -1,0 +1,51 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.record-SSHFP.svg
+Type: Modal Dialog (overlay)
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: PASS (Modal)
+
+CANVAS VERIFICATION:
+[OK] viewBox="0 0 1440 900" - Correct
+[OK] width="1440" height="900" - Correct
+
+MODAL STRUCTURE:
+[OK] Background overlay with rgba(0,0,0,0.4)
+[OK] Modal container with white background and shadow
+[OK] Modal header with OVH blue (#000E9C)
+[OK] Modal content area with form fields
+[OK] Modal footer with Cancel and primary action buttons
+
+MODAL SPECIFICATIONS:
+- Position: transform="translate(370, 140)"
+- Dimensions: 700px x 620px
+- Border radius: 8px
+- Header height: 50px
+
+DESIGN SYSTEM COMPLIANCE:
+[OK] Colors follow design tokens
+[OK] Typography uses Source Sans Pro
+[OK] Info banner with blue background
+[OK] Select fields for algorithm and fingerprint type
+[OK] Terminal-style command box
+[OK] Badge type indicator present (SSHFP - red)
+
+CONTENT ELEMENTS:
+[OK] Info banner explaining SSHFP and DNSSEC
+[OK] Subdomain input (hostname)
+[OK] TTL field
+[OK] Algorithm selector (1=RSA, 2=DSA, 3=ECDSA, 4=Ed25519)
+[OK] Fingerprint type selector (SHA-1, SHA-256)
+[OK] Fingerprint hex input
+[OK] Command generation example
+[OK] Record preview
+
+NOTE: This is a modal overlay, not a full page layout.
+NAV1/NAV2/LEFT PANEL/RIGHT PANEL checks are not applicable.
+
+================================================================================
+RESULT: PASS
+================================================================================

@@ -1,0 +1,53 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal.zone-reset.svg
+Date: 2026-01-05
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE NAV1 (Header OVH)
+   [WARN] NAV1 present mais non-standard (height=60px au lieu de 50px)
+   [WARN] Couleur header: #000E9C - Conforme mais structure simplifiee
+
+3. STRUCTURE NAV2 (Sous-header)
+   [WARN] NAV2 absent - remplace par left panel simplifie
+
+4. STRUCTURE CONTENT
+   [WARN] Structure non-standard - Left panel 240px au lieu de 280px
+   [WARN] Modal overlay sur right panel uniquement
+
+5. STRUCTURE MODAL
+   [OK] Modal avec overlay partiel
+   [OK] Largeur modal: 600px - Conforme
+   [OK] Hauteur modal: 560px - Conforme
+   [OK] Icone warning rouge
+   [OK] Titre "Reinitialiser la zone DNS"
+   [OK] Footer avec boutons Annuler/Reinitialiser
+
+6. ELEMENTS VISUELS
+   [OK] Icone warning (cercle rouge avec !)
+   [OK] Banniere error irreversible
+   [OK] Radio options type reinitialisation:
+        - Minimale (NS base)
+        - Avec redirection OVH
+        - Avec hebergement web
+   [OK] Champ confirmation nom domaine
+   [OK] Bouton danger rouge
+
+7. COULEURS
+   [OK] bg-muted: #F9FAFB
+   [OK] bg-white: #FFF
+   [OK] btn-danger: #EF4444
+   [OK] error bg: #FEE2E2
+   [OK] text-danger: #991B1B
+   [OK] radio-selected: #0050D7
+
+================================================================================
+VERDICT: CONFORME PARTIEL
+- Modal: CONFORME
+- Page background: NON-STANDARD (structure legacy avec header 60px)
+================================================================================

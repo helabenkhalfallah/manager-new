@@ -1,0 +1,322 @@
+# =============================================================================
+# PROMPT: SYNC-A - Synchronisation Arborescence prompt_target → new_manager
+# =============================================================================
+#
+# OBJECTIF: Synchroniser l'arborescence de répertoires du new_manager
+#           avec la structure NAV1.NAV2.NAV3.NAV4 définie dans prompt_target.NAV1.NAV2.txt
+#
+# MODE D'EXECUTION: Automatique, par lots de 5 fichiers, sans intervention humaine
+# DUREE ESTIMEE: Plusieurs heures (exécution progressive)
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# REGLES ABSOLUES
+# -----------------------------------------------------------------------------
+
+INTERDIT:
+  - Scripts Bash ou Python (tout doit être fait par le LLM)
+  - Hallucinations (ne rien inventer, tout doit venir des fichiers sources)
+  - Sauter des étapes (chaque tâche doit être TERMINEE avant la suivante)
+
+OBLIGATOIRE:
+  - Traiter par lots de 5 fichiers maximum à la fois
+  - Vérifier la complétion de chaque étape avant de continuer
+  - Boucler automatiquement si une vérification échoue
+
+# -----------------------------------------------------------------------------
+# CHEMINS DE REFERENCE
+# -----------------------------------------------------------------------------
+
+INPUT:
+  - /home/ubuntu/prompt_target.*.txt              # Sources des specs NAV
+
+OUTPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo-prompt_target.txt
+  - /home/ubuntu/action-code/todo/sync-arbo.NAV1.NAV2.target-wip.txt
+  - /home/ubuntu/action-code/todo/sync-arbo.NAV1.target.txt
+  - /home/ubuntu/action-code/todo/sync-arbo.global.target-wip.txt
+  - /home/ubuntu/action-code/todo/sync-arbo.global.target.txt
+
+TARGET:
+  - /home/ubuntu/aiapp/frontend/src/pages/...     # Arbo cible finale
+
+# =============================================================================
+# TACHE 0: NETTOYAGE
+# =============================================================================
+
+ACTION:
+  - Supprimer tous les fichiers /home/ubuntu/action-code/todo/sync-arbo*
+  - Créer le répertoire /home/ubuntu/action-code/todo/ si inexistant
+
+VALIDATION:
+  - ls /home/ubuntu/action-code/todo/sync-arbo* ne retourne rien
+
+# =============================================================================
+# TACHE 1: LISTER LES PROMPT_TARGET
+# =============================================================================
+
+ACTION:
+  - Lister tous les fichiers /home/ubuntu/prompt_target.*.txt
+  - Écrire cette liste dans /home/ubuntu/action-code/todo/sync-arbo-prompt_target.txt
+
+FORMAT DU FICHIER sync-arbo-prompt_target.txt:
+  ```
+  # Liste des prompt_target à traiter
+  # Généré le: YYYY-MM-DD HH:MM
+  # Total: N fichiers
+
+  prompt_target.general.account.txt
+  prompt_target.general.api.txt
+  prompt_target.general.billing.txt
+  ...
+  ```
+
+VALIDATION:
+  - Le fichier sync-arbo-prompt_target.txt existe et contient la liste complète
+
+# =============================================================================
+# TACHE 2: EXTRAIRE L'ARBORESCENCE DE CHAQUE PROMPT_TARGET
+# =============================================================================
+
+## SOUS-TACHE 2a: Extraction par lots de 5
+# -----------------------------------------------------------------------------
+
+BOUCLE (répéter jusqu'à complétion):
+
+  1. Lire sync-arbo-prompt_target.txt pour identifier les prompt_target restants
+
+  2. Pour chaque lot de 5 prompt_target (ou moins si fin de liste):
+
+     POUR CHAQUE prompt_target.NAV1.NAV2.txt DU LOT:
+
+       a) Lire le fichier prompt_target.NAV1.NAV2.txt
+
+       b) Extraire la structure NAV3/NAV4:
+          - Identifier tous les NAV3 (groupements)
+          - Identifier tous les NAV4 (fonctions) pour chaque NAV3
+          - Détecter si Type A (NAV3 simple) ou Type B (NAV3a/NAV3b)
+
+       c) Écrire dans sync-arbo.NAV1.NAV2.target-wip.txt:
+          ```
+          # Arborescence extraite de prompt_target.NAV1.NAV2.txt
+          # Type: A (simple) ou B (double)
+          # Généré le: YYYY-MM-DD HH:MM
+
+          aiapp/frontend/src/pages/
+          ├── NAV1/                           # NAV1
+          │   ├── NAV2/                       # NAV2
+          │   │   ├── NAV3-premier/           # NAV3 (ou NAV3a si Type B)
+          │   │   │   ├── NAV4-premier.tsx    # NAV4
+          │   │   │   ├── NAV4-second.tsx     # NAV4
+          │   │   │   └── ...
+          │   │   ├── NAV3-second/            # NAV3 (ou NAV3b si Type B)
+          │   │   │   └── ...
+          ```
+
+       d) IMPORTANT: Ne PAS créer de répertoire tabs/ ou Modal/
+
+  3. Afficher progression: "Lot X/Y traité - N fichiers restants"
+
+## SOUS-TACHE 2b: Vérification de complétion
+# -----------------------------------------------------------------------------
+
+ACTION:
+  - Comparer sync-arbo-prompt_target.txt avec les fichiers sync-arbo.*.target-wip.txt existants
+  - Identifier les prompt_target sans leur fichier -wip correspondant
+
+SI MANQUANTS:
+  - Lister les fichiers manquants
+  - RETOURNER à 2a pour traiter les manquants
+  - NE PAS passer à 2c
+
+SI COMPLET:
+  - Afficher "Tâche 2a/2b terminée - Tous les prompt_target ont été extraits"
+  - CONTINUER vers 2c
+
+## SOUS-TACHE 2c: Consolidation par NAV1
+# -----------------------------------------------------------------------------
+
+BOUCLE (pour chaque NAV1 unique):
+
+  1. Identifier tous les fichiers sync-arbo.NAV1.*.target-wip.txt
+
+  2. Lire et fusionner toutes les arborescences du même NAV1
+
+  3. Écrire dans sync-arbo.NAV1.target.txt:
+     ```
+     # Arborescence consolidée pour NAV1
+     # Sources: sync-arbo.NAV1.NAV2a.target-wip.txt, sync-arbo.NAV1.NAV2b.target-wip.txt, ...
+     # Généré le: YYYY-MM-DD HH:MM
+
+     aiapp/frontend/src/pages/
+     ├── NAV1/                               # NAV1
+     │   ├── NAV2-premier/                   # NAV2
+     │   │   ├── NAV3/                       # NAV3
+     │   │   │   └── NAV4.tsx                # NAV4
+     │   │   └── ...
+     │   ├── NAV2-second/                    # NAV2
+     │   │   └── ...
+     │   └── ...
+     ```
+
+## SOUS-TACHE 2d: Vérification par NAV1
+# -----------------------------------------------------------------------------
+
+ACTION:
+  - Extraire tous les NAV1 uniques de sync-arbo-prompt_target.txt
+  - Vérifier que chaque NAV1 a son fichier sync-arbo.NAV1.target.txt
+
+SI MANQUANTS:
+  - Lister les NAV1 manquants
+  - RETOURNER à 2c pour les traiter
+  - NE PAS passer à 2e
+
+SI COMPLET:
+  - Afficher "Tâche 2c/2d terminée - Tous les NAV1 ont été consolidés"
+  - CONTINUER vers 2e
+
+## SOUS-TACHE 2e: Point de contrôle
+# -----------------------------------------------------------------------------
+
+VERIFICATIONS OBLIGATOIRES:
+  - [ ] Tous les prompt_target ont leur -wip.txt
+  - [ ] Tous les NAV1 ont leur .target.txt
+  - [ ] Aucun répertoire tabs/ ou Modal/ dans les arborescences
+
+SI TOUTES LES VERIFICATIONS OK:
+  - Afficher "=== TACHE 2 TERMINEE ==="
+  - PASSER à la tâche 3
+
+SINON:
+  - Identifier le problème
+  - RETOURNER à l'étape appropriée (2a, 2b, 2c ou 2d)
+
+# =============================================================================
+# TACHE 3: CONSOLIDATION GLOBALE
+# =============================================================================
+
+## SOUS-TACHE 3a: Fusion de tous les NAV1
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Lister tous les fichiers sync-arbo.*.target.txt (sauf global)
+
+  2. Lire chaque fichier et fusionner dans sync-arbo.global.target-wip.txt:
+     ```
+     # Arborescence GLOBALE - Work In Progress
+     # Sources: sync-arbo.general.target.txt, sync-arbo.iam.target.txt, ...
+     # Généré le: YYYY-MM-DD HH:MM
+
+     aiapp/frontend/src/pages/
+     ├── general/                            # NAV1
+     │   ├── account/                        # NAV2
+     │   │   └── ...
+     │   ├── billing/                        # NAV2
+     │   │   └── ...
+     │   └── ...
+     ├── iam/                                # NAV1
+     │   └── ...
+     ├── public-cloud/                       # NAV1
+     │   └── ...
+     └── ...
+     ```
+
+## SOUS-TACHE 3b: Finalisation
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Relire sync-arbo.global.target-wip.txt
+
+  2. Vérifier la cohérence et l'exhaustivité
+
+  3. Écrire la version finale dans sync-arbo.global.target.txt:
+     ```
+     # =================================================================
+     # ARBORESCENCE GLOBALE CIBLE - new_manager
+     # =================================================================
+     # Généré le: YYYY-MM-DD HH:MM
+     # Sources: prompt_target.*.txt
+     #
+     # Structure: NAV1 > NAV2 > NAV3 > NAV4
+     # Note: Pas de répertoires tabs/ ni Modal/
+     # =================================================================
+
+     aiapp/frontend/src/pages/
+     ├── bare-metal/                         # NAV1
+     │   ├── dedicated/                      # NAV2
+     │   │   ├── general/                    # NAV3
+     │   │   │   ├── dashboard.tsx           # NAV4
+     │   │   │   └── settings.tsx            # NAV4
+     │   │   └── ...
+     │   └── ...
+     ├── general/                            # NAV1
+     │   └── ...
+     ...
+     ```
+
+## SOUS-TACHE 3c: Vérification finale
+# -----------------------------------------------------------------------------
+
+ACTION:
+  - Comparer sync-arbo.global.target-wip.txt avec sync-arbo.global.target.txt
+  - Vérifier qu'aucune entrée n'a été oubliée
+
+SI DIFFERENCES:
+  - Lister les éléments manquants
+  - RETOURNER à 3a
+  - NE PAS passer à 3d
+
+SI IDENTIQUES:
+  - Afficher "Vérification OK - Arborescence globale complète"
+  - CONTINUER vers 3d
+
+## SOUS-TACHE 3d: Fin de la tâche 3
+# -----------------------------------------------------------------------------
+
+VERIFICATIONS OBLIGATOIRES:
+  - [ ] sync-arbo.global.target.txt existe
+  - [ ] Contient tous les NAV1 de sync-arbo-prompt_target.txt
+  - [ ] Pas de répertoires tabs/ ou Modal/
+  - [ ] Format d'annotation cohérent (# NAV1, # NAV2, # NAV3, # NAV4)
+
+SI TOUTES LES VERIFICATIONS OK:
+  - Afficher "=== TACHE 3 TERMINEE ==="
+  - Afficher "=== SYNC-A TERMINE - Arborescence cible générée ==="
+
+# =============================================================================
+# RESUME DU WORKFLOW
+# =============================================================================
+#
+#   TACHE 0: Nettoyage
+#       │
+#       ▼
+#   TACHE 1: Lister prompt_target → sync-arbo-prompt_target.txt
+#       │
+#       ▼
+#   TACHE 2: Extraction (BOUCLE jusqu'à complétion)
+#       │
+#       ├─► 2a: Lire par lots de 5 → sync-arbo.NAV1.NAV2.target-wip.txt
+#       │
+#       ├─► 2b: Vérifier complétion ──► Si manquants → retour 2a
+#       │
+#       ├─► 2c: Consolider par NAV1 → sync-arbo.NAV1.target.txt
+#       │
+#       ├─► 2d: Vérifier par NAV1 ──► Si manquants → retour 2c
+#       │
+#       └─► 2e: Point de contrôle ──► Si erreurs → retour approprié
+#       │
+#       ▼
+#   TACHE 3: Consolidation globale (BOUCLE jusqu'à complétion)
+#       │
+#       ├─► 3a: Fusionner tous NAV1 → sync-arbo.global.target-wip.txt
+#       │
+#       ├─► 3b: Finaliser → sync-arbo.global.target.txt
+#       │
+#       ├─► 3c: Vérifier ──► Si différences → retour 3a
+#       │
+#       └─► 3d: Fin ──► SYNC-A TERMINE
+#
+# =============================================================================
+# FIN DU PROMPT
+# =============================================================================

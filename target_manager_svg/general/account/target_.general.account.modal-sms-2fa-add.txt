@@ -1,0 +1,41 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-sms-2fa-add.svg
+Route:   /general/account/profile/security/2fa/sms/add (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| +33 6 12 34 56 78     | User input                      |
+| (6-digit code)        | SMS received from server        |
+| My personal phone     | User input (description)        |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x520)
+   - Header: Add SMS phone number
+   - Description text
+   - Phone icon
+   - Phone number input with Send button
+   - Verification code input (6 boxes)
+   - Description input (optional)
+   - Buttons: Cancel / Validate
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Send → POST /me/accessRestriction/sms (sends code)
+- Validate → POST /me/accessRestriction/sms/validate
+
+API ENDPOINTS
+- POST /me/accessRestriction/sms - Register new SMS 2FA
+- POST /me/accessRestriction/sms/{id}/validate - Validate SMS code
+
+================================================================================

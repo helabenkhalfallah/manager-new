@@ -1,0 +1,26 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.iam.observability.logs-data-streams.svg
+Date: 2026-01-04
+================================================================================
+
+RESULT: CONFORME
+
+================================================================================
+CRITERIA ANALYSIS:
+================================================================================
+
+[OK] viewBox: "0 0 1440 900" - CORRECT
+[OK] NAV1 height: 50px (rect width="1440" height="50") - CORRECT
+[OK] NAV2 y position: y="50" (rect x="0" y="50") - CORRECT
+[OK] LAYOUT: Full-width content card (no left/right panels) - ACCEPTABLE VARIANT
+     Content area: x=24, width=1392 (full-width card for data streams page)
+
+================================================================================
+STRUCTURE VERIFIED:
+- NAV1: Header OVH with "IAM / Securite" active
+- NAV2: Sous-header present
+- Full-width content card for data streams management
+- Table with stream list, status badges, and actions
+================================================================================

@@ -1,0 +1,531 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > cPanel
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/cpanel
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Général/Historique/Tâches (spécifique)
+- Pattern "Général (All)" en tête de liste
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ cPanel● │ Plesk │ DirectAdmin │ ...
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │  ← Vue récapitulative
+    │   │ ○ cp-123456       │  ← Licenses individuelles
+    │   │ ● cp-789012  ←    │
+    │   │ ○ cp-345678       │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   Header: "Licenses cPanel - Vue d'ensemble"
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI license spécifique sélectionnée:
+            Header: "License cPanel Pro - {serviceName}"
+            NAV4: [Général●] [Historique] [Tâches]
+```
+
+##############################################################################
+# 2. LEFT PANEL - SIDEBAR
+##############################################################################
+
+### Structure
+
+```
+┌─────────────────────────────────┐  x=24, y=105
+│ NAV3: [Général●]                │  h=36px
+├─────────────────────────────────┤
+│ 🔍 Rechercher...                │  h=36px
+├─────────────────────────────────┤
+│ ★ Général (All)                 │  h=40px, style spécial
+├─────────────────────────────────┤
+│ ○ cp-123456                  ✓  │  h=40px, status dot vert
+│ ● cp-789012                  ✓  │  h=40px, sélectionné
+│ ○ cp-345678                  ⚠  │  h=40px, status dot orange
+│ ○ cp-901234                  ✓  │
+│ ...                             │
+└─────────────────────────────────┘  width=280px
+```
+
+### Item liste license
+
+| Élément | Description |
+|---------|-------------|
+| Nom | serviceName (ex: cp-123456) |
+| Status dot | ✓ vert (#10B981), ⚠ orange (#F59E0B), ✕ rouge (#EF4444) |
+| Sélection | Background #E8F0FE, barre gauche #0050D7 |
+
+##############################################################################
+# 3. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses cPanel - Vue d'ensemble                        [+ Commander]       │
+│ 12 licenses • Coût total: €156.00 HT/mois                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Récapitulatif●] [Tâches]
+
+#### Tab Récapitulatif (défaut)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ ✓ Actives  │ │ ⏰ Expirant│ │ € Coût/mois│ │ ⚠ Alertes  │               │
+│  │    12      │ │     1      │ │   €156     │ │     0      │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ License      │ Serveur     │ Version │ IP          │ Exp.    │ ⋮    │   │
+│  ├──────────────┼─────────────┼─────────┼─────────────┼─────────┼──────┤   │
+│  │ cp-123456    │ ns385421    │ Pro     │ 192.168.x.x │ 25 déc  │ ⋮    │   │
+│  │ cp-789012    │ ns412789    │ Admin   │ 10.0.0.x    │ 3 jan ⚠ │ ⋮    │   │
+│  │ cp-345678    │ ns398654    │ Solo    │ 172.16.x.x  │ 15 fév  │ ⋮    │   │
+│  │ cp-901234    │ ns456123    │ Pro     │ 192.168.x.x │ 28 mar  │ ⋮    │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-10 sur 12                              [‹] [1] [2] [›]        │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Colonnes tableau récapitulatif
+
+| Colonne | Width | Contenu |
+|---------|-------|---------|
+| License | 120px | serviceName |
+| Serveur | 140px | Nom serveur associé |
+| Version | 100px | Solo/Admin/Pro |
+| IP | 130px | Adresse IP (masquée) |
+| Expiration | 100px | Date + icône si proche |
+| Actions | 50px | Menu ⋮ |
+
+#### Menu actions (⋮)
+
+| Action | Description |
+|--------|-------------|
+| Voir détails | Sélectionne la license |
+| Renouveler | Ouvre modal renewal |
+| Changer IP | Ouvre modal changement IP |
+| Résilier | Ouvre modal résiliation |
+
+#### Tab Tâches
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Tâches en cours (2)                                         [↻ Rafraîchir] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Tâche         │ License    │ Statut      │ Date       │ Progression │   │
+│  ├───────────────┼────────────┼─────────────┼────────────┼─────────────┤   │
+│  │ Changement IP │ cp-123456  │ ⏳ En cours │ 03/01 14:23│ ████░░ 60%  │   │
+│  │ Renewal│ cp-789012  │ ✓ Terminé   │ 03/01 10:15│ ██████ 100% │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 4. RIGHT PANEL - VUE LICENSE SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ License cPanel Pro - cp-123456                              [⋮ Actions]     │
+│ IP: 192.168.1.100 • Version: 11.102 • ✓ Actif                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Général●] [Historique] [Tâches]
+
+#### Tab Général (défaut)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Informations générales          │  │ Fonctionnalités incluses        │  │
+│  │ ───────────────────────────────│  │ ─────────────────────────────── │  │
+│  │                                 │  │                                 │  │
+│  │ Nom service:   cp-123456        │  │ ✓ Comptes illimités             │  │
+│  │ Serveur:       ns385421.ip-...  │  │ ✓ WHM inclus                    │  │
+│  │ IP:            192.168.1.100 📋 │  │ ✓ SSL AutoInstall               │  │
+│  │ Version:       cPanel Pro       │  │ ✓ Softaculous inclus            │  │
+│  │ Création:      12/01/2024       │  │ ✓ Site Publisher                │  │
+│  │ Expiration:    12/01/2025       │  │ ✓ ImunifyAV                     │  │
+│  │                                 │  │ ✓ Backup & Restore              │  │
+│  │ Renewal auto:            │  │                                 │  │
+│  │ ○───────────● Activé            │  │                                 │  │
+│  │                                 │  │                                 │  │
+│  │ Coût mensuel:  €15.99 HT        │  │           [Changer d'offer]     │  │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Actions rapides                                                      │   │
+│  │                                                                      │   │
+│  │ [Renouveler]  [Changer IP]  [Upgrade]  [Résilier]                   │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Blocs informations
+
+| Bloc | Width | Height | Contenu |
+|------|-------|--------|---------|
+| Informations générales | 480px | 280px | Détails license |
+| Fonctionnalités incluses | 480px | 280px | Liste features |
+| Actions rapides | 100% | 80px | Boutons d'action |
+
+#### Tab Historique
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Historique des actions                                      [↻ Rafraîchir] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Date         │ Action              │ Détails                   │ User│   │
+│  ├──────────────┼─────────────────────┼───────────────────────────┼─────┤   │
+│  │ 03/01 14:23  │ Changement IP       │ 192.168.1.50 → .100       │ API │   │
+│  │ 15/12 10:00  │ Renewal auto │ +1 mois (→ 12/01/2025)    │ Auto│   │
+│  │ 01/11 09:15  │ Upgrade             │ Admin → Pro               │ john│   │
+│  │ 12/01 16:45  │ Création            │ Nouvelle license          │ john│   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-4 sur 4                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Tab Tâches (spécifique)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Tâches pour cp-123456                                       [↻ Rafraîchir] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Tâche              │ Statut         │ Créée        │ Progression    │   │
+│  ├────────────────────┼────────────────┼──────────────┼────────────────┤   │
+│  │ Changement IP      │ ⏳ En cours    │ 03/01 14:23  │ ████░░░░ 50%   │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ── ou si aucune tâche ──                                                  │
+│                                                                             │
+│                         Aucune tâche en cours                              │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. MODALS
+##############################################################################
+
+### Modal Commander (+)
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Commander une license cPanel                            ✕   │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Sélectionnez l'offer                                       │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ ○ cPanel Solo           €9.99 HT/mois               │    │
+│  │   5 comptes                                         │    │
+│  ├─────────────────────────────────────────────────────┤    │
+│  │ ● cPanel Admin          €12.99 HT/mois              │    │
+│  │   30 comptes                                        │    │
+│  ├─────────────────────────────────────────────────────┤    │
+│  │ ○ cPanel Pro            €15.99 HT/mois              │    │
+│  │   Comptes illimités                                 │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  Adresse IP du serveur                                      │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ 192.168.1.100                                       │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│                          [Annuler]  [Commander]             │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Modal Renouveler
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Renouveler la license                                   ✕   │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  License: cp-123456 (cPanel Pro)                            │
+│  Expiration actuelle: 12/01/2025                            │
+│                                                             │
+│  Durée de renewal                                    │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ ○ 1 mois     €15.99 HT                              │    │
+│  │ ● 3 mois     €47.97 HT                              │    │
+│  │ ○ 6 mois     €95.94 HT                              │    │
+│  │ ○ 12 mois    €191.88 HT  (économisez 10%)           │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  Nouvelle expiration: 12/04/2025                            │
+│                                                             │
+│                          [Annuler]  [Renouveler]            │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Modal Changer IP
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Changer l'adresse IP                                    ✕   │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  License: cp-123456                                         │
+│                                                             │
+│  Adresse IP actuelle                                        │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ 192.168.1.100                                       │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  Nouvelle adresse IP                                        │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ 192.168.1.200                                       │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  ⚠️ Le changement sera effectif sous quelques minutes.      │
+│                                                             │
+│                          [Annuler]  [Valider]               │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Modal Upgrade
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Changer d'offer                                         ✕   │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  License: cp-123456                                         │
+│  Offer actuelle: cPanel Admin (€12.99 HT/mois)              │
+│                                                             │
+│  Nouvelle offer                                             │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ ○ cPanel Solo           €9.99 HT/mois  (downgrade)  │    │
+│  │ ─ cPanel Admin          €12.99 HT/mois (actuel)     │    │
+│  │ ● cPanel Pro            €15.99 HT/mois              │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  Différence: +€3.00 HT/mois                                 │
+│                                                             │
+│                          [Annuler]  [Confirmer]             │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Modal Résilier
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Résilier la license                                     ✕   │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ⚠️ Attention                                               │
+│                                                             │
+│  Vous êtes sur le point de résilier la license:            │
+│  cp-123456 (cPanel Pro)                                     │
+│                                                             │
+│  La license restera active jusqu'au: 12/01/2025             │
+│  Après cette date, elle sera définitivement supprimée.      │
+│                                                             │
+│  ☐ Je comprends que cette action est irréversible          │
+│                                                             │
+│                          [Annuler]  [Résilier]              │
+└─────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. APIS & ENDPOINTS
+##############################################################################
+
+### Liste et détails
+
+```
+GET /license/cpanel
+→ Response: ["cp-123456", "cp-789012", ...]
+
+GET /license/cpanel/{serviceName}
+→ Response: {
+    serviceName: "cp-123456",
+    ip: "192.168.1.100",
+    version: "CPANEL_PRO_CLOUD",
+    creation: "2024-01-12",
+    expiration: "2025-01-12",
+    status: "ok"
+  }
+
+GET /license/cpanel/{serviceName}/serviceInfos
+→ Response: {
+    renew: "automatic",
+    status: "ok",
+    domain: "ns385421.ip-xxx.eu"
+  }
+```
+
+### Actions
+
+```
+POST /license/cpanel/{serviceName}/changeIp
+Body: { destinationIp: "192.168.1.200" }
+
+POST /order/cart/{cartId}/license/cpanel
+Body: { duration: "P1M", planCode: "cpanel-license-pro", ip: "192.168.1.100" }
+
+PUT /license/cpanel/{serviceName}
+Body: { autoRenew: true }
+
+DELETE /license/cpanel/{serviceName}/terminate
+Body: { endRule: "DELETE_AT_EXPIRATION" }
+```
+
+### Tâches
+
+```
+GET /license/cpanel/{serviceName}/tasks
+→ Response: [{
+    id: 12345,
+    action: "changeIp",
+    status: "doing",
+    progress: 50,
+    startDate: "2026-01-03T14:23:00Z"
+  }]
+```
+
+### Catalogue
+
+```
+GET /order/catalog/product/licensesCpanel
+→ Response: {
+    plans: [
+      { planCode: "cpanel-license-solo", ... },
+      { planCode: "cpanel-license-admin", ... },
+      { planCode: "cpanel-license-pro", ... }
+    ]
+  }
+```
+
+##############################################################################
+# 7. DONNÉES DYNAMIQUES
+##############################################################################
+
+| Exemple SVG | Source API | Description |
+|-------------|------------|-------------|
+| cp-123456 | serviceName | Nom license |
+| 192.168.1.100 | ip | Adresse IP |
+| cPanel Pro | version mapping | Type d'offer |
+| 12/01/2025 | expiration | Date expiration |
+| €15.99 HT/mois | catalog price | Prix mensuel |
+| ✓ Actif | status | Statut license |
+| ns385421 | serviceInfos.domain | Serveur associé |
+
+### Mapping versions
+
+| API version | Label affiché |
+|-------------|---------------|
+| CPANEL_SOLO_CLOUD | cPanel Solo |
+| CPANEL_ADMIN_CLOUD | cPanel Admin |
+| CPANEL_PRO_CLOUD | cPanel Pro |
+
+##############################################################################
+# 8. INTERACTIONS
+##############################################################################
+
+| Action | Résultat |
+|--------|----------|
+| Clic "Général (All)" | Affiche vue récapitulative |
+| Clic license dans liste | Affiche détails license |
+| Clic tab NAV4 | Change contenu right panel |
+| Clic "+ Commander" | Ouvre modal commande |
+| Clic "Renouveler" | Ouvre modal renewal |
+| Clic "Changer IP" | Ouvre modal IP |
+| Clic "Upgrade" | Ouvre modal changement offer |
+| Clic "Résilier" | Ouvre modal résiliation |
+| Toggle renewal | PUT /license/cpanel/{sn} |
+| Recherche sidebar | Filtre liste licenses |
+
+##############################################################################
+# 9. ÉTATS SPÉCIAUX
+##############################################################################
+
+### License expirée
+
+- Badge statut: "Expiré" (fond rouge #FEE2E2)
+- Status dot sidebar: rouge
+- Actions limitées: Renouveler uniquement
+
+### License expirant bientôt (< 7 jours)
+
+- Badge statut: "Expire bientôt" (fond orange #FEF3C7)
+- Status dot sidebar: orange
+- Bannière warning dans détails
+
+### Aucune license
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│                                 🎛️                                          │
+│                                                                             │
+│                    Aucune license cPanel                                    │
+│                                                                             │
+│     Commandez votre première license cPanel pour gérer vos serveurs        │
+│     web avec le panneau de contrôle le plus populaire.                     │
+│                                                                             │
+│                    [Commander une license]                                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+================================================================================
+FIN PROMPT TARGET LICENSE > CPANEL
+================================================================================

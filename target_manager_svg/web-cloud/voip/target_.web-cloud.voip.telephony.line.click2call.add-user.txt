@@ -1,0 +1,65 @@
+# Cahier des Charges : telecom/telephony - Ajouter un User Click2Call
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de création
+- **URL** : /telephony/{billingAccount}/line/{serviceName}/click2call/addUser
+- **Objectif** : Ajouter un User pouvant initier des appels via Click2Call
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 500px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Télécom / Téléphonie / Ligne / Click2Call
+- **OdsLink** : Retour à Click2Call
+- **OdsCard** : Formulaire d'ajout
+- **OdsInput** : Identifiant, Mot de passe
+- **OdsPasswordStrength** : Indicateur force
+- **OdsButton** : Annuler, Valider
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Lien retour | "← Retour à Click2Call" |
+| Titre | "Click2Call" |
+
+## 5. CARD AJOUTER UN USER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Ajouter un User" |
+
+### Champs
+| Champ | Type | Requis | Placeholder |
+|-------|------|--------|-------------|
+| Identifiant | Input text | Oui * | "Entrez un identifiant" |
+| Mot de passe | Input password | Oui * | Masqué (•••) |
+
+### Indicateur Force Mot de Passe
+| Niveau | Couleur | Label |
+|--------|---------|-------|
+| Faible | Rouge | Faible |
+| Moyen | Vert (2/3) | Moyen |
+| Fort | Vert (3/3) | Fort |
+
+### Bouton Visibilité
+| Icône | Action |
+|-------|--------|
+| 👁 | Afficher/masquer mot de passe |
+
+## 6. ACTION GROUPÉE
+| Lien | Action |
+|------|--------|
+| "Appliquer à plusieurs lignes..." | Multi-sélection |
+
+## 7. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Retour liste |
+| Valider | Primary | Crée l'User |
+
+## 8. APIS & ENDPOINTS
+- POST /telephony/{billingAccount}/line/{serviceName}/click2Call/user - Créer User
+

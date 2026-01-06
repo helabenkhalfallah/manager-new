@@ -1,0 +1,39 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.page-console.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: SPECIAL PAGE - Console view (not standard manager layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 1100 600"
+- Status: N/A - Console view has specific requirements
+
+CONSOLE SPECIFICATIONS:
+- Width: 1100px
+- Height: 600px
+- Background: Dark (#1F2937)
+- Console area: 1040x500 at (30,60)
+- Terminal background: #0a0a0a
+
+STRUCTURE (Current):
+- Header bar with:
+  - VM name: "Console VM: web-server-01"
+  - Ctrl+Alt+Del button
+  - Fullscreen button
+- Terminal display with:
+  - Ubuntu login prompt
+  - Green text (#22c55e) on black
+  - Monospace font
+  - Sample terminal session displayed
+
+NOTE:
+This is a VM console view which requires a full-screen terminal
+experience. The standard manager layout with NAV1/NAV2/panels
+would not be appropriate for this use case.
+
+CONFORMITY: OK (as console view)
+================================================================================

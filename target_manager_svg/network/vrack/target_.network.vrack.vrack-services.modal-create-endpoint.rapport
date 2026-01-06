@@ -1,0 +1,12 @@
+RAPPORT: target_.network.vrack-services.modal-create-endpoint.svg
+
+DEVIATIONS:
+- Canvas: viewBox="0 0 1440 900" OK
+- NAV1: height=60px (expected 50px) - DEVIATION
+- NAV1: fill=#000E9C OK
+- NAV2: MISSING (no NAV2 sub-header at y=50)
+- Content area: starts at y=60 (expected y=105) - DEVIATION
+- LEFT PANEL: x=0, width=240px (expected x=24, width=280px) - DEVIATION
+- RIGHT PANEL: x=240 (expected x=320) - DEVIATION
+
+STATUS: NOK

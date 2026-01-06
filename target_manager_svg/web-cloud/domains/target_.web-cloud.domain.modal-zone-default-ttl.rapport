@@ -1,0 +1,48 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-zone-default-ttl.svg
+Date: 2026-01-05
+Lot: web-cloud.lot-014
+================================================================================
+
+ANALYSE VIEWBOX ET DIMENSIONS
+-----------------------------
+viewBox attendu: 0 0 1440 900
+viewBox trouve:  0 0 1440 900
+Largeur: 1440 - CONFORME
+Hauteur: 900 - CONFORME
+
+TYPE DE PAGE
+------------
+Type: Page complete avec modal overlay
+Note: Structure manager avec modal superposee
+
+STRUCTURE NAV
+-------------
+NAV1: rect width="1440" height="50" class="bg-header" - CONFORME (y=0, h=50)
+NAV2: rect x="0" y="50" width="1440" height="40" class="bg-white" - CONFORME (y=50, h=40)
+      Item actif: "Domaines et DNS" avec indicateur
+LEFT PANEL: rect x="24" y="0" width="280" height="765" - CONFORME (opacity 0.3)
+RIGHT PANEL: rect x="320" y="0" width="1096" height="765" - CONFORME (opacity 0.3)
+
+ELEMENTS MODAL
+--------------
+Overlay: rect x="0" y="90" width="1440" height="810" class="bg-overlay" - CONFORME
+Modal box: rect x="420" y="180" width="600" height="400" rx="8" - CONFORME
+Modal header: Present avec titre "Modifier le TTL par defaut"
+Modal footer: Present avec boutons Modifier/Annuler
+
+CONTENU MODAL
+-------------
+- Explication TTL
+- Zone cible: example.com
+- Champ TTL avec valeur 86400
+- Info banner propagation 24h
+
+VERDICT
+-------
+CONFORME - Page complete 1440x900 avec modal overlay
+Structure NAV1/NAV2 correcte, panels dimmed sous overlay
+
+================================================================================

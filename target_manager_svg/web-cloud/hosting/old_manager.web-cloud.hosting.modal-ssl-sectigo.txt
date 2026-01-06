@@ -1,0 +1,46 @@
+# Cahier des Charges : web-cloud/hosting - Modal Orderr SSL Sectigo
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Order de certificat SSL Sectigo
+- **Type** : Formulaire simple avec sélection
+- **Objectif** : Orderr un certificat SSL payant Sectigo
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Select Domain avec dropdown
+- Bandeau warning
+- Note informative
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur avec overlay
+- **OdsSelect** : Sélection du Domain
+- **OdsMessage** : Bandeau warning jaune
+- **OdsButton** : Annuler, Valider
+
+## 4. SELECT DOMAIN
+Dropdown avec liste des Domains multisites :
+- www.monsite.com (sélectionné, fond bleu)
+- blog.monsite.com
+- shop.monsite.com
+
+## 5. BANDEAU WARNING
+Fond jaune (#FEF3C7), texte marron :
+- "⚠ Si vous avez ajouté des hébergements multisites il y a moins de deux heures,"
+- "il est possible qu'ils ne soient pas inclus dans votre certificat SSL."
+
+## 6. NOTE INFORMATIVE
+"En cliquant sur Valider, vous allez ouvrir un bon de Order dans un nouvel"
+"onglet pour votre certificat SSL."
+
+## 7. BOUTONS FOOTER
+- Annuler (secondaire)
+- Valider (primaire)
+
+## 8. COMPORTEMENT
+- Au clic sur Valider : ouverture bon de Order dans nouvel onglet
+
+## 9. APIS & ENDPOINTS
+- GET /hosting/web/{serviceName}/atTaskdDomain : Liste Domains disponibles
+- POST /hosting/web/{serviceName}/ssl/order : Orderr certificat Sectigo
+

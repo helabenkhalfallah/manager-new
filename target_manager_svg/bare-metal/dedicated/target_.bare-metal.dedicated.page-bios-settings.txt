@@ -1,0 +1,138 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.dedicated.page-bios-settings.svg
+Route:   /bare-metal/dedicated/{serviceName}/bios
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| UEFI / Legacy BIOS       | GET /dedicated/server/{serviceName}/biosSettings → bootMode |
+| C-States Enabled         | → cstates                                     |
+| Hyper-Threading Enabled  | → hyperthreading                              |
+| Virtualization Enabled   | → virtualization                              |
+| Intel SGX Disabled       | → sgx                                         |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Dedicated Servers active)
+3. Content Area (no left panel - direct page)
+   - Page title: "BIOS Settings"
+   - Description text
+   - Settings form card (1000px width)
+   - Warning banner
+
+# SETTINGS FORM SECTIONS
+
+## Boot Mode (Radio buttons)
+
+| Option       | Description                    | Selected |
+|--------------|--------------------------------|----------|
+| UEFI         | Modern boot mode               | Yes (blue border + filled radio) |
+| Legacy BIOS  | Traditional boot mode          | No (gray border + empty radio) |
+
+Visual: Selected option has blue background (#EFF6FF), blue border, filled radio button
+
+## Toggle Settings
+
+| Setting                    | Default | Description                     |
+|----------------------------|---------|----------------------------------|
+| C-States (Power Saving)    | ON      | CPU power management states      |
+| Hyper-Threading            | ON      | Intel HT / AMD SMT               |
+| Virtualization (VT-x/AMD-V)| ON      | Hardware virtualization support  |
+| Intel SGX                  | OFF     | Software Guard Extensions        |
+
+Toggle Visual:
+- ON: Blue background (#0050D7), circle on right
+- OFF: Gray background (#E5E7EB), circle on left
+
+# SAVE BUTTON
+
+| Element   | Style                    |
+|-----------|--------------------------|
+| Button    | Primary (#0050D7)        |
+| Text      | "Save" (white)           |
+| Position  | Bottom of form card      |
+
+# WARNING BANNER
+
+| Element    | Style                              |
+|------------|-------------------------------------|
+| Background | #FEF3C7 (warning light)            |
+| Text color | #D97706 (warning)                  |
+| Message    | "Warning: Changes require a server reboot to be applied." |
+| Position   | Below settings card                |
+
+# FORM LAYOUT
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Boot Mode                                                    │
+│ ┌──────────────────┐  ┌──────────────────┐                  │
+│ │ (●) UEFI         │  │ ( ) Legacy BIOS  │                  │
+│ └──────────────────┘  └──────────────────┘                  │
+│                                                              │
+│ C-States (Power Saving)                                      │
+│ [====●] Enabled                                              │
+│                                                              │
+│ Hyper-Threading                                              │
+│ [====●] Enabled                                              │
+│                                                              │
+│ Virtualization (VT-x/AMD-V)                                  │
+│ [====●] Enabled                                              │
+│                                                              │
+│ Intel SGX                                                    │
+│ [●====] Disabled                                             │
+│                                                              │
+│ [  Save  ]                                                   │
+└─────────────────────────────────────────────────────────────┘
+⚠️ Warning: Changes require a server reboot to be applied.
+```
+
+# INTERACTIONS
+
+- Click UEFI/Legacy radio → Select boot mode
+- Click toggle → Enable/disable setting
+- Click Save → Submit all changes (confirmation modal)
+- After save → Reboot prompt may appear
+
+# BIOS SETTINGS DESCRIPTIONS
+
+| Setting         | When Enabled                           | When Disabled                    |
+|-----------------|----------------------------------------|----------------------------------|
+| C-States        | CPU can enter low-power states         | CPU always at full power         |
+| Hyper-Threading | Logical cores visible to OS            | Only physical cores visible      |
+| Virtualization  | VMs can use hardware acceleration      | Software-only virtualization     |
+| Intel SGX       | Secure enclaves available              | SGX features unavailable         |
+
+# API ENDPOINTS
+
+GET /dedicated/server/{serviceName}/biosSettings
+  → Get current BIOS settings
+  Response: {
+    "bootMode": "uefi" | "legacy",
+    "cstates": boolean,
+    "hyperthreading": boolean,
+    "virtualization": boolean,
+    "sgx": boolean
+  }
+
+PUT /dedicated/server/{serviceName}/biosSettings
+  → Update BIOS settings
+  Body: {
+    "bootMode": "uefi" | "legacy",
+    "cstates": boolean,
+    "hyperthreading": boolean,
+    "virtualization": boolean,
+    "sgx": boolean
+  }
+
+Note: Changes require server reboot to take effect. A task is created
+for the BIOS update, and a reboot task may be automatically scheduled.
+
+================================================================================

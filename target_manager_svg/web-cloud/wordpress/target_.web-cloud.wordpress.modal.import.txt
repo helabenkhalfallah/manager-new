@@ -1,0 +1,52 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.import.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                     | Source API                              |
+|---------------------------------|-----------------------------------------|
+| {nicHandle}                     | Session user                            |
+| https://www.monsite-existant.com| User input                              |
+| ftp.monsite.com                 | User input                              |
+| user_ftp                        | User input                              |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 500x520
+- Header: Titre + bouton close
+- Banniere info (bleue): Description import
+- Champs:
+  - URL site source (input, required)
+  - Hote FTP (input, required)
+  - Port (input, default 21)
+  - User FTP (input, required)
+  - Mot de passe (input password, required)
+  - Chemin WordPress (input, default /www)
+- Footer: Cancel + Importer
+
+# CHAMPS FORMULAIRE
+| Champ           | Type     | Validation       |
+|-----------------|----------|------------------|
+| URL source      | Input    | Required, URL    |
+| Hote FTP        | Input    | Required         |
+| Port            | Input    | Default: 21      |
+| User FTP | Input    | Required         |
+| Mot de passe    | Password | Required         |
+| Chemin WP       | Input    | Default: /www    |
+
+# INTERACTIONS
+- Clic Cancel → Ferme modal
+- Clic Importer → POST API import site
+- Clic X → Ferme modal
+
+# API ENDPOINTS
+POST /hosting/wordpress/{serviceName}/website/import
+Payload: { sourceUrl, ftpHost, ftpPort, ftpUser, ftpPassword, wpPath }
+
+================================================================================

@@ -1,0 +1,111 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.svi-menus.svg
+Route:   /web-cloud/voip/{billingAccount}/number/{serviceName}/svi-menus
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| +33 800 123 456       | Route param {serviceName}                     |
+| easyHunting           | GET /telephony/{ba}/number/{sn} → featureType |
+| Menu principal        | GET svi/menus → name                          |
+| menu_principal.wav    | menus[].soundId → GET sounds/{id}             |
+| 1 → Service commercial| menus[].entries[].dtmf + destination          |
+| 5 menus               | GET svi/menus → count                         |
+| 1,247 calls          | GET svi/stats → totalCalls                    |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers
+4. RIGHT PANEL
+   - Header: Number + badge type + breadcrumb /Menus SVI
+   - NAV3: General | Configuration | Agents | [Menus SVI] | Statistics | Horaires
+   - Bannière info: Explication SVI/IVR
+   - Toolbar: Refresh, Recherche, + Create menu
+   - Cards menus: Arborescence visuelle des menus
+   - Stats: Menus créés, Niveaux max, Calls via SVI
+
+# QU'EST-CE QUE LE SVI ?
+SVI (Serveur Vocal Interactif) ou IVR (Interactive Voice Response)
+permet de create des menus vocaux guidant l'callant.
+
+L'callant entend un message et navigue via les touches du phone
+(DTMF) pour atteindre le service souhaité.
+
+# STRUCTURE D'UN MENU
+```
+Menu
+├── Son d'accueil (fichier audio)
+├── Entries (touches DTMF)
+│   ├── 1 → Destination (line/file/sous-menu)
+│   ├── 2 → Destination
+│   ├── 0 → Répéter menu
+│   └── * → Menu parent
+├── Timeout → Action si aucune touche
+└── Invalid → Action si touche non définie
+```
+
+# TYPES DE DESTINATION
+| Type | Description |
+|------|-------------|
+| Line | Number de phone direct |
+| File d'attente | File avec agents |
+| Sous-menu | Autre menu SVI (navigation) |
+| Email | Mailbox vocale |
+| Raccrocher | Fin d'call |
+
+# TOUCHES DTMF
+| Touche | Couleur | Usage commun |
+|--------|---------|--------------|
+| 1-9 | Bleu #0050D7 | Options principales |
+| 0 | Gris #6B7280 | Répéter / Opérateur |
+| * | Gris #6B7280 | Retour menu parent |
+| # | Gris #6B7280 | Valider / Terminer |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic ↻ → Rafraîchir liste
+- Clic "+ Create un menu SVI" → Modal creation menu
+- Clic ✎ sur menu → Modal édition menu
+- Clic option DTMF → Éditer destination
+- Drag & drop → Réorganiser options
+
+# API ENDPOINTS
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/svi/menu → Liste menus
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/svi/menu/{id} → Detail menu
+POST /telephony/{ba}/number/{sn}/easyHunting/hunting/svi/menu → Create menu
+PUT /telephony/{ba}/number/{sn}/easyHunting/hunting/svi/menu/{id} → Edit
+DELETE /telephony/{ba}/number/{sn}/easyHunting/hunting/svi/menu/{id} → Delete
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/svi/stats → Statistics
+
+# PAYLOAD MENU SVI
+```json
+{
+  "name": "Menu principal",
+  "soundId": 123,
+  "entries": [
+    {"dtmf": "1", "destinationType": "queue", "destinationId": "456"},
+    {"dtmf": "2", "destinationType": "queue", "destinationId": "789"},
+    {"dtmf": "3", "destinationType": "menu", "destinationId": "101"},
+    {"dtmf": "0", "destinationType": "repeat"}
+  ],
+  "timeoutAction": "transfer",
+  "timeoutDestination": "0033912345678",
+  "timeoutDelay": 10,
+  "invalidAction": "repeat"
+}
+```
+
+# LIMITATIONS
+- Max 10 niveaux de sous-menus
+- Max 12 entrées DTMF par menu (0-9, *, #)
+- Timeout: 5-30 secondes
+- Son d'accueil obligatoire
+
+================================================================================

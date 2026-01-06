@@ -1,0 +1,73 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.general.svg
+Route:   /web-cloud/wordpress/{serviceName}/general
+Version: v3 (2026-01-02) - Conformite NAV3+NAV4
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                   | Source API                                    |
+|-------------------------------|-----------------------------------------------|
+| ab12345-ovh                   | Session user nicHandle                        |
+| mon-blog.fr                   | GET /managedCMS/resource/{id}/website → fqdn  |
+| WordPress 6.4.2               | GET /managedCMS/resource/{id}/website → wpVer |
+| PHP 8.2                       | GET /managedCMS/resource/{id}/website → phpVer|
+| Pro                           | GET /managedCMS/resource/{id} → offer         |
+| rbx1                          | GET /managedCMS/resource/{id} → datacenter    |
+| Active                         | GET /managedCMS/resource/{id}/website → state |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif, y=0, h=50px, bg=#000E9C)
+2. NAV2 - Web Cloud (Wordpress actif, y=50, h=40px, bg=#FFFFFF)
+3. CONTENT AREA (y=105, gap 15px)
+   - LEFT PANEL (x=24, w=280px, h=765px)
+     - NAV3 Groupement [General] (y=0, h=44px, bg=#F9FAFB)
+     - Recherche (y=56)
+     - Compteur services (y=112)
+     - Liste sites WordPress (y=124)
+     - Bouton [+ Nouveau site]
+   - RIGHT PANEL (x=320, w=1096px, h=765px)
+     - Header: nom site + version + boutons externes
+     - NAV4: 6 tabs (General actif)
+     - Contenu: Quick Actions + Info WordPress + Info Technique + Zone Danger
+
+# NAV4 TABS (RIGHT PANEL)
+| # | Tab          | Width | Route         | Active |
+|---|--------------|-------|---------------|-------|
+| 1 | General      | 65px  | /general      | OUI   |
+| 2 | Domains     | 70px  | /domains      | -     |
+| 3 | Performance  | 95px  | /performance  | -     |
+| 4 | Extensions   | 80px  | /extensions   | -     |
+| 5 | Backups  | 95px  | /backups      | -     |
+| 6 | Taches       | 60px  | /tasks        | -     |
+
+# CONTENU TAB GENERAL
+| Section              | Description                              |
+|----------------------|------------------------------------------|
+| ACTIONS RAPIDES      | 4 boutons: Admin WP, Visiter, Cache, MDP |
+| INFO WORDPRESS       | Etat, Version WP/PHP, URLs, Admin        |
+| INFO TECHNIQUE       | Offre, Datacenter, SSL, CDN, MAJ auto    |
+| ZONE DANGER          | Bouton delete site                    |
+
+# INTERACTIONS
+- Clic tab NAV4 → Navigation vers tab correspondant
+- Clic Acceder admin → Lien externe /wp-admin
+- Clic Visiter site → Lien externe URL site
+- Clic Vider cache → POST /managedCMS/resource/{id}/flushCache
+- Clic Reset mot de passe → POST /managedCMS/resource/{id}/resetAdminPassword
+- Clic Delete → Modal DeleteWebsite
+
+# API ENDPOINTS
+GET /managedCMS/resource - Liste resources
+GET /managedCMS/resource/{id} - Details resource
+GET /managedCMS/resource/{id}/website - Liste websites
+GET /managedCMS/resource/{id}/website/{wid} - Details website
+POST /managedCMS/resource/{id}/flushCache - Vider cache
+POST /managedCMS/resource/{id}/resetAdminPassword - Reset MDP
+POST /managedCMS/resource/{id}/update - MAJ WordPress
+DELETE /managedCMS/resource/{id}/website/{wid} - Delete
+
+================================================================================

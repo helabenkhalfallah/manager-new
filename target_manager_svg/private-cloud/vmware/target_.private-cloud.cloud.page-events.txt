@@ -1,0 +1,73 @@
+# Cahier des Charges : private/cloud - Page Events
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page journal événements
+- **Contexte** : Private Cloud
+- **Objectif** : Visualiser l'historique des événements de l'infrastructure
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1100px |
+| Page hauteur | 550px |
+| Background | #F9FAFB |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et valeurs
+- **OdsInput** : Recherche
+- **OdsDatagrid** : Tableau événements
+- **OdsBadge** : Type événement
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Événements" |
+| Description | "Journal des événements de votre infrastructure." |
+
+## 5. BARRE RECHERCHE
+| Propriété | Valeur |
+|-----------|--------|
+| Placeholder | "🔍 Rechercher..." |
+| Largeur | 300px |
+| Style | Fond blanc, bordure #E5E7EB |
+
+## 6. COLONNES TABLEAU
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Date/Heure | 160px | Format court |
+| Type | 100px | Badge type |
+| Message | 470px | Description événement |
+| User | 150px | Nom User |
+| Objet | 140px | VM/Ressource concernée |
+
+## 7. FORMAT DATE
+| Propriété | Valeur |
+|-----------|--------|
+| Format | "DD/MM HH:mm" |
+| Style | 12px #6B7280 |
+
+## 8. BADGES TYPE ÉVÉNEMENT
+| Type | Fond | Texte |
+|------|------|-------|
+| Info | #EFF6FF | #0050D7 |
+| Succès | #DCFCE7 | #16A34A |
+| Warning | #FEF3C7 | #92400E |
+| Erreur | #FEE2E2 | #DC2626 |
+
+## 9. EXEMPLES MESSAGES
+| Type | Exemple message |
+|------|-----------------|
+| Info | "Migration vMotion démarrée" |
+| Succès | "Snapshot créé avec succès" |
+| Warning | "CPU utilization exceeded 90%" |
+| Erreur | "Network connectivity lost temporarily" |
+
+## 10. USERS SYSTÈME
+| User | Description |
+|-------------|-------------|
+| admin | Administrateur humain |
+| system | Actions automatiques |
+
+## 11. APIS & ENDPOINTS
+- GET /dedicatedCloud/{serviceName}/event - Liste événements
+- GET /dedicatedCloud/{serviceName}/event/{eventId} - Détail événement

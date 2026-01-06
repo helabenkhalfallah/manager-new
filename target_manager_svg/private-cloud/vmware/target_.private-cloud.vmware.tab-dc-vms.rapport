@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-dc-vms.svg
+Type: Page listing VMs datacenter
+Dimensions: 1100x550
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #0050D7 (primary), #DCFCE7 (success), #EFF6FF (info)
+- Typographie: system-ui - acceptable
+- Cards: rx="8" - OK
+
+VERIFICATION PIXEL-PERFECT:
+[!] NAV1: height=60px (legacy)
+[OK] Tableau structure: OK
+
+STRUCTURE:
+- Header OVH: OK
+- Titre "Machines virtuelles": OK
+- Info banner SPLA: OK
+- Tableau VMs: OK
+  - Colonnes: Nom, vCPU, RAM, Storage, OS, Licence, Backup, Actions
+  - Badges licence (bleus): OK
+  - Badges backup actif (verts): OK
+  - Menu actions: OK
+- Pagination: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Info banner
+[OK] Tableau VMs
+[OK] Badges licenses et backup
+
+POINTS A AMELIORER:
+[!] Header 60px au lieu de 50px
+
+================================================================================

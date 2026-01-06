@@ -1,0 +1,62 @@
+{
+  "title": "Bare Metal Cloud",
+  "services": "services",
+  "tiles": {
+    "dedicated": {
+      "title": "Serveurs Dédiés",
+      "description": "Infrastructure bare metal haute performance"
+    },
+    "vps": {
+      "title": "Serveurs Virtuels Privés",
+      "description": "VPS performants et évolutifs"
+    },
+    "storage": {
+      "title": "Stockage",
+      "description": "NAS-HA, NetApp, Ceph"
+    },
+    "overview": {
+      "label": "APERÇU",
+      "total": "Total services",
+      "active": "Actifs",
+      "alerts": "Alertes",
+      "regions": "Régions"
+    }
+  },
+  "actions": {
+    "access": "Accéder",
+    "order": "Commander"
+  },
+  "onboarding": {
+    "title": "Bienvenue sur Bare Metal Cloud !",
+    "description": "Commencez par commander votre premier serveur dédié, VPS ou service de stockage.",
+    "cta": "Commencer"
+  },
+  "empty": {
+    "title": "Aucun service",
+    "description": "Construisez votre infrastructure avec les solutions Bare Metal Cloud d'OVHcloud.",
+    "cta": "Explorer les produits"
+  },
+  "error": {
+    "message": "Impossible de charger les données du tableau de bord"
+  },
+  "recentServices": {
+    "title": "Services récents",
+    "viewAll": "Voir tout"
+  },
+  "table": {
+    "type": "TYPE",
+    "name": "NOM",
+    "status": "STATUT",
+    "region": "RÉGION",
+    "lastActivity": "DERNIÈRE ACTIVITÉ"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "error": "Erreur"
+  },
+  "alerts": {
+    "title": "Alertes",
+    "view": "Voir"
+  }
+}

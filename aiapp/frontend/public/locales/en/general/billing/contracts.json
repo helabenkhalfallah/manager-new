@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "loadError": "Loading error",
+    "acceptError": "Error accepting contract"
+  },
+  "contracts": {
+    "errors": {
+      "acceptError": "Error accepting the contract"
+    },
+    "status": {
+      "accepted": "Accepted",
+      "toSign": "To sign",
+      "refused": "Refused"
+    },
+    "loading": "Loading contracts...",
+    "count": "{{count}} contract(s)",
+    "pendingSection": "Contracts pending signature ({{count}})",
+    "acceptedSection": "Accepted contracts ({{count}})",
+    "contractNumber": "Contract",
+    "acceptDate": "Acceptance date",
+    "accept": "Accept",
+    "accepting": "Accepting...",
+    "empty": {
+      "title": "No contracts",
+      "description": "You have no contracts associated with your account."
+    }
+  },
+  "columns": {
+    "contract": "Contract",
+    "date": "Date",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "accept": "Accept",
+    "accepting": "Accepting..."
+  },
+  "status": {
+    "accepted": "Accepted",
+    "pending": "Pending",
+    "refused": "Refused"
+  },
+  "detail": {
+    "accept": "Accept contract",
+    "accepting": "Accepting...",
+    "back": "Back to list",
+    "contractDate": "Contract date",
+    "contractName": "Contract name",
+    "contractText": "Contract text",
+    "date": "Date",
+    "downloadPDF": "Download PDF",
+    "id": "Contract #",
+    "information": "Information",
+    "loading": "Loading...",
+    "notFound": "Contract not found",
+    "title": "Contract details"
+  },
+  "modal": {
+    "agreement": {
+      "acceptError": "Error accepting contract",
+      "confirmRead": "I confirm that I have read and accept this contract",
+      "description": "Please read the contract carefully before accepting",
+      "downloadPdf": "Download PDF",
+      "loadError": "Error loading contract",
+      "loading": "Loading...",
+      "title": "Accept contract"
+    }
+  }
+}

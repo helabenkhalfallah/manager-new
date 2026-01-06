@@ -1,0 +1,143 @@
+{
+  "title": "Paramètres IAM",
+  "description": "Configurez les paramètres de sécurité.",
+  "loading": "Chargement...",
+  "sections": {
+    "security": "Sécurité",
+    "authentication": "Authentification",
+    "sessions": "Sessions",
+    "notifications": "Notifications"
+  },
+  "security": {
+    "title": "Paramètres de sécurité",
+    "passwordPolicy": "Politique de mot de passe",
+    "minLength": "Longueur minimale",
+    "requireUppercase": "Majuscules requises",
+    "requireNumbers": "Chiffres requis",
+    "requireSpecial": "Caractères spéciaux requis",
+    "expirationDays": "Expiration (jours)"
+  },
+  "authentication": {
+    "title": "Authentification",
+    "mfaRequired": "MFA obligatoire",
+    "ssoEnabled": "SSO activé",
+    "allowedProviders": "Fournisseurs autorisés"
+  },
+  "sessions": {
+    "title": "Sessions",
+    "sessionTimeout": "Timeout de session",
+    "maxConcurrent": "Sessions simultanées max",
+    "rememberMe": "Se souvenir de moi"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "loginAlerts": "Alertes de connexion",
+    "securityAlerts": "Alertes de sécurité"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "reset": "Réinitialiser"
+  },
+  "errors": {
+    "loadFailed": "Erreur lors du chargement",
+    "saveFailed": "Erreur lors de la sauvegarde"
+  },
+  "apiKeys": {
+    "title": "Clés API",
+    "create": "Créer une clé API",
+    "noKeys": "Aucune clé API",
+    "name": "Nom",
+    "applicationId": "Application ID",
+    "status": "Statut",
+    "expiration": "Expiration",
+    "selectKey": "Sélectionnez une clé API",
+    "permissions": "Permissions",
+    "noPermissions": "Aucune permission",
+    "statistics": "Statistiques",
+    "totalCalls": "Total d'appels",
+    "lastUse": "Dernière utilisation",
+    "successRate": "Taux de succès",
+    "avgResponseTime": "Temps de réponse moyen",
+    "noStats": "Aucune statistique disponible"
+  },
+  "sso": {
+    "title": "Fournisseurs SSO",
+    "addProvider": "Ajouter un fournisseur",
+    "noProviders": "Aucun fournisseur SSO configuré",
+    "selectProvider": "Sélectionnez un fournisseur",
+    "logs": "Logs",
+    "noLogs": "Aucun log",
+    "oidcConfig": "Configuration OIDC",
+    "clientId": "Client ID",
+    "issuerUrl": "URL de l'émetteur",
+    "redirectUri": "URI de redirection",
+    "scopes": "Scopes",
+    "noOidcConfig": "Aucune configuration OIDC",
+    "samlConfig": "Configuration SAML",
+    "entityId": "Entity ID",
+    "ssoUrl": "URL SSO",
+    "certificate": "Certificat",
+    "noSamlConfig": "Aucune configuration SAML",
+    "users": "Utilisateurs SSO",
+    "noUsers": "Aucun utilisateur SSO",
+    "externalId": "ID externe",
+    "localUser": "Utilisateur local",
+    "lastLogin": "Dernière connexion"
+  },
+  "serviceAccounts": {
+    "title": "Comptes de service",
+    "create": "Créer un compte de service",
+    "noAccounts": "Aucun compte de service",
+    "name": "Nom",
+    "description": "Description",
+    "status": "Statut",
+    "selectAccount": "Sélectionnez un compte",
+    "credentials": "Credentials",
+    "createCredential": "Créer un credential",
+    "noCredentials": "Aucun credential",
+    "created": "Créé le",
+    "expires": "Expire le",
+    "policies": "Politiques",
+    "attachPolicy": "Attacher une politique",
+    "noPolicies": "Aucune politique attachée",
+    "activity": "Activité",
+    "noActivity": "Aucune activité"
+  },
+  "tags": {
+    "title": "Tags",
+    "create": "Créer un tag",
+    "noTags": "Aucun tag",
+    "selectTag": "Sélectionnez un tag",
+    "resources": "Ressources",
+    "noResources": "Aucune ressource",
+    "resourceType": "Type de ressource",
+    "resourceId": "ID de ressource",
+    "tagValue": "Valeur du tag",
+    "policiesUsingTag": "Politiques utilisant ce tag",
+    "noPolicies": "Aucune politique"
+  },
+  "conditions": {
+    "title": "Conditions",
+    "description": "Définissez des conditions pour les politiques",
+    "create": "Créer une condition",
+    "noConditions": "Aucune condition définie",
+    "emptyDescription": "Créez des conditions pour ajouter un contrôle précis à vos politiques",
+    "usedIn": "Utilisée dans"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "enabled": "Activé",
+    "disabled": "Désactivé",
+    "configure": "Configurer",
+    "edit": "Modifier",
+    "revoke": "Révoquer",
+    "delete": "Supprimer",
+    "never": "Jamais",
+    "manage": "Gérer",
+    "actions": "Actions",
+    "refresh": "Actualiser",
+    "unlink": "Dissocier",
+    "detach": "Détacher",
+    "view": "Voir"
+  }
+}

@@ -1,0 +1,32 @@
+VERIFICATION RAPPORT: target_.network.vrack.wizard-create.svg
+================================================================================
+
+SPECIFICATION CHECK:
+--------------------------------------------------------------------------------
+
+[OK] Canvas: viewBox="0 0 1440 900" (correct)
+
+[OK] NAV1: y=0, height=50px, fill=#000E9C (correct)
+
+[FAIL] NAV2: y=50, height=40px
+       - Border line at y=89 indicates NAV2 exists
+       - But no explicit NAV2 rect defined (uses subheader styling)
+
+[FAIL] Content area: starts at y=130 (expected y=105)
+       - Back button at y=130
+       - Title at y=180
+
+[FAIL] LEFT PANEL: Missing standard LEFT PANEL structure
+       - No left panel at x=24, width=280px
+       - Uses custom wizard layout instead
+
+[FAIL] RIGHT PANEL: Missing standard RIGHT PANEL structure
+       - No right panel at x=320, width=1096px
+       - Uses custom order card layout
+
+SUMMARY: FAIL - Partial compliance
+- Canvas size correct (1440x900)
+- NAV1 correct (y=0, height=50px, #000E9C)
+- NAV2 present but not explicitly defined
+- Content area starts later than expected
+- Uses wizard layout instead of standard panel structure

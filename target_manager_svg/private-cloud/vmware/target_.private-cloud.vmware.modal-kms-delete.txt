@@ -1,0 +1,31 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-kms-delete.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de confirmation de suppression d'un serveur KMS.
+Affiche le nom du serveur et un avertissement sur l'irréversibilité.
+
+# STRUCTURE MODAL
+- Header gris: "Supprimer le serveur KMS"
+- Stepper: Étape 1/2 (rouge)
+- Message de confirmation + nom serveur
+- Avertissement irréversible
+- Footer: Annuler / Suivant (bouton danger)
+
+# INTERACTIONS
+- Clic "Suivant" → Étape 2 confirmation finale
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- DELETE /dedicatedCloud/{sn}/kms/{kmsId} → supprimer KMS
+
+# AVERTISSEMENT
+- Action irréversible
+- Les VMs utilisant ce KMS pour le chiffrement doivent être reconfigurées
+
+================================================================================

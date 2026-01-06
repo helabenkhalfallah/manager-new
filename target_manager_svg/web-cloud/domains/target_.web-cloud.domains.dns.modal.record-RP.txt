@@ -1,0 +1,57 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-record-RP.svg
+Route:   /web-cloud/domain/{domainName}/zone/add/RP
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| exemple.com           | /domain/zone → zoneName                 |
+| admin                 | Input user                       |
+| admin.exemple.com.    | Mailbox mail (format DNS)                 |
+| rp-info.exemple.com.  | Pointeur TXT                            |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Add une entrée DNS - RP" + badge RP (fond OVH bleu)
+2. CONTENT
+   - Sous-domain + suffixe
+   - TTL
+   - Mailbox mail du responsable (mbox)
+   - Pointeur vers enregistrement TXT (txt-dname)
+3. FOOTER - Boutons Cancel / Add l'entrée
+
+# MODAL TYPE
+- Type: Formulaire RP (Responsible Person)
+- Dimensions: 600x450px
+- Header: Fond OVH bleu (#000E9C)
+- Badge: Violet pour type RP
+
+# CHAMPS
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| Sous-domain | text | Non | Préfixe |
+| TTL | number | Non | Durée de cache |
+| mbox | text | Oui | Email au format DNS |
+| txt-dname | text | Oui | Pointeur vers TXT info |
+
+# FORMAT EMAIL DNS
+- @ est remplacé par un point
+- admin@exemple.com → admin.exemple.com.
+- Le premier point après le nom local devient @
+
+# ENREGISTREMENT TXT ASSOCIÉ
+L'enregistrement TXT pointé par txt-dname peut contenir:
+- Nom complet du responsable
+- Number de phone
+- Autres informations de contact
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/record - Create enregistrement RP
+POST /domain/zone/{zone}/refresh - Rafraîchir zone
+
+================================================================================

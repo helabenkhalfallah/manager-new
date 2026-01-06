@@ -1,0 +1,37 @@
+# Cahier des Charges : public-cloud/load-balancer - Modal Delete Listener
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete un listener
+- **Type** : Modal warning avec confirmation
+- **Objectif** : Delete un listener du Load Balancer
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 400x180px
+- Header avec icône warning + titre
+- Question de confirmation (2 lignes)
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container compact
+- **OdsIcon** : Warning (⚠) orange
+- **OdsText** : Question, nom listener (bold)
+- **OdsButton** : Cancel, Delete
+
+## 4. HEADER
+- Icône ⚠ orange dans cercle jaune
+- Titre : "Delete un listener"
+
+## 5. QUESTION
+- Ligne 1 : "Voulez-vous delete le listener"
+- Ligne 2 (bold) : "listener-http-01"
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline gris | Gauche | Close modal |
+| Delete | Danger rouge | Droite | DELETE listener |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/region/{regionName}/loadbalancing/listener/{listenerId}
+  - Delete le listener

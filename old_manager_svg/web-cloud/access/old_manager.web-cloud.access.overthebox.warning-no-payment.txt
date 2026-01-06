@@ -1,0 +1,105 @@
+# Cahier des Charges : web-cloud/access/overthebox - Warning No Payment
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page warning / blocage
+**Fonction:** Informer l'User qu'un moyen de Payment est requis
+**Contexte:** Tentative d'accès OverTheBox sans moyen de Payment
+
+## 2. DIMENSIONS
+
+- Page: 1440x900px
+- Card centrale: 600x380px
+- Position: centrée horizontalement et verticalement
+
+## 3. LAYOUT
+
+### Container centré
+- Background: #FFFFFF
+- Border: #E5E7EB
+- Border-radius: 8px
+- Centré dans la page
+
+## 4. CONTENU
+
+### Icône
+- Background cercle: #FEF3C7 (warning)
+- Diamètre: 100px
+- Icône: 💳 (40px)
+- Position: centré en haut
+
+### Titre
+- Texte: "Moyen de Payment requis"
+- Font-size: 20px
+- Font-weight: 600
+- Alignement: center
+
+### Description
+- Texte ligne 1: "Pour activer votre OverTheBox, vous devez d'abord"
+- Texte ligne 2: "ajouter un moyen de Payment valide à votre compte."
+- Font-size: 13px
+- Color: text-muted
+- Alignement: center
+
+### Liste moyens de Payment
+- Label: "Moyens de Payment acceptés :"
+- Items:
+  - • Carte bancaire (Visa, Mastercard, American Express)
+  - • Prélèvement SEPA
+  - • PayPal
+- Font-size: 11px
+
+### Bouton CTA
+- Texte: "Ajouter un Payment"
+- Style: btn-primary
+- Dimensions: 200x40px
+- Position: centré
+
+## 5. COMPOSANTS UI
+
+### Warning card
+- Padding: 40px
+- Max-width: 600px
+- Shadow: subtle
+
+### Icône warning
+- Background: #FEF3C7
+- Border-radius: 50%
+- Icon color: #D97706
+
+### Liste à puces
+- Bullet: •
+- Spacing: 20px entre items
+
+## 6. ACTIONS
+
+### Bouton principal
+- Action: Redirection vers /billing/payment-means
+- Ouvre la page d'ajout de moyen de Payment
+
+## 7. APIS & ENDPOINTS
+
+```
+GET /me/payment/mean
+→ Vérifie si un moyen de Payment existe
+
+GET /me/payment/availableMethods
+→ Liste des méthodes de Payment disponibles
+
+# Redirection
+/billing/payment-means/add
+→ Page d'ajout d'un moyen de Payment
+```
+
+## 8. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| title | Moyen de Payment requis |
+| description_line1 | Pour activer votre OverTheBox, vous devez d'abord |
+| description_line2 | ajouter un moyen de Payment valide à votre compte. |
+| payment_methods_label | Moyens de Payment acceptés : |
+| payment_card | Carte bancaire (Visa, Mastercard, American Express) |
+| payment_sepa | Prélèvement SEPA |
+| payment_paypal | PayPal |
+| btn_add_payment | Ajouter un Payment |

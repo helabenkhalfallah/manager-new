@@ -1,0 +1,37 @@
+# Cahier des Charges : public-cloud/databases - Modal Delete intégration
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete une intégration
+- **Type** : Modal confirmation
+- **Objectif** : Confirm la deletion d'une intégration
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 450x160px
+- Header avec titre
+- Message de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message de confirmation
+- **OdsButton** : Cancel, Confirm
+
+## 4. TITRE
+"Delete une intégration"
+
+## 5. MESSAGE
+"Vous allez delete votre intégration {integration_name}. Souhaitez-vous continuer ?"
+
+### Variables
+- `{integration_name}` : Nom de l'intégration (ex: kafkaLogs)
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Confirm | Primary | Droite | DELETE integration |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/database/service/{serviceId}/integration/{integrationId}
+  - Delete une intégration

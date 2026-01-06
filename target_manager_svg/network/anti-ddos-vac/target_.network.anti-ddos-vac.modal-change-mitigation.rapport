@@ -1,0 +1,35 @@
+RAPPORT - target_.network.anti-ddos-vac.modal-change-mitigation.svg
+==================================================================
+
+Canvas: viewBox="0 0 1440 900" - OK
+
+DEVIATIONS DETECTED:
+
+1. NAV1 (Header):
+   - EXPECTED: height=50px, fill=#000E9C
+   - FOUND: height=60px (opacity 0.5 due to modal overlay)
+   - DEVIATION: Header height is 60px instead of 50px
+
+2. NAV2:
+   - EXPECTED: y=50, height=40px
+   - FOUND: No NAV2 present (dimmed by overlay)
+   - DEVIATION: NAV2 missing entirely
+
+3. LEFT PANEL:
+   - EXPECTED: x=24, width=280px
+   - FOUND: x=0, width=240px (sidebar, opacity 0.5)
+   - DEVIATION: LEFT PANEL wrong position and width
+
+4. RIGHT PANEL:
+   - EXPECTED: x=320, width=1096px
+   - FOUND: Not clearly defined (modal overlay covers page)
+   - DEVIATION: RIGHT PANEL not visible in modal context
+
+5. Content area:
+   - EXPECTED: starts at y=105
+   - FOUND: starts at y=60 (behind modal)
+   - DEVIATION: Content starts too early
+
+NOTE: This is a modal overlay on a page. Background page structure has deviations.
+
+STATUS: NOT OK

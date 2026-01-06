@@ -1,0 +1,27 @@
+================================================================================
+CAHIER DES CHARGES - old_manager.telecom.pack.xdsl.tasks
+================================================================================
+Module      : telecom/pack
+Composant   : xdsl.tasks (liste des Tasks xDSL)
+Framework   : AngularJS
+Génération  : Automatique depuis code source
+================================================================================
+
+## 1. RÉSUMÉ EXÉCUTIF
+
+Page listant les Tasks en cours et passées sur un accès xDSL (changements
+de configuration modem, interventions, etc.).
+
+### Users cibles
+- Clients souhaitant suivre les opérations sur leur accès xDSL
+
+### Objectif fonctionnel
+- Lister toutes les Tasks de l'accès
+- Afficher le statut de chaque Task
+- Permettre le rafraîchissement de la liste
+
+--------------------------------------------------------------------------------
+
+## 2. ARCHITECTURE
+
+### Fichiers sources

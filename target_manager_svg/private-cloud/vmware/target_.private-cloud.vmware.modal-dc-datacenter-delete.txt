@@ -1,0 +1,44 @@
+# Cahier des Charges : bare-metal/dedicated-cloud - Modal Delete Datacenter
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation
+- **Contexte** : Gestion des datacenters Dedicated Cloud
+- **Objectif** : Delete un datacenter virtuel
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 400px |
+| Modal hauteur | 170px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Message de confirmation
+- **OdsButton** : Cancel, Confirm
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Delete le datacenter" |
+| Fond | Gris clair (#F9FAFB) |
+| Couleur texte | Gris foncé (#1F2937) |
+| Bouton close | × |
+
+## 5. CONTENU
+
+### Message de confirmation
+| Propriété | Valeur |
+|-----------|--------|
+| Ligne 1 | "Confirmez-vous la suppression du datacenter" |
+| Ligne 2 | "{datacenter_name} ?" |
+| Nom datacenter | Bleu (#0050D7), font-weight 500 |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary (bordure grise) | Ferme modal |
+| Confirm | Primary (bleu #0050D7) | Supprime le datacenter |
+
+## 7. APIS & ENDPOINTS
+- DELETE /dedicatedCloud/{serviceName}/datacenter/{datacenterId} - Delete datacenter
+

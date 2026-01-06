@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-firewall-toggle.svg
+Route: /bare-metal/ip/{ip}/firewall/toggle (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| IP address                     | Route param → ip                              |
+| Current state                  | GET /ip/{ip}/firewall/{ipOnFirewall} → enabled |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "Enable Firewall" (or "Disable Firewall" based on state)
+- Body:
+  - Confirmation question
+  - Explanation text about traffic filtering
+- Footer: Cancel / Enable (or Disable) buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Cancel → Close modal
+- Click Enable → Toggle firewall state
+
+# API ENDPOINTS
+PUT /ip/{ip}/firewall/{ipOnFirewall}
+  - Update firewall state
+  - Body: { enabled: true/false }
+
+================================================================================

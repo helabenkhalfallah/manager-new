@@ -1,0 +1,73 @@
+# Cahier des Charges : bare-metal/vps - Modal IP additionnelle
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Orderr une IP additionnelle
+- **Type** : Formulaire de Order
+- **Objectif** : Orderr une IP failover
+
+## 2. STRUCTURE MODAL
+- Header avec titre + bouton fermer
+- Info banner
+- Sélection type IP (tiles)
+- Géolocalisation
+- Quantité
+- Résumé prix
+- Boutons Annuler / Orderr
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container (700x560px)
+- **OdsMessage** : Info banner
+- **OdsTile** : Types IP (2)
+- **OdsSelect** : Géolocalisation
+- **OdsQuantity** : Sélection quantité
+- **OdsCard** : Résumé
+- **OdsButton** : Annuler (outline), Orderr (primary)
+
+## 4. INFO BANNER
+"ℹ️ Une IP additionnelle permet d'héberger plusieurs sites ou services sur votre VPS. L'IP sera attachée à votre VPS et pourra être déplacée vers un autre VPS."
+
+## 5. TYPES D'IP
+
+### IPv4 Failover (sélectionné)
+| Élément | Valeur |
+|---------|--------|
+| Titre | IPv4 Failover |
+| Description | Adresse IPv4 unique |
+| Prix | 2,00 € HT/mois |
+| État | ✅ Sélectionné |
+
+### Bloc IPv6 /64
+| Élément | Valeur |
+|---------|--------|
+| Titre | Bloc IPv6 /64 |
+| Description | 18 quintillions d'IPs |
+| Prix | Inclus (vert) |
+| État | Non sélectionné |
+
+## 6. GÉOLOCALISATION
+| Élément | Valeur |
+|---------|--------|
+| Label | Géolocalisation |
+| Aide | Choisissez le pays de géolocalisation de l'IP |
+| Options | 🇫🇷 France, 🇩🇪 Allemagne, 🇬🇧 Royaume-Uni, etc. |
+
+## 7. QUANTITÉ
+- Boutons - / +
+- Valeur par défaut : 1
+
+## 8. RÉSUMÉ
+"1 × IPv4 Failover (France) — 2,00 € HT"
+
+## 9. BOUTONS
+| Bouton | Style |
+|--------|-------|
+| Annuler | Outline |
+| Orderr | Primary |
+
+## 10. APIS & ENDPOINTS
+- GET /order/cart/{cartId}/ip
+  - Options IP disponibles
+- POST /order/cart/{cartId}/ip
+  - Ajoute IP au panier
+- POST /order/cart/{cartId}/checkout
+  - Finalise la Order

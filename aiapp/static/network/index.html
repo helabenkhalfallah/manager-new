@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network - OVHcloud Manager</title>
+  <style>
+    body { font-family: 'Source Sans Pro', sans-serif; background: #F6F6F9; padding: 40px; max-width: 1200px; margin: 0 auto; }
+    .breadcrumb { margin-bottom: 20px; }
+    .breadcrumb a { color: #0050D7; text-decoration: none; }
+    .breadcrumb span { color: #6B7280; }
+    h1 { color: #000E9C; margin-bottom: 30px; }
+    .nav2-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .nav2-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-decoration: none; color: inherit; transition: all 0.2s; border: 2px solid transparent; }
+    .nav2-card:hover { border-color: #0050D7; transform: translateY(-2px); }
+    .nav2-card h3 { color: #1F2937; margin: 0 0 6px 0; font-size: 15px; }
+    .nav2-card p { color: #6B7280; margin: 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="breadcrumb">
+    <a href="/static/index.html">Accueil</a> <span>›</span> <span>Network</span>
+  </div>
+
+  <h1>Network</h1>
+
+  <div class="nav2-grid">
+    <a href="/static/network/ip/ip.html" class="nav2-card">
+      <h3>IP</h3>
+      <p>Gestion des adresses IP</p>
+    </a>
+    <a href="/static/network/vrack/vrack.html" class="nav2-card">
+      <h3>vRack</h3>
+      <p>Reseau prive virtuel</p>
+    </a>
+    <a href="/static/network/vrack-services/vrack-services.html" class="nav2-card">
+      <h3>vRack Services</h3>
+      <p>Services vRack avances</p>
+    </a>
+    <a href="/static/network/load-balancer/load-balancer.html" class="nav2-card">
+      <h3>Load Balancer</h3>
+      <p>Repartition de charge</p>
+    </a>
+    <a href="/static/network/cdn/cdn.html" class="nav2-card">
+      <h3>CDN</h3>
+      <p>Content Delivery Network</p>
+    </a>
+    <a href="/static/network/cloud-connect/cloud-connect.html" class="nav2-card">
+      <h3>Cloud Connect</h3>
+      <p>Connexion directe datacenter</p>
+    </a>
+    <a href="/static/network/security/security.html" class="nav2-card">
+      <h3>Security</h3>
+      <p>Anti-DDoS, Firewall reseau</p>
+    </a>
+  </div>
+</body>
+</html>

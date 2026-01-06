@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (License actif) - height: 50px -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="600" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="680" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <text x="800" y="32" class="text-white" font-size="14" font-weight="600">Licenses</text>
+  <rect x="795" y="46" width="65" height="3" fill="#FFFFFF"/>
+  <!-- Badge utilisateur -->
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 - Sous-header (General actif) - height: 40px -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="85" width="55" height="3" class="bg-primary"/>
+  <text x="120" y="75" class="text-muted" font-size="14">cPanel</text>
+  <text x="180" y="75" class="text-muted" font-size="14">Plesk</text>
+  <text x="230" y="75" class="text-muted" font-size="14">DirectAdmin</text>
+  <text x="330" y="75" class="text-muted" font-size="14">CloudLinux</text>
+  <text x="420" y="75" class="text-muted" font-size="14">Windows</text>
+  <text x="495" y="75" class="text-muted" font-size="14">SQL Server</text>
+  <text x="580" y="75" class="text-muted" font-size="14">Virtuozzo</text>
+  <text x="660" y="75" class="text-muted" font-size="14">Office 365</text>
+  <text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+
+  <!-- CONTENT AREA - FULL WIDTH (y: 105) -->
+  <g transform="translate(24, 105)">
+    <!-- Page Header -->
+    <text x="0" y="24" class="text-dark" font-size="24" font-weight="600">Licenses</text>
+    <text x="0" y="48" class="text-muted" font-size="14">Manage all your OVHcloud software licenses</text>
+    
+    <!-- Action Button -->
+    <rect x="1250" y="8" width="140" height="36" rx="4" class="bg-primary"/>
+    <text x="1320" y="31" class="text-white" font-size="13" text-anchor="middle">+ Order</text>
+
+    <!-- KPI Cards Row (4 cards) -->
+    <g transform="translate(0, 80)">
+      <!-- Card 1: Total -->
+      <g transform="translate(0, 0)">
+        <rect width="336" height="100" rx="8" class="bg-white"/>
+        <rect width="336" height="100" rx="8" class="border"/>
+        <rect x="16" y="16" width="44" height="44" rx="8" fill="#F3F4F6"/>
+        <text x="38" y="46" class="text-muted" font-size="22" text-anchor="middle">📦</text>
+        <text x="76" y="32" class="text-muted" font-size="11">TOTAL LICENSES</text>
+        <text x="76" y="60" class="text-dark" font-size="32" font-weight="700">47</text>
+        <text x="76" y="82" class="text-muted" font-size="11">across all types</text>
+      </g>
+
+      <!-- Card 2: Active -->
+      <g transform="translate(352, 0)">
+        <rect width="336" height="100" rx="8" class="bg-white"/>
+        <rect width="336" height="100" rx="8" class="border"/>
+        <rect x="16" y="16" width="44" height="44" rx="8" fill="#DEF7EC"/>
+        <text x="38" y="46" class="text-success" font-size="22" text-anchor="middle">✓</text>
+        <text x="76" y="32" class="text-muted" font-size="11">ACTIVE</text>
+        <text x="76" y="60" class="text-success" font-size="32" font-weight="700">45</text>
+        <text x="76" y="82" class="text-muted" font-size="11">licenses in use</text>
+      </g>
+
+      <!-- Card 3: Expiring -->
+      <g transform="translate(704, 0)">
+        <rect width="336" height="100" rx="8" class="bg-white"/>
+        <rect width="336" height="100" rx="8" class="border"/>
+        <rect x="16" y="16" width="44" height="44" rx="8" fill="#FEF3C7"/>
+        <text x="38" y="46" class="text-warning" font-size="22" text-anchor="middle">⚠</text>
+        <text x="76" y="32" class="text-muted" font-size="11">EXPIRING SOON</text>
+        <text x="76" y="60" class="text-warning" font-size="32" font-weight="700">2</text>
+        <text x="76" y="82" class="text-muted" font-size="11">in next 30 days</text>
+      </g>
+
+      <!-- Card 4: Monthly Cost -->
+      <g transform="translate(1056, 0)">
+        <rect width="336" height="100" rx="8" class="bg-white"/>
+        <rect width="336" height="100" rx="8" class="border"/>
+        <rect x="16" y="16" width="44" height="44" rx="8" fill="#DBEAFE"/>
+        <text x="38" y="46" class="text-primary" font-size="22" text-anchor="middle">€</text>
+        <text x="76" y="32" class="text-muted" font-size="11">MONTHLY COST</text>
+        <text x="76" y="60" class="text-primary" font-size="32" font-weight="700">€892</text>
+        <text x="76" y="82" class="text-muted" font-size="11">excl. VAT</text>
+      </g>
+    </g>
+
+    <!-- License Types Grid (4x2) -->
+    <g transform="translate(0, 210)">
+      <text x="0" y="20" class="text-dark" font-size="16" font-weight="600">License Types</text>
+      
+      <!-- Row 1 -->
+      <g transform="translate(0, 40)">
+        <!-- cPanel -->
+        <g transform="translate(0, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#FF6C2C" opacity="0.1"/>
+          <text x="44" y="52" fill="#FF6C2C" font-size="24" text-anchor="middle">🅒</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">cPanel</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Web hosting control panel</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">12</text>
+          <text x="60" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+
+        <!-- Plesk -->
+        <g transform="translate(354, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#52BBE5" opacity="0.1"/>
+          <text x="44" y="52" fill="#52BBE5" font-size="24" text-anchor="middle">🅿</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Plesk</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Server administration panel</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">8</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+
+        <!-- DirectAdmin -->
+        <g transform="translate(708, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#1A3A5C" opacity="0.1"/>
+          <text x="44" y="52" fill="#1A3A5C" font-size="24" text-anchor="middle">🅳</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">DirectAdmin</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Alternative control panel</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">5</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+
+        <!-- CloudLinux -->
+        <g transform="translate(1062, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#2D72B5" opacity="0.1"/>
+          <text x="44" y="52" fill="#2D72B5" font-size="24" text-anchor="middle">☁</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">CloudLinux</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Hosting OS</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">6</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(0, 200)">
+        <!-- Windows -->
+        <g transform="translate(0, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#00A4EF" opacity="0.1"/>
+          <text x="44" y="52" fill="#00A4EF" font-size="24" text-anchor="middle">⊞</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Windows</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Windows Server licenses</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">4</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+
+        <!-- SQL Server -->
+        <g transform="translate(354, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#CC2927" opacity="0.1"/>
+          <text x="44" y="52" fill="#CC2927" font-size="24" text-anchor="middle">🗄</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">SQL Server</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Microsoft database</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">3</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+
+        <!-- Virtuozzo -->
+        <g transform="translate(708, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#E31837" opacity="0.1"/>
+          <text x="44" y="52" fill="#E31837" font-size="24" text-anchor="middle">◈</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Virtuozzo</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Virtualization platform</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">2</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+
+        <!-- Office 365 -->
+        <g transform="translate(1062, 0)">
+          <rect width="330" height="140" rx="8" class="bg-white"/>
+          <rect width="330" height="140" rx="8" class="border"/>
+          <rect x="20" y="20" width="48" height="48" rx="8" fill="#D83B01" opacity="0.1"/>
+          <text x="44" y="52" fill="#D83B01" font-size="24" text-anchor="middle">📧</text>
+          <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Office 365</text>
+          <text x="84" y="54" class="text-muted" font-size="11">Microsoft 365 subscriptions</text>
+          <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">7</text>
+          <text x="48" y="95" class="text-muted" font-size="12">licenses</text>
+          <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

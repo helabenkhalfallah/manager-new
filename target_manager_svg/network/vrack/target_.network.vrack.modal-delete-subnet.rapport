@@ -1,0 +1,8 @@
+DEVIATION: Modal structure issues
+- viewBox="0 0 1440 900" OK
+- NAV1: height=60px (expected: 50px)
+- NAV1: fill=#000E9C OK but defined via class bg-header
+- NAV2: Missing (no y=50 40px subheader)
+- LEFT PANEL: x=0 width=240px (expected: x=24 width=280px)
+- RIGHT PANEL: Missing standard structure
+- Content area: Does not start at y=105

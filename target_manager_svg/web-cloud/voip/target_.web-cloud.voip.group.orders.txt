@@ -1,0 +1,79 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.orders.svg
+Route:   /web-cloud/voip/group/{billingAccount}/orders
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| ab12345-ovh-1             | GET /telephony → item                   |
+| Groupe principal          | GET /telephony/{ba} → description       |
+| ORD-2026010215            | GET /telephony/{ba}/order → orderId     |
+| 02/01/2026 14:32          | GET /telephony/{ba}/order/{id} → date   |
+| Line SIP                 | GET /telephony/{ba}/order/{id} → type   |
+| 9,99 € HT                 | GET /telephony/{ba}/order/{id} → amount |
+| Terminée/En cours/Annulée | GET /telephony/{ba}/order/{id} → status |
+| 24 commandes              | GET /telephony/{ba}/order → count       |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - Recherche groupe
+   - Liste des groupes de facturation
+4. RIGHT PANEL
+   - Header: ID groupe + description + badge status
+   - NAV4: [General][Commandes][Portabilité][Remboursement][Sécurité]
+   - Titre: History des commandes
+   - Bannière info (explication)
+   - Toolbar: Refresh, recherche, filtres (statut, type, période), Export CSV
+   - Table commandes:
+     * Colonnes: N° Commande, Date, Type, Description, Montant, Statut, Actions
+     * Types: Line SIP (bleu), Portabilité (warning), Option (gris), Number (bleu), FAX (indigo)
+     * Statuts: Terminée (success), En cours (warning), Annulée (error)
+   - Pagination
+
+================================================================================
+
+INTERACTIONS
+
+- Clic groupe → Charge les details du groupe
+- Clic NAV4 → Navigation vers l'onglet
+- Clic ↻ → Actualiser liste
+- Clic filtre statut → Dropdown (Tous, Terminée, En cours, Annulée)
+- Clic filtre type → Dropdown (Tous, Line SIP, Number, Option, FAX, Portabilité)
+- Clic filtre période → Dropdown (7j, 30j, 90j, 1an, Tout)
+- Clic Exporter CSV → Téléloading fichier
+- Clic 👁 → Modal details commande
+- Clic 📋 → Copier référence commande
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony → Liste groupes facturation
+GET /telephony/{ba} → Details groupe
+GET /telephony/{ba}/order → Liste commandes
+GET /telephony/{ba}/order/{orderId} → Details commande
+GET /telephony/{ba}/order/export → Export CSV
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

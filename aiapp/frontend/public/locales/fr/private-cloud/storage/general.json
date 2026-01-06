@@ -1,0 +1,34 @@
+{
+  "title": "Informations générales",
+  "fields": {
+    "serviceName": "Nom du service",
+    "status": "Statut",
+    "datacenter": "Datacenter",
+    "totalSpace": "Espace total",
+    "usedSpace": "Espace utilisé",
+    "availableSpace": "Espace disponible",
+    "protocol": "Protocole",
+    "ip": "Adresse IP"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "maintenance": "Maintenance"
+  },
+  "actions": {
+    "rename": "Renommer",
+    "monitoring": "Monitoring"
+  },
+  "info": {
+    "service": "Service",
+    "name": "Nom",
+    "ip": "Adresse IP",
+    "datacenter": "Datacenter",
+    "storage": "Stockage",
+    "capacity": "Capacité",
+    "used": "Utilisé",
+    "protocol": "Protocole",
+    "partitions": "Partitions",
+    "partitionsDesc": "Nombre de partitions"
+  }
+}

@@ -1,0 +1,58 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-add-rule.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Wizard (add cache rule)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 600 480" (600x480)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 600px (overlay), 500px (modal)
+- Height: 480px (overlay), 420px (modal)
+- Position: x=50, y=30
+- Header: Standard style (fill=#F9FAFB)
+  - Title: "Create une rule de cache"
+  - Close button (x)
+- Stepper: 2 steps (compact circles)
+  - Step 1: Active (#0050D7)
+  - Step 2: Inactive (#E5E7EB)
+- Form fields:
+  - File type dropdown: "Extension"
+  - Match pattern input: placeholder ".jpg, .png, .css"
+  - Cache type radio: "Forcer le cache" (selected) / "Pas de cache"
+  - TTL input: 3600 with "secondes" suffix
+- Buttons: Cancel + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal background: #FFFFFF
+[OK] Header background: #F9FAFB
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB
+[OK] Radio selected: #0050D7
+[OK] Input border: #E5E7EB
+[OK] Input suffix: #F9FAFB
+[OK] Primary button: #0050D7
+[OK] Dropdown indicator: triangle
+[OK] Placeholder text: #9CA3AF
+[OK] Text dark: #1F2937
+
+VERDICT: CONFORME (Modal wizard)
+- Modal dialogs have different dimensions by design
+- Form layout properly structured
+- Radio and dropdown controls working
+- Design tokens correctly applied
+================================================================================

@@ -1,0 +1,61 @@
+# Cahier des Charges : home/billing - Modal Régler Balance
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal payment debt
+- **Déclencheur** : Clic "Régler mon balance" dans bannière
+- **Objectif** : Régler le balance impayé
+
+## 2. STRUCTURE MODAL
+- Header avec titre
+- Message explicatif
+- Box amount (warning)
+- Select moyen de payment
+- Checkbox CGV
+- Footer actions
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur 600x400px
+- **OdsMessage** : Box amount (warning jaune)
+- **OdsSelect** : Moyen de payment
+- **OdsCheckbox** : Accepter CGV
+- **OdsButton** : Cancel, Payer
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Régler mon balance" |
+| Background | #F3F4F6 |
+
+## 5. BOX MONTANT
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Warning (jaune) |
+| Label | "Amount à régler" |
+| Amount | 99,90 € (24px bold) |
+| Background | #FEF3C7 |
+
+## 6. SELECT MOYEN DE PAIEMENT
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Moyen de payment" |
+| Défaut | Carte par défaut |
+| Options | Liste moyens enregistrés |
+
+## 7. CHECKBOX CGV
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "J'accepte les conditions generales de vente" |
+| État initial | Checked |
+| Requis | Oui |
+
+## 8. ACTIONS
+| Bouton | Style | Label |
+|--------|-------|-------|
+| Cancel | Secondary | "Cancel" |
+| Payer | Primary bleu | "Payer 99,90 €" |
+
+## 9. APIS & ENDPOINTS
+- POST /me/debtAccount/pay - Régler debt
+- GET /me/paymentMethod - Moyens disponibles
+
+

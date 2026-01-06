@@ -1,0 +1,45 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-datacenter-datastores.svg
+Type: Page listing datastores datacenter
+Dimensions: 1500x550
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #0050D7 (primary), #F9FAFB (bg)
+- Typographie: Source Sans Pro - OK
+- Cards: rx="8" - OK
+
+VERIFICATION PIXEL-PERFECT:
+[!] NAV1: height=60px (legacy, devrait etre 50px)
+[OK] Breadcrumb: OK
+[OK] Table structure: OK
+
+STRUCTURE:
+- Header OVH: OK
+- Breadcrumb: OK
+- Titre page: OK
+- Bouton Commander datastore: OK
+- Info text guides: OK
+- Tableau datastores: OK
+- Colonnes: Nom, Profil, Taille, Utilisation, Noeud, Paiement, Etat, Portee, DC, Baie, Conso, Actions
+- Progress bars utilisation: OK (couleurs selon niveau)
+- Badges status: OK
+- Badge "Global" bleu: OK
+- Menu actions dropdown: OK
+- Pagination: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Progress bars colorees
+[OK] Badges status
+[OK] Menu actions
+
+POINTS A AMELIORER:
+[!] Header 60px au lieu de 50px
+
+================================================================================

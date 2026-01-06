@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-snapshot-take.svg
+Route:   /bare-metal/vps/{serviceName}/snapshot (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| vps-abc123.ovh.net       | Context: selected VPS                         |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+Create new VPS snapshot.
+
+1. Header: "Take a Snapshot"
+2. Close button (×)
+3. Body:
+   - Info text with VPS name
+   - Description input field
+   - Warning about downtime and previous snapshot
+4. Footer: Cancel + Confirm buttons
+
+# FORM FIELDS
+
+| Field       | Type  | Required | Description              |
+|-------------|-------|----------|--------------------------|
+| Description | Input | No       | Optional snapshot label  |
+
+# WARNING MESSAGE
+
+"You are about to take a snapshot. Warning: your VPS will be
+unavailable during this operation and any previous snapshot will be lost."
+
+# VPS SNAPSHOT LIMITS
+
+- Only 1 snapshot per VPS allowed
+- Taking new snapshot replaces previous one
+- VPS is temporarily unavailable during operation
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Enter description → Optional label for snapshot
+- Click Confirm → Create snapshot (replaces existing)
+
+# API ENDPOINTS
+
+POST /vps/{serviceName}/createSnapshot
+  → Create new snapshot
+  Body: { "description": "My backup" }
+  Response: Task ID for tracking
+
+================================================================================

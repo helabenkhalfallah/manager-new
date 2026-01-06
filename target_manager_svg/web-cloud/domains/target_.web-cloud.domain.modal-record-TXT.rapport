@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-record-TXT.svg
+Date: 2026-01-05
+Lot: web-cloud.lot-014
+================================================================================
+
+ANALYSE VIEWBOX ET DIMENSIONS
+-----------------------------
+viewBox attendu: 0 0 1440 900
+viewBox trouve:  0 0 1440 900
+Largeur: 1440 - CONFORME
+Hauteur: 900 - CONFORME
+
+TYPE DE PAGE
+------------
+Type: Modal avec overlay
+Note: Les modales avec overlay sur fond 1440x900 sont conformes
+
+STRUCTURE NAV (Non applicable pour modal)
+-----------------------------------------
+NAV1: N/A (modal overlay)
+NAV2: N/A (modal overlay)
+LEFT PANEL: N/A (modal overlay)
+RIGHT PANEL: N/A (modal overlay)
+
+ELEMENTS MODAL
+--------------
+Overlay: rect width="1440" height="900" class="bg-overlay" - CONFORME
+Modal box: rect x="420" y="80" width="600" height="700" rx="8" - CONFORME
+Modal header: Present avec titre "Ajouter un enregistrement TXT"
+Modal footer: Present avec boutons Annuler/Ajouter
+
+VERDICT
+-------
+CONFORME - Modal overlay sur canvas 1440x900
+
+================================================================================

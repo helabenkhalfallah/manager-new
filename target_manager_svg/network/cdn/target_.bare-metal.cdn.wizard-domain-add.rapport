@@ -1,0 +1,70 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.bare-metal.cdn.wizard-domain-add.svg
+Date:    2026-01-04
+================================================================================
+
+# ANALYSE CONFORMITE
+
+## 1. DIMENSIONS CANVAS
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| viewBox          | 0 0 1440 900 | 0 0 800 580  | ERREUR |
+| width            | 1440         | 800          | ERREUR |
+| height           | 900          | 580          | ERREUR |
+
+## 2. STRUCTURE NAV1 (Header OVH)
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| y position       | 0            | 0            | OK     |
+| height           | 50px         | 60px         | ERREUR |
+| background       | #000E9C      | #000E9C      | OK     |
+
+## 3. STRUCTURE NAV2
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| y position       | 50           | N/A          | ERREUR |
+| height           | 40px         | N/A          | ERREUR |
+
+## 4. ZONE CONTENT
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| y start          | 105          | 110          | ERREUR |
+
+## 5. LEFT PANEL
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| x position       | 24           | N/A          | ERREUR |
+| width            | 280px        | N/A          | ERREUR |
+
+## 6. RIGHT PANEL
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| x position       | 320          | N/A          | ERREUR |
+| width            | 1096px       | N/A          | ERREUR |
+
+## 7. TYPE DE PAGE
+Type: WIZARD (formulaire multi-etapes)
+- Wizard container: 680x290px
+- Stepper: 3 etapes (Domain, Backend, Confirmation)
+- Etape actuelle: 2 (Backend)
+
+## RESUME
+| Total Criteres | Conformes | Non-Conformes | N/A    |
+|----------------|-----------|---------------|--------|
+| 11             | 2         | 9             | 0      |
+
+## ERREURS DETECTEES
+1. viewBox incorrect: 0 0 800 580 au lieu de 0 0 1440 900
+2. Dimensions incorrectes: 800x580 au lieu de 1440x900
+3. NAV1 height: 60px au lieu de 50px
+4. NAV2 absent
+5. Structure LEFT/RIGHT PANEL absente
+
+## REMARQUES
+- Wizard pour ajouter un domaine
+- Note: Fichier nomme bare-metal mais dans dossier network/cdn
+- Devrait etre integre dans le layout standard 1440x900
+
+================================================================================

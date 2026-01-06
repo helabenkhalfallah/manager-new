@@ -1,0 +1,53 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.backup-restore.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                   | Source API                                    |
+|-------------------------------|-----------------------------------------------|
+| {nicHandle}                   | Session user                                  |
+| www.monsite-wordpress.com     | Selected website FQDN                         |
+| 02/01/2026 03:00              | GET /hosting/wordpress/{id}/backup → date     |
+| Automatique                   | GET /hosting/wordpress/{id}/backup → type     |
+| 256 MB                        | GET /hosting/wordpress/{id}/backup → size     |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 600x450
+- Header: Titre + bouton close
+- Banniere warning (jaune): Avertissement irreversible
+- Info site
+- Liste backups (radio buttons)
+- Checkboxes elements a restaurer
+- Footer: Cancel + Restaurer
+
+# LISTE SAUVEGARDES
+| Champ     | Description                    |
+|-----------|--------------------------------|
+| Date      | Date/heure backup          |
+| Type      | Automatique ou Manuelle        |
+| Taille    | Taille en MB                   |
+
+# OPTIONS RESTAURATION
+| Option           | Description                    |
+|------------------|--------------------------------|
+| Fichiers         | Restaurer fichiers WP          |
+| Base de donnees  | Restaurer BDD MySQL            |
+
+# INTERACTIONS
+- Clic radio → Selectionne backup
+- Clic checkbox → Toggle option
+- Clic Cancel → Ferme modal
+- Clic Restaurer → POST API restore
+
+# API ENDPOINTS
+GET /hosting/wordpress/{serviceName}/website/{id}/backup - Liste backups
+POST /hosting/wordpress/{serviceName}/website/{id}/backup/{backupId}/restore
+
+================================================================================

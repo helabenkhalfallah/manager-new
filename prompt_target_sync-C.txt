@@ -1,0 +1,394 @@
+# =============================================================================
+# PROMPT: SYNC-C - Création des TODOs de Synchronisation
+# =============================================================================
+#
+# OBJECTIF: Comparer arborescence target vs current et générer les TODOs
+#           d'exécution pour synchroniser new_manager sur la structure cible
+#
+# PREREQUIS:
+#   - SYNC-A terminé (sync-arbo.global.target.txt existe)
+#   - SYNC-B terminé (sync-arbo-global-current.txt + -files.txt existent)
+#
+# MODE D'EXECUTION: Automatique, par lots de 5, sans intervention humaine
+# DUREE ESTIMEE: Plusieurs heures (exécution progressive)
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PROMPTS PRECEDENTS
+# -----------------------------------------------------------------------------
+#
+# SYNC-A: /home/ubuntu/prompt_target_sync-A.txt
+#   - Tâches 0-3: Extraction arbo cible depuis prompt_target.*.txt
+#   - Output: sync-arbo.global.target.txt
+#
+# SYNC-B: /home/ubuntu/prompt_target_sync-B.txt
+#   - Tâche 4: Extraction arbo actuelle depuis aiapp/frontend/
+#   - Output: sync-arbo-global-current.txt, sync-arbo-global-current-files.txt
+#
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# REGLES ABSOLUES
+# -----------------------------------------------------------------------------
+
+INTERDIT:
+  - Scripts Bash ou Python (tout doit être fait par le LLM)
+  - Hallucinations (ne rien inventer, tout doit venir des fichiers sources)
+  - Sauter des étapes (chaque tâche doit être TERMINEE avant la suivante)
+  - SUPPRIMER des fichiers (rm) - UNIQUEMENT mv et rmdir sur répertoires VIDES
+
+OBLIGATOIRE:
+  - Traiter par lots de 5 éléments maximum à la fois
+  - Référencer prompt_target.NAV1.NAV2.txt pour chaque TODO
+  - Vérifier la complétion de chaque étape avant de continuer
+  - Boucler automatiquement si une vérification échoue
+
+# -----------------------------------------------------------------------------
+# CHEMINS DE REFERENCE
+# -----------------------------------------------------------------------------
+
+INPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo.global.target.txt        # Arbo cible
+  - /home/ubuntu/action-code/todo/sync-arbo-global-current.txt       # Arbo actuelle
+  - /home/ubuntu/action-code/todo/sync-arbo-global-current-files.txt # Fichiers actuels
+  - /home/ubuntu/prompt_target.NAV1.NAV2.txt                         # Specs de référence
+
+OUTPUT (par niveau):
+  - /home/ubuntu/action-code/todo/sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt  # Plus granulaire
+  - /home/ubuntu/action-code/todo/sync-arbo-todo.NAV1.NAV2.NAV3.txt
+  - /home/ubuntu/action-code/todo/sync-arbo-todo.NAV1.NAV2.txt
+  - /home/ubuntu/action-code/todo/sync-arbo-todo.NAV1.txt                 # Plus global
+
+# =============================================================================
+# TACHE 5: CREER LES TODOS PAR NAV1.NAV2.NAV3.NAV4
+# =============================================================================
+
+## SOUS-TACHE 5a: Comparaison et génération des TODOs
+# -----------------------------------------------------------------------------
+
+BOUCLE PRINCIPALE (par lots de 5 NAV1):
+
+  POUR CHAQUE NAV1:
+    POUR CHAQUE NAV2 du NAV1:
+      POUR CHAQUE NAV3 du NAV2:
+        POUR CHAQUE NAV4 du NAV3:
+
+          1. LIRE les références:
+             - sync-arbo.global.target.txt → structure cible pour ce NAV4
+             - sync-arbo-global-current.txt → structure actuelle
+             - sync-arbo-global-current-files.txt → fichiers existants
+             - prompt_target.NAV1.NAV2.txt → specs de référence
+
+          2. ANALYSER les différences:
+             - Répertoire cible existe-t-il dans current?
+             - Fichiers à déplacer?
+             - Fichiers à renommer?
+             - Imports à modifier?
+
+          3. SI différences détectées, CREER sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt:
+
+FORMAT DU FICHIER TODO (NAV1.NAV2.NAV3.NAV4):
+```
+# =============================================================================
+# TODO: Synchronisation NAV1.NAV2.NAV3.NAV4
+# =============================================================================
+# Généré le: YYYY-MM-DD HH:MM
+# Référence: prompt_target.NAV1.NAV2.txt
+# =============================================================================
+
+## CONTEXTE
+- NAV1: {nav1}
+- NAV2: {nav2}
+- NAV3: {nav3}
+- NAV4: {nav4}
+- Prompt source: /home/ubuntu/prompt_target.NAV1.NAV2.txt
+
+## STRUCTURE CIBLE (selon prompt_target)
+aiapp/frontend/src/pages/NAV1/NAV2/NAV3/
+├── NAV4.tsx
+├── NAV4.css
+└── NAV4.service.ts
+
+## STRUCTURE ACTUELLE
+aiapp/frontend/src/pages/NAV1/NAV2/tabs/NAV3/
+├── NAV4Tab.tsx
+├── NAV4Tab.css
+└── NAV4Tab.service.ts
+
+## ACTIONS A EXECUTER
+
+### 1. MKDIR - Créer répertoires cibles
+mkdir -p aiapp/frontend/src/pages/NAV1/NAV2/NAV3/
+
+### 2. MV - Déplacer et renommer fichiers
+# Source → Destination (avec renommage si nécessaire)
+mv aiapp/frontend/src/pages/NAV1/NAV2/tabs/NAV3/NAV4Tab.tsx \
+   aiapp/frontend/src/pages/NAV1/NAV2/NAV3/NAV4.tsx
+
+mv aiapp/frontend/src/pages/NAV1/NAV2/tabs/NAV3/NAV4Tab.css \
+   aiapp/frontend/src/pages/NAV1/NAV2/NAV3/NAV4.css
+
+mv aiapp/frontend/src/pages/NAV1/NAV2/tabs/NAV3/NAV4Tab.service.ts \
+   aiapp/frontend/src/pages/NAV1/NAV2/NAV3/NAV4.service.ts
+
+### 3. RMDIR - Supprimer répertoires VIDES uniquement
+# ATTENTION: Vérifier que le répertoire est VIDE avant rmdir
+rmdir aiapp/frontend/src/pages/NAV1/NAV2/tabs/NAV3/
+# rmdir aiapp/frontend/src/pages/NAV1/NAV2/tabs/ (si vide après)
+
+### 4. IMPORTS - Fichiers à modifier
+# Liste des fichiers qui importent depuis l'ancienne location:
+- aiapp/frontend/src/pages/NAV1/NAV2/index.tsx
+- aiapp/frontend/src/pages/NAV1/NAV2/NAV3/NAV4.tsx (self-references)
+
+### 5. EDIT IMPORTS - Modifications à effectuer
+# Dans aiapp/frontend/src/pages/NAV1/NAV2/index.tsx:
+OLD: import { NAV4Tab } from './tabs/NAV3/NAV4Tab';
+NEW: import { NAV4 } from './NAV3/NAV4';
+
+# Dans aiapp/frontend/src/pages/NAV1/NAV2/NAV3/NAV4.tsx:
+OLD: import './NAV4Tab.css';
+NEW: import './NAV4.css';
+
+OLD: import { service } from './NAV4Tab.service';
+NEW: import { service } from './NAV4.service';
+
+## VERIFICATION POST-EXECUTION
+- [ ] Répertoire cible existe
+- [ ] Fichiers déplacés et renommés
+- [ ] Anciens répertoires supprimés (si vides)
+- [ ] Imports mis à jour
+- [ ] Build réussit (npm run build)
+```
+
+PROGRESSION:
+  - Afficher "NAV1.NAV2.NAV3.NAV4 traité - TODO créé/ignoré"
+  - Afficher "Lot X/Y terminé"
+
+## SOUS-TACHE 5b: Vérification de complétion
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Lister tous les NAV4 depuis sync-arbo.global.target.txt
+  2. Vérifier que chaque NAV4 avec différences a son TODO
+  3. Compter: N TODOs créés sur M NAV4 analysés
+
+SI MANQUANTS:
+  - Lister les NAV4 non traités
+  - RETOURNER à 5a
+  - NE PAS passer à 5c
+
+SI COMPLET:
+  - Afficher "Tâche 5 terminée - N TODOs NAV4 créés"
+  - CONTINUER vers tâche 6
+
+## SOUS-TACHE 5c: Point de contrôle
+# -----------------------------------------------------------------------------
+
+VERIFICATIONS OBLIGATOIRES:
+  - [ ] Tous les NAV4 analysés
+  - [ ] Chaque TODO référence son prompt_target.NAV1.NAV2.txt
+  - [ ] Aucune action rm (seulement mv, mkdir, rmdir)
+  - [ ] Imports listés pour chaque déplacement
+
+SI TOUTES LES VERIFICATIONS OK:
+  - Afficher "=== TACHE 5 TERMINEE ==="
+  - PASSER à la tâche 6
+
+SINON:
+  - Identifier le problème
+  - RETOURNER à 5a
+
+# =============================================================================
+# TACHE 6: CONSOLIDER LES TODOS PAR NIVEAU
+# =============================================================================
+
+## SOUS-TACHE 6a: Créer TODOs NAV1.NAV2.NAV3 (sans NAV4)
+# -----------------------------------------------------------------------------
+
+BOUCLE (par lots de 5 NAV3):
+
+  POUR CHAQUE combinaison NAV1.NAV2.NAV3:
+
+    1. LIRE tous les TODOs NAV4 de ce NAV3:
+       - sync-arbo-todo.NAV1.NAV2.NAV3.NAV4a.txt
+       - sync-arbo-todo.NAV1.NAV2.NAV3.NAV4b.txt
+       - ...
+
+    2. FUSIONNER dans sync-arbo-todo.NAV1.NAV2.NAV3.txt:
+
+FORMAT DU FICHIER TODO (NAV1.NAV2.NAV3):
+```
+# =============================================================================
+# TODO: Synchronisation NAV1.NAV2.NAV3 (consolidé)
+# =============================================================================
+# Généré le: YYYY-MM-DD HH:MM
+# Référence: prompt_target.NAV1.NAV2.txt
+# Inclut: NAV4a, NAV4b, NAV4c, ...
+# =============================================================================
+
+## TODOS INCLUS
+- sync-arbo-todo.NAV1.NAV2.NAV3.NAV4a.txt
+- sync-arbo-todo.NAV1.NAV2.NAV3.NAV4b.txt
+- ...
+
+## ACTIONS CONSOLIDEES
+
+### MKDIR (tous les répertoires à créer)
+mkdir -p aiapp/frontend/src/pages/NAV1/NAV2/NAV3/
+
+### MV (tous les fichiers à déplacer)
+mv ... → ...
+mv ... → ...
+
+### RMDIR (répertoires à supprimer après)
+rmdir ...
+
+### IMPORTS (tous les fichiers à modifier)
+- fichier1.tsx
+- fichier2.tsx
+
+## ORDRE D'EXECUTION
+1. Exécuter tous les MKDIR
+2. Exécuter tous les MV
+3. Exécuter tous les EDIT IMPORTS
+4. Exécuter tous les RMDIR
+5. Vérifier le build
+```
+
+## SOUS-TACHE 6b: Créer TODOs NAV1.NAV2 (sans NAV3 NAV4)
+# -----------------------------------------------------------------------------
+
+BOUCLE (par lots de 5 NAV2):
+
+  POUR CHAQUE combinaison NAV1.NAV2:
+
+    1. LIRE tous les TODOs NAV3 de ce NAV2:
+       - sync-arbo-todo.NAV1.NAV2.NAV3a.txt
+       - sync-arbo-todo.NAV1.NAV2.NAV3b.txt
+       - ...
+
+    2. FUSIONNER dans sync-arbo-todo.NAV1.NAV2.txt
+
+FORMAT: Même structure que 6a, avec niveau de consolidation supérieur
+
+## SOUS-TACHE 6c: Créer TODOs NAV1 (sans NAV2 NAV3 NAV4)
+# -----------------------------------------------------------------------------
+
+BOUCLE (par lots de 5 NAV1):
+
+  POUR CHAQUE NAV1:
+
+    1. LIRE tous les TODOs NAV2 de ce NAV1:
+       - sync-arbo-todo.NAV1.NAV2a.txt
+       - sync-arbo-todo.NAV1.NAV2b.txt
+       - ...
+
+    2. FUSIONNER dans sync-arbo-todo.NAV1.txt
+
+FORMAT DU FICHIER TODO (NAV1):
+```
+# =============================================================================
+# TODO: Synchronisation NAV1 (consolidation complète)
+# =============================================================================
+# Généré le: YYYY-MM-DD HH:MM
+# Références: prompt_target.NAV1.*.txt
+# =============================================================================
+
+## RESUME
+- NAV1: {nav1}
+- NAV2 inclus: NAV2a, NAV2b, NAV2c, ...
+- Total fichiers à déplacer: N
+- Total imports à modifier: M
+- Répertoires à créer: X
+- Répertoires à supprimer: Y
+
+## TODOS INCLUS (hiérarchie complète)
+sync-arbo-todo.NAV1.txt
+├── sync-arbo-todo.NAV1.NAV2a.txt
+│   ├── sync-arbo-todo.NAV1.NAV2a.NAV3a.txt
+│   │   ├── sync-arbo-todo.NAV1.NAV2a.NAV3a.NAV4a.txt
+│   │   └── sync-arbo-todo.NAV1.NAV2a.NAV3a.NAV4b.txt
+│   └── ...
+└── ...
+
+## ORDRE D'EXECUTION RECOMMANDE
+1. sync-arbo-todo.NAV1.NAV2a.txt
+2. sync-arbo-todo.NAV1.NAV2b.txt
+3. ...
+
+## ACTIONS GLOBALES (résumé)
+- MKDIR: X répertoires
+- MV: N fichiers
+- EDIT: M imports
+- RMDIR: Y répertoires
+```
+
+## SOUS-TACHE 6d: Vérification finale
+# -----------------------------------------------------------------------------
+
+VERIFICATIONS OBLIGATOIRES:
+  - [ ] Tous les NAV3 ont leur TODO consolidé
+  - [ ] Tous les NAV2 ont leur TODO consolidé
+  - [ ] Tous les NAV1 ont leur TODO consolidé
+  - [ ] Hiérarchie cohérente (NAV4 → NAV3 → NAV2 → NAV1)
+
+SI TOUTES LES VERIFICATIONS OK:
+  - Afficher "=== TACHE 6 TERMINEE ==="
+  - Afficher "=== SYNC-C TERMINE ==="
+  - Lister les fichiers TODO créés
+
+SINON:
+  - Identifier le niveau incomplet
+  - RETOURNER à 6a, 6b ou 6c selon le problème
+
+# =============================================================================
+# RESUME DU WORKFLOW
+# =============================================================================
+#
+#   PREREQUIS: SYNC-A + SYNC-B terminés
+#       │
+#       ▼
+#   TACHE 5: Créer TODOs par NAV4 (plus granulaire)
+#       │
+#       ├─► 5a: Comparer target vs current (par lots de 5)
+#       │       → sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt
+#       │
+#       ├─► 5b: Vérifier complétion ──► Si manquants → retour 5a
+#       │
+#       └─► 5c: Point de contrôle
+#       │
+#       ▼
+#   TACHE 6: Consolider par niveaux (du plus fin au plus large)
+#       │
+#       ├─► 6a: Consolider NAV3 ← NAV4
+#       │       → sync-arbo-todo.NAV1.NAV2.NAV3.txt
+#       │
+#       ├─► 6b: Consolider NAV2 ← NAV3
+#       │       → sync-arbo-todo.NAV1.NAV2.txt
+#       │
+#       ├─► 6c: Consolider NAV1 ← NAV2
+#       │       → sync-arbo-todo.NAV1.txt
+#       │
+#       └─► 6d: Vérification finale
+#       │
+#       ▼
+#   SYNC-C TERMINE
+#       │
+#       ▼
+#   Prêt pour SYNC-D (exécution des TODOs)
+#
+# =============================================================================
+# TYPES D'ACTIONS DANS LES TODOS
+# =============================================================================
+#
+# MKDIR  : Créer répertoires cibles
+# MV     : Déplacer fichiers (avec renommage si nécessaire)
+# RMDIR  : Supprimer répertoires VIDES uniquement (JAMAIS rm)
+# IMPORTS: Lister fichiers avec imports à modifier
+# EDIT   : Modifier les chemins d'import dans les fichiers
+#
+# =============================================================================
+# FIN DU PROMPT
+# =============================================================================

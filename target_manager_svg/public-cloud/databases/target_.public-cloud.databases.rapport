@@ -1,0 +1,8 @@
+DEVIATIONS:
+- Canvas: viewBox="0 0 1440 900" - OK
+- NAV1: y=0, height=60px (expected: height=50px), fill=#000E9C - OK color
+- NAV2: Uses breadcrumb in content area instead of separate NAV2 bar
+- Content area: starts at y=60 with sidebar (expected: y=105)
+- LEFT PANEL: x=0, width=240px (expected: x=24, width=280px)
+- RIGHT PANEL: x=240 (expected: x=320, width=1096px)
+- Structure: Uses sidebar layout pattern instead of standard NAV2 + dual-panel layout

@@ -1,0 +1,112 @@
+{
+  "toolbar": {
+    "addDomain": "Ajouter un domaine",
+    "regenerateSsl": "Régénérer SSL",
+    "search": "Rechercher..."
+  },
+  "table": {
+    "domain": "Domaine",
+    "folder": "Dossier racine",
+    "ssl": "SSL",
+    "cdn": "CDN",
+    "firewall": "Firewall",
+    "logs": "Logs séparés",
+    "runtime": "Runtime",
+    "git": "Git",
+    "diagnostic": "Diagnostic",
+    "actions": "Actions",
+    "noResults": "Aucun résultat",
+    "noDomains": "Aucun domaine attaché"
+  },
+  "badge": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "disabled": "Désactivé",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "logs": "Voir les logs",
+    "flushCdn": "Purger CDN",
+    "git": "Configurer Git",
+    "detach": "Détacher"
+  },
+  "pagination": {
+    "showing": "Affichage",
+    "of": "sur",
+    "perPage": "Par page :"
+  },
+  "ssl": {
+    "regenerateSuccess": "Régénération SSL lancée"
+  },
+  "multisite": {
+    "domain": "Domaine",
+    "path": "Chemin",
+    "ssl": "SSL",
+    "cdn": "CDN",
+    "firewall": "Firewall",
+    "logseparate": "Logs séparés",
+    "delete": {
+      "title": "Supprimer le domaine",
+      "description": "Êtes-vous sûr de vouloir détacher ce domaine de l'hébergement ?",
+      "wwwOption": "Supprimer également le sous-domaine www",
+      "autoconfigureTitle": "Reconfiguration automatique DNS",
+      "autoconfigureDesc": "Reconfigurer automatiquement les enregistrements DNS",
+      "autoconfigureUnavailable": "La reconfiguration automatique n'est pas disponible pour ce domaine",
+      "gitWarning": "Ce domaine a un dépôt Git associé qui sera également supprimé"
+    },
+    "diagnostic": {
+      "title": "Diagnostic DNS",
+      "correct": "Configuration correcte",
+      "editRecord": "Modifier l'enregistrement",
+      "addRecord": "Ajouter un enregistrement",
+      "recordType": "Type d'enregistrement",
+      "currentIp": "IP actuelle",
+      "notConfigured": "Non configuré",
+      "recommendedIp": "IP recommandée",
+      "editRecordLink": "Modifier dans la zone DNS",
+      "otherNic": "Ce domaine est géré par un autre compte",
+      "externalZone": "Zone DNS externe"
+    },
+    "edit": {
+      "title": "Modifier le domaine",
+      "step1Description": "Configurez les paramètres du domaine",
+      "step2Description": "Confirmez les modifications",
+      "applyToWww": "Appliquer également au sous-domaine www",
+      "pathInvalid": "Le chemin doit commencer par /",
+      "options": "Options",
+      "sslHint": "Activer le certificat SSL pour ce domaine",
+      "cdnHint": "Activer le CDN pour améliorer les performances",
+      "firewallHint": "Activer le pare-feu applicatif",
+      "ownLogHint": "Séparer les logs pour ce domaine",
+      "ownLogDomain": "Domaine pour les logs"
+    },
+    "cdnFlush": {
+      "title": "Purger le cache CDN",
+      "description": "Sélectionnez le type de purge à effectuer",
+      "domain": "Domaine",
+      "optionAll": "Purger tout le cache",
+      "optionExtension": "Purger par extension",
+      "optionUri": "Purger par URI",
+      "extensionLabel": "Extension de fichier",
+      "extensionHint": "Ex: .css, .js, .jpg",
+      "uriLabel": "URI à purger",
+      "uriHint": "Ex: /images/logo.png",
+      "confirmDescription": "Confirmez la purge du cache CDN",
+      "purgeType": "Type de purge",
+      "pattern": "Motif",
+      "warning": "La purge du cache peut prendre quelques minutes à se propager"
+    }
+  },
+  "common": {
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "confirm": "Confirmer",
+    "enabled": "Activé",
+    "disabled": "Désactivé"
+  }
+}

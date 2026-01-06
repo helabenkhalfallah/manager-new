@@ -1,0 +1,69 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.numbers.calls.svg
+Route:   /web-cloud/voip/sip/numbers/{serviceName}/calls
+Version: v1 (2025-12-31)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| 0033912349999            | Route param {serviceName}                     |
+| History calls        | GET /telephony/{ba}/easyHunting/{sn}/records  |
+| Agent ayant répondu      | Records → agent info                          |
+| Enregistrements          | GET /telephony/{ba}/easyHunting/{sn}/records/{id}/file |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers du groupe
+4. RIGHT PANEL
+   - Header: Number + description
+   - NAV3: Dashboard | ... | [Calls] | Consommation | ...
+   - Toolbar: Rafraîchir, Exporter CSV, Filtres dates
+   - Tableau history calls
+   - Pagination
+
+# TOOLBAR
+- Bouton Rafraîchir
+- Bouton Exporter CSV
+- Filtre date début
+- Filtre date fin
+- Bouton Filtrer
+
+# COLONNES TABLEAU
+- DATE: Date et heure de l'call
+- APPELANT: Number de l'callant
+- AGENT: Agent ayant répondu (ou "--" si non répondu)
+- ATTENTE: Temps d'attente avant réponse
+- DURÉE: Durée de communication
+- STATUT: Répondu/Manqué/Abandonné (badges couleur)
+- ENREGISTREMENT: Lien écouter (si enregistré)
+- ACTIONS: Bouton details
+
+# STATUTS
+- Répondu: Badge vert #DEF7EC
+- Manqué: Badge rouge #FEE2E2
+- Abandonné: Badge orange #FEF3C7
+
+# PAGINATION
+- Affichage X-Y sur Z calls
+- Navigation pages: ‹ 1 2 3 ... ›
+
+# INTERACTIONS
+- Clic "Rafraîchir" → Recharge données
+- Clic "Exporter" → Téléloading CSV
+- Clic "Filtrer" → Applique filtres dates
+- Clic "Écouter" → Lecture enregistrement
+- Clic "Details" → Modal details call
+- Clic pagination → Change de page
+
+# API ENDPOINTS
+GET /telephony/{ba}/easyHunting/{sn}/records              → History
+GET /telephony/{ba}/easyHunting/{sn}/records/{id}         → Detail call
+GET /telephony/{ba}/easyHunting/{sn}/records/{id}/file    → Enregistrement audio
+
+================================================================================

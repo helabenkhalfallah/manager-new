@@ -1,0 +1,100 @@
+{
+  "title": "cPanel License",
+  "description": "Manage your cPanel license.",
+  "loading": "Loading...",
+  "fields": {
+    "version": "cPanel version",
+    "accounts": "Accounts",
+    "maxAccounts": "Max accounts"
+  },
+  "tabs": {
+    "general": "Information",
+    "history": "History"
+  },
+  "tiers": {
+    "admin": "Admin",
+    "pro": "Pro",
+    "premier": "Premier"
+  },
+  "actions": {
+    "upgrade": "Change plan",
+    "changeIp": "Change IP"
+  },
+  "historique": {
+    "title": "License History",
+    "filterAll": "All",
+    "filterDone": "Completed",
+    "filterDoing": "In progress",
+    "filterError": "Error",
+    "filterCancelled": "Cancelled",
+    "empty": "No history",
+    "startedAt": "Started",
+    "completedAt": "Completed",
+    "total": "Total",
+    "displayed": "Displayed"
+  },
+  "order": {
+    "title": "Order cPanel License",
+    "description": "Get a cPanel license for your server.",
+    "versions": {
+      "latest": "Latest version"
+    },
+    "durations": {
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "1month": "1 month",
+      "3months": "3 months",
+      "6months": "6 months",
+      "1year": "1 year"
+    },
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address",
+      "quoteError": "Unable to get quote",
+      "orderError": "Unable to process order"
+    },
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "tier": "Plan",
+      "duration": "Duration"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "price": "Price"
+    },
+    "confirm": {
+      "title": "Confirm order",
+      "terms": "I accept the terms and conditions"
+    },
+    "success": {
+      "title": "Order successful",
+      "description": "Your cPanel license has been ordered.",
+      "message": "Your order has been placed successfully."
+    },
+    "actions": {
+      "confirm": "Confirm order",
+      "getQuote": "Get quote"
+    }
+  },
+  "changeIp": {
+    "title": "Change IP Address",
+    "description": "Transfer your license to a new IP address.",
+    "currentIp": "Current IP",
+    "newIp": "New IP address",
+    "warning": "The license will be deactivated on the current IP.",
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address"
+    }
+  },
+  "upgrade": {
+    "title": "Change Plan",
+    "currentPlan": "Current plan",
+    "newPlan": "New plan",
+    "description": "Upgrade or downgrade your cPanel license."
+  }
+}

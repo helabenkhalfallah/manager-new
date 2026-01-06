@@ -1,0 +1,59 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-activate.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (activation confirmation dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS zone activation modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 200)
+[OK] Modal dimensions: 600x500px with rx="8" border radius
+[OK] Modal header: OVH Blue (#000E9C) header
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Activer la zone DNS" with OVH Blue (line 34)
+- Info banner explaining DNS zone activation (bg-info)
+- Domain display (readonly)
+- "What will be created" section:
+  * A record
+  * NS records
+  * MX record
+  * SPF record
+- Success note: "Aucun frais" (bg-success)
+- Propagation time estimate
+- Footer: Cancel + Activer buttons
+
+INFORMATIONAL ELEMENTS:
+--------------------------------------------------------------------------------
+[OK] Info banner with clear explanation
+[OK] Detailed list of records to be created
+[OK] Success message about no additional cost
+[OK] Propagation time warning
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Info banner: bg-info (#DBEAFE), text-info (#1E40AF)
+[OK] Success banner: bg-success (#DEF7EC), text-success (#03543F)
+[OK] Text colors: text-dark, text-muted, text-white
+
+VERDICT: CONFORME (Modal/Activation type)
+================================================================================

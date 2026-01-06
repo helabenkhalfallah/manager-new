@@ -1,0 +1,70 @@
+# Cahier des Charges : web-cloud/hosting - Modal Orderr SSL
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Order de certificat SSL
+- **Type** : Formulaire avec sélection cartes
+- **Objectif** : Choisir et Orderr un certificat SSL
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Description
+- Grille 2 cartes offres
+- Sélection Domains (checkboxes)
+- Bandeau info
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur avec overlay
+- **OdsCard** : 2 cartes offres (sélection bordure bleue)
+- **OdsBadge** : "GRATUIT" (vert), "PAYANT" (bleu)
+- **OdsCheckbox** : Sélection Domains
+- **OdsMessage** : Bandeau info bleu
+- **OdsButton** : Annuler, Orderr
+
+## 4. DESCRIPTION
+"Choisissez le type de certificat SSL pour votre hébergement"
+
+## 5. OFFRES SSL
+
+### Let's Encrypt (Gratuit) - Sélectionné
+- Badge : "GRATUIT" (fond vert #DEF7EC)
+- Caractéristiques :
+  - Certificat SSL gratuit
+  - Validation de Domain (DV)
+  - Renewal automatique
+  - Compatible tous navigateurs
+  - Délai: quelques minutes
+- Prix : **0,00 € HT**
+- Radio : ● Sélectionné (coche bleue)
+
+### Sectigo DV (Payant)
+- Badge : "PAYANT" (fond bleu #DBEAFE)
+- Caractéristiques :
+  - Certificat SSL professionnel
+  - Validation de Domain (DV)
+  - Garantie 10 000 €
+  - Support prioritaire
+  - Délai: 1-2 jours
+- Prix : **49,99 € HT/an**
+- Radio : ○ Non sélectionné
+
+## 6. DOMAINS À SÉCURISER
+| Domain | Sélectionné |
+|---------|-------------|
+| monsite.example.com | ✓ Oui |
+| www.monsite.example.com | ✓ Oui |
+| blog.monsite.example.com | ○ Non |
+
+## 7. BANDEAU INFO
+Fond bleu (#E8F0FE) :
+"ℹ️ Le certificat Let's Encrypt sera généré automatiquement après validation DNS."
+
+## 8. BOUTONS FOOTER
+- Annuler (secondaire gris)
+- Orderr (primaire bleu)
+
+## 9. APIS & ENDPOINTS
+- GET /hosting/web/{serviceName}/atTaskdDomain : Liste Domains
+- POST /hosting/web/{serviceName}/ssl : Orderr certificat SSL
+  - Body : { provider, domains }
+

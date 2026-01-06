@@ -1,0 +1,118 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.snapshots.svg
+Route: /bare-metal/vps/{serviceName}/snapshots
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+VPS snapshot management page with current snapshot details, ability to restore
+or delete, create new snapshots, and view operations history.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123.vps.ovh.net       | GET /vps/{serviceName} → displayName          |
+| snapshot-20251225-1430       | GET /vps/{serviceName}/snapshot → id          |
+| 2025-12-25 14:30             | GET /vps/{serviceName}/snapshot → creationDate|
+| 12.5 GB                      | GET /vps/{serviceName}/snapshot → size        |
+| Snapshot creation            | GET /vps/{serviceName}/tasks → history        |
+| 8 min 32 sec                 | → duration                                    |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list
+4. RIGHT PANEL (1096px)
+   - Header: VPS name
+   - NAV4 tabs: General, Snapshots (active), Automated Backup, ...
+   - Info box (blue): single snapshot limit explanation
+   - Two-column layout:
+     - Current Snapshot card (left)
+     - Create New Snapshot card (right)
+   - Operations History table
+
+================================================================================
+
+CURRENT SNAPSHOT CARD
+| Field         | Description                                        |
+|---------------|----------------------------------------------------|
+| Name          | Snapshot identifier                                |
+| Creation date | When snapshot was taken                            |
+| Size          | Disk space used                                    |
+| Buttons       | Restore (primary), Delete (danger)                 |
+
+================================================================================
+
+CREATE NEW SNAPSHOT CARD
+| Content       | Description                                        |
+|---------------|----------------------------------------------------|
+| Warning 1     | "Creating a new snapshot will replace the current" |
+| Warning 2     | "VPS will be restarted during the operation"       |
+| Duration      | "Estimated duration: 5-15 minutes"                 |
+| Button        | Create a snapshot (primary)                        |
+
+================================================================================
+
+OPERATIONS HISTORY TABLE
+| Column   | Description                                         |
+|----------|-----------------------------------------------------|
+| Date     | Operation date/time                                 |
+| Action   | Snapshot creation, Snapshot restore                 |
+| Duration | How long the operation took                         |
+| Status   | Success (green), Failed (red), In progress (yellow) |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| Restore button   | Opens restore confirmation modal                    |
+| Delete button    | Opens delete confirmation modal                     |
+| Create button    | Opens confirmation, then POST create snapshot       |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/snapshot
+- Returns current snapshot details (if exists)
+
+POST /vps/{serviceName}/snapshot
+- Creates new snapshot (replaces existing)
+- Returns: task object
+
+POST /vps/{serviceName}/snapshot/restore
+- Restores VPS from current snapshot
+- Returns: task object
+
+DELETE /vps/{serviceName}/snapshot
+- Deletes current snapshot
+
+GET /vps/{serviceName}/tasks
+- Returns operation history including snapshots
+
+================================================================================
+
+INFO BOX CONTENT
+"ℹ️ Information
+A snapshot is an instant image of your VPS. You can keep 1 at a time."
+
+================================================================================
+
+NOTES
+- Only ONE snapshot can exist at a time
+- Creating new snapshot replaces existing one
+- VPS restarts during snapshot creation
+- Restore operation causes downtime
+- Snapshot creation takes 5-15 minutes typically
+- Size depends on actual disk usage, not total capacity
+
+================================================================================

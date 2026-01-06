@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-subdomain-hosting.svg
+Route:   /web-cloud/domain/{domainName}/zone/subdomain/{subdomain}/hosting
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                     | Source API                              |
+|---------------------------------|-----------------------------------------|
+| blog.exemple.com                | Subdomain + zoneName                    |
+| cluster123.hosting.ovh.net      | /hosting/web → liste hostings       |
+| 213.186.33.5                    | /hosting/web/{h} → boostOffer.ip        |
+| Hosting Pro                 | /hosting/web/{h} → offer                |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Associer un hosting au sous-domain" (fond OVH bleu)
+2. CONTENT
+   - Bannière info
+   - Sous-domain concerné (lecture seule)
+   - Liste des hostings (radios)
+   - Option SSL Let's Encrypt
+   - Résumé des actions
+3. FOOTER - Boutons Cancel / Associer
+
+# MODAL TYPE
+- Type: Sélection hosting + configuration
+- Dimensions: 700x620px
+- Header: Fond OVH bleu (#000E9C)
+
+# CHAMPS
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| Hosting | radio | Oui | Hosting à associer |
+| SSL | checkbox | Non | Activer Let's Encrypt |
+
+# HÉBERGEMENTS LISTÉS
+- Tous les hostings web du compte sont listés
+- Badge d'état: Active (vert), Expiré (gris)
+- Les hostings expirés sont désactivés
+
+# ACTIONS EFFECTUÉES
+1. Creation enregistrement A dans la zone DNS
+2. Ajout du domain attaché sur l'hosting
+3. (Optionnel) Génération certificate SSL Let's Encrypt
+
+# SSL LET'S ENCRYPT
+- Gratuit et automatique
+- Renouvelé automatiquement tous les 90 jours
+- Peut prendre quelques minutes à être actif
+
+# API ENDPOINTS
+GET /hosting/web - Liste des hostings
+POST /domain/zone/{zone}/record - Create enregistrement A
+POST /hosting/web/{hosting}/attachedDomain - Add domain attaché
+POST /hosting/web/{hosting}/ssl - Générer certificate SSL
+
+================================================================================

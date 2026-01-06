@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-hover { fill: #F0F7FF; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .border-hover { stroke: #0050D7; stroke-width: 2; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .bg-success { fill: #DEF7EC; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="120" height="3" fill="#FFFFFF"/>
+  <text x="510" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="600" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="85" width="55" height="3" class="bg-primary"/>
+  <text x="120" y="75" class="text-muted" font-size="14">Dedicated Server</text>
+  <text x="250" y="75" class="text-muted" font-size="14">VPS</text>
+  <text x="300" y="75" class="text-muted" font-size="14">Storage</text>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 114)">
+    <text x="0" y="24" class="text-dark" font-size="24" font-weight="600">Bare Metal Cloud</text>
+
+    <!-- Section: Product Tiles -->
+    <g transform="translate(0, 60)">
+      <!-- Tile 1: Dedicated - Normal -->
+      <g transform="translate(0, 0)">
+        <rect width="280" height="180" rx="8" class="bg-white"/>
+        <rect width="280" height="180" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DBEAFE"/>
+        <text x="44" y="52" class="text-primary" font-size="24" text-anchor="middle">⬢</text>
+        <text x="20" y="92" class="text-dark" font-size="16" font-weight="600">Dedicated Servers</text>
+        <text x="20" y="112" class="text-muted" font-size="12">High-performance bare metal infrastructure</text>
+        <text x="20" y="140" class="text-dark" font-size="14" font-weight="600">12 services</text>
+        <text x="20" y="165" class="text-primary" font-size="13">Access →</text>
+      </g>
+
+      <!-- Tile 2: VPS - HOVERED -->
+      <g transform="translate(304, 0)" filter="url(#shadow)">
+        <rect width="280" height="180" rx="8" class="bg-hover"/>
+        <rect width="280" height="180" rx="8" class="border-hover"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DBEAFE"/>
+        <text x="44" y="52" class="text-primary" font-size="24" text-anchor="middle">◇</text>
+        <text x="20" y="92" class="text-dark" font-size="16" font-weight="700">Virtual Private Servers</text>
+        <text x="20" y="112" class="text-muted" font-size="12">Scalable and performant VPS</text>
+        <text x="20" y="140" class="text-dark" font-size="14" font-weight="700">8 services</text>
+        <text x="20" y="165" class="text-primary" font-size="13" font-weight="600">Access →</text>
+        <!-- Cursor indicator -->
+        <text x="250" y="165" font-size="14">👆</text>
+      </g>
+
+      <!-- Tile 3: Storage - Normal -->
+      <g transform="translate(608, 0)">
+        <rect width="280" height="180" rx="8" class="bg-white"/>
+        <rect width="280" height="180" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DBEAFE"/>
+        <text x="44" y="52" class="text-primary" font-size="24" text-anchor="middle">▤</text>
+        <text x="20" y="92" class="text-dark" font-size="16" font-weight="600">Storage</text>
+        <text x="20" y="112" class="text-muted" font-size="12">NAS-HA, NetApp, Ceph</text>
+        <text x="20" y="132" class="text-dark" font-size="14" font-weight="600">5 services</text>
+        <text x="20" y="148" class="text-muted" font-size="11">• 2 NAS-HA • 2 NetApp • 1 Ceph</text>
+        <text x="20" y="165" class="text-primary" font-size="13">Access →</text>
+      </g>
+
+      <!-- Tile 4: Statistics - Normal -->
+      <g transform="translate(912, 0)">
+        <rect width="280" height="180" rx="8" class="bg-white"/>
+        <rect width="280" height="180" rx="8" class="border"/>
+        <text x="20" y="30" class="text-muted" font-size="11" font-weight="600">OVERVIEW</text>
+        <g transform="translate(20, 45)">
+          <text x="0" y="14" class="text-dark" font-size="32" font-weight="700">25</text>
+          <text x="0" y="32" class="text-muted" font-size="11">Total services</text>
+        </g>
+        <g transform="translate(140, 45)">
+          <text x="0" y="14" class="text-success" font-size="32" font-weight="700">23</text>
+          <text x="0" y="32" class="text-muted" font-size="11">Active</text>
+        </g>
+        <line x1="20" y1="100" x2="260" y2="100" class="divider"/>
+        <g transform="translate(20, 115)">
+          <text x="0" y="14" fill="#D97706" font-size="24" font-weight="700">2</text>
+          <text x="30" y="14" class="text-muted" font-size="12">Alerts</text>
+        </g>
+        <g transform="translate(140, 115)">
+          <text x="0" y="14" class="text-muted" font-size="24" font-weight="700">4</text>
+          <text x="30" y="14" class="text-muted" font-size="12">Regions</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Hover annotation -->
+  <g transform="translate(450, 320)">
+    <rect x="0" y="0" width="220" height="70" rx="4" fill="#1F2937"/>
+    <text x="110" y="20" class="text-white" font-size="11" text-anchor="middle">HOVER STATE - KPI TILE</text>
+    <text x="110" y="38" class="text-white" font-size="10" text-anchor="middle" opacity="0.7">background: #F0F7FF</text>
+    <text x="110" y="52" class="text-white" font-size="10" text-anchor="middle" opacity="0.7">border: 2px #0050D7</text>
+    <text x="110" y="66" class="text-white" font-size="10" text-anchor="middle" opacity="0.7">box-shadow: 0 4px 16px</text>
+  </g>
+</svg>

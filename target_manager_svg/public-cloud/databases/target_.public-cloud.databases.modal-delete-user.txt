@@ -1,0 +1,37 @@
+# Cahier des Charges : public-cloud/databases - Modal Delete user
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete un user
+- **Type** : Modal confirmation
+- **Objectif** : Confirm la deletion d'un user
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 400x160px
+- Header avec titre
+- Message de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message de confirmation
+- **OdsButton** : Cancel, Confirm
+
+## 4. TITRE
+"Delete un user"
+
+## 5. MESSAGE
+"Voulez-vous vraiment delete l'user {username} ?"
+
+### Variables
+- `{username}` : Nom de l'user à delete (ex: admin_user)
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Confirm | Primary | Droite | DELETE user |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/database/{engine}/{serviceId}/user/{userId}
+  - Delete un user

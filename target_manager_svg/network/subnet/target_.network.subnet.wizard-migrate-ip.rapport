@@ -1,0 +1,47 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.wizard-migrate-ip.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL WIZARD (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals wizard sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 700 500" (modal standalone)
+- Dimensions: 700x500px
+- Type: Modal wizard multi-etapes
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond bleu clair (#EFF6FF)
+[OK] Bouton fermeture (x)
+[OK] Stepper (3 etapes)
+[OK] Zone contenu
+[OK] Boutons navigation (Cancel / Suivant)
+
+STEPPER:
+[OK] Etape 1: Selection (active, cercle bleu)
+[OK] Etape 2: Confirmation (inactive, cercle outline)
+[OK] Etape 3: Termine (inactive, cercle outline)
+[OK] Lignes de connexion entre etapes
+
+CONTENU FONCTIONNEL:
+- Titre: "Migrer vers Additional IP"
+- Info box explicative migration
+- Liste IPs avec checkboxes
+- Compteur IPs selectionnees
+- Navigation: Cancel, Suivant
+
+ELEMENTS UI:
+[OK] Info box bleue avec explication
+[OK] Checkboxes avec etat checked (bleu)
+[OK] Checkbox unchecked (outline)
+[OK] Compteur selection
+
+VERDICT: CONFORME (modal wizard standalone)
+================================================================================

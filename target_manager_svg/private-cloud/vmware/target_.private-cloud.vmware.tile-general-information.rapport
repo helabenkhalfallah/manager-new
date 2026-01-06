@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tile-general-information.svg
+Type: Component (Tile) - 380x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant autonome (tile/card)
+[OK] Dimensions: 380x550 (viewBox="0 0 380 550")
+[OK] Design system colors: Correct (#1F2937, #6B7280, #E5E7EB, #0050D7, etc.)
+[OK] Typography: system-ui, sans-serif (acceptable)
+[OK] Border radius: rx="8" pour la carte principale
+[OK] Spacing coherent
+
+================================================================================
+DETAILS
+================================================================================
+
+- Tile "Informations generales" avec contenu structure
+- Champs: Nom, Description, Gamme commerciale, Solution logicielle, Zone, Localisation
+- Badge "Mise a jour dispo." avec bg-warning (#FEF3C7)
+- Drapeau France pour la localisation
+- Menus d'action (3 dots) sur certains champs
+- Liens externes vScope et vSphere
+
+================================================================================

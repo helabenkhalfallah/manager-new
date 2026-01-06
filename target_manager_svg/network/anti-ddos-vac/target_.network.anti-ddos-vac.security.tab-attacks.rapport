@@ -1,0 +1,73 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.security.tab-attacks.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Actual:   viewBox="0 0 1440 900"
+   Status:   [PASS] Correct dimensions
+
+2. NAV1 HEADER (y=0, height=50px)
+   Expected: y=0, height=50px, background=#000E9C
+   Actual:   y=0, height=60px, background=#000E9C
+   Status:   [FAIL] Height is 60px instead of 50px
+
+3. NAV2 (y=50, height=40px)
+   Expected: y=50, height=40px
+   Actual:   Not present (sidebar navigation used)
+   Status:   [FAIL] NAV2 not implemented
+
+4. CONTENT AREA (y=105)
+   Expected: Content starts at y=105
+   Actual:   Content at transform="translate(240, 60)"
+   Status:   [FAIL] Different structure - sidebar based
+
+5. LEFT PANEL (x=24, width=280px)
+   Expected: x=24, width=280px
+   Actual:   x=0, width=240px (sidebar)
+   Status:   [FAIL] Sidebar at x=0, width=240px
+
+6. RIGHT PANEL (x=320, width=1096px)
+   Expected: x=320, width=1096px
+   Actual:   x=240, width=1200px (content area)
+   Status:   [FAIL] Content at x=240
+
+================================================================================
+SUMMARY
+================================================================================
+Total Checks: 6
+Passed: 1
+Failed: 5
+
+CONFORMITY: NON-COMPLIANT
+
+ISSUES:
+- NAV1 height is 60px instead of 50px
+- Uses old sidebar layout (240px) instead of LEFT PANEL (280px)
+- Missing NAV2 sub-header
+- Sidebar at x=0 instead of x=24
+- Content positioning different from standard
+
+POSITIVE NOTES:
+- Correct canvas size (1440x900)
+- Good attack history visualization
+- Attack cards with ongoing/mitigated states
+- Color-coded status (yellow=ongoing, green=mitigated)
+- Tab navigation (Vue d'ensemble, Attaques, Firewall)
+- Attack details: Type, Target IP, Date, Status
+- Refresh button present
+
+RECOMMENDATION:
+Redesign SVG to follow the standard OVH Manager layout:
+- NAV1 at y=0, height=50px
+- NAV2 at y=50, height=40px (Network section)
+- LEFT PANEL at x=24, width=280px
+- RIGHT PANEL at x=320, width=1096px
+- Content starting at y=105
+================================================================================

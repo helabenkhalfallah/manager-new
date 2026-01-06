@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.detail-spla.svg
+Route: /license/spla/{serviceName}
+Version: v1 (2026-01-04)
+================================================================================
+
+# Detail page for SPLA (Service Provider License Agreement) licenses.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title and back link
+   - Action menu (Add license, Revoke, Terminate)
+   - SPLA License Information card
+   - SPLA Billing Mode card (blue background)
+   - Associated SPLA Licenses card
+
+# SPLA-SPECIFIC INFO
+- Type: Service Provider License Agreement
+- Billing: Monthly usage-based
+- Current period display
+- Next declaration date
+- Declaration history link
+
+# ASSOCIATED LICENSES
+Lists Windows Server and SQL Server licenses with counts.
+
+# API ENDPOINTS
+GET /license/spla/{serviceName}
+GET /license/spla/{serviceName}/licenses
+POST /license/spla/{serviceName}/licenses
+
+================================================================================

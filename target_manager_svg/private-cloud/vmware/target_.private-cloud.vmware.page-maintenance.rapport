@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-maintenance.svg
+Type: Component (Page Content) - 1100x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant de contenu de page
+[OK] Dimensions: 1100x550
+[OK] Design system colors: Correct
+[OK] Banniere warning maintenance
+[OK] Historique avec badges statut
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Maintenance"
+- Banniere warning maintenance planifiee 15/01/2025
+- Impact: Redemarrage ESXi avec DRS
+- Bouton "Voir details"
+- Historique maintenances:
+  - 15/01/2025: Planifiee - Firmware ESXi - A venir
+  - 10/12/2024: Securite - Patch vCenter - Termine
+  - 01/11/2024: Evolution - Migration vSphere 8.0 U2 - Termine
+
+================================================================================

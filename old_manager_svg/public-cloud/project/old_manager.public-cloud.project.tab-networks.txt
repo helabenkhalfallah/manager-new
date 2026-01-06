@@ -1,0 +1,52 @@
+# Cahier des Charges : public-cloud/project - Onglet Networkx
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Dashboard Project - Onglet Networkx
+- **Type** : Page liste avec datagrid
+- **Objectif** : Afficher les Networkx privés du Project
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar
+- Breadcrumb
+- Titre Project
+- Onglets (Networkx actif)
+- Tableau Networkx
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : Onglets ressources (Networkx actif)
+- **OdsChip** : Compteur (2)
+- **OdsDatagrid** : Liste Networkx
+- **OdsBadge** : Statut ACTIVE (vert)
+
+## 4. ONGLETS
+| Onglet | Actif |
+|--------|-------|
+| Instances | - |
+| Volumes | - |
+| Snapshots | - |
+| Object Storage | - |
+| **Networkx** | ✅ |
+| Clés SSH | - |
+| Quota | - |
+
+## 5. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Nom du Network |
+| VLAN ID | Numéro VLAN |
+| Régions | Liste des régions |
+| Statut | Badge ACTIVE |
+
+### Données exemple
+| Nom | VLAN ID | Régions | Statut |
+|-----|---------|---------|--------|
+| vlan-production | 100 | GRA11, SBG5, BHS5 | 🟢 ACTIVE |
+| vlan-staging | 101 | GRA11 | 🟢 ACTIVE |
+
+## 6. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/network/private
+  - Liste des Networkx privés du Project

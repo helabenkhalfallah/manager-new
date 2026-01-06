@@ -1,0 +1,54 @@
+# Cahier des Charges : web-cloud/domains - Modal Subdomain Add
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal creation sous-domain
+- **URL** : N/A (composant modal)
+- **Objectif** : Create nouveau sous-domain
+
+## 2. STRUCTURE MODAL
+- Header avec titre et fermeture
+- Description
+- Formulaire
+- Boutons action
+
+## 3. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 550px |
+| Hauteur | 380px |
+
+## 4. CHAMPS FORMULAIRE
+| Champ | Type | Obligatoire |
+|-------|------|-------------|
+| Nom du sous-domain | Input + suffixe | Oui |
+| Hosting | Radio buttons | Oui |
+| Hosting de destination | Select | Si OVHcloud |
+
+## 5. NOM SOUS-DOMAINE
+| Propriété | Valeur |
+|-----------|--------|
+| Placeholder | "blog" |
+| Suffixe | ".exemple.com" (readonly) |
+
+## 6. OPTIONS HÉBERGEMENT
+| Option | Label |
+|--------|-------|
+| OVH | "Utiliser mon hosting OVHcloud" (défaut) |
+| Externe | "Pointer vers une adresse externe" |
+
+## 7. SÉLECTEUR HÉBERGEMENT
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select dropdown |
+| Options | Liste hostings du compte |
+| Exemple | "monsite.cluster001.hosting.ovh.net" |
+
+## 8. BOUTONS
+| Bouton | Style | Label |
+|--------|-------|-------|
+| Cancel | Secondary | "Cancel" |
+| Create | Primary | "Create" |
+
+## 9. APIS & ENDPOINTS
+- GET /hosting/web - Liste hostings
+- POST /domain/{domain}/zone/record - Create enregistrement

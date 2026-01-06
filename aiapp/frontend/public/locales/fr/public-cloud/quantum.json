@@ -1,0 +1,47 @@
+{
+  "title": "Quantum Computing",
+  "description": "Services de calcul quantique.",
+  "loading": "Chargement...",
+  "tabs": {
+    "general": "Vue d'ensemble",
+    "jobs": "Jobs",
+    "logs": "Logs",
+    "metrics": "Métriques",
+    "settings": "Paramètres"
+  },
+  "empty": "Aucun job quantique",
+  "create": "Créer un job",
+  "noProject": {
+    "title": "Aucun projet sélectionné",
+    "description": "Sélectionnez un projet pour accéder au calcul quantique."
+  },
+  "logs": {
+    "title": "Logs",
+    "filterAll": "Tous les logs",
+    "empty": "Aucun log"
+  },
+  "metrics": {
+    "title": "Métriques",
+    "last24h": "24 dernières heures",
+    "last7d": "7 derniers jours",
+    "last30d": "30 derniers jours",
+    "creditsUsed": "Crédits utilisés",
+    "jobsExecuted": "Jobs exécutés",
+    "avgDuration": "Durée moyenne",
+    "byProvider": "Par fournisseur"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "saved": "Paramètres enregistrés",
+    "general": "Général",
+    "defaultProvider": "Fournisseur par défaut",
+    "automation": "Automatisation",
+    "autoShutdown": "Arrêt automatique",
+    "autoShutdownDesc": "Arrêter automatiquement les jobs inactifs",
+    "shutdownAfter": "Arrêter après (minutes)",
+    "notifications": "Notifications",
+    "enableNotifications": "Activer les notifications",
+    "creditAlert": "Alerte de crédits",
+    "save": "Enregistrer"
+  }
+}

@@ -1,0 +1,57 @@
+# Cahier des Charges : bare-metal/vps - Onglet DNS secondaire
+
+## 1. VUE D'ENSEMBLE
+- **Onglet** : DNS secondaire
+- **Type** : Page gestion DNS secondaire
+- **Objectif** : Gérer les Domains avec DNS secondaire
+
+## 2. STRUCTURE PAGE
+- Titre + badge Running
+- Onglets navigation
+- Bouton Ajouter
+- Tableau Domains
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : 6 onglets
+- **OdsBadge** : Running (success)
+- **OdsButton** : Ajouter un Domain (outline)
+- **OdsDatagrid** : Liste Domains
+- **OdsActionMenu** : Menu ⋮
+
+## 4. ONGLETS
+| Onglet | État |
+|--------|------|
+| Accueil | - |
+| Snapshot | - |
+| Backup storage | - |
+| Disk additionnel | - |
+| Veeam | - |
+| DNS secondaire | ✅ Actif |
+
+## 5. COLONNES TABLEAU
+| Colonne | Largeur |
+|---------|---------|
+| Domain | 260px |
+| IP maître | 190px |
+| Date de création | 210px |
+| DNS | 390px |
+| Actions | 50px |
+
+## 6. DONNÉES EXEMPLE
+| Domain | IP maître | Date création | DNS |
+|---------|-----------|---------------|-----|
+| example.com | 51.210.123.45 | 15/06/2024 | sdns1.ovh.net |
+| mysite.fr | 51.210.123.45 | 20/08/2024 | sdns2.ovh.net |
+
+## 7. ACTION MENU
+| Option |
+|--------|
+| Supprimer |
+
+## 8. APIS & ENDPOINTS
+- GET /vps/{serviceName}/secondaryDns
+  - Liste Domains
+- POST /vps/{serviceName}/secondaryDns
+  - Ajouter Domain
+- DELETE /vps/{serviceName}/secondaryDns/{domain}
+  - Supprimer Domain

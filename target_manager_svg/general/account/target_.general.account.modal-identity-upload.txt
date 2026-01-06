@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-identity-upload.svg
+Route:   /general/account/profile/documents/upload/success (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| (confirmation)        | POST /me/document result        |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x280)
+   - Header: Info style (blue) - Documents submitted
+   - Content: Success message (3 lines)
+   - Legal text (privacy policy)
+   - Footer: OK button
+
+INTERACTIONS
+- Close → Dismiss modal
+- OK → Dismiss modal and return to documents page
+
+API ENDPOINTS
+- POST /me/document - Upload identity document
+
+================================================================================

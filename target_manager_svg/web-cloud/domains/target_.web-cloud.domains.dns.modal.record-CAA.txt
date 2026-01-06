@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-record-CAA.svg
+Route:   /web-cloud/domain/{domainName}/zone/add/CAA
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| exemple.com           | /domain/zone → zoneName                 |
+| @                     | Input user (sous-domain)        |
+| 0                     | Input user (flags)               |
+| issue                 | Sélection user (tag)             |
+| letsencrypt.org       | Input user (cible)               |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Add une entrée DNS - CAA" + badge CAA (fond OVH bleu)
+2. CONTENT
+   - Champ sous-domain + suffixe domain
+   - Champ TTL
+   - Champ Flags (0-255)
+   - Sélecteur Tag (issue, issuewild, iodef)
+   - Champ Cible (autorité de certificateion)
+3. FOOTER - Boutons Cancel / Add l'entrée
+
+# MODAL TYPE
+- Type: Formulaire d'ajout enregistrement CAA
+- Dimensions: 650x500px
+- Header: Fond OVH bleu (#000E9C)
+- Badge: Vert pour type CAA
+
+# CHAMPS
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| Sous-domain | text | Non | Préfixe (vide = @) |
+| TTL | number | Non | Durée de cache |
+| Flags | number | Oui | 0-255 (generalement 0) |
+| Tag | select | Oui | issue, issuewild, iodef |
+| Cible | text | Oui | CA autorisée |
+
+# TAGS CAA
+| Tag | Description |
+|-----|-------------|
+| issue | CA autorisée pour certificates standard |
+| issuewild | CA autorisée pour wildcards |
+| iodef | URL pour signaler violations |
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/record - Create enregistrement CAA
+POST /domain/zone/{zone}/refresh - Rafraîchir zone après ajout
+
+================================================================================

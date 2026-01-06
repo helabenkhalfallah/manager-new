@@ -1,0 +1,64 @@
+# Cahier des Charges : bare-metal/dedicated-cloud - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Onboarding Dedicated Cloud
+- **Type** : Empty state
+- **Objectif** : Présentation et Order Dedicated Cloud
+
+## 2. STRUCTURE PAGE
+- Breadcrumb
+- Carte centrale onboarding
+- Illustration VMware
+- Titre + description
+- Bouton Orderr
+- Cartes guides
+
+## 3. COMPOSANTS UI
+- **OdsCard** : Carte onboarding (800x520px)
+- **OdsText** : Titre, description
+- **OdsButton** : Orderr un Dedicated Cloud (primary, external link)
+- **OdsCard** : 3 cartes guides
+
+## 4. ILLUSTRATION
+| Élément | Description |
+|---------|-------------|
+| Style | Illustration abstraite VMware |
+| Couleurs | Bleu OVH, icônes serveurs |
+
+## 5. CONTENU TEXTE
+| Élément | Valeur |
+|---------|--------|
+| Titre | Bienvenue sur Dedicated Cloud |
+| Description ligne 1 | Gérez votre infrastructure VMware vSphere hébergée par OVHcloud. |
+| Description ligne 2 | Private Cloud, Hosted Private Cloud, et solutions SDDC managées. |
+
+## 6. CARTES GUIDES
+### Guide 1 - vSphere
+| Champ | Valeur |
+|-------|--------|
+| Icône | 🖥️ |
+| Titre | vSphere |
+| Description | Accédez à votre interface vSphere Client |
+
+### Guide 2 - Datacenters
+| Champ | Valeur |
+|-------|--------|
+| Icône | 📊 |
+| Titre | Datacenters |
+| Description | Gérez vos datacenters virtuels et ressources |
+
+### Guide 3 - Sécurité
+| Champ | Valeur |
+|-------|--------|
+| Icône | 🔐 |
+| Titre | Sécurité |
+| Description | Certifications et options de sécurité |
+
+## 7. BOUTON
+| Bouton | Style |
+|--------|-------|
+| Orderr un Dedicated Cloud | Primary + icône ↗ |
+
+## 8. APIS & ENDPOINTS
+- GET /order/catalog/formatted/privateCloud
+  - Catalogue Order

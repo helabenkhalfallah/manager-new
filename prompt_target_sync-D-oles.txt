@@ -1,0 +1,14 @@
+D) executer TODO: syncroniser / changer l'arbo de repertoires du new_manager avec l'arbo NAV1.NAV2.NAV3.NAV4 sur l'arbo de prompt_target.NAV1.NAV2.txt
+    7) a) - lister action-code/todo/sync-arbo-todo.*txt et demarrer l'execution de process sous forme d'une TODO,
+            par lot de 1 fichier TODO à la fois
+       b) - on execute par NAV1 et en commencant par le fichier le plus haut:
+            - d'abord NAV1.NAV2.NAV3.NAV4.txt (si existe)
+            - puis NAV1.NAV2.NAV3.txt (si existe)
+            - puis en descnadant NAV1.NAV2.txt (si existe)
+            puis finir NAV1.txt (si existe)
+       c) - quand un fichier TODO a été fait entierement:
+            mv action-code/todo/sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt action-code/todo/sync-arbo-done.NAV1.NAV2.NAV3.NAV4.txt
+          - puis passer au fichier TODO suivant.
+          - finir la tache 7) ENTIEREMENT avant de passer à la tache 8)
+    AUCUN SCRIPT BASH PYTHON NE EST PAS AUTORISE. tout doit se faire avec l'aide de LLM.
+    AUCUNE HALUCINATION !

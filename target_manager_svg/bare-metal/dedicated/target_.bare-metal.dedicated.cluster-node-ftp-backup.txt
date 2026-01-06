@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-ftp-backup.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/backup
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| dedicated-cluster-01           | GET /dedicated/cluster/{clusterId} → name     |
+| node-01                        | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| Active                         | GET /dedicated/server/{serviceName}/features/backupFTP → active |
+| 125 GB / 500 GB                | → usage.used / usage.quota                    |
+| ftpback-rbx1-123.ovh.net       | → ftpBackupName                               |
+| 192.168.1.0/24                 | GET /dedicated/server/{serviceName}/features/backupFTP/access → ip |
+| FTP, FTPS, NFS, CIFS           | → access.protocols                            |
+| 2024-11-15                     | → access.creationDate                         |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Breadcrumb: cluster / node / Backup Storage
+   - Title: Backup Storage (FTP)
+   - Status tile: Service Status, Used Space, Quota, FTP Server
+   - Actions: Add Access, Reset Password, Disable
+   - Table: Authorized Access (IP/CIDR, Protocols, Date, Actions)
+
+# INTERACTIONS
+- Click Add Access → Open modal to add IP/CIDR
+- Click Reset Password → Reset FTP password
+- Click Disable → Disable backup storage
+- Click Edit → Edit access rules
+- Click Delete → Remove access rule
+
+# API ENDPOINTS
+GET /dedicated/server/{serviceName}/features/backupFTP
+GET /dedicated/server/{serviceName}/features/backupFTP/access
+POST /dedicated/server/{serviceName}/features/backupFTP/access
+DELETE /dedicated/server/{serviceName}/features/backupFTP/access/{ipBlock}
+POST /dedicated/server/{serviceName}/features/backupFTP/password
+
+================================================================================

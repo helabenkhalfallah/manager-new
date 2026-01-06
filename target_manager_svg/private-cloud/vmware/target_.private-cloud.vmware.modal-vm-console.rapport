@@ -1,0 +1,8 @@
+ANALYSE SVG - target_.private-cloud.vmware.modal-vm-console.svg
+================================================================================
+Type: Modal/Composant
+Dimensions: Variables (modal overlay)
+Design System: Couleurs conformes (#0050D7, #E5E7EB, etc.)
+Structure: Modal standard avec header/body/footer
+--------------------------------------------------------------------------------
+VERDICT: CONFORME

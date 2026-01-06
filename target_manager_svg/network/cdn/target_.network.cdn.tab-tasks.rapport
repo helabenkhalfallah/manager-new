@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.tab-tasks.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITY CHECK
+
+| Criteria                  | Expected        | Actual          | Status |
+|---------------------------|-----------------|-----------------|--------|
+| viewBox                   | 0 0 1440 900    | 0 0 1440 900    | OK     |
+| Canvas width              | 1440            | 1440            | OK     |
+| Canvas height             | 900             | 900             | OK     |
+| NAV1 height               | 50px            | 60px            | FAIL   |
+| NAV1 y position           | 0               | 0               | OK     |
+| NAV1 background           | #000E9C         | #000E9C         | OK     |
+| NAV2 y position           | 50              | N/A             | FAIL   |
+| NAV2 height               | 40px            | N/A             | FAIL   |
+| Content y position        | 105             | 60              | FAIL   |
+| LEFT PANEL x              | 24              | 0               | FAIL   |
+| LEFT PANEL width          | 280px           | 240px           | FAIL   |
+| RIGHT PANEL x             | 320             | 240             | FAIL   |
+| RIGHT PANEL width         | 1096px          | 1200px          | FAIL   |
+
+## ISSUES FOUND
+
+1. OK: Canvas size is correct 1440x900
+2. CRITICAL: NAV1 height is 60px instead of 50px
+3. CRITICAL: Missing NAV2 layer - uses old sidebar layout
+4. CRITICAL: LEFT PANEL uses 240px sidebar instead of 280px panel at x=24
+5. CRITICAL: Content starts at y=60 instead of y=105
+
+## STRUCTURE ANALYSIS
+
+Current structure:
+- Header (60px) with OVH branding
+- Sidebar (240px) starting at x=0
+- Content area at x=240 (transform translate)
+- Tabs: General, Domains, Statistics, Tasks
+
+Expected structure:
+- NAV1 (50px) header at y=0
+- NAV2 (40px) sub-header at y=50
+- LEFT PANEL (280px) at x=24, y=105
+- RIGHT PANEL (1096px) at x=320, y=105
+
+## RECOMMENDATION
+
+REDESIGN REQUIRED - Update layout to NAV1-NAV4 structure.

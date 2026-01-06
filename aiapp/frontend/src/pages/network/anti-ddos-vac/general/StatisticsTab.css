@@ -1,0 +1,113 @@
+/* ============================================================
+   SECURITY Attacks Tab - Styles STRICTEMENT isolés
+   Préfixe OBLIGATOIRE: .security-statistics-
+   ============================================================ */
+
+.security-statistics-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.security-statistics-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.security-statistics-toolbar h2 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.security-statistics-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.security-statistics-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.security-statistics-item.security-statistics-ongoing {
+  border-color: var(--color-error-300);
+  background: var(--color-error-50);
+}
+
+.security-statistics-icon {
+  font-size: var(--font-size-2xl);
+}
+
+.security-statistics-info {
+  flex: 1;
+}
+
+.security-statistics-type {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.security-statistics-details {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.security-statistics-time {
+  text-align: right;
+  font-size: var(--font-size-sm);
+}
+
+.security-statistics-status-mitigated {
+  color: var(--color-success-500);
+}
+
+.security-statistics-status-ongoing {
+  color: var(--color-error-500);
+}
+
+.security-statistics-empty {
+  text-align: center;
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.security-statistics-empty h2 {
+  margin: 0 0 var(--space-2) 0;
+}
+
+.security-statistics-empty p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.security-statistics-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.security-statistics-error {
+  text-align: center;
+  padding: var(--space-6);
+  background: var(--color-error-50);
+  border: 1px solid var(--color-error-200);
+  border-radius: var(--radius-lg);
+}
+
+.security-statistics-error p {
+  margin: 0 0 var(--space-3) 0;
+  color: var(--color-error-700);
+}

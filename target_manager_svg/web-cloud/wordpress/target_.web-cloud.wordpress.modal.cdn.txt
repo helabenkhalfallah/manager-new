@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.cdn.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| {nicHandle}           | Session user                                  |
+| CDN enabled           | GET /hosting/wordpress/{id}/cdn → enabled     |
+| Cache options         | GET /hosting/wordpress/{id}/cdn → options     |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 500x420
+- Header: Titre + bouton close
+- Banniere info (bleue): Description CDN
+- Checkbox: Activer le CDN
+- Section Options de cache:
+  - Mise en cache des images (checked)
+  - Mise en cache CSS/JS (checked)
+  - Mise en cache des pages (unchecked, avance)
+- Footer: Cancel + Save
+
+# OPTIONS CDN
+| Option              | Default | Description                    |
+|---------------------|---------|--------------------------------|
+| Activer CDN         | true    | Active/desactive CDN           |
+| Cache images        | true    | Cache images statiques         |
+| Cache CSS/JS        | true    | Cache fichiers CSS et JS       |
+| Cache pages         | false   | Cache pages HTML (avance)      |
+
+# INTERACTIONS
+- Toggle checkbox → Change valeur option
+- Clic Cancel → Ferme modal
+- Clic Save → PUT API update CDN config
+- Clic X → Ferme modal
+
+# API ENDPOINTS
+GET /hosting/wordpress/{serviceName}/website/{id}/cdn - Get CDN config
+PUT /hosting/wordpress/{serviceName}/website/{id}/cdn - Update CDN config
+Payload: { enabled, cacheImages, cacheCssJs, cachePages }
+
+================================================================================

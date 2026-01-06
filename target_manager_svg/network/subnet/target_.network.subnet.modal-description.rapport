@@ -1,0 +1,49 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-description.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (avec background page)
+
+CONFORMITE LAYOUT:
+- viewBox: "0 0 1440 900" [OK]
+- width/height: 1440x900 [OK]
+
+STRUCTURE BACKGROUND:
+[OK] Background page dimmed visible
+[OK] Header OVH simule (60px)
+[OK] Sidebar simule (240px)
+[OK] Overlay sombre (class bg-overlay)
+
+STRUCTURE MODAL:
+[OK] Position centree (translate 420,250)
+[OK] Dimensions modal: 600x380px
+[OK] Coins arrondis (rx=8)
+[OK] Shadow effect (class modal-shadow)
+[OK] Header avec titre
+[OK] Bouton fermeture (x)
+[OK] Separateur horizontal
+[OK] Zone contenu
+
+CONTENU FONCTIONNEL:
+- Titre: "Edit la description"
+- Label avec compteur caracteres (45/250)
+- Textarea multi-lignes
+- Contenu exemple affiche
+- Actions: Cancel, Valider
+
+ELEMENTS UI:
+[OK] Label avec compteur
+[OK] Textarea avec bordure
+[OK] Texte placeholder/valeur
+[OK] Boutons alignes a droite
+[OK] Separateur footer
+
+NOTES:
+- Header OVH a 60px au lieu de 50px
+- Sidebar a 240px au lieu de 280px
+
+VERDICT: CONFORME (modal edition avec contexte)
+================================================================================

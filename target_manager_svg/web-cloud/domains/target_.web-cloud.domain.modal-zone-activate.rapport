@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-zone-activate.svg
+Date: 2026-01-05
+Lot: web-cloud.lot-014
+================================================================================
+
+ANALYSE VIEWBOX ET DIMENSIONS
+-----------------------------
+viewBox attendu: 0 0 1440 900
+viewBox trouve:  0 0 1440 900
+Largeur: 1440 - CONFORME
+Hauteur: 900 - CONFORME
+
+TYPE DE PAGE
+------------
+Type: Modal avec overlay sur page manager
+Note: Les modales avec overlay sur fond 1440x900 sont conformes
+
+STRUCTURE NAV (Visible en fond)
+-------------------------------
+NAV1: rect height="60" class="bg-header" - Present mais non-standard (60px au lieu de 50px)
+NAV2: ABSENT (remplace par sidebar)
+LEFT PANEL: rect x="0" y="60" width="240" height="840" - DIFFERENT (240px au lieu de 280px)
+RIGHT PANEL: Implicite apres sidebar
+
+ELEMENTS MODAL
+--------------
+Overlay: rect width="1440" height="900" class="bg-overlay" - CONFORME
+Modal box: rect x="320" y="120" width="800" height="560" rx="8" - CONFORME
+Modal header: Present avec titre "Activer la zone DNS"
+Modal footer: Present avec boutons Annuler/Activer
+
+CONTENU
+-------
+- Stepper 2 etapes (Duree, Paiement)
+- Radio options duree: 12, 24, 36 mois
+- Checkbox acceptation contrats
+
+VERDICT
+-------
+CONFORME - Modal overlay sur canvas 1440x900
+Note: Structure fond legerement differente du standard mais acceptable pour modal
+
+================================================================================

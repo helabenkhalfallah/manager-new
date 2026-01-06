@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.general.carbon.svg
+Date: 2026-01-05
+================================================================================
+
+VERDICT: CONFORME (REGENERE)
+
+================================================================================
+VERIFICATION DES SPECIFICATIONS
+================================================================================
+
+[OK] Canvas: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, y=0, background=#000E9C
+[OK] NAV2: height=40px, y=50, background=#FFFFFF
+[OK] LEFT PANEL: x=24, width=280px
+[OK] RIGHT PANEL: x=320, width=1096px
+[OK] Content area: y=105
+[OK] NAV3 Groupement: present in LEFT PANEL
+
+================================================================================
+CORRECTIONS EFFECTUEES
+================================================================================
+
+1. Canvas: 1440x800 → 1440x900
+2. NAV1: height 60px → 50px
+3. NAV2: ABSENT → Added with General items (Carbon active)
+4. Sidebar: old format (x=0, w=240px) → LEFT PANEL (x=24, w=280px)
+5. Content: reorganized with RIGHT PANEL structure
+6. Labels: French → English (per prompt_trad_mots.txt)
+
+================================================================================
+FICHIERS ASSOCIES
+================================================================================
+- SVG: target_.general.carbon.svg (REGENERE)
+- TXT: target_.general.carbon.txt (existant)
+- SS: N/A
+- Source: old_manager.general.carbon.svg
+
+================================================================================

@@ -1,0 +1,16 @@
+{
+  "title": "Bare Metal Cloud",
+  "description": "Manage your dedicated servers, VPS and storage solutions",
+  "tiles": {
+    "vps": "VPS",
+    "vpsDesc": "Virtual Private Servers",
+    "dedicated": "Dedicated Servers",
+    "dedicatedDesc": "High-performance physical servers",
+    "nasha": "NAS-HA",
+    "nashaDesc": "High availability network storage",
+    "netapp": "NetApp",
+    "netappDesc": "Enterprise NetApp storage solutions",
+    "housing": "Housing",
+    "housingDesc": "Host your own equipment"
+  }
+}

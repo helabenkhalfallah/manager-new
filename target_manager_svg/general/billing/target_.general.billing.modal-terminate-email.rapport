@@ -1,0 +1,28 @@
+================================================================================
+CONFORMITY REPORT
+================================================================================
+File: target_.general.billing.modal-terminate-email.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+SPECIFICATIONS CHECK:
+[OK] Canvas: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Modal overlay starts at y=90
+
+MODAL STRUCTURE:
+- Type: Modal dialog (warning/termination)
+- Modal positioned correctly over NAV1/NAV2 background
+- Overlay: rgba(0,0,0,0.4) starting at y=90
+- Modal box: centered at x=420, y=230
+
+NOTES:
+- Modal pages do not require LEFT/RIGHT panels
+- Correct new format layout for modal type
+- Proper NAV1/NAV2 structure preserved
+- Warning banner with MX Plan termination message
+
+================================================================================

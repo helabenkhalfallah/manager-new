@@ -1,0 +1,172 @@
+# Cahier des Charges : telecom/line - Domain SIP
+
+## 1. RESUME EXECUTIF
+
+### Perimetre
+Configuration du Domain SIP utilise pour l'enregistrement de la ligne telephonique.
+
+### Objectif fonctionnel
+- Consulter et modifier le Domain SIP de la ligne
+- Gerer les Domains SIP par pays associes au code client
+- Appliquer la configuration a plusieurs lignes
+
+### Users cibles
+- Administrateurs telephonie
+- Techniciens configurant l'infrastructure SIP
+
+---
+
+## 2. ARCHITECTURE
+
+### Route Angular
+```
+telecom.telephony.billingAccount.line.dashboard.management.domain
+```
+
+### Params URL
+- `billingAccount` : Identifiant groupe facturation
+- `serviceName` : Numero de ligne
+
+---
+
+## 3. PAGES & NAVIGATION
+
+### Page principale
+- **Titre** : "Domain SIP"
+- **Lien retour** : "Retour a la gestion de la ligne"
+- **Breadcrumb** : Telecom > Telephonie > {billingAccount} > {serviceName} > Gestion > Domain
+
+---
+
+## 4. COMPOSANTS UI
+
+### Section 1 : Domain SIP de la ligne
+| Composant | Description |
+|-----------|-------------|
+| Info box | "Configurez le Domain SIP utilise pour l'enregistrement." |
+| Label | "Domain enregistre" |
+| Value/Select | Domain actuel (sip.ovh.net) |
+| Lien bulk | "Appliquer a plusieurs lignes..." |
+| Bouton Enregistrer | Sauvegarde modification |
+| Lien Annuler | Reset |
+
+### Section 2 : Domains SIP par pays (code client)
+| Composant | Description |
+|-----------|-------------|
+| Info box | "Ces Domains seront utilises par defaut pour les nouvelles lignes." |
+| Liste pays | France (FR), Belgique (BE), Suisse (CH), Espagne (ES) |
+| Domains | sip.ovh.fr, sip.ovh.be, sip.ovh.ch, sip.ovh.es |
+| Bouton Modifier | Ouvre edition |
+
+### Modes
+| Mode | Affichage |
+|------|-----------|
+| Consultation | Valeurs en lecture seule |
+| Edition | Select dropdown pour choisir Domain |
+
+---
+
+## 5. APIS & DONNEES
+
+### Endpoints
+
+#### Lecture Domain ligne
+```
+GET /telephony/{billingAccount}/line/{serviceName}
+    Response: {
+      domain: string,
+      ...
+    }
+```
+
+#### Mise a jour Domain
+```
+PUT /telephony/{billingAccount}/line/{serviceName}
+    Body: { domain: string }
+```
+
+#### Liste Domains disponibles
+```
+GET /telephony/{billingAccount}/line/{serviceName}/availableSipDomains
+    Response: ["sip.ovh.net", "sip.ovh.fr", ...]
+```
+
+#### Domains par defaut (code client)
+```
+GET /me/telephony/defaultSipDomains
+    Response: {
+      "FR": "sip.ovh.fr",
+      "BE": "sip.ovh.be",
+      "CH": "sip.ovh.ch",
+      "ES": "sip.ovh.es"
+    }
+```
+
+#### Mise a jour Domains defaut
+```
+PUT /me/telephony/defaultSipDomains
+    Body: {
+      "FR": "sip.ovh.fr",
+      ...
+    }
+```
+
+---
+
+## 6. TRADUCTIONS (i18n)
+
+### Cles principales
+```json
+{
+  "telephony_line_domain_title": "Domain SIP",
+  "telephony_line_domain_line_title": "Domain SIP de la ligne",
+  "telephony_line_domain_line_info": "Configurez le Domain SIP utilise pour l'enregistrement de cette ligne.",
+  "telephony_line_domain_label": "Domain enregistre",
+  "telephony_line_domain_select_label": "Selectionner un Domain",
+  "telephony_line_domain_save": "Enregistrer",
+  "telephony_line_domain_cancel": "Annuler",
+  "telephony_line_domain_bulk": "Appliquer a plusieurs lignes...",
+  "telephony_line_domain_client_title": "Domains SIP associes a votre code client",
+  "telephony_line_domain_client_info": "Ces Domains seront utilises par defaut pour les nouvelles lignes.",
+  "telephony_line_domain_modify": "Modifier",
+  "telephony_line_domain_success": "Domain mis a jour.",
+  "telephony_line_domain_error": "Erreur lors de la mise a jour."
+}
+```
+
+---
+
+## 7. REGLES METIER
+
+### Domains disponibles
+- sip.ovh.net (defaut europeen)
+- sip.ovh.fr (France)
+- sip.ovh.be (Belgique)
+- sip.ovh.ch (Suisse)
+- sip.ovh.es (Espagne)
+
+### Impact changement
+- Changement effectif apres re-enregistrement du telephone
+- Peut necessiter un reboot du terminal
+
+### Domains par defaut
+- Associes au code client (NIC)
+- Utilises pour les nouvelles lignes creees
+- Un Domain par pays disponible
+
+---
+
+## NOTES IMPLEMENTATION NEW_MANAGER
+
+### Mapping composants ODS
+| Element actuel | Composant ODS |
+|----------------|---------------|
+| Info box | OsdsMessage variant="info" |
+| Select dropdown | OsdsSelect |
+| Liste pays | OsdsTable ou liste stylisee |
+| Bouton primary | OsdsButton variant="primary" |
+
+### Points d'attention
+- Afficher clairement l'impact du changement de Domain
+- Grouper les Domains par region/pays
+- Permettre la modification en bulk

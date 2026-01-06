@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.dedicated.housing-dashboard.svg
+Route:   /bare-metal/dedicated/housing/{serviceName}
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                                |
+|-----------------------|-------------------------------------------|
+| housing-abc123        | GET /dedicated/housing → serviceName      |
+| RBX-A1-R12            | GET /dedicated/housing/{sn} → rack        |
+| OK                    | GET /dedicated/housing/{sn} → state       |
+| 192.168.1.0/24        | GET /dedicated/housing/{sn} → network.ipv4|
+| 192.168.1.254         | GET /dedicated/housing/{sn} → gateway     |
+| 2001:db8::/64         | GET /dedicated/housing/{sn} → network.ipv6|
+| rbx-g1-a9.fr.eu       | GET /dedicated/housing/{sn} → router      |
+| eth0/1/12             | GET /dedicated/housing/{sn} → port        |
+| ABC123XYZ             | GET /dedicated/housing/{sn} → securityCode|
+| 15/01/2025            | GET /service/{sn} → expiration            |
+| admin-nic, tech-nic   | GET /service/{sn}/contacts                |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal Cloud actif)
+2. NAV2 - Section (Dedicated actif)
+3. LEFT PANEL
+   - NAV3 Groupement: [General]
+   - Recherche
+   - Liste housing services
+4. RIGHT PANEL
+   - Header: serviceName + location + status
+   - NAV4: [Dashboard*] [Backup] [Tasks]
+   - Tiles: Informations, Network, Routage, Abonnement
+
+INTERACTIONS
+- Clic NAV4 Backup → housing-tab-backup
+- Clic NAV4 Tasks → housing-tab-tasks
+- Clic contacts → Modal gestion contacts
+- Clic menu ⋮ → Actions contextuelles
+
+API ENDPOINTS
+GET /dedicated/housing - Liste housing
+GET /dedicated/housing/{serviceName} - Detail housing
+GET /dedicated/housing/{serviceName}/networkInterfaceController - Interfaces
+GET /service/{serviceName} - Infos abonnement
+
+================================================================================

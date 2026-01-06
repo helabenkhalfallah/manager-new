@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.ip.modal-migration.svg
+Date: 2026-01-04
+================================================================================
+
+ANALYSE STRUCTURE
+-----------------
+
+[MODAL] Ce fichier represente une modale sur page complete.
+
+CRITERES PAGE + MODAL:
+| Critere                  | Attendu        | Trouve         | Status |
+|--------------------------|----------------|----------------|--------|
+| viewBox                  | 0 0 1440 900   | 0 0 1440 900   | OK     |
+| NAV1 height              | 50px           | 50px           | OK     |
+| NAV1 y                   | 0              | 0              | OK     |
+| NAV2 y                   | 50             | 50             | OK     |
+| NAV2 height              | 40px           | 39px           | OK     |
+| Modal overlay            | present        | present        | OK     |
+| Modal container          | present        | present        | OK     |
+
+DETAILS:
+- Type: Modal de migration IP (SYS vers OVHcloud)
+- Page background: conforme avec NAV1/NAV2
+- Modal: 700x550 centree
+- Steps: 2 etapes (infos + destination)
+- Banner info presente
+- Verification d'eligibilite
+
+CONFORMITE: CONFORME (page avec modal overlay)
+
+================================================================================
+VERDICT: CONFORME
+================================================================================

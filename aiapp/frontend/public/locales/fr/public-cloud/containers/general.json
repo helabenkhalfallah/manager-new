@@ -1,0 +1,9 @@
+{
+  "title": "Containers",
+  "description": "Vue d'ensemble des services containers.",
+  "loading": "Chargement...",
+  "quickLinks": {
+    "kubernetes": "Créer un cluster Kubernetes",
+    "registry": "Créer un registry"
+  }
+}

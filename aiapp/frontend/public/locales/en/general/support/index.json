@@ -1,0 +1,265 @@
+{
+  "title": "Support",
+  "subtitle": "Manage your support requests and your OVHcloud support level.",
+  "guides": "Guides",
+  "tabs": {
+    "general": "My tickets",
+    "create": "Create a new ticket",
+    "level": "My support level",
+    "communications": "My communications",
+    "broadcast": "Broadcast settings",
+    "urgent": "Urgent",
+    "echange": "Exchanges",
+    "chat": "Chat"
+  },
+  "errors": {
+    "notAuthenticated": "Not authenticated",
+    "loadError": "Loading error",
+    "saveError": "Error saving"
+  },
+  "tickets": {
+    "loading": "Loading tickets...",
+    "count": "{{count}} ticket(s)",
+    "filters": {
+      "all": "All tickets",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "states": {
+      "open": "Open",
+      "closed": "Closed",
+      "unknown": "Unknown"
+    },
+    "types": {
+      "assistance": "Assistance",
+      "billing": "Billing",
+      "incident": "Incident"
+    },
+    "columns": {
+      "ticketNumber": "Ticket #",
+      "subject": "Subject",
+      "service": "Service",
+      "type": "Type",
+      "state": "State",
+      "lastUpdate": "Last update"
+    },
+    "lastFrom": {
+      "support": "Support reply",
+      "you": "Your message"
+    },
+    "empty": {
+      "title": "No tickets",
+      "description": "You have no support requests in progress."
+    },
+    "helpCenter": "OVHcloud Help Center"
+  },
+  "create": {
+    "title": "Create a support request",
+    "description": "To create a new support ticket, you will be redirected to the OVHcloud Help Center.",
+    "resources": "Useful resources",
+    "links": {
+      "documentation": "OVHcloud Documentation",
+      "community": "OVHcloud Community",
+      "status": "Service status (Maintenance)"
+    },
+    "button": "Create a ticket",
+    "options": {
+      "ticket": {
+        "title": "Open a ticket",
+        "description": "Create a technical or commercial support request."
+      },
+      "chat": {
+        "title": "Live chat",
+        "description": "Chat in real-time with our support team."
+      },
+      "docs": {
+        "title": "Documentation",
+        "description": "Browse our guides and tutorials."
+      },
+      "phone": {
+        "title": "Phone",
+        "description": "Call our customer service."
+      }
+    },
+    "info": {
+      "title": "Information",
+      "description": "You will be redirected to the OVHcloud Help Center to create your ticket."
+    },
+    "quickLinks": {
+      "title": "Quick links",
+      "comparison": "Compare support levels",
+      "status": "Service status",
+      "community": "OVHcloud Community"
+    }
+  },
+  "level": {
+    "loading": "Loading support level...",
+    "title": "My support level",
+    "subtitle": "Choose the support level that fits your needs.",
+    "comparison": "Compare levels",
+    "currentLevel": "Current level",
+    "active": "Active",
+    "current": "Current",
+    "currentButton": "Current level",
+    "includedDefault": "Included by default",
+    "included": "Included",
+    "onQuote": "On quote",
+    "learnMore": "Learn more",
+    "needHelp": "Need help choosing?",
+    "contactSales": "Contact our sales team",
+    "contactButton": "Contact",
+    "levels": {
+      "standard": {
+        "name": "Standard",
+        "description": "Basic support included with all OVHcloud services.",
+        "features": ["Unlimited tickets", "Full documentation", "OVHcloud Community"]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Priority support with guaranteed response times.",
+        "features": ["4h response time", "Phone support", "Technical manager"]
+      },
+      "business": {
+        "name": "Business",
+        "description": "Dedicated support for businesses with enhanced SLAs.",
+        "features": ["1h response time", "24/7 support", "Technical Account Manager"]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "description": "Custom support for large accounts.",
+        "features": ["Custom SLAs", "Dedicated team", "Quarterly reviews"]
+      }
+    }
+  },
+  "communications": {
+    "title": "My communications",
+    "subtitle": "View received emails and notifications.",
+    "empty": {
+      "title": "No communications",
+      "description": "You have not received any recent communications."
+    },
+    "configuredContacts": "Configured contacts",
+    "default": "Default",
+    "manageContacts": "Manage my contacts",
+    "history": "Communication history",
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "normal": "Normal"
+    },
+    "categories": {
+      "billing": "Billing",
+      "incident": "Incident",
+      "technical": "Technical",
+      "security": "Security",
+      "commercial": "Commercial",
+      "other": "Other"
+    },
+    "contactStatus": {
+      "valid": "Valid",
+      "toValidate": "To validate",
+      "error": "Error",
+      "disabled": "Disabled"
+    }
+  },
+  "broadcast": {
+    "title": "Broadcast settings",
+    "subtitle": "Configure the types of communications to receive.",
+    "saving": "Saving...",
+    "marketing": {
+      "title": "Marketing communications"
+    },
+    "routing": {
+      "title": "Routing rules",
+      "empty": "No rules configured",
+      "configure": "Configure",
+      "active": "Active",
+      "inactive": "Inactive",
+      "rulesCount": "{{count}} rule(s)",
+      "createdAt": "Created on {{date}}",
+      "manage": "Manage rules"
+    },
+    "reference": {
+      "title": "Reference",
+      "categories": "Available categories",
+      "priorities": "Priority levels"
+    },
+    "securityNote": "Security communications cannot be disabled."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "closing": "Closing...",
+    "creating": "Creating..."
+  },
+  "ticket": {
+    "close": {
+      "error": "Error closing ticket",
+      "title": "Close ticket",
+      "confirm": "Do you really want to close this ticket?",
+      "reason": "Closing reason",
+      "reasonPlaceholder": "Describe the reason for closing...",
+      "warning": "A closed ticket cannot be reopened.",
+      "submit": "Close ticket"
+    },
+    "create": {
+      "error": "Error creating ticket",
+      "title": "Create ticket",
+      "subject": "Subject",
+      "subjectPlaceholder": "Briefly describe your issue",
+      "category": "Category",
+      "priority": "Priority",
+      "service": "Related service",
+      "servicePlaceholder": "Select a service",
+      "serviceHint": "Optional: associate a service with this ticket",
+      "body": "Description",
+      "bodyPlaceholder": "Describe your issue in detail...",
+      "submit": "Create ticket"
+    }
+  },
+  "chat": {
+    "title": "Live chat",
+    "description": "Chat in real-time with an OVHcloud advisor.",
+    "available": "Available",
+    "opened": "Chat opened",
+    "hours": "Monday to Friday, 9am-6pm",
+    "start": "Start chat",
+    "note": "Chat is available only for customers with Premium support level or higher.",
+    "features": {
+      "title": "Features",
+      "instant": "Instant response",
+      "history": "Conversation history",
+      "files": "File sharing",
+      "expert": "Access to experts"
+    }
+  },
+  "urgent": {
+    "warning": {
+      "title": "Warning",
+      "description": "Urgent phone support is reserved for critical situations."
+    },
+    "hours": {
+      "24h": "24/7"
+    },
+    "regions": {
+      "france": "France",
+      "europe": "Europe",
+      "canada": "Canada"
+    },
+    "criteria": {
+      "title": "Urgency criteria",
+      "item1": "Service completely unavailable",
+      "item2": "Imminent data loss",
+      "item3": "Critical security breach",
+      "item4": "Major production impact"
+    },
+    "contacts": {
+      "title": "Emergency numbers"
+    },
+    "alternative": {
+      "title": "Alternative",
+      "description": "For non-urgent requests, create a support ticket.",
+      "button": "Create a ticket"
+    }
+  }
+}

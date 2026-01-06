@@ -1,0 +1,10 @@
+/* IAM / SETTINGS / TAGS - PoliciesTab Styles */
+.tags-policies-tab { padding: 0; }
+.tab-header { margin-bottom: 20px; }
+.tab-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.policies-list { display: flex; flex-direction: column; gap: 12px; }
+.policy-card { display: flex; align-items: center; gap: 16px; padding: 16px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; }
+.policy-name { font-weight: 600; min-width: 200px; }
+.policy-description { flex: 1; color: #666; font-size: 13px; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

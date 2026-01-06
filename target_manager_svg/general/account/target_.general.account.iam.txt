@@ -1,0 +1,45 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.iam.svg
+Route:   /general/account/profile/expert/iam
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| admin-octave          | GET /me/identity/user → login   |
+| octave@example.com    | GET /me/identity/user → email   |
+| Administrators        | GET /me/identity/group → name   |
+| 2025-12-27 09:45      | GET /me/identity/user → lastLogin |
+| Active                | GET /me/identity/user → status  |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: [Expert*]
+4. RIGHT PANEL
+   - Header: Identity and Access Management (IAM)
+   - NAV4: [Users*] [Groups] [Policies] [Federated identities] [Access logs]
+   - Actions: Create user + Search
+   - Users table: User, Email, Group, Last login, Status, Actions
+   - Pagination
+   - Info box: IAM documentation link
+
+INTERACTIONS
+- Create user → Open create user modal
+- User row actions → Edit, Manage groups, Reset password, Disable, Delete
+- NAV4 tabs → Switch between Users/Groups/Policies/etc.
+
+API ENDPOINTS
+- GET /me/identity/user - List IAM users
+- POST /me/identity/user - Create user
+- DELETE /me/identity/user/{id} - Delete user
+- GET /me/identity/group - List groups
+
+================================================================================

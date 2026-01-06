@@ -1,0 +1,20 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.general.hub.iam.modal-unassign.svg
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DES SPECIFICATIONS:
+---------------------------
+[OK] Dimensions: viewBox="0 0 600 380" width="600" height="380"
+
+NOTES:
+- Page de type MODAL (dimensions reduites acceptables)
+- Structure de modal conforme
+- Header, content, footer avec boutons
+- Les modals ne necessitent pas le shell NAV1/NAV2
+
+================================================================================

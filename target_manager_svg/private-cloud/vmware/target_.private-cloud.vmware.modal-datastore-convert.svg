@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-muted { fill: #F9FAFB; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Overlay -->
+  <rect width="620" height="260" fill="#000000" opacity="0.5"/>
+
+  <!-- Modal -->
+  <rect x="35" y="25" width="550" height="210" rx="8" class="bg-white"/>
+  <rect x="35" y="25" width="550" height="210" rx="8" class="border"/>
+
+  <!-- Header -->
+  <rect x="35" y="25" width="550" height="56" rx="8" class="bg-muted"/>
+  <rect x="35" y="73" width="550" height="8" class="bg-muted"/>
+  <text x="60" y="61" class="text-dark" font-size="16" font-weight="600">Convertir le datastore en global</text>
+  <text x="555" y="61" class="text-muted" font-size="18">×</text>
+  <line x1="35" y1="81" x2="585" y2="81" stroke="#E5E7EB"/>
+
+  <!-- Content -->
+  <g transform="translate(60, 100)">
+    <text x="0" y="15" class="text-dark" font-size="13">Voulez-vous vraiment convertir le datastore <tspan font-weight="600">ds-001</tspan> en global ?</text>
+    <text x="0" y="45" class="text-muted" font-size="12">Le datastore sera accessible depuis tous les datacenters de ce Private Cloud.</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="35" y1="185" x2="585" y2="185" stroke="#E5E7EB"/>
+
+  <g transform="translate(310, 195)">
+    <rect x="0" y="0" width="100" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="50" y="23" class="text-dark" font-size="12" text-anchor="middle">Annuler</text>
+
+    <rect x="115" y="0" width="120" height="36" rx="4" class="bg-primary"/>
+    <text x="175" y="23" class="text-white" font-size="12" text-anchor="middle">Confirmer</text>
+  </g>
+</svg>

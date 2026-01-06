@@ -1,0 +1,38 @@
+{
+  "title": "Snapshot",
+  "description": "Manage your VPS snapshot",
+  "loading": "Loading...",
+  "error": "Error loading",
+  "noSnapshot": "No snapshot available",
+  "confirmCreate": "Current snapshot will be replaced. Continue?",
+  "confirmRestore": "VPS will be restored to snapshot state. Continue?",
+  "confirmDelete": "Do you really want to delete this snapshot?",
+  "available": "Snapshot available",
+  "none": "No snapshot",
+  "restore": "Restore",
+  "create": "Create snapshot",
+  "info": {
+    "title": "About snapshots",
+    "description": "A snapshot is an instant image of your VPS. You can restore your VPS to this state at any time."
+  },
+  "field": {
+    "date": "Creation date",
+    "description": "Description",
+    "size": "Estimated size"
+  },
+  "action": {
+    "create": "Create snapshot",
+    "restore": "Restore",
+    "delete": "Delete"
+  },
+  "confirm": {
+    "create": "Current snapshot will be replaced. Continue?",
+    "restore": "VPS will be restored to snapshot state. Continue?",
+    "delete": "Do you really want to delete this snapshot?"
+  },
+  "success": {
+    "create": "Snapshot created successfully",
+    "restore": "Restoration in progress",
+    "delete": "Snapshot deleted"
+  }
+}

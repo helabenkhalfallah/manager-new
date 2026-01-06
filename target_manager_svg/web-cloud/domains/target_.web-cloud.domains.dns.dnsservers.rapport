@@ -1,0 +1,59 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domains.dns.dnsservers.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900"
+[PASS] width: 1440
+[PASS] height: 900
+
+[PASS] NAV1 (Header OVH):
+  - Height: 50px (correct)
+  - Background: #000E9C (correct)
+  - Position: y=0 (correct)
+  - "Web Cloud" active indicator present
+
+[PASS] NAV2 (Sub-header):
+  - Position: y=50 (correct)
+  - Height: 40px (correct)
+  - Background: #FFFFFF (correct)
+  - "Domains et DNS" active indicator present
+
+[PASS] Content Area:
+  - Content starts at y=105 (correct)
+  - 15px gap after NAV2
+
+[PASS] LEFT PANEL:
+  - Position: x=24 (correct)
+  - Width: 280px (correct)
+  - Height: 765px (correct)
+  - NAV3 Groupement tabs (General/DNS/Expert)
+  - Search bar at y=56
+
+[PASS] RIGHT PANEL:
+  - Position: x=320 (correct)
+  - Width: 1096px (correct)
+  - Height: 765px (correct)
+  - NAV4 tabs with Serveurs DNS active
+
+SUMMARY
+================================================================================
+Total Checks: 7
+Passed: 7
+Failed: 0
+
+CONFORMITY: FULLY COMPLIANT
+
+NOTES:
+- All layout specifications met
+- Proper NAV1/NAV2/LEFT PANEL/RIGHT PANEL structure
+- DNS servers management with add/reset/anycast actions
+- Server table with IP and status
+- Info section about current DNS servers
+- NAV4 DNS tabs correctly positioned in RIGHT PANEL
+================================================================================

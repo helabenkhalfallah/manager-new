@@ -1,0 +1,37 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-mailing-list-subscribe.svg
+Type: Wizard modal
+Dimensions: 700x380
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #0050D7 (primary/step), #E5E7EB (border), #D1D5DB (input)
+- Typographie: Source Sans Pro - OK
+- Modal: rx="8" - OK
+
+STRUCTURE COMPOSANT:
+- Overlay sombre: OK
+- Modal centree: OK
+- Header avec titre: OK
+- Stepper 2 etapes: OK
+- Label descriptif: OK
+- Input email: OK
+- Footer avec boutons: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Stepper wizard
+[OK] Input style standard
+[OK] Boutons Annuler/Suivant
+
+NOTES:
+- Wizard abonnement mailing list simple
+- 2 etapes: saisie email puis confirmation
+- Pattern wizard conforme
+
+================================================================================

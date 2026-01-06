@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-firewall-game-toggle.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900" (full page) or modal dimensions
+   Actual:   viewBox="0 0 550 280"
+   Status:   [N/A] Modal component - uses custom dimensions
+
+2. MODAL TYPE
+   This is a MODAL component, not a full page layout.
+   Modal dimensions: 550x280px
+   Status:   [MODAL] Layout checks not applicable
+
+3. MODAL STRUCTURE
+   - Overlay: Present (black with 0.5 opacity)
+   - Modal container: Present (450x220 at x=50, y=30)
+   - Header: Present (blue info style #EFF6FF)
+   - Content area: Present
+   - Action buttons: Present (Annuler, Activer)
+   Status:   [PASS] Modal structure is correct
+
+4. DESIGN TOKENS
+   - Primary button: #0050D7 [PASS]
+   - Warning background: #FEF3C7 [PASS]
+   - Warning text: #92400E [PASS]
+   - Border radius: rx="8" for modal, rx="4" for buttons [PASS]
+   Status:   [PASS] Design tokens are correct
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog
+Purpose: Toggle Game Firewall Default Policy
+
+CONFORMITY: COMPLIANT (Modal Component)
+
+NOTES:
+- This is a modal overlay component, not a full page layout
+- Standard page layout checks (NAV1, NAV2, panels) do not apply
+- Modal follows OVH design system for dialogs
+- Warning message properly styled
+- Action buttons correctly positioned
+================================================================================

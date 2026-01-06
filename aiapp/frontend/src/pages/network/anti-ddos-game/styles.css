@@ -1,0 +1,62 @@
+/* ============================================================
+   NETWORK / ANTI-DDOS-GAME - Layout styles
+   ============================================================ */
+
+.anti-ddos-game-page {
+  padding: 15px 24px 24px 24px;
+}
+
+.anti-ddos-game-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.anti-ddos-game-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.ip-id {
+  font-size: 14px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.anti-ddos-game-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.tab-button {
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  color: #333;
+}
+
+.tab-button.active {
+  color: #0050d3;
+  border-bottom-color: #0050d3;
+}
+
+.anti-ddos-game-content {
+  min-height: 400px;
+}

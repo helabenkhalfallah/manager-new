@@ -1,0 +1,118 @@
+{
+  "title": "General information",
+  "subtitle": "Manage all your software licenses",
+  "actions": {
+    "renew": "Renew",
+    "terminate": "Terminate",
+    "changeIp": "Change IP",
+    "upgrade": "Upgrade",
+    "order": "Order a license"
+  },
+  "kpi": {
+    "total": "Total licenses",
+    "total_detail": "All your licenses",
+    "active": "Active",
+    "active_detail": "Currently active licenses",
+    "expiring": "Expiring soon",
+    "expiring_detail": "Licenses expiring in 30 days",
+    "cost": "Monthly cost",
+    "cost_detail": "Total monthly cost"
+  },
+  "types": {
+    "title": "License Types"
+  },
+  "cards": {
+    "cpanel": {
+      "title": "cPanel",
+      "description": "Web hosting control panel"
+    },
+    "plesk": {
+      "title": "Plesk",
+      "description": "Web hosting and management platform"
+    },
+    "windows": {
+      "title": "Windows",
+      "description": "Windows Server licenses"
+    },
+    "sqlserver": {
+      "title": "SQL Server",
+      "description": "Microsoft SQL Server licenses"
+    },
+    "directadmin": {
+      "title": "DirectAdmin",
+      "description": "Web hosting control panel"
+    },
+    "cloudlinux": {
+      "title": "CloudLinux",
+      "description": "Linux distribution for shared hosting"
+    },
+    "virtuozzo": {
+      "title": "Virtuozzo",
+      "description": "Virtualization platform"
+    },
+    "office": {
+      "title": "Office 365",
+      "description": "Microsoft 365 productivity suite"
+    }
+  },
+  "quicklinks": {
+    "title": "Quick access",
+    "cpanel": "cPanel licenses",
+    "plesk": "Plesk licenses",
+    "windows": "Windows licenses",
+    "office": "Office 365 licenses"
+  },
+  "fields": {
+    "serviceName": "Service name",
+    "type": "License type",
+    "ip": "IP Address",
+    "status": "Status",
+    "version": "Version",
+    "creation": "Creation date",
+    "expiration": "Expiration date"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expired",
+    "suspended": "Suspended",
+    "pending": "Pending"
+  },
+  "modal": {
+    "changeIp": {
+      "title": "Change IP address",
+      "currentIp": "Current IP",
+      "newIp": "New IP",
+      "submit": "Change"
+    },
+    "terminate": {
+      "title": "Terminate license",
+      "confirm": "Do you really want to terminate this license?",
+      "warning": "This action will be effective at the end of the billing period."
+    },
+    "renew": {
+      "title": "Renew license",
+      "duration": "Duration",
+      "submit": "Renew"
+    },
+    "upgrade": {
+      "title": "Upgrade license",
+      "currentPlan": "Current plan",
+      "newPlan": "New plan",
+      "submit": "Upgrade"
+    }
+  },
+  "historique": {
+    "title": "License History",
+    "filterAll": "All",
+    "filterDone": "Completed",
+    "filterDoing": "In progress",
+    "filterError": "Error",
+    "filterCancelled": "Cancelled",
+    "empty": "No history",
+    "columns": {
+      "date": "Date",
+      "action": "Action",
+      "status": "Status"
+    }
+  }
+}

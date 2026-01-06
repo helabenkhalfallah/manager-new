@@ -1,0 +1,85 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.portability.svg
+Route:   /web-cloud/voip/group/{billingAccount}/portability
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| ab12345-ovh-1             | GET /telephony → item                   |
+| PORT-2026010102           | GET /telephony/{ba}/portability → id    |
+| +33 6 12 34 56 78         | GET /telephony/{ba}/portability/{id} → numbers |
+| Orange France             | GET /telephony/{ba}/portability/{id} → donorOperator |
+| Mobile/Géographique       | GET /telephony/{ba}/portability/{id} → type |
+| 01/01/2026                | GET /telephony/{ba}/portability/{id} → creationDate |
+| 15/01/2026                | GET /telephony/{ba}/portability/{id} → scheduledDate |
+| En cours/Programmée/etc.  | GET /telephony/{ba}/portability/{id} → status |
+| 2                         | GET /telephony/{ba}/portability → pendingCount |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - Recherche groupe
+   - Liste des groupes de facturation
+4. RIGHT PANEL
+   - Header: ID groupe + description + badge status
+   - NAV4: [General][Commandes][Portabilité][Remboursement][Sécurité]
+   - Titre: Demandes de portabilité
+   - Bannière info (délais et informations)
+   - Toolbar: Refresh, recherche, filtre statut, Nouvelle demande
+   - Stats cards (4):
+     * En cours (warning)
+     * Programmées (info)
+     * Terminées (success)
+     * Refusées (error)
+   - Table portabilités:
+     * Colonnes: Référence, Number(s), Opérateur cédant, Type, Date demande, Date prévue, Statut, Actions
+     * Types: Mobile, Géographique, Non-géo
+     * Statuts: En cours (warning), Programmée (info), Terminée (success), Refusée (error)
+   - Pagination
+
+================================================================================
+
+INTERACTIONS
+
+- Clic groupe → Charge les details du groupe
+- Clic NAV4 → Navigation vers l'onglet
+- Clic ↻ → Actualiser liste
+- Clic filtre statut → Dropdown (Tous, En cours, Programmée, Terminée, Refusée)
+- Clic Nouvelle demande → Tunnel de portabilité (wizard multi-étapes)
+- Clic 👁 → Modal details portabilité (history, documents, RIO)
+- Clic × → Modal annulation demande (si statut En cours)
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony → Liste groupes facturation
+GET /telephony/{ba} → Details groupe
+GET /telephony/{ba}/portability → Liste demandes portabilité
+GET /telephony/{ba}/portability/{id} → Details demande
+POST /telephony/{ba}/portability → Create nouvelle demande
+DELETE /telephony/{ba}/portability/{id} → Cancel demande
+GET /telephony/{ba}/portability/{id}/documents → Documents associés
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

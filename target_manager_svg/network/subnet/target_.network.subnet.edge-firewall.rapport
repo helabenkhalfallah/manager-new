@@ -1,0 +1,53 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.edge-firewall.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: PAGE COMPLETE (avec navigation)
+
+CONFORMITE LAYOUT STANDARD:
+- viewBox: "0 0 1440 900" [OK]
+- width/height: 1440x900 [OK]
+
+ANALYSE STRUCTURE NAV1-NAV4:
+- NAV1 (Header OVH): height=60px, y=0 [ECART] attendu 50px
+- NAV2: NON PRESENT explicitement [ECART]
+- Sidebar: x=0, width=240px [ECART] attendu LEFT PANEL x=24, width=280px
+- Content: x=240 [ECART] attendu RIGHT PANEL x=320
+
+STRUCTURE PAGE:
+[OK] Header OVH avec logo et "Network" actif
+[OK] Indicateur section active (rect blanc sous "Network")
+[OK] Sidebar avec menu (IP actif)
+[OK] Zone contenu principale
+
+ELEMENTS PAGE:
+[OK] Lien retour "Retour a IP"
+[OK] Breadcrumb (IP > Gerer des rules)
+[OK] Titre: "Gerer des rules de Edge Network Firewall"
+[OK] Description detaillee (3 paragraphes)
+[OK] Notes explicatives
+[OK] Toolbar avec bouton "Add une rule"
+[OK] Toggle "Activer le Edge Network Firewall"
+[OK] Tableau regles firewall
+
+TABLEAU REGLES:
+[OK] Header: Priorite, Mode, Protocole, IP source, Port source, Port dest, Etat TCP, Statut, Actions
+[OK] 3 lignes de regles
+[OK] Badges "Autoriser" (vert), "Refuser" (orange)
+[OK] Badges "Active" (vert)
+[OK] Menu actions ouvert avec Edit/Delete
+
+ELEMENTS UI:
+[OK] Toggle switch ON (bleu)
+[OK] Menu contextuel avec shadow
+[OK] Alternance couleurs lignes
+
+VERDICT: PARTIELLEMENT CONFORME
+- viewBox correct (1440x900)
+- Header 60px au lieu de 50px
+- Sidebar 240px au lieu de LEFT PANEL 280px a x=24
+- Content x=240 au lieu de x=320
+================================================================================

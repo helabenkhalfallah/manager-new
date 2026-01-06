@@ -1,0 +1,81 @@
+# Cahier des Charges : public-cloud/ai-tools - Onglet Docker Registries
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion des Docker registries privés
+- **Type** : Onglet avec datagrid
+- **Objectif** : Configurer les registres Docker pour les produits AI
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (AI Dashboard actif)
+- Breadcrumb
+- Titre AI Dashboard
+- Onglets (Docker registries actif avec compteur)
+- Card Docker registries
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : 6 onglets avec compteurs
+- **OdsCard** : Conteneur
+- **OdsButton** : Ajouter registry
+- **OdsDatagrid** : Liste registries
+- **OdsMessage** : Info utilisation
+- **OdsActionMenu** : Menu contextuel
+
+## 4. BREADCRUMB
+"Public Cloud > Mon Project > AI Dashboard"
+
+## 5. ONGLETS
+| Onglet | Compteur | Actif |
+|--------|----------|-------|
+| Tableau de bord | - | - |
+| Users | 3 | - |
+| Tokens | 2 | - |
+| Docker registries | 1 | ✓ |
+| Dépots Git privés | 0 | - |
+| Datastores S3 | 2 | - |
+
+## 6. HEADER CARD
+- **Titre** : "🐳 Docker Registries privés"
+- **Description** : "Connectez vos registries Docker privés pour utiliser vos images personnalisées"
+
+## 7. BOUTON AJOUTER
+- **Label** : "+ Ajouter registry"
+- **Style** : Primary bleu
+
+## 8. COLONNES DATAGRID
+
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Alias | Text | Nom du registry |
+| URL | Text mono | URL du registry |
+| User | Text | Username Docker |
+| Région | Text | GRA, BHS |
+| Actions | ActionMenu | ⋮ |
+
+## 9. DONNÉES EXEMPLE
+
+| Alias | URL | User | Région |
+|-------|-----|-------------|--------|
+| my-private-registry | registry.example.com:5000 | docker-user | GRA |
+
+## 10. INFO BOX UTILISATION
+- Fond bleu (#E8F0FE)
+- **Titre** : "💡 Comment utiliser un registry privé ?"
+- "Une fois configuré, vous pouvez utiliser vos images avec la syntaxe :"
+- Code : `my-private-registry/mon-image:latest`
+
+## 11. ACTION MENU
+| Option | Style |
+|--------|-------|
+| Modifier | Normal |
+| Tester la connexion | Normal |
+| Supprimer | Danger rouge |
+
+## 12. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/ai/registry
+  - Liste des registries
+- POST /cloud/project/{projectId}/ai/registry
+  - Créer
+- DELETE /cloud/project/{projectId}/ai/registry/{registryId}
+  - Supprimer

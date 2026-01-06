@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-mailing-list.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal d'abonnement à la mailing list Private Cloud.
+Permet de s'inscrire pour recevoir les actualités et mises à jour.
+
+# STRUCTURE MODAL
+- Header gris: "S'abonner à la mailing list"
+- Stepper: Étape 1/2
+- Bannière info: Description de la mailing list
+- Champ email
+- Checkbox consentement
+- Footer: Annuler / S'abonner
+
+# CONTENU MAILING LIST
+- Actualités Private Cloud
+- Mises à jour infrastructure
+- Informations importantes
+
+# INTERACTIONS
+- Saisie email
+- Checkbox obligatoire
+- Clic "S'abonner" → POST API + étape 2
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- POST /dedicatedCloud/{sn}/mailingList/subscribe → abonnement
+
+================================================================================

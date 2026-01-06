@@ -1,0 +1,73 @@
+# Cahier des Charges : public-cloud/kubernetes - Modal Modifier Network
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Modifier la configuration Network
+- **Type** : Modal formulaire avec sections
+- **Objectif** : Modifier les paramètres Network du cluster
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Conteneur blanc 700x600px avec barre bleue gauche
+- Icône Network + titre + bouton fermer
+- Section Network privé
+- Section Passerelle par défaut
+- Section Sous-Network Load Balancer
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur avec accent bleu
+- **OdsIcon** : Network (🌐)
+- **OdsText** : Labels et descriptions
+- **OdsInput** : Lecture seule (Network actuel)
+- **OdsToggle** : Activer passerelle vRack
+- **OdsRadio** : Automatique / IP personnalisée
+- **OdsSelect** : Sous-Network LB
+- **OdsMessage** : Info (bleu)
+- **OdsButton** : Annuler, Modifier
+
+## 4. HEADER
+- Icône Network dans cercle bleu clair
+- Titre : "Modifier la configuration Network"
+- Bouton fermer (×)
+
+## 5. SECTION NETWORK PRIVÉ
+- **Titre** : "Network privé"
+- **Label** : "Network privé actuel"
+- **Champ** : Input lecture seule, fond gris (#F3F4F6)
+- **Valeur** : vRack-production (192.168.0.0/16)
+
+## 6. SECTION PASSERELLE PAR DÉFAUT
+- **Titre** : "Passerelle par défaut"
+- **Label** : "Activer la passerelle vRack"
+- **Toggle** : ON (bleu)
+
+### Sous-options (quand toggle ON)
+| Option | Style | Description |
+|--------|-------|-------------|
+| Automatique | Sélectionné (bordure bleue, fond bleu clair) | IP automatique |
+| IP personnalisée | Non sélectionné (bordure grise) | Saisir IP manuellement |
+
+## 7. SECTION SOUS-NETWORK LOAD BALANCER
+- **Titre** : "Sous-Network Load Balancer"
+- **Label** : "Sous-Network pour les Load Balancers"
+- **Select** : subnet-lb-prod (10.0.1.0/24) avec dropdown ▼
+
+### Banner Info
+- Fond bleu clair (#DBEAFE)
+- Icône ℹ
+- "Le sous-Network doit Refund une passerelle configurée pour le Load Balancer."
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Annuler | Outline gris | Gauche | Fermer modal |
+| Modifier | Primary bleu | Droite | PUT network config |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/network/private
+  - Liste des Networkx privés
+- GET /cloud/project/{projectId}/network/private/{networkId}/subnet
+  - Liste des sous-Networkx
+- PUT /cloud/project/{projectId}/kube/{kubeId}
+  - Body: { privateNetworkConfiguration: { defaultVrackGateway, privateNetworkRoutingAsDefault }, loadBalancersSubnetId }
+  - Modifier configuration Network

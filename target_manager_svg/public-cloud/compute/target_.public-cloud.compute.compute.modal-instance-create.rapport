@@ -1,0 +1,53 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.compute.compute.modal-instance-create.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Modal)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Type de fichier
+    - Type    : Standalone modal dialog (create instance wizard)
+    - Canvas  : 700x650
+    - Statut  : ✅ OK - modal exempt des specs page layout
+
+[2] Structure Modal
+    - Overlay sombre ✅
+    - Header avec titre + bouton close ✅
+    - Form fields: Région, Image, Flavor, Nom, Clé SSH ✅
+    - Price estimation section ✅
+    - Footer avec boutons Annuler/Créer ✅
+
+[3] Dimensions Modal
+    - Width: 600px (modal interne) ✅
+    - Height: 610px ✅
+    - Position: x=50, y=20 ✅
+
+[4] Design System
+    - Background: #FFFFFF ✅
+    - Primary: #0050D7 ✅
+    - Selection border: #0050D7 (2px) ✅
+    - Muted: #6B7280 ✅
+
+--------------------------------------------------------------------------------
+NOTES :
+--------------------------------------------------------------------------------
+Modal wizard complet pour créer une instance Public Cloud.
+Inclut sélection région, image, flavor, clé SSH et estimation prix.
+Design OVHcloud conforme avec cards sélectionnables.
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG     : target_.public-cloud.compute.compute.modal-instance-create.svg
+- TXT     : (présent: NON)
+- RAPPORT : (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

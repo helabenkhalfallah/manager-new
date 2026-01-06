@@ -1,0 +1,67 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-delete.svg
+Route:   /public-cloud/containers/rancher/{rancherId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| rancher-prod-01          | GET /cloud/project/{serviceName}/rancher/{id} → name |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 700px, Height: 540px
+- Border radius: 12px
+- Drop shadow
+- Top accent bar: danger red (#DC2626), 6px
+
+# MODAL HEADER
+- Title: "Delete votre Managed Rancher Service"
+- Close button (×) top right
+- Separator line below
+
+# WARNING MESSAGE
+- Text: "Vous ne pourrez pas cancel cette action."
+- Details about destruction of deployment
+- Service name in bold
+
+# WARNING BOX
+- Background: warning yellow (#FEF3C7)
+- Icon: ⚠️
+- Title: "Attention"
+- Content: Recommendation to destroy downstream clusters first
+
+# CONFIRMATION INPUT
+- Label: "Entrez « TERMINATE » pour confirm votre choix."
+- Input: text field
+- Required value: "TERMINATE"
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Delete | Danger    | Right    |
+
+# BUTTON BEHAVIOR
+- Delete button enabled only when input = "TERMINATE"
+
+# INTERACTIONS
+- Click × → Close modal
+- Type "TERMINATE" → Enable delete button
+- Click "Cancel" → Close without action
+- Click "Delete" → Delete Rancher service permanently
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/rancher/{rancherId}
+DELETE /cloud/project/{serviceName}/rancher/{rancherId}
+
+================================================================================

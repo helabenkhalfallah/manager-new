@@ -1,0 +1,51 @@
+{
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "columns": {
+    "code": "Code",
+    "amount": "Montant",
+    "balance": "Solde",
+    "date": "Date",
+    "openDate": "Date d'ouverture",
+    "lastUpdate": "Dernière mise à jour"
+  },
+  "vouchers": {
+    "empty": {
+      "title": "Aucun bon d'achat",
+      "description": "Vous n'avez pas de bon d'achat actif sur votre compte."
+    }
+  },
+  "actions": {
+    "adding": "Ajout en cours..."
+  },
+  "movements": {
+    "back": "Retour",
+    "columns": {
+      "amount": "Montant",
+      "balance": "Solde",
+      "date": "Date",
+      "description": "Description",
+      "operation": "Opération"
+    },
+    "credit": "Crédit",
+    "debit": "Débit",
+    "empty": {
+      "description": "Aucun mouvement trouvé",
+      "title": "Pas de mouvement"
+    },
+    "loading": "Chargement...",
+    "title": "Mouvements"
+  },
+  "modal": {
+    "add": {
+      "codeLabel": "Code du bon",
+      "codePlaceholder": "Entrez votre code",
+      "description": "Ajoutez un bon d'achat à votre compte",
+      "errorEmpty": "Veuillez entrer un code",
+      "errorInvalid": "Code invalide",
+      "hint": "Le code se trouve sur votre bon d'achat",
+      "title": "Ajouter un bon d'achat"
+    }
+  }
+}

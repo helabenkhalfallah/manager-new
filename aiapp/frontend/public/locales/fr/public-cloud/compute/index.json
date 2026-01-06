@@ -1,0 +1,16 @@
+{
+  "title": "Compute",
+  "subtitle": "Ressources de calcul Public Cloud",
+  "description": "Ressources de calcul.",
+  "loading": "Chargement...",
+  "tabs": {
+    "general": "Vue d'ensemble",
+    "instances": "Instances",
+    "sshkeys": "Clés SSH",
+    "quotas": "Quotas"
+  },
+  "noProject": {
+    "title": "Aucun projet sélectionné",
+    "description": "Sélectionnez un projet pour voir les ressources de calcul."
+  }
+}

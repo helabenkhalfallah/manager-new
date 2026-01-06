@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.bare-metal.load-balancer.modal-create-frontend.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: Modal (with page background)
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status     |
+--------------------------------------------------------------------------------
+| viewBox                    | 0 0 1440 900    | 0 0 1440 800    | FAIL       |
+| Canvas width               | 1440px          | 1440px          | PASS       |
+| Canvas height              | 900px           | 800px           | FAIL       |
+| NAV1 (Header OVH)          | y=0 h=50px      | N/A (overlay)   | N/A        |
+| NAV2                       | y=50 h=40px     | N/A (overlay)   | N/A        |
+| Modal overlay              | rgba overlay    | rgba(0,0,0,0.5) | PASS       |
+| Modal dimensions           | centered        | 800x740 @320,30 | PASS       |
+--------------------------------------------------------------------------------
+
+VERDICT: PARTIALLY CONFORME
+
+NOTES:
+- This is a modal with dimmed background overlay
+- Canvas width correct at 1440px but height is 800px instead of 900px
+- Modal properly centered with overlay
+- Comprehensive frontend creation form
+
+MODAL STRUCTURE:
+- Header: "Creer un frontend"
+- Form fields: name, port, protocol, default farm, SSL certificate
+- SSL options checkboxes
+- IP allow/deny lists
+- Footer with Cancel/Create buttons
+
+ISSUES:
+1. Canvas height 800px instead of 900px
+2. Background is plain #F9FAFB, not actual page content
+
+RECOMMENDATION:
+- Adjust canvas height to 900px
+- Consider showing actual dimmed page content behind overlay
+================================================================================

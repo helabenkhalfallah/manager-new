@@ -1,0 +1,87 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.carrier-sip.cdr.svg
+Route:   /web-cloud/voip/carrier-sip/{trunkId}/cdr
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| trunk-ab12345-1           | GET /telephony/{ba}/carrierSip → item   |
+| 847                       | GET /telephony/{ba}/carrierSip/{id}/cdrs → todayCount |
+| 52h 15m                   | GET /telephony/{ba}/carrierSip/{id}/cdrs → totalDuration |
+| 832 (98.2%)               | GET /telephony/{ba}/carrierSip/{id}/cdrs → successCount |
+| 15 (1.8%)                 | GET /telephony/{ba}/carrierSip/{id}/cdrs → failCount |
+| 02/01 15:42:18            | GET /telephony/{ba}/carrierSip/{id}/cdrs/{id} → datetime |
+| +33 6 12 34 56 78         | GET /telephony/{ba}/carrierSip/{id}/cdrs/{id} → destination |
+| 4:32                      | GET /telephony/{ba}/carrierSip/{id}/cdrs/{id} → duration |
+| 0,12 €                    | GET /telephony/{ba}/carrierSip/{id}/cdrs/{id} → cost |
+| Success/486                | GET /telephony/{ba}/carrierSip/{id}/cdrs/{id} → status |
+| 4.5/5                     | GET /telephony/{ba}/carrierSip/{id}/cdrs/{id} → quality |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk] - Trunk actif
+   - Recherche
+   - Liste des trunks SIP
+4. RIGHT PANEL
+   - Header: ID trunk + description + badge status
+   - NAV4: [General][Paramètres][Routage][CDR]
+   - Titre: Journal des calls (CDR)
+   - Toolbar: Refresh, recherche, filtres (période, direction, statut), Export CSV
+   - Stats cards (4):
+     * Calls aujourd'hui
+     * Durée totale
+     * Réussis (%)
+     * Échecs (%)
+   - Table CDR:
+     * Colonnes: Date/Heure, Direction, De, Vers, Durée, Coût, Codec, Qualité, Statut, Details
+     * Direction: ↗ (sortant), ↙ (entrant)
+     * Statuts: Success (success), Codes error SIP
+     * Qualité: Score MOS sur 5
+     * Highlight errors en rouge
+   - Pagination
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic trunk → Charge les details du trunk
+- Clic NAV4 → Navigation vers l'onglet
+- Clic ↻ → Actualiser liste
+- Clic filtres → Dropdown sélection
+- Clic Exporter CSV → Téléloading fichier
+- Clic 👁 → Modal details call (SIP headers, qualité audio, etc.)
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{ba}/carrierSip → Liste trunks
+GET /telephony/{ba}/carrierSip/{id}/cdrs → Liste CDR
+GET /telephony/{ba}/carrierSip/{id}/cdrs/{cdrId} → Details CDR
+GET /telephony/{ba}/carrierSip/{id}/cdrs/export → Export CSV
+GET /telephony/{ba}/carrierSip/{id}/cdrs/statistics → Statistics
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

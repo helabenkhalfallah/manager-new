@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD STORAGE GENERAL SNAPTAB - Tab styles
+   ============================================================ */
+
+.snap-tab { padding: 0; }
+.snap-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.snap-tab .info-text { color: #666; }

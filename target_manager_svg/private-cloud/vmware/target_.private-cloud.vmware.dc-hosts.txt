@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.dc-hosts.svg
+Route:   /private-cloud/vmware?id={serviceName}&tab=hosts
+Version: v1.0 (2026-01-04)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG      | Source API                                      |
+|------------------|------------------------------------------------|
+| host-01          | GET /dedicatedCloud/{sn}/datacenter/{dc}/host → name |
+| dc-rbx-001       | GET /dedicatedCloud/{sn}/datacenter → datacenterId |
+| AMD EPYC 7543P   | GET ...host/{id} → cpu |
+| 256 GB           | GET ...host/{id} → ram |
+| Livré            | GET ...host/{id} → state |
+| Mensuel/Horaire  | GET ...host/{id} → billingType |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: Titre service
+   - NAV4: Hosts tab actif
+   - Toolbar: Refresh, Search, "+ Commander un host"
+   - Table hosts avec colonnes
+   - Pagination
+
+# COLONNES TABLEAU
+
+| Colonne | Width | Source |
+|---------|-------|--------|
+| Nom | 140px | host.name |
+| Datacenter | 120px | host.datacenterId |
+| CPU | 170px | host.cpu |
+| RAM | 100px | host.ram |
+| État | 130px | host.state |
+| Facturation | 120px | host.billingType |
+| Conso. | 100px | host.consumption |
+| Actions | 50px | ⋮ menu |
+
+# INTERACTIONS
+- Clic "+ Commander" → Modal commande host
+- Clic ⋮ → Menu (Passer en mensuel, Supprimer)
+- Clic ligne → Détails host
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter → liste datacenters
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/host → liste hosts
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/host → commander host
+- DELETE ...host/{id} → supprimer host
+
+================================================================================

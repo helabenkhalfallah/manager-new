@@ -1,0 +1,37 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.cloud.page-datastores.svg
+Type: Component (Page Content) - 1100x700
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant contenu page
+[OK] Dimensions: 1100x700
+[OK] Design system colors: Correct
+[OK] Datagrid avec header #F3F4F6
+[OK] Progress bars avec couleurs semantiques
+[OK] Menu dropdown avec shadow filter
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Datastores"
+- Bouton "Commander un datastore"
+- Banniere info liens guides
+- Tableau avec colonnes:
+  - Nom, Profil, Taille, Utilisation, Noeud actif, Facturation, Statut, Portee, Rack
+- 3 lignes:
+  - ds-prod-001: 70% (bleu), Livre
+  - ds-dev-002: 30% (bleu), Livre
+  - ds-backup-003: 90% (warning orange), Livre
+- Menu action ouvert: Passer en mensuel, Convertir en global
+
+================================================================================

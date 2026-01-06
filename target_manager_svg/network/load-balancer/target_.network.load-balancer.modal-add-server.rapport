@@ -1,0 +1,55 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.load-balancer.modal-add-server.svg
+Date: 2026-01-04
+================================================================================
+
+## ANALYSE CONFORMITE
+
+### Dimensions Canvas
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| viewBox | 0 0 1440 900 | 0 0 1440 900 | OK |
+| width | 1440 | 1440 | OK |
+| height | 900 | 900 | OK |
+
+## NOTE
+Ce SVG est une MODAL affichee en overlay sur une page.
+La page en arriere-plan est visible (dimmed).
+Les modales n'ont pas besoin du layout standard complet.
+
+### Structure Modal
+| Element | Trouve | Statut |
+|---------|--------|--------|
+| Page background (dimmed) | Oui | OK |
+| Overlay fond | rgba(0,0,0,0.5) | OK |
+| Container modal | 600x620px | OK |
+| Titre modal | "Add un server" | OK |
+| Bouton fermer | X | OK |
+| Info box | farm-web-prod | OK |
+| Champs formulaire | Nom, IP, Port, Poids | OK |
+| Options checkboxes | 3 options | OK |
+| Footer avec boutons | Cancel / Add | OK |
+
+### Contenu
+- Titre: "Add un server"
+- Farm de destination: farm-web-prod
+- Champs: Nom, Adresse IP, Port, Poids
+- Options: Activer, Backup, SSL
+
+## RESUME
+- Type: Modal formulaire
+- Conformite Modal: OK
+- Dimensions page: OK (1440x900)
+
+## NOTES
+- Melange FR/EN detecte: "Add", "Cancel" en anglais
+- Devrait etre: "Ajouter un serveur", "Annuler"
+
+## CORRECTIONS REQUISES
+- Corriger "Add un server" -> "Ajouter un serveur"
+- Corriger "Cancel" -> "Annuler"
+- Corriger "Add" -> "Ajouter"
+
+================================================================================

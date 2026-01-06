@@ -1,0 +1,598 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "creating": "Creating...",
+    "deleting": "Deleting...",
+    "ordering": "Ordering...",
+    "next": "Next",
+    "back": "Back"
+  },
+  "createAccount": {
+    "title": "Create email account",
+    "fields": {
+      "email": "Email address",
+      "displayName": "Display name",
+      "offer": "Offer",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "quota": "Storage quota",
+      "sendWelcomeEmail": "Send welcome email"
+    },
+    "placeholders": {
+      "displayName": "John Doe"
+    },
+    "errors": {
+      "localPartRequired": "Email address is required",
+      "passwordMismatch": "Passwords do not match",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "generic": "An error occurred during creation"
+    },
+    "submit": "Create account"
+  },
+  "editAccount": {
+    "title": "Edit account",
+    "fields": {
+      "account": "Account",
+      "email": "Email address",
+      "displayName": "Display name",
+      "quota": "Quota (GB)",
+      "changePassword": "Change password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password"
+    },
+    "quotaUsed": "Used: {{used}} GB ({{percent}}%)",
+    "info": {
+      "immediate": "Changes take effect immediately.",
+      "quotaModifiable": "Quota can be modified based on your offer."
+    },
+    "errors": {
+      "passwordMismatch": "Passwords do not match",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "generic": "An error occurred"
+    }
+  },
+  "deleteAccount": {
+    "title": "Delete email account",
+    "question": "Are you sure you want to delete this account?",
+    "warning": {
+      "title": "This action is irreversible"
+    },
+    "info": {
+      "allEmails": "All emails will be permanently deleted",
+      "allAliases": "Associated aliases will be deleted",
+      "allRedirections": "Redirections to this account will be deleted",
+      "licenseFreed": "The license will be freed in pack \"{{pack}}\""
+    },
+    "confirm": {
+      "typeWord": "To confirm, type {{word}}"
+    },
+    "errors": {
+      "confirmMismatch": "Confirmation text does not match",
+      "generic": "An error occurred"
+    },
+    "submit": "Delete"
+  },
+  "changePassword": {
+    "title": "Change password",
+    "fields": {
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password"
+    },
+    "requirements": {
+      "length": "At least 8 characters",
+      "uppercase": "At least one uppercase letter",
+      "lowercase": "At least one lowercase letter",
+      "digit": "At least one digit",
+      "special": "At least one special character"
+    },
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "options": {
+      "sendByEmail": "Send new password by email",
+      "forceLogout": "Disconnect all active sessions",
+      "forceLogoutHint": "Recommended for security reasons"
+    },
+    "errors": {
+      "invalidPassword": "Password does not meet all requirements",
+      "mismatch": "Passwords do not match",
+      "generic": "An error occurred"
+    }
+  },
+  "addAlias": {
+    "title": "Add alias",
+    "infoBanner": "An alias allows you to receive emails on an alternative address without creating a new account.",
+    "primaryAccount": "Primary account",
+    "fields": {
+      "alias": "New alias"
+    },
+    "existingAliases": "Existing aliases",
+    "limitReached": "Limit reached ({{max}} aliases maximum)",
+    "errors": {
+      "localPartRequired": "Alias is required",
+      "invalidFormat": "Invalid format (letters, numbers, dots, hyphens only)",
+      "alreadyExists": "This alias already exists",
+      "deleteError": "Error deleting alias",
+      "generic": "An error occurred"
+    },
+    "submit": "Add alias"
+  },
+  "addListMember": {
+    "title": "Add members",
+    "typeList": "Mailing list",
+    "typeGroup": "Exchange group",
+    "currentMembers": "{{count}} current members",
+    "fields": {
+      "freeInput": "Email addresses",
+      "selectAccounts": "Or select from accounts"
+    },
+    "placeholders": {
+      "freeInput": "john@example.com\njane@example.com",
+      "search": "Search for an account..."
+    },
+    "hints": {
+      "freeInput": "Separate addresses with commas or line breaks"
+    },
+    "preview": "Members to add",
+    "moreAccounts": "+{{count}} more accounts",
+    "errors": {
+      "noMembers": "Add at least one member",
+      "generic": "An error occurred"
+    },
+    "submit": "Add {{count}} member(s)"
+  },
+  "configureDmarc": {
+    "title": "Configure DMARC",
+    "fields": {
+      "policy": "Policy",
+      "percentage": "Message percentage",
+      "ruaEmail": "Email for aggregate reports (rua)",
+      "rufEmail": "Email for forensic reports (ruf)"
+    },
+    "policies": {
+      "none": {
+        "title": "Monitoring",
+        "desc": "No action, monitoring only"
+      },
+      "quarantine": {
+        "title": "Quarantine",
+        "desc": "Suspicious emails to spam"
+      },
+      "reject": {
+        "title": "Reject",
+        "desc": "Reject unauthenticated emails"
+      }
+    },
+    "placeholders": {
+      "ruaEmail": "dmarc-reports@example.com",
+      "rufEmail": "dmarc-forensics@example.com"
+    },
+    "hints": {
+      "percentage": "Percentage of messages subject to DMARC policy",
+      "ruaEmail": "Receive daily aggregate reports",
+      "rufEmail": "Receive detailed failure reports (optional)"
+    },
+    "preview": {
+      "title": "Generated DNS record"
+    },
+    "recommendations": {
+      "title": "Recommendations",
+      "step1": "Start with p=none for monitoring",
+      "step2": "Analyze reports for 2-4 weeks",
+      "step3": "Move to p=quarantine with pct=10",
+      "step4": "Gradually increase to p=reject"
+    },
+    "errors": {
+      "ruaInvalid": "The rua email address is invalid",
+      "rufInvalid": "The ruf email address is invalid",
+      "generic": "An error occurred"
+    },
+    "submit": "Configure DMARC"
+  },
+  "delete": {
+    "confirmWord": "DELETE",
+    "warning": {
+      "title": "Irreversible action",
+      "text": "This action cannot be undone."
+    },
+    "titles": {
+      "account": "Delete account?",
+      "redirection": "Delete redirection?",
+      "responder": "Delete responder?",
+      "list": "Delete list?",
+      "alias": "Delete alias?",
+      "resource": "Delete resource?",
+      "contact": "Delete contact?"
+    },
+    "labels": {
+      "account": "Account",
+      "redirection": "Redirection",
+      "responder": "Responder",
+      "list": "List",
+      "alias": "Alias",
+      "resource": "Resource",
+      "contact": "Contact"
+    },
+    "consequencesTitle": "This action will:",
+    "consequences": {
+      "account": {
+        "emails": "Permanently delete all emails",
+        "redirections": "Delete associated redirections",
+        "aliases": "Delete associated aliases",
+        "license": "The license will remain available"
+      },
+      "redirection": {
+        "stop": "Emails will no longer be redirected"
+      },
+      "responder": {
+        "stop": "Auto-replies will be disabled"
+      },
+      "list": {
+        "members": "Remove all members",
+        "messages": "Archives will be deleted"
+      },
+      "alias": {
+        "stop": "Emails to this alias will be rejected"
+      },
+      "resource": {
+        "bookings": "Cancel current bookings",
+        "calendar": "Delete associated calendar"
+      },
+      "contact": {
+        "remove": "Contact will be removed from address book"
+      }
+    },
+    "confirmLabel": "Type {{word}} to confirm",
+    "errors": {
+      "confirmRequired": "Please confirm deletion",
+      "generic": "An error occurred"
+    },
+    "submit": "Delete permanently"
+  },
+  "createRedirection": {
+    "title": "Create redirection",
+    "fields": {
+      "from": "From",
+      "to": "To",
+      "keepCopy": "Keep a local copy"
+    },
+    "fromExisting": "Existing account",
+    "fromNew": "New alias",
+    "selectEmail": "Select an account",
+    "keepCopyHint": "A copy of emails will be kept in the source mailbox",
+    "errors": {
+      "fromRequired": "Source address is required",
+      "toInvalid": "Destination address is invalid",
+      "generic": "An error occurred"
+    },
+    "submit": "Create redirection"
+  },
+  "editRedirection": {
+    "title": "Edit redirection",
+    "fields": {
+      "from": "From",
+      "to": "To",
+      "keepCopy": "Keep a local copy"
+    },
+    "fromHint": "Source address cannot be modified",
+    "keepCopyHint": "A copy of emails will be kept in the source mailbox",
+    "errors": {
+      "toInvalid": "Destination address is invalid",
+      "generic": "An error occurred"
+    },
+    "submit": "Save"
+  },
+  "createResponder": {
+    "title": "Create responder",
+    "fields": {
+      "email": "Email account",
+      "content": "Response message",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "copyTo": "Copy to (optional)"
+    },
+    "selectEmail": "Select an account",
+    "hasEndDate": "Set an end date",
+    "placeholders": {
+      "content": "Hello,\n\nI am currently out of the office...",
+      "copyTo": "backup@example.com"
+    },
+    "copyToHint": "Receive a copy of incoming messages at this address",
+    "errors": {
+      "emailRequired": "Please select an account",
+      "contentRequired": "Response message is required",
+      "endDateInvalid": "End date must be after start date",
+      "generic": "An error occurred"
+    },
+    "submit": "Create responder"
+  },
+  "createList": {
+    "title": "Create mailing list",
+    "fields": {
+      "name": "List name",
+      "email": "Email address",
+      "moderationType": "Moderation type",
+      "description": "Description"
+    },
+    "placeholders": {
+      "name": "Marketing Team",
+      "description": "List for marketing team communications"
+    },
+    "moderation": {
+      "open": "Open",
+      "openDesc": "Anyone can send messages",
+      "moderated": "Moderated",
+      "moderatedDesc": "Messages are validated by a moderator",
+      "closed": "Closed",
+      "closedDesc": "Only moderators can send"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "localPartRequired": "Email address is required",
+      "generic": "An error occurred"
+    },
+    "submit": "Create list"
+  },
+  "createResource": {
+    "title": "Create resource",
+    "exchangeOnly": "Exchange feature only",
+    "fields": {
+      "type": "Resource type",
+      "name": "Resource name",
+      "email": "Email address",
+      "capacity": "Capacity (people)",
+      "location": "Location",
+      "bookingOptions": "Booking options"
+    },
+    "types": {
+      "room": "Meeting room",
+      "equipment": "Equipment"
+    },
+    "placeholders": {
+      "roomName": "Everest Room",
+      "equipmentName": "Room A Projector",
+      "location": "Building A, 3rd floor"
+    },
+    "options": {
+      "bookable": "Bookable from Outlook",
+      "autoAccept": "Automatically accept requests",
+      "allowConflicts": "Allow booking conflicts"
+    },
+    "info": {
+      "visibility": "The resource will be visible in Outlook/OWA calendars.",
+      "booking": "Users will be able to book it for their meetings."
+    },
+    "errors": {
+      "nameRequired": "Resource name is required",
+      "localPartRequired": "Email address is required",
+      "generic": "An error occurred"
+    },
+    "submit": "Create"
+  },
+  "createContact": {
+    "title": "Add external contact",
+    "exchangeOnly": "Exchange feature only",
+    "fields": {
+      "displayName": "Display name",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "externalEmail": "External email",
+      "phone": "Phone",
+      "company": "Company",
+      "visibleInGal": "Visible in global address book"
+    },
+    "placeholders": {
+      "displayName": "Supplier ABC",
+      "company": "Supplier ABC Ltd"
+    },
+    "galHint": "Exchange users will be able to find this contact in Outlook",
+    "errors": {
+      "displayNameRequired": "Display name is required",
+      "emailInvalid": "Email address is invalid",
+      "emailMustBeExternal": "Email must be external (not @your-domain)",
+      "generic": "An error occurred"
+    },
+    "submit": "Add"
+  },
+  "orderPack": {
+    "title": "Order a license pack",
+    "steps": {
+      "offer": "Offer",
+      "config": "Configuration",
+      "confirm": "Confirmation"
+    },
+    "step1": {
+      "title": "Choose your email offer"
+    },
+    "step2": {
+      "title": "Configure your pack"
+    },
+    "step3": {
+      "title": "Review your order"
+    },
+    "offers": {
+      "exchange": "50 GB · Calendar · MFA · Resources · Audit",
+      "email-pro": "10 GB · Alias · Signature · Delegation · Archiving",
+      "zimbra": "10 GB · Collaboration · Advanced webmail"
+    },
+    "fields": {
+      "name": "Pack name",
+      "quantity": "Number of licenses",
+      "scope": "Scope",
+      "domain": "Domain"
+    },
+    "placeholders": {
+      "name": "Exchange Pro Pack"
+    },
+    "scope": {
+      "single": "Single domain (-5%)",
+      "singleDesc": "Reserved for a specific domain",
+      "multi": "Multi-domain",
+      "multiDesc": "Licenses usable on all your domains"
+    },
+    "discount": {
+      "applied": "Volume discount applied: -{{percent}}%"
+    },
+    "summary": {
+      "pack": "Pack",
+      "offer": "Offer",
+      "quantity": "Quantity",
+      "licenses": "licenses",
+      "scope": "Scope",
+      "total": "Monthly total",
+      "monthlyTotal": "Monthly total excl. VAT"
+    },
+    "errors": {
+      "nameRequired": "Pack name is required",
+      "domainRequired": "Please select a domain",
+      "generic": "An error occurred"
+    },
+    "submit": "Order"
+  },
+  "loading": "Loading...",
+  "refresh": "Refresh",
+  "retry": "Retry",
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "pending": "Pending",
+    "expiring": "Expiring soon",
+    "paid": "Paid",
+    "notPaid": "Not paid",
+    "unpaid": "Unpaid",
+    "cancelled": "Cancelled",
+    "refunded": "Refunded",
+    "expired": "Expired"
+  },
+  "packs": {
+    "actions": {
+      "addPack": "Order a service",
+      "manage": "Manage",
+      "upgrade": "Add accounts",
+      "renew": "Renew"
+    },
+    "usage": "Usage",
+    "accounts": "accounts",
+    "type": "Type",
+    "domains": "Domains",
+    "renewal": "Renewal",
+    "empty": {
+      "title": "No email service",
+      "description": "You don't have an email service yet. Order one to get started."
+    }
+  },
+  "alacarte": {
+    "totalAccounts": "Accounts",
+    "activeAccounts": "Active",
+    "monthlyRenew": "Monthly",
+    "toDelete": "To cancel",
+    "filters": {
+      "search": "Search...",
+      "allOffers": "All offers",
+      "allRenew": "All types"
+    },
+    "empty": {
+      "title": "No account",
+      "description": "No account matches your criteria."
+    },
+    "results": "result(s)",
+    "total": "total",
+    "table": {
+      "email": "Email",
+      "offer": "Offer",
+      "license": "License",
+      "quota": "Quota",
+      "renew": "Renewal",
+      "status": "Status",
+      "expiration": "Expiration"
+    },
+    "actions": {
+      "edit": "Edit",
+      "enableRenew": "Reactivate",
+      "disableRenew": "Cancel"
+    }
+  },
+  "history": {
+    "filters": {
+      "all": "All",
+      "purchase": "Purchases",
+      "renewal": "Renewals",
+      "cancellation": "Cancellations"
+    },
+    "range": {
+      "30days": "Last 30 days",
+      "90days": "Last 90 days",
+      "1year": "1 year"
+    },
+    "actions": {
+      "export": "Export"
+    },
+    "empty": {
+      "title": "No history",
+      "description": "No email operation found for this period."
+    },
+    "results": "event(s)",
+    "total": "total",
+    "viewInvoice": "View invoice",
+    "type": {
+      "purchase": "Purchase",
+      "upgrade": "Upgrade",
+      "downgrade": "Downgrade",
+      "renewal": "Renewal",
+      "cancellation": "Cancellation",
+      "migration": "Migration",
+      "other": "Other"
+    }
+  },
+  "renew": {
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "delete": "Cancellation"
+  },
+  "tasks": {
+    "activeTasks": "active task(s)",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "empty": {
+      "title": "No task",
+      "description": "No active or recent task."
+    },
+    "results": "task(s)",
+    "total": "total",
+    "fields": {
+      "created": "Created",
+      "completed": "Completed"
+    },
+    "status": {
+      "pending": "Pending",
+      "running": "Running",
+      "done": "Done",
+      "error": "Error"
+    },
+    "functions": {
+      "addAccount": "Account creation",
+      "delAccount": "Account deletion",
+      "changePassword": "Password change",
+      "addAlias": "Alias addition",
+      "delAlias": "Alias deletion",
+      "addRedirection": "Redirection addition",
+      "delRedirection": "Redirection deletion",
+      "addMailingList": "List creation",
+      "delMailingList": "List deletion",
+      "addResponder": "Responder activation",
+      "delResponder": "Responder deactivation",
+      "setQuota": "Quota modification",
+      "setAdmin": "Rights modification",
+      "exportArchive": "Archive export",
+      "updateMfa": "MFA update"
+    }
+  }
+}

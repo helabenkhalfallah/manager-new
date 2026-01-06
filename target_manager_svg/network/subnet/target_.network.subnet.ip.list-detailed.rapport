@@ -1,0 +1,73 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.list-detailed.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Actual:   viewBox="0 0 1400 800"
+   Status:   [FAIL] Dimensions 1400x800 instead of 1440x900
+
+2. NAV1 HEADER (y=0, height=50px)
+   Expected: y=0, height=50px, background=#000E9C
+   Actual:   y=0, height=56px, background=#000E9C
+   Status:   [FAIL] Height is 56px instead of 50px
+
+3. NAV2 (y=50, height=40px)
+   Expected: y=50, height=40px
+   Actual:   Not present (breadcrumb at y=80)
+   Status:   [FAIL] NAV2 not implemented
+
+4. CONTENT AREA (y=105)
+   Expected: Content starts at y=105
+   Actual:   Content starts at y=80 (breadcrumb)
+   Status:   [FAIL] Content starts at y=80
+
+5. LEFT PANEL (x=24, width=280px)
+   Expected: x=24, width=280px
+   Actual:   Not present (no sidebar)
+   Status:   [FAIL] LEFT PANEL missing
+
+6. RIGHT PANEL (x=320, width=1096px)
+   Expected: x=320, width=1096px
+   Actual:   Full width content at x=40, width=1300px
+   Status:   [FAIL] No standard panel structure
+
+================================================================================
+SUMMARY
+================================================================================
+Total Checks: 6
+Passed: 0
+Failed: 6
+
+CONFORMITY: NON-COMPLIANT
+
+ISSUES:
+- Canvas dimensions wrong (1400x800 vs 1440x900)
+- NAV1 height is 56px instead of 50px
+- Missing LEFT PANEL sidebar structure
+- Missing NAV2 sub-header
+- Uses full-width content layout
+- Advanced mode toggle and detailed columns present
+
+POSITIVE NOTES:
+- Good data table with expandable IP blocks
+- Advanced mode toggle present
+- Detailed columns: Region, Country, Reverse, Virtual MAC, Mitigation, Firewall, Game, Alerts
+- Action menu with relevant options
+- Pagination present
+
+RECOMMENDATION:
+Redesign SVG to follow the standard OVH Manager layout:
+- Canvas: 1440x900
+- NAV1 at y=0, height=50px
+- NAV2 at y=50, height=40px (Network section)
+- LEFT PANEL at x=24, width=280px
+- RIGHT PANEL at x=320, width=1096px
+- Content starting at y=105
+================================================================================

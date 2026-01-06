@@ -1,0 +1,25 @@
+{
+  "title": "Tâches",
+  "description": "Historique des opérations.",
+  "loading": "Chargement des tâches...",
+  "empty": "Aucune tâche",
+  "columns": {
+    "id": "ID",
+    "type": "Type",
+    "status": "Statut",
+    "createdAt": "Date de création",
+    "completedAt": "Date de fin"
+  },
+  "status": {
+    "pending": "En attente",
+    "running": "En cours",
+    "completed": "Terminé",
+    "failed": "Échoué"
+  },
+  "type": {
+    "createPool": "Création de pool",
+    "deletePool": "Suppression de pool",
+    "createUser": "Création d'utilisateur",
+    "deleteUser": "Suppression d'utilisateur"
+  }
+}

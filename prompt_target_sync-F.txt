@@ -1,0 +1,372 @@
+# =============================================================================
+# PROMPT: SYNC-F - Exécution Directe par NAV1 avec Build
+# =============================================================================
+#
+# OBJECTIF: Pour chaque NAV1, comparer l'état actuel avec la cible,
+#           corriger les différences, puis vérifier le build
+#
+# ALTERNATIVE: Ce prompt peut être utilisé à la place de SYNC-C + SYNC-D + SYNC-E
+#              pour une exécution plus directe, NAV1 par NAV1
+#
+# PREREQUIS:
+#   - SYNC-A terminé (sync-arbo.{NAV1}.target.txt existent)
+#   - SYNC-B terminé (arbo actuelle connue)
+#
+# MODE D'EXECUTION: Automatique, par lots de 5 fichiers, NAV1 par NAV1
+# DUREE ESTIMEE: Plusieurs heures (exécution progressive)
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PROMPTS PRECEDENTS
+# -----------------------------------------------------------------------------
+#
+# SYNC-A: /home/ubuntu/prompt_target_sync-A.txt
+#   - Tâches 0-3: Extraction arbo cible depuis prompt_target.*.txt
+#   - Output: sync-arbo.global.target.txt, sync-arbo.{NAV1}.target.txt
+#
+# SYNC-B: /home/ubuntu/prompt_target_sync-B.txt
+#   - Tâche 4: Extraction arbo actuelle depuis aiapp/frontend/
+#   - Output: sync-arbo-global-current.txt, sync-arbo-global-current-files.txt
+#
+# (SYNC-C, SYNC-D, SYNC-E sont optionnels si on utilise SYNC-F directement)
+#
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# REGLES ABSOLUES
+# -----------------------------------------------------------------------------
+
+INTERDIT:
+  - Scripts Bash ou Python (tout doit être fait par le LLM)
+  - Hallucinations (ne rien inventer, tout doit venir des fichiers)
+  - Passer au NAV1 suivant si le build échoue
+
+OBLIGATOIRE:
+  - Traiter par lots de 5 fichiers maximum à la fois
+  - Build après chaque NAV1 complètement traité
+  - Corriger les erreurs de build avant de passer au NAV1 suivant
+
+# -----------------------------------------------------------------------------
+# ORDRE D'EXECUTION DES NAV1
+# -----------------------------------------------------------------------------
+
+1. general
+2. public-cloud
+3. private-cloud
+4. bare-metal
+5. network
+6. iam
+7. license
+
+# -----------------------------------------------------------------------------
+# CHEMINS DE REFERENCE
+# -----------------------------------------------------------------------------
+
+TARGET (arbo cible):
+  - /home/ubuntu/action-code/todo/sync-arbo.{NAV1}.target.txt
+
+CURRENT (arbo actuelle):
+  - /home/ubuntu/aiapp/frontend/src/pages/{NAV1}/
+
+BUILD:
+  - cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+# =============================================================================
+# WORKFLOW PAR NAV1
+# =============================================================================
+
+POUR CHAQUE NAV1 dans [general, public-cloud, private-cloud, bare-metal, network, iam, license]:
+
+## ETAPE 1: Lire la cible
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Lire action-code/todo/sync-arbo.{NAV1}.target.txt
+  2. Extraire la structure attendue:
+     - Liste des répertoires NAV2/NAV3
+     - Liste des fichiers NAV4.tsx
+     - Pas de tabs/, pas de Modal/
+
+## ETAPE 2: Lire l'état actuel
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Lister aiapp/frontend/src/pages/{NAV1}/
+  2. Documenter la structure actuelle:
+     - Répertoires existants
+     - Fichiers existants
+     - Présence de tabs/ ou Modal/?
+
+## ETAPE 3: Identifier les différences
+# -----------------------------------------------------------------------------
+
+COMPARER et LISTER:
+
+```
+# Différences pour NAV1: {nav1}
+
+## A CREER (dans target, absent du current)
+mkdir -p aiapp/frontend/src/pages/{NAV1}/{NAV2}/{NAV3}/
+
+## A DEPLACER (de current vers target)
+mv aiapp/frontend/src/pages/{NAV1}/{NAV2}/tabs/{NAV3}/{NAV4}Tab.tsx \
+   aiapp/frontend/src/pages/{NAV1}/{NAV2}/{NAV3}/{NAV4}.tsx
+
+## A RENOMMER (nom différent)
+mv aiapp/frontend/src/pages/{NAV1}/{NAV2}/{NAV3}/OldName.tsx \
+   aiapp/frontend/src/pages/{NAV1}/{NAV2}/{NAV3}/NewName.tsx
+
+## A SUPPRIMER (répertoires vides après mv)
+rmdir aiapp/frontend/src/pages/{NAV1}/{NAV2}/tabs/{NAV3}/
+rmdir aiapp/frontend/src/pages/{NAV1}/{NAV2}/tabs/
+
+## IMPORTS A MODIFIER
+- aiapp/frontend/src/pages/{NAV1}/{NAV2}/index.tsx
+- aiapp/frontend/src/pages/{NAV1}/{NAV2}/{NAV3}/{NAV4}.tsx
+```
+
+## ETAPE 4: Exécuter les corrections (par lots de 5)
+# -----------------------------------------------------------------------------
+
+BOUCLE (par lots de 5 opérations):
+
+  1. MKDIR (créer répertoires manquants)
+     - Lot 1: 5 premiers mkdir
+     - Lot 2: 5 suivants
+     - ...
+
+  2. MV (déplacer fichiers)
+     - Lot 1: 5 premiers mv
+     - Lot 2: 5 suivants
+     - ...
+
+  3. EDIT IMPORTS (modifier les chemins)
+     - Lot 1: 5 premiers fichiers
+     - Lot 2: 5 suivants
+     - ...
+
+  4. RMDIR (supprimer répertoires vides)
+     - Lot 1: 5 premiers rmdir
+     - Lot 2: 5 suivants
+     - ...
+
+PROGRESSION:
+  - Afficher "NAV1: {nav1} - Lot X/Y - N opérations effectuées"
+
+## ETAPE 5: Build après NAV1
+# -----------------------------------------------------------------------------
+
+ACTION:
+  ```
+  cd /home/ubuntu/aiapp/frontend && npm run build:dev
+  ```
+
+SI BUILD OK:
+  - Afficher "BUILD OK pour NAV1: {nav1}"
+  - PASSER au NAV1 suivant
+
+SI BUILD FAIL:
+  - Analyser les erreurs
+  - Corriger les imports cassés (par lots de 5)
+  - Relancer le build
+  - BOUCLER jusqu'à build OK
+  - NE PAS passer au NAV1 suivant tant que build fail
+
+# =============================================================================
+# DETAIL PAR NAV1
+# =============================================================================
+
+## NAV1: general
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.general.target.txt
+
+NAV2 ATTENDUS:
+  - general/account/
+  - general/api/
+  - general/billing/
+  - general/carbon/
+  - general/general/
+  - general/support/
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Pas de Modal/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+---
+
+## NAV1: public-cloud
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.public-cloud.target.txt
+
+NAV2 ATTENDUS:
+  - public-cloud/ai/
+  - public-cloud/block-storage/
+  - public-cloud/databases/
+  - public-cloud/instances/
+  - public-cloud/kubernetes/
+  - ...
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+---
+
+## NAV1: private-cloud
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.private-cloud.target.txt
+
+NAV2 ATTENDUS:
+  - private-cloud/general/
+  - private-cloud/managed-baremetal/
+  - private-cloud/nutanix/
+  - private-cloud/sap/
+  - private-cloud/veeam/
+  - private-cloud/vmware/
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+---
+
+## NAV1: bare-metal
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.bare-metal.target.txt
+
+NAV2 ATTENDUS:
+  - bare-metal/dedicated/
+  - bare-metal/housing/
+  - bare-metal/nasha/
+  - bare-metal/netapp/
+  - bare-metal/vps/
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+---
+
+## NAV1: network
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.network.target.txt
+
+NAV2 ATTENDUS:
+  - network/cdn/
+  - network/cloud-connect/
+  - network/ip/
+  - network/load-balancer/
+  - network/security/
+  - network/vrack/
+  - network/vrack-services/
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+---
+
+## NAV1: iam
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.iam.target.txt
+
+NAV2 ATTENDUS:
+  - iam/dbaas-logs/
+  - iam/general/
+  - iam/hsm/
+  - iam/logs/
+  - iam/metrics/
+  - iam/okms/
+  - iam/secret/
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+---
+
+## NAV1: license
+# -----------------------------------------------------------------------------
+
+FICHIER CIBLE: action-code/todo/sync-arbo.license.target.txt
+
+NAV2 ATTENDUS:
+  - license/cloudlinux/
+  - license/cpanel/
+  - license/directadmin/
+  - license/office/
+  - license/plesk/
+  - license/sqlserver/
+  - license/virtuozzo/
+  - license/windows/
+
+VERIFICATIONS:
+  - [ ] Pas de tabs/ dans aucun NAV2
+  - [ ] Structure NAV3/NAV4 conforme
+
+BUILD: cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+# =============================================================================
+# RESUME DU WORKFLOW
+# =============================================================================
+#
+#   POUR CHAQUE NAV1 (7 au total):
+#       │
+#       ├─► 1. Lire sync-arbo.{NAV1}.target.txt
+#       │
+#       ├─► 2. Lire aiapp/frontend/src/pages/{NAV1}/
+#       │
+#       ├─► 3. Identifier les différences
+#       │
+#       ├─► 4. Exécuter corrections (lots de 5)
+#       │       ├── MKDIR
+#       │       ├── MV
+#       │       ├── EDIT IMPORTS
+#       │       └── RMDIR
+#       │
+#       └─► 5. BUILD
+#               │
+#               ├── OK → NAV1 suivant
+#               │
+#               └── FAIL → Corriger → Rebuild → BOUCLE
+#
+#   ORDRE: general → public-cloud → private-cloud → bare-metal
+#          → network → iam → license
+#
+# =============================================================================
+# CHECKLIST FINALE
+# =============================================================================
+#
+# [ ] general      - sync OK - build OK
+# [ ] public-cloud - sync OK - build OK
+# [ ] private-cloud - sync OK - build OK
+# [ ] bare-metal   - sync OK - build OK
+# [ ] network      - sync OK - build OK
+# [ ] iam          - sync OK - build OK
+# [ ] license      - sync OK - build OK
+#
+# TOTAL: 7/7 NAV1 synchronisés
+#
+# =============================================================================
+# FIN DU PROMPT
+# =============================================================================

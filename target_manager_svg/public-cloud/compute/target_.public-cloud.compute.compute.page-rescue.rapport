@@ -1,0 +1,62 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.compute.compute.page-rescue.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Content Component)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Type de fichier
+    - Type    : Standalone content component
+    - Canvas  : 1100x550
+    - Statut  : ✅ OK - composant de contenu sans wrapper page
+
+[2] Structure
+    - Pas de NAV1/NAV2 - composant embedded ✅
+    - Pas de sidebar - prévu pour être intégré ✅
+    - Contenu autonome ✅
+
+[3] Content Elements
+    - Title "Mode Rescue" + description ✅
+    - Warning banner with rescue instructions ✅
+    - Section "Sélectionnez une instance" ✅
+    - Data table with columns:
+      * Instance ✅
+      * IP ✅
+      * État (Running, Rescue, Stopped) ✅
+      * Image rescue ✅
+      * Action buttons ✅
+    - 3 rows of instance data ✅
+    - Action buttons: "Activer rescue", "Quitter rescue", "Indisponible" ✅
+
+[4] Design System Colors
+    - Warning banner: #FEF3C7 bg, #92400E text ✅
+    - Primary: #0050D7 ✅
+    - Success: #16A34A (Running) ✅
+    - Warning: #F59E0B (Rescue) ✅
+    - Muted: #6B7280 (Stopped) ✅
+    - Table header: #F9FAFB ✅
+    - Border: #E5E7EB ✅
+
+--------------------------------------------------------------------------------
+NOTES :
+--------------------------------------------------------------------------------
+Composant de contenu pour le mode rescue des instances.
+Inclut avertissement et actions par instance.
+Prévu pour être intégré dans un wrapper de page.
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG     : target_.public-cloud.compute.compute.page-rescue.svg
+- TXT     : (présent: NON)
+- RAPPORT : (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

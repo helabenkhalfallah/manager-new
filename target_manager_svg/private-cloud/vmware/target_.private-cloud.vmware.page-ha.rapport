@@ -1,0 +1,9 @@
+ANALYSE SVG - target_.private-cloud.vmware.page-ha.svg
+================================================================================
+Type: Composant/Tile (1100x500)
+Dimensions: Non standard (pas de full page)
+NAV1/NAV2: Absent (composant standalone)
+Design System: Couleurs conformes (#0050D7, #16A34A, #E5E7EB)
+Structure: Dashboard HA avec tiles
+--------------------------------------------------------------------------------
+VERDICT: CONFORME (composant)

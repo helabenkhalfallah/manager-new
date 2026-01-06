@@ -1,0 +1,88 @@
+# Cahier des Charges : network/load-balancer - Onglet Farms (variante datagrid)
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste des farms de servers (format tableau)
+- **URL** : /network/load-balancer/{serviceName}/farms
+- **Objectif** : Gérer les farms avec vue detaillée en datagrid
+
+## 2. STRUCTURE PAGE
+- Sidebar Network
+- Breadcrumb
+- Titre service
+- Onglets navigation
+- Bouton d'ajout
+- Datagrid des farms
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : Accueil/Farms de servers (actif)/Frontends/SSL/Tasks
+- **OdsButton** : "Add une farm de servers" (outline)
+- **OdsDatagrid** : Liste des farms
+- **OdsBadge** : Nombre de servers actifs
+- **OdsActionMenu** : Actions par farm
+
+## 4. COLONNES DATAGRID
+| Colonne | Type | Tri | Description |
+|---------|------|-----|-------------|
+| Nom | Link | ✓ | Nom de la farm (lien) |
+| Protocole | Text | ✓ | HTTP/TCP/UDP |
+| Port | Text | ✓ | Port d'écoute |
+| Zone | Text | ✓ | Datacenter |
+| Méthode | Text | ✓ | Algorithme répartition |
+| Servers | Badge | ✓ | Nombre actifs |
+| Probe | Text | ✓ | Type health check |
+| Actions | Menu ⋮ | - | Actions |
+
+## 5. DONNÉES EXEMPLE
+| Nom | Protocole | Port | Zone | Méthode | Servers | Probe |
+|-----|-----------|------|------|---------|----------|-------|
+| farm-web-prod | HTTP | 80 | GRA | roundrobin | 3 actifs (vert) | HTTP |
+| farm-api | TCP | 8080 | LIM | leastconn | 2 actifs (vert) | TCP |
+
+## 6. MÉTHODES DE RÉPARTITION
+| Méthode | Description |
+|---------|-------------|
+| roundrobin | Distribution équitable |
+| leastconn | Moins de connections |
+| source | Affinité IP source |
+| first | Premier disponible |
+| uri | Basé sur l'URI |
+
+## 7. TYPES DE PROBE
+| Type | Description |
+|------|-------------|
+| HTTP | Requête HTTP GET |
+| TCP | Connection TCP |
+| mysql | Check MySQL |
+| smtp | Check SMTP |
+| pgsql | Check PostgreSQL |
+
+## 8. ACTION MENU (ouvert)
+| Action | Style |
+|--------|-------|
+| Voir les details | Normal |
+| --- | Séparateur |
+| Edit | Normal |
+| --- | Séparateur |
+| Gérer les servers | Normal |
+| --- | Séparateur |
+| Edit le probe | Normal |
+| --- | Séparateur |
+| Delete | Danger (rouge) |
+
+## 9. BADGE SERVEURS
+| Valeur | Badge | Signification |
+|--------|-------|---------------|
+| X actifs | Vert (success) | Servers UP |
+| 0 actif | Jaune (warning) | Aucun server |
+
+## 10. APIS & ENDPOINTS
+- GET /ipLoadbalancing/{serviceName}/http/farm - Liste farms HTTP
+- GET /ipLoadbalancing/{serviceName}/tcp/farm - Liste farms TCP
+- GET /ipLoadbalancing/{serviceName}/udp/farm - Liste farms UDP
+- GET /ipLoadbalancing/{serviceName}/http/farm/{farmId} - Details farm
+- POST /ipLoadbalancing/{serviceName}/http/farm - Create farm
+- PUT /ipLoadbalancing/{serviceName}/http/farm/{farmId} - Edit farm
+- DELETE /ipLoadbalancing/{serviceName}/http/farm/{farmId} - Delete farm
+
+

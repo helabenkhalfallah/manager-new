@@ -1,0 +1,36 @@
+{
+  "title": "Volume Snapshots",
+  "description": "Snapshots of your block volumes.",
+  "loading": "Loading...",
+  "empty": "No snapshots",
+  "create": "Create a snapshot",
+  "columns": {
+    "name": "Name",
+    "volume": "Volume",
+    "region": "Region",
+    "size": "Size",
+    "createdAt": "Date",
+    "actions": "Actions"
+  },
+  "actions": {
+    "createVolume": "Create a volume",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a snapshot",
+      "volume": "Volume",
+      "name": "Snapshot name",
+      "submit": "Create"
+    },
+    "createVolume": {
+      "title": "Create a volume from snapshot",
+      "name": "Volume name",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete snapshot",
+      "confirm": "Do you really want to delete this snapshot?"
+    }
+  }
+}

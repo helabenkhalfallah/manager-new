@@ -1,0 +1,49 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-slice.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL WITH BACKGROUND PAGE
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 1440 900    | OK      |
+| Background page           | Full layout     | Partial         | OK      |
+| Modal overlay             | Present         | Present         | OK      |
+
+MODAL ANALYSIS:
+- Canvas: 1440x900px (full page with modal overlay)
+- Modal container: 600x480px centered at (420, 200)
+- Modal shadow: drop-shadow effect applied
+- Header: White with dark text title
+- Close button: Present (x)
+
+FORM CONTENT:
+- Title: "Segmenter le bloc 192.168.0.0/22"
+- Dropdown: Child block size selection (/24)
+- Preview: Gray box showing resulting blocks
+  - 192.168.0.0/24
+  - 192.168.1.0/24
+  - 192.168.2.0/24
+  - 192.168.3.0/24
+
+ACTIONS:
+- Cancel button: Outline style
+- Confirm button: Primary blue "Confirmer"
+
+BACKGROUND PAGE:
+- Header OVH: 60px (should be 50px)
+- Sidebar: 240px visible behind overlay
+
+VERDICT: CONFORME (Modal overlay type)
+- Modal overlay design is correct
+- Good preview of slice results
+- Background page visible behind overlay
+- Minor: Background header height should be 50px
+
+================================================================================

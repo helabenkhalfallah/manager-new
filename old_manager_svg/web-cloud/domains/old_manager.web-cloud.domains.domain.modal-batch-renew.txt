@@ -1,0 +1,141 @@
+# Cahier des Charges : web-cloud/domain - Modal Batch Renew
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Modal Order batch
+**Fonction:** Renouveler plusieurs Domains simultanément
+**Contexte:** Action groupée depuis liste des Domains
+
+## 2. DIMENSIONS
+
+- Modal: 800x680px
+- Position: centrée avec overlay
+
+## 3. STRUCTURE MODAL
+
+### Header
+- Background: #FFFFFF
+- Titre: "Renewal Domains (Batch)"
+- Bouton fermer: × (coin droit)
+
+### Content
+- Padding: 24px
+
+### Footer
+- Séparateur: ligne #E5E7EB
+
+## 4. CONTENU
+
+### Info banner
+- Background: #DBEAFE
+- Dimensions: 752x50px
+- Titre: "Renewal groupé"
+- Description: "Renouvelez plusieurs Domains en une seule opération. Les prix varient selon les extensions."
+
+### Durée sélecteur
+- Label: "Durée de Renewal :"
+- Dropdown: 200x36px
+- Options: "1 an", "2 ans", "3 ans", "5 ans", "10 ans"
+
+### Liste Domains
+- Titre: "Domains à renouveler (4)"
+- Colonnes:
+  - Checkbox
+  - DOMAIN
+  - EXPIRATION
+  - PRIX RENEWAL
+  - NOUVELLE EXP.
+
+### Exemples données
+
+| Domain | Expiration | Prix | Nouvelle exp. |
+|---------|------------|------|---------------|
+| example.com | 15/06/2025 | 9,99 EUR HT | 15/06/2026 |
+| example.fr | 15/06/2025 | 7,99 EUR HT | 15/06/2026 |
+| example.eu | 15/06/2025 | 6,99 EUR HT | 15/06/2026 |
+| example.org | 01/02/2025 | 12,99 EUR HT | 01/02/2026 |
+
+### Summary box
+- Background: #DEF7EC
+- Dimensions: 752x100px
+- Titre: "Summary"
+
+| Label | Valeur |
+|-------|--------|
+| Domains sélectionnés | 4 |
+| Durée | 1 an |
+| Total HT | 37,96 EUR |
+| TVA (20%) | 7,59 EUR |
+| **Total TTC** | **45,55 EUR** (16px, primary, font-weight 700) |
+
+## 5. FOOTER MODAL
+
+| Bouton | Style | Dimensions |
+|--------|-------|------------|
+| Annuler | btn-outline | 100x34px |
+| Orderr - 45,55 EUR | btn-primary | 220x34px |
+
+## 6. COMPOSANTS UI
+
+### Prix colonne
+- Font-weight: 600
+- Alignement: gauche
+
+### Nouvelle expiration
+- Color: text-success (#059669)
+
+### Summary box
+- Border-radius: 6px
+- 2 colonnes: détails (gauche), totaux (droite)
+
+## 7. APIS & ENDPOINTS
+
+```
+GET /domain/{serviceName}/serviceInfos
+→ Date d'expiration actuelle
+
+GET /order/catalog/formatted?productName=domain
+→ Prix de Renewal par extension
+
+POST /order/cart
+→ Crée un panier
+
+POST /order/cart/{cartId}/domain
+Body: {
+  domain: "example.com",
+  duration: "P1Y",
+  planCode: "domain-renew"
+}
+→ Ajoute le Renewal au panier
+
+POST /order/cart/{cartId}/checkout
+Body: { autoPayWithPreferredPaymentMethod: true }
+→ Valide la Order
+```
+
+## 8. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| modal_title | Renewal Domains (Batch) |
+| info_title | Renewal groupé |
+| info_desc | Renouvelez plusieurs Domains en une seule opération. Les prix varient selon les extensions. |
+| field_duration | Durée de Renewal : |
+| duration_1y | 1 an |
+| duration_2y | 2 ans |
+| duration_3y | 3 ans |
+| duration_5y | 5 ans |
+| duration_10y | 10 ans |
+| list_title | Domains à renouveler ({n}) |
+| col_domain | Domain |
+| col_expiration | Expiration |
+| col_price | Prix Renewal |
+| col_new_exp | Nouvelle exp. |
+| summary_title | Summary |
+| summary_domains | Domains sélectionnés |
+| summary_duration | Durée |
+| summary_total_ht | Total HT |
+| summary_vat | TVA (20%) |
+| summary_total_ttc | Total TTC |
+| btn_cancel | Annuler |
+| btn_order | Orderr - {price} |

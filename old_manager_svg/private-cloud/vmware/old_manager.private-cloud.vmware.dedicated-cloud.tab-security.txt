@@ -1,0 +1,75 @@
+# Cahier des Charges : bare-metal/dedicated-cloud - Onglet Sécurité
+
+## 1. VUE D'ENSEMBLE
+- **Onglet** : Sécurité
+- **Type** : Page paramètres sécurité
+- **Objectif** : Configurer la sécurité du Dedicated Cloud
+
+## 2. STRUCTURE PAGE
+- Breadcrumb
+- Titre Dedicated Cloud
+- Onglets navigation
+- Carte politique de sécurité
+- Carte IPs autorisées
+- Carte certifications
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : 5 onglets
+- **OdsCard** : 3 cartes
+- **OdsToggle** : 3 toggles
+- **OdsSelect** : Session timeout
+- **OdsLink** : + Ajouter
+- **OdsBadge** : Activé (success), Désactivé (error)
+
+## 4. ONGLETS
+| Onglet | État |
+|--------|------|
+| Tableau de bord | - |
+| Opérations | - |
+| Users | - |
+| Sécurité | ✅ Actif |
+| Datacenters | - |
+
+## 5. POLITIQUE DE SÉCURITÉ
+| Paramètre | Type | État |
+|-----------|------|------|
+| Restriction par IP | Toggle | ON |
+| Expiration de session | Select | 30 min |
+| Validation de token | Toggle | ON |
+| Authentification MFA | Toggle | OFF |
+
+### Détails paramètres
+| Paramètre | Description |
+|-----------|-------------|
+| Restriction par IP | Limiter l'accès vSphere aux IPs autorisées |
+| Expiration de session | Délai avant déconnexion automatique |
+| Validation de token | Valider les tokens d'accès User |
+| Authentification MFA | Double authentification obligatoire |
+
+## 6. IPS AUTORISÉES
+| IP | Description | Action |
+|----|-------------|--------|
+| 192.168.1.0/24 | Bureau principal | 🗑 |
+| 10.0.0.0/8 | VPN entreprise | 🗑 |
+| 82.64.12.34/32 | Admin externe | 🗑 |
+
+## 7. CERTIFICATIONS
+| Certification | État |
+|---------------|------|
+| ISO 27001 | Activé ✅ |
+| SOC 1/2 | Activé ✅ |
+| PCI-DSS | Désactivé ❌ |
+| HDS | Activé ✅ |
+| HIPAA | Désactivé ❌ |
+
+## 8. APIS & ENDPOINTS
+- GET /dedicatedCloud/{serviceName}/security
+  - Paramètres sécurité
+- PUT /dedicatedCloud/{serviceName}/security
+  - Modifier paramètres
+- GET /dedicatedCloud/{serviceName}/security/allowedIp
+  - Liste IPs autorisées
+- POST /dedicatedCloud/{serviceName}/security/allowedIp
+  - Ajouter IP
+- DELETE /dedicatedCloud/{serviceName}/security/allowedIp/{ip}
+  - Supprimer IP

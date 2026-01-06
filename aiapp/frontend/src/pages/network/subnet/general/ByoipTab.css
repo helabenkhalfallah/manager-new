@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK SUBNET GENERAL BYOIPTAB - Tab styles
+   ============================================================ */
+
+.byoip-tab { padding: 0; }
+.byoip-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.byoip-tab .info-text { color: #666; }

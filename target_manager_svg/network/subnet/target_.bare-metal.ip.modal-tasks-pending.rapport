@@ -1,0 +1,94 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-tasks-pending.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: CONFORME (MODAL)
+
+================================================================================
+STRUCTURAL ANALYSIS
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+   Expected: Modal - variable size acceptable
+   Found:    viewBox="0 0 650 400" width="650" height="400"
+   Status:   OK - Modal dimensions acceptable
+
+2. MODAL STRUCTURE
+   - Overlay: Present (rgba(0,0,0,0.5))
+   - Container: 550x340 at position (50, 30)
+   - Header: #EFF6FF background with title
+   - Title: "Tasks en cours"
+   - Close button: Present (x symbol)
+   - Content area with task list
+   - Footer: Fermer button
+   Status:   OK - Standard modal structure
+
+3. HEADER STYLING
+   - Background: #EFF6FF (info blue)
+   - Text: #1E40AF
+   Status:   OK - Info-style header
+
+4. TASK LIST
+   Three tasks displayed with:
+   - Task 1: "Migration IP Failover" - En cours (yellow/warning)
+   - Task 2: "Attribution reverse DNS" - Planifiee (blue/info)
+   - Task 3: "Generation certificat SSL" - Terminee (green/success)
+
+   Each task card has:
+   - Left colored border indicator
+   - Task title (font-weight 500)
+   - Task details (muted text)
+   - Status badge
+   Status:   OK - Clear task status display
+
+5. STATUS BADGES
+   - En cours: #FEF3C7 bg, #92400E text (warning)
+   - Planifiee: #DBEAFE bg, #1E40AF text (info)
+   - Terminee: #DCFCE7 bg, #166534 text (success)
+   Status:   OK - Proper status color coding
+
+6. LEFT BORDER INDICATORS
+   - Task 1: #F59E0B (warning/amber)
+   - Task 2: #0050D7 (primary/info)
+   - Task 3: #10B981 (success/green)
+   Status:   OK - Visual status indicators
+
+7. TYPOGRAPHY
+   - Font family: system-ui (should be Source Sans Pro)
+   - Title: 16px, font-weight 600
+   - Task title: 12px, font-weight 500
+   - Task details: 11px
+   - Badge text: 10px
+   Status:   MINOR - Font family differs from standard
+
+8. COLORS
+   - Info header: #EFF6FF / #1E40AF
+   - Card background: white
+   - Card border: #E5E7EB
+   - Primary button: #0050D7
+   Status:   OK - Follows color tokens
+
+9. BUTTON STYLING
+   - Fermer: #0050D7 background, white text
+   Status:   OK - Primary button style
+
+================================================================================
+ISSUES SUMMARY
+================================================================================
+
+Minor Issues:
+- Font family uses system-ui instead of Source Sans Pro
+
+No critical structural issues found.
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+This modal SVG is CONFORME to design specifications.
+Minor recommendation: Update font-family to 'Source Sans Pro'
+
+================================================================================

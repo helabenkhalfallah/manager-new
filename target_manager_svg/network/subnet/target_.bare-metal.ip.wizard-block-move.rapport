@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.bare-metal.ip.wizard-block-move.svg
+Date: 2026-01-04
+================================================================================
+
+ANALYSE STRUCTURE
+-----------------
+
+[MODAL] Ce fichier represente une modale autonome (wizard).
+        Les criteres de page complete ne s'appliquent pas.
+
+CRITERES MODALES:
+| Critere                  | Attendu        | Trouve         | Status |
+|--------------------------|----------------|----------------|--------|
+| viewBox                  | variable       | 0 0 600 450    | OK     |
+| Overlay                  | present        | present        | OK     |
+| Modal container          | present        | present        | OK     |
+| Modal header             | present        | present        | OK     |
+| Stepper                  | present        | present        | OK     |
+| Boutons footer           | present        | present        | OK     |
+
+DETAILS:
+- Type: Wizard de deplacement de bloc IP
+- Dimensions: 600x450 (modal standalone)
+- Header style: #F9FAFB (gris clair) - variation
+- Font: system-ui au lieu de Source Sans Pro
+- Stepper: 2 etapes
+- Champs: Source, Destination, Nexthop
+
+POINTS D'ATTENTION:
+1. Police system-ui au lieu de Source Sans Pro
+2. Header couleur #F9FAFB au lieu de #000E9C
+
+CONFORMITE MODALE: CONFORME (wizard style)
+
+================================================================================
+VERDICT: CONFORME (Modal wizard)
+================================================================================

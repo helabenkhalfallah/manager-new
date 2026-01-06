@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD COMPUTE GENERAL INSTANCESTAB - Tab styles
+   ============================================================ */
+
+.instances-tab { padding: 0; }
+.instances-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.instances-tab .info-text { color: #666; }

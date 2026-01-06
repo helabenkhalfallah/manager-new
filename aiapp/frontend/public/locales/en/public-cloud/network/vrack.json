@@ -1,0 +1,23 @@
+{
+  "title": "vRack",
+  "description": "Connect your project to vRack.",
+  "loading": "Loading...",
+  "notConnected": "Project not connected to a vRack",
+  "connect": "Connect to vRack",
+  "connectedTo": "Connected to vRack",
+  "actions": {
+    "connect": "Connect",
+    "disconnect": "Disconnect"
+  },
+  "modal": {
+    "connect": {
+      "title": "Connect to vRack",
+      "selectVrack": "Select a vRack",
+      "submit": "Connect"
+    },
+    "disconnect": {
+      "title": "Disconnect from vRack",
+      "confirm": "Do you want to disconnect this project from vRack?"
+    }
+  }
+}

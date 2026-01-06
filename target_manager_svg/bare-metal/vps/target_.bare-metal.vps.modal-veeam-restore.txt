@@ -1,0 +1,89 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.modal-veeam-restore.svg
+Route: /bare-metal/vps/{serviceName}/backup/restore
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Modal dialog to restore a VPS from a Veeam automated backup. This is a
+destructive operation that replaces all current data with the backup content.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123def                | GET /vps/{serviceName} → displayName          |
+| 2026-01-01 14:30:00 UTC      | GET /vps/{serviceName}/automatedBackup/{id}   |
+|                              | → creationDate                                |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. Modal Overlay (rgba(0,0,0,0.5))
+4. Modal Container (600x500px, centered)
+   - Header: "Restore my VPS" title
+   - Content:
+     - Confirmation question with VPS name
+     - Backup info card (creation date)
+     - Checkbox: Change root password during restore
+     - Warning banner (red background):
+       - Data deletion warning
+       - Duration warning (can take several hours)
+   - Footer: Cancel / Confirm buttons
+
+================================================================================
+
+INTERACTIONS
+| Element               | Action                                         |
+|-----------------------|------------------------------------------------|
+| × Close               | Close modal, return to backup tab              |
+| Password checkbox     | Toggle password reset option                   |
+| Cancel                | Close modal without action                     |
+| Confirm               | POST restore request, show progress            |
+
+================================================================================
+
+API ENDPOINTS
+POST /vps/{serviceName}/automatedBackup/{id}/restore
+- Parameters:
+  - changePassword: boolean (optional)
+- Restores VPS from selected backup
+- Returns: task object with operation status
+
+GET /vps/{serviceName}/automatedBackup
+- List available backups for selection
+
+================================================================================
+
+STATES
+| State            | Visual                                              |
+|------------------|-----------------------------------------------------|
+| Default          | Confirm button enabled                              |
+| Password checked | Checkbox filled, new password will be generated     |
+| Restoring        | Confirm shows spinner, modal stays open             |
+| Success          | Modal closes, success toast, VPS rebooting          |
+| Error            | Error toast notification                            |
+
+================================================================================
+
+WARNINGS
+- DESTRUCTIVE: All current data will be permanently deleted
+- Operation cannot be cancelled once started
+- VPS will be unavailable during restore
+- Duration depends on disk size (can be several hours)
+- New root password sent via email if checkbox checked
+
+================================================================================
+
+NOTES
+- Red warning banner emphasizes data loss risk
+- Checkbox allows generating new root password for security
+- User should backup any important data before confirming
+- Restore point shows exact date/time of backup creation
+
+================================================================================

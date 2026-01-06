@@ -1,0 +1,84 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-create-l7-rule.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/listener/{listenerId}/l7Policy/{policyId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| (user input)             | User provided values                          |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 500px, Height: 440px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Add une L7 rule"
+
+# FORM FIELDS
+
+## Type Field
+- Label: "Type"
+- Input: dropdown
+- Options: HOST_NAME, PATH, FILE_TYPE, HEADER, COOKIE
+
+## Comparison Type Field
+- Label: "Type de comparaison"
+- Input: dropdown
+- Options: STARTS_WITH, ENDS_WITH, CONTAINS, EQUAL_TO, REGEX
+
+## Key Field (conditional)
+- Label: "Key"
+- Input: text field
+- Visible for HEADER, COOKIE types
+
+## Value Field
+- Label: "Valeur"
+- Input: text field
+
+## Invert Checkbox
+- Label: "Inverser"
+- Input: checkbox
+- Description: Invert the rule logic
+
+# L7 RULE TYPES
+| Type      | Description              | Key Required |
+|-----------|--------------------------|--------------|
+| HOST_NAME | Match request hostname   | No           |
+| PATH      | Match URL path           | No           |
+| FILE_TYPE | Match file extension     | No           |
+| HEADER    | Match HTTP header        | Yes          |
+| COOKIE    | Match cookie value       | Yes          |
+
+# COMPARISON TYPES
+| Type        | Description                    |
+|-------------|--------------------------------|
+| STARTS_WITH | Value starts with pattern      |
+| ENDS_WITH   | Value ends with pattern        |
+| CONTAINS    | Value contains pattern         |
+| EQUAL_TO    | Value equals pattern exactly   |
+| REGEX       | Value matches regex pattern    |
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Add    | Primary   | Right    |
+
+# INTERACTIONS
+- Select type → Show/hide key field
+- Check "Inverser" → Invert rule logic
+- Click "Cancel" → Close modal
+- Click "Add" → Create L7 rule
+
+# API ENDPOINTS
+POST /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}/l7Policy/{policyId}/l7Rule
+
+================================================================================

@@ -1,0 +1,237 @@
+/* ============================================================
+   BALANCE HISTORY PAGE STYLES - Préfixe .balance-history-
+   ============================================================ */
+
+.balance-history-page {
+  padding: 0;
+}
+
+/* --- Loading & Error States --- */
+.balance-history-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-neutral-500);
+}
+
+.balance-history-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-500);
+  border-radius: 50%;
+  animation: balance-history-spin 0.8s linear infinite;
+}
+
+@keyframes balance-history-spin {
+  to { transform: rotate(360deg); }
+}
+
+.balance-history-error {
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Header --- */
+.balance-history-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.balance-history-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-neutral-700);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.balance-history-back-btn:hover {
+  background: var(--color-neutral-100);
+}
+
+.balance-history-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+/* --- Status Card --- */
+.balance-history-status-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.balance-history-status-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+}
+
+.balance-history-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.balance-history-status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: var(--color-neutral-050);
+  border-radius: 6px;
+}
+
+.balance-history-status-label {
+  font-size: 12px;
+  color: var(--color-neutral-600);
+}
+
+.balance-history-status-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.balance-history-status-value.negative {
+  color: #DC2626;
+}
+
+.balance-history-status-value.warning {
+  color: #D97706;
+}
+
+/* --- Balanced State --- */
+.balance-history-balanced {
+  text-align: center;
+  padding: 3rem;
+  background: #D1FAE5;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.balance-history-balanced svg {
+  color: #10B981;
+  margin-bottom: 1rem;
+}
+
+.balance-history-balanced h3 {
+  margin: 0 0 0.5rem;
+  font-size: 18px;
+  color: #065F46;
+}
+
+.balance-history-balanced p {
+  margin: 0;
+  font-size: 14px;
+  color: #047857;
+}
+
+/* --- Warning Card --- */
+.balance-history-warning-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  border-radius: 8px;
+}
+
+.balance-history-warning-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FEF3C7;
+  border-radius: 50%;
+  color: #D97706;
+}
+
+.balance-history-warning-content {
+  flex: 1;
+}
+
+.balance-history-warning-content h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #92400E;
+}
+
+.balance-history-warning-content p {
+  margin: 0;
+  font-size: 13px;
+  color: #B45309;
+}
+
+/* --- Buttons --- */
+.balance-history-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+  flex-shrink: 0;
+}
+
+.balance-history-btn-primary {
+  background: var(--color-primary-500);
+  color: #FFFFFF;
+}
+
+.balance-history-btn-primary:hover {
+  background: var(--color-primary-600);
+}
+
+.balance-history-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.balance-history-btn-secondary:hover {
+  background: var(--color-neutral-100);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .balance-history-status-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .balance-history-warning-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}

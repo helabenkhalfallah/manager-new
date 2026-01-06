@@ -1,0 +1,40 @@
+{
+  "title": "Licences",
+  "description": "Gérez vos licences logicielles.",
+  "dashboard": {
+    "title": "Tableau de bord Licences",
+    "description": "Vue d'ensemble de vos licences logicielles"
+  },
+  "loading": "Chargement...",
+  "empty": "Aucune licence",
+  "tabs": {
+    "all": "Toutes",
+    "cpanel": "cPanel",
+    "plesk": "Plesk",
+    "windows": "Windows",
+    "sqlserver": "SQL Server",
+    "cloudlinux": "CloudLinux",
+    "virtuozzo": "Virtuozzo",
+    "directadmin": "DirectAdmin",
+    "office": "Office"
+  },
+  "columns": {
+    "name": "Nom",
+    "type": "Type",
+    "ip": "IP",
+    "status": "Statut",
+    "expiration": "Expiration",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expirée",
+    "suspended": "Suspendue"
+  },
+  "actions": {
+    "manage": "Gérer",
+    "renew": "Renouveler",
+    "terminate": "Résilier",
+    "changeIp": "Changer l'IP"
+  }
+}

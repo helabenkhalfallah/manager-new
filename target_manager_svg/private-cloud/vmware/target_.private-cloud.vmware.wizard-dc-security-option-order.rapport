@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-dc-security-option-order.svg
+Type: Wizard (1000x750)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Wizard standalone
+[OK] Dimensions: 1000x750
+[OK] Header OVH: height=60, background=#000E9C
+[OK] Design system colors: Correct
+[OK] Stepper 4 etapes avec indicateurs corrects
+[OK] Cards avec border-radius rx="8"
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Activer l'option PCI-DSS"
+- Etape 1: Prerequisites
+- Checklist avec badges success (vert #16A34A):
+  - NSX: Active
+  - vRealize Operations: Active
+- Banniere info bleue
+- Tableau tarification previsionnelle
+- Boutons Cancel / Suivant
+
+================================================================================

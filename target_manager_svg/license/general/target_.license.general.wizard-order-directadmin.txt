@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-directadmin.svg
+Route: /license/order/directadmin
+Version: v1 (2026-01-04)
+================================================================================
+
+# DirectAdmin license order wizard page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 4-step order form
+   - Product image display
+
+# FORM STEPS
+1. Choose an IP address
+   - IP Block dropdown (dedicated server blocks)
+   - IP Address dropdown (available IPs)
+2. Choose your options
+   - DirectAdmin Version dropdown (required field)
+   - Operating System dropdown
+3. Choose a duration
+   - Radio buttons: 1 month / 12 months
+4. Validation
+   - Generate purchase order button
+
+# DIRECTADMIN VERSIONS
+- DirectAdmin Personal (1 domain)
+- DirectAdmin Lite (10 domains)
+- DirectAdmin Standard (unlimited)
+- DirectAdmin Pro (unlimited + reseller)
+
+# OPERATING SYSTEMS
+- Linux (CentOS, AlmaLinux, Rocky Linux, Ubuntu, Debian)
+
+# API ENDPOINTS
+GET /ip - List IP blocks
+GET /ip/{ip}/license/directadmin/available - Check license availability
+GET /license/directadmin/orderableVersions - Get available versions
+GET /order/cart/{cartId}/directadmin/options - Get pricing options
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/directadmin - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

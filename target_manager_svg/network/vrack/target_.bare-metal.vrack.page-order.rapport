@@ -1,0 +1,8 @@
+DEVIATION:
+- Canvas: viewBox="0 0 1000 450" (expected 1440x900)
+- NAV1: MISSING
+- NAV2: MISSING
+- Content: starts at y=50
+- LEFT PANEL: MISSING
+- RIGHT PANEL: MISSING
+- Note: This is a component/partial view, not a full page layout

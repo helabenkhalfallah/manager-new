@@ -1,0 +1,8 @@
+B) preparer from aiapp/frontend/.. b): syncroniser / changer l'arbo de repertoires du new_manager avec l'arbo NAV1.NAV2.NAV3.NAV4 sur l'arbo de prompt_target.NAV1.NAV2.txt
+   4) a) - lire l'arbo du new_manager actuel: find aiapp/frontend/src/pages/ aiapp/frontend/public/locales/ -type d
+           write action-code/todo/sync-arbo-global-current.txt
+      b) - lire les fichiers du new_manager actuel: find aiapp/frontend/src/pages/ aiapp/frontend/public/locales/ -type f
+           write action-code/todo/sync-arbo-global-current-files.txt
+      c) finir la tache 3) ENTIEREMENT avant de passer à la tache 5)
+    AUCUN SCRIPT BASH PYTHON NE EST PAS AUTORISE. tout doit se faire avec l'aide de LLM.
+    AUCUNE HALUCINATION !

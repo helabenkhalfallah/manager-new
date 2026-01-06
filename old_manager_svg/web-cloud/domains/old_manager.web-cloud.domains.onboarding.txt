@@ -1,0 +1,41 @@
+# Cahier des Charges : web-cloud/domains - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page empty state
+- **URL** : /domain
+- **Objectif** : Guider vers Order premier Domain
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Carte centrée avec illustration
+
+## 3. ILLUSTRATION
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Cercle avec icône globe |
+| Fond cercle | #DBEAFE |
+| Icône | 🌐 |
+
+## 4. CONTENU
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Aucun nom de Domain" |
+| Ligne 1 | "Vous n'avez pas encore de nom de Domain associé à votre compte." |
+| Ligne 2 | "Orderz votre premier Domain dès maintenant !" |
+
+## 5. CTA PRINCIPAL
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Orderr un Domain" |
+| Style | Primary |
+| Largeur | 200px |
+| Action | Redirection order/domain |
+
+## 6. ACTIONS SECONDAIRES
+| Lien | Action |
+|------|--------|
+| Transférer un Domain ↗ | Ouvrir formulaire transfert |
+
+## 7. APIS & ENDPOINTS
+- GET /domain - Liste Domains (vide)
+- Redirection vers /order/domain

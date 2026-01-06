@@ -1,0 +1,48 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.bare-metal.cdn.modal-rule-activate-all.svg
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK: MODAL OVERLAY SUR PAGE
+
+1. DIMENSIONS
+   [X] viewBox: "0 0 1440 900" - CONFORME
+   [X] width/height: 1440x900 - CONFORME
+
+2. NAV1 (Header OVH)
+   [X] height: 50px - CONFORME
+   [X] y position: 0 - CONFORME
+   [X] background: #000E9C - CONFORME
+   [X] Bare Metal Cloud actif - CONFORME
+
+3. NAV2
+   [X] y position: 50 - CONFORME
+   [X] height: 40px - CONFORME
+   [X] border-bottom a y=89 - CONFORME
+   [X] CDN actif avec indicateur - CONFORME
+
+4. MODAL OVERLAY
+   [X] Overlay semi-transparent sur page complete
+   [X] Modal centree: 600x200 a position (420, 320)
+   [X] Header modal avec titre et bouton fermer
+   [X] Body avec message confirmation
+   [X] Footer avec boutons Annuler/Activer
+
+5. CONTENU MODAL
+   - Titre: "Activer toutes les regles de cache"
+   - Message: Confirmation activation pour pattern *.jpg
+   - Actions: Annuler (outline) / Activer (primaire)
+
+6. VERDICT
+   TYPE: Modal overlay sur page complete
+   STATUS: CONFORME - Layout page + modal overlay correct
+
+   NOTES:
+   - Page complete avec NAV1/NAV2 visible sous overlay
+   - Modal bien centree avec structure standard
+   - Design system respecte (couleurs, boutons)
+   - Pattern overlay recommande
+
+================================================================================

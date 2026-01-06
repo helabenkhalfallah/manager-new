@@ -1,0 +1,52 @@
+{
+  "title": "Multi-domaines indépendants",
+  "description": "Gestion des comptes FTP indépendants avec leurs propres répertoires",
+  "loading": "Chargement des multi-domaines indépendants...",
+
+  "searchPlaceholder": "Rechercher...",
+  "search": {
+    "placeholder": "Rechercher par login...",
+    "button": "Rechercher",
+    "clear": "Effacer"
+  },
+
+  "columns": {
+    "login": "Login",
+    "home": "Répertoire racine",
+    "state": "État",
+    "domains": "Domaines attachés",
+    "actions": "Actions"
+  },
+
+  "state": {
+    "rw": "Actif (rw)",
+    "off": "Désactivé"
+  },
+
+  "domains": {
+    "none": "Aucun domaine",
+    "viewInMultisite": "Voir {{domain}} dans Multisite"
+  },
+
+  "actions": {
+    "refresh": "Rafraîchir"
+  },
+
+  "empty": {
+    "title": "Aucun multi-domaine indépendant",
+    "description": "Cet hébergement ne dispose pas de multi-domaines indépendants configurés. Les multi-domaines indépendants (Indy) permettent de gérer plusieurs sites avec des accès FTP séparés.",
+    "noResults": "Aucun résultat",
+    "noResultsDescription": "Aucun multi-domaine indépendant ne correspond à la recherche \"{{query}}\"."
+  },
+
+  "pagination": {
+    "showing": "Affichage {{start}} - {{end}} sur {{total}}",
+    "page": "Page {{current}} / {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+
+  "error": {
+    "loading": "Erreur lors du chargement des multi-domaines indépendants"
+  }
+}

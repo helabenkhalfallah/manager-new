@@ -1,0 +1,54 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-dedicated.svg
+Route: /license/order/dedicated
+Version: v1 (2026-01-04)
+================================================================================
+
+# Generic license order wizard for dedicated servers.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 4-step order form
+   - License type selector cards
+   - IP block filter popover
+
+# FORM STEPS
+1. Choose an IP and license type
+   - IP Block dropdown with filter popover
+   - IP Address dropdown
+   - License type cards (cPanel, Plesk, DirectAdmin, Windows, SQL Server)
+2. Choose your options
+   - Version dropdown (varies by license type)
+3. Choose a duration
+   - Radio buttons: 1 month / 12 months
+4. Validation
+   - Generate purchase order button
+
+# IP BLOCK FILTER POPOVER
+- Block type dropdown (All types, Dedicated, VPS, etc.)
+- Search input field
+- Filters the IP block list
+
+# LICENSE TYPE CARDS
+- Visual card selector with icons
+- Selected state: blue border, blue background
+- Unselected state: gray border, gray background
+
+# DYNAMIC BEHAVIOR
+- Step 2 options change based on selected license type
+- Pricing updates based on selected version and duration
+
+# API ENDPOINTS
+GET /ip - List IP blocks
+GET /ip/{ip}/license/available - Check available license types
+GET /license/{type}/orderableVersions - Get versions by type
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/{type} - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

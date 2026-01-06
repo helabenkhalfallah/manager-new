@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.general.hover-alerte.svg
+Route: /bare-metal/general (hover state on alert card)
+Version: v1 (2026-01-04)
+================================================================================
+
+# INTERACTION STATE: HOVER ON ALERT
+
+This SVG demonstrates the hover state when the user hovers over an alert card
+in the Alerts section of the Bare Metal Cloud hub.
+
+## VISUAL CHANGES ON HOVER
+
+| Property        | Normal State       | Hover State            |
+|-----------------|-------------------|------------------------|
+| Background      | #FFFFFF           | #FFFBEB (warning-light)|
+| Border          | 1px #E5E7EB       | 2px #0050D7            |
+| Shadow          | none              | drop-shadow (8px blur) |
+| Cursor          | default           | pointer                |
+| Title weight    | 500               | 600                    |
+| Link weight     | 400               | 600                    |
+
+## IMPLEMENTATION (CSS)
+
+```css
+.alert-card {
+  transition: all 0.2s ease;
+}
+
+.alert-card:hover {
+  background: #FFFBEB;
+  border: 2px solid #0050D7;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.alert-card:hover .title {
+  font-weight: 600;
+}
+```
+
+## CLICK ACTION
+
+Click on alert → Navigate to the concerned service detail page
+
+================================================================================

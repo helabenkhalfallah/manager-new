@@ -1,0 +1,125 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.vps.svg
+Route: /bare-metal/vps/{serviceName}
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Main VPS dashboard (General tab) providing an overview of the VPS including
+specifications, system info, current status, resource usage graphs, and
+bandwidth consumption.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123.vps.ovh.net       | GET /vps/{serviceName} → displayName          |
+| VPS Starter                  | GET /vps/{serviceName} → model                |
+| 2 vCores                     | GET /vps/{serviceName} → vcore                |
+| 4 GB                         | GET /vps/{serviceName} → ram                  |
+| 80 GB SSD NVMe               | GET /vps/{serviceName} → disk                 |
+| rbx (Roubaix)                | GET /vps/{serviceName} → zone                 |
+| Ubuntu 22.04 LTS             | GET /vps/{serviceName} → distribution         |
+| 51.38.123.45                 | GET /vps/{serviceName}/ips → IPv4             |
+| 2001:41d0:xxx::1             | GET /vps/{serviceName}/ips → IPv6             |
+| Started                      | GET /vps/{serviceName} → state                |
+| 15d 3h 45min                 | GET /vps/{serviceName} → uptime               |
+| 2026-01-15                   | GET /vps/{serviceName}/serviceInfos → renewal |
+| 350 GB / 1 TB                | GET /vps/{serviceName}/bandwidth              |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list with selected item
+4. RIGHT PANEL (1096px)
+   - Breadcrumb
+   - Title: VPS name + Status badge
+   - NAV4 tabs: Dashboard (active), Backup, Snapshot, IP, Disks, Monitoring
+   - Three-column info cards:
+     - General Information
+     - System & Access
+     - Current Status
+   - Two-column graphs:
+     - CPU Usage (last hour)
+     - RAM Usage (last hour)
+   - Bandwidth usage card (full width)
+
+================================================================================
+
+INFO CARDS
+| Card                | Fields                                          |
+|---------------------|-------------------------------------------------|
+| General Information | Name, Model, vCPU, RAM, Storage, Datacenter     |
+| System & Access     | OS, IPv4, IPv6, Reverse DNS, KVM, Reset Password|
+| Current Status      | State, Uptime, Renewal, Reboot/Stop/Reinstall   |
+
+================================================================================
+
+GRAPHS
+| Graph     | Data                                                |
+|-----------|-----------------------------------------------------|
+| CPU Usage | Line chart showing CPU % over last hour             |
+| RAM Usage | Line chart showing RAM consumption over last hour   |
+
+================================================================================
+
+ACTION BUTTONS
+| Button         | Action                                             |
+|----------------|----------------------------------------------------|
+| KVM            | Opens VNC console in new window                    |
+| Reset Password | Opens modal to generate new root password          |
+| Reboot         | Soft reboot of VPS                                 |
+| Stop           | Shutdown VPS (requires confirmation)               |
+| Reinstall      | Navigate to reinstallation page                    |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| IPv4/IPv6        | Clickable to copy to clipboard                     |
+| NAV4 tabs        | Navigate between VPS sections                       |
+| Action buttons   | Execute respective VPS operations                   |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}
+- Returns VPS details (specs, state, distribution, etc.)
+
+GET /vps/{serviceName}/ips
+- Returns list of IPs (IPv4, IPv6)
+
+GET /vps/{serviceName}/serviceInfos
+- Returns service info including renewal date
+
+GET /vps/{serviceName}/monitoring
+- Returns CPU/RAM/disk monitoring data
+
+GET /vps/{serviceName}/bandwidth
+- Returns bandwidth usage and quota
+
+POST /vps/{serviceName}/reboot
+- Reboots the VPS
+
+POST /vps/{serviceName}/stop
+- Stops the VPS
+
+================================================================================
+
+NOTES
+- Dashboard provides quick overview of VPS health
+- Graphs auto-refresh every 60 seconds
+- Bandwidth quota resets on billing cycle renewal
+- IP addresses are clickable for easy copying
+- Status badge reflects real-time VPS state
+
+================================================================================

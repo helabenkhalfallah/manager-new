@@ -1,0 +1,26 @@
+{
+  "title": "VPN",
+  "description": "Manage your VPN services.",
+  "loading": "Loading...",
+  "empty": "No VPN service",
+  "tabs": {
+    "general": "Information",
+    "tunnels": "Tunnels",
+    "logs": "Logs"
+  },
+  "modals": {
+    "createTunnel": {
+      "title": "Create a tunnel",
+      "name": "Tunnel name",
+      "remoteGateway": "Remote gateway",
+      "localSubnet": "Local subnet",
+      "remoteSubnet": "Remote subnet",
+      "psk": "Pre-shared key"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create"
+  }
+}

@@ -1,0 +1,8 @@
+DEVIATION: Structure issues
+- viewBox="0 0 1440 900" OK
+- NAV1: y=0 height=50px fill=#000E9C OK
+- NAV2: y=50 height=40px OK (via rect at y=50 with height=40)
+- Content area: Does not start at y=105 - page content starts at y=140
+- LEFT PANEL: Missing (no x=24 width=280px panel)
+- RIGHT PANEL: Missing standard structure - full width layout
+- Non-standard page layout without left/right panel structure

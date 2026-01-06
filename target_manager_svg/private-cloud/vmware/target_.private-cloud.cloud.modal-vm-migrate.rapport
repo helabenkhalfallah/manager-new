@@ -1,0 +1,33 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-vm-migrate.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 550 400"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 550px
+- Height: 400px
+- Modal Content: 450x340 at (50,30)
+- Background: Semi-transparent overlay (black, 0.5 opacity)
+- Header: #F9FAFB with title "Migrer la VM"
+- Close button: Present (x)
+
+STRUCTURE:
+- VM info display (db-master with IP)
+- Source host display (read-only)
+- Target host dropdown selector
+- Migration type radio buttons:
+  - Live migration (vMotion) - selected
+  - Cold migration (shutdown required)
+- Action buttons: Cancel + Migrate
+
+CONFORMITY: OK (as modal)
+================================================================================

@@ -1,0 +1,80 @@
+# Cahier des Charges : web-cloud/hosting - Page Order Étape Domain
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page wizard (étape 2/4)
+- **Contexte** : Order d'hébergement web
+- **Objectif** : Associer un Domain à l'hébergement commandé
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur page | 100% |
+| Max-width | 1100px |
+| Padding | 30px |
+
+## 3. COMPOSANTS UI
+- **OdsStepper** : Indicateur d'étapes
+- **OdsRadio** : Options de Domain
+- **OdsInput** : Recherche de Domain
+- **OdsButton** : Navigation et recherche
+- **OdsCard** : Résultats de recherche
+
+## 4. HEADER PAGE
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Orderr un hébergement web" |
+| Fond | Blanc |
+
+## 5. STEPPER
+| Étape | Label | État |
+|-------|-------|------|
+| 1 | Offre | ✓ Complété (vert #10B981) |
+| 2 | Domain | Actif (bleu #0050D7) |
+| 3 | Module | À venir (gris #6B7280) |
+| 4 | Confirmation | À venir (gris) |
+
+## 6. CONTENU
+
+### Titre section
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "Associez un Domain à votre hébergement" |
+
+### Options de Domain
+| Option | Description | Style sélectionné |
+|--------|-------------|-------------------|
+| Orderr un nouveau Domain | Enregistrez votre nom de Domain avec l'hébergement | Bordure bleue (#0050D7), radio rempli |
+| Utiliser un Domain existant | Associez un Domain que vous possédez déjà chez OVHcloud | Bordure grise si non sélectionné |
+| Utiliser un Domain externe | Associez un Domain géré chez un autre registrar | Bordure grise si non sélectionné |
+
+### Recherche de Domain (Option 1)
+| Champ | Type | Description |
+|-------|------|-------------|
+| Recherche | OdsInput | Placeholder: "mon-site.com" |
+| Bouton | OdsButton | "Chercher" (bleu #0050D7) |
+
+### Résultats de recherche
+| Type | Style | Contenu |
+|------|-------|---------|
+| Disponible | Fond vert (#DCFCE7), bordure verte (#10B981) | ✓ {Domain} est disponible ! - Prix/an |
+| Alternatives | Fond blanc, bordure grise | {Domain} - Prix/an |
+
+### Exemple de résultats
+| Domain | Prix | Disponibilité |
+|---------|------|---------------|
+| mon-site.com | 9,99€/an | ✓ Disponible (mis en avant) |
+| mon-site.fr | 7,99€/an | Disponible |
+| mon-site.net | 11,99€/an | Disponible |
+
+## 7. NAVIGATION
+| Bouton | Position | Style | Action |
+|--------|----------|-------|--------|
+| ← Retour | Gauche | Secondary | Étape précédente |
+| Continuer → | Droite | Primary (bleu #0050D7) | Étape suivante |
+
+## 8. APIS & ENDPOINTS
+- GET /domain/check - Vérifier disponibilité Domain
+- GET /order/cart/{cartId}/domain - Options de Domain
+- POST /order/cart/{cartId}/domain - Ajouter Domain au panier
+- GET /domain - Lister Domains existants du client
+

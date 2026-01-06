@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.license.svg
+Route:   /private-cloud/vmware?id={sn}&tab=license
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Page de gestion des licences VMware (SPLA, vSphere, NSX, vSAN).
+Affiche l'état et les détails de chaque licence.
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: {serviceName} - Licences
+   - NAV4: License tab actif
+   - Cards: SPLA, vSphere, NSX, vSAN
+
+# LICENCES
+| Licence | Contenu |
+|---------|---------|
+| SPLA Microsoft | État, Type, Description |
+| vSphere | Édition, Sockets, vCenter inclus |
+| NSX | Édition, État |
+| vSAN | Édition, État |
+
+# INTERACTIONS
+- Clic "En savoir plus" → Documentation externe
+- Clic "Voir les fonctionnalités" → Modal détails
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/license → infos licences
+- GET /dedicatedCloud/{sn}/spla → état SPLA
+
+================================================================================

@@ -1,0 +1,102 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.page-backup-storage.svg
+Route: /bare-metal/vps/{serviceName}/backup-storage
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Backup Storage management page for VPS. Displays storage usage, enabled protocols,
+and access management table with IP-based authorization controls.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| 45.2 GB / 100 GB             | GET /vps/{serviceName}/backupftp              |
+|                              | → usedSize, quota                             |
+| FTP, NFS, CIFS enabled       | GET /vps/{serviceName}/backupftp/access       |
+|                              | → protocols                                   |
+| ftpback-vps123.ovh.net       | GET /vps/{serviceName}/backupftp → ftpHost    |
+| Port: 21                     | Constant for FTP protocol                     |
+| 192.168.1.100                | GET /vps/{serviceName}/backupftp/access       |
+|                              | → ipBlock                                     |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+4. RIGHT PANEL (1096px)
+   - Header: "Backup Storage" title + description
+   - Info cards row:
+     - Used Space (with progress bar)
+     - Enabled Protocols (FTP, NFS, CIFS badges)
+     - FTP Access (hostname and port)
+   - Access Management section:
+     - Add button
+     - Table with columns: Authorized IP, FTP, NFS, CIFS, Actions
+
+================================================================================
+
+INFO CARDS
+| Card               | Content                                         |
+|--------------------|-------------------------------------------------|
+| Used Space         | Usage GB / Total GB + progress bar              |
+| Enabled Protocols  | Badges for FTP, NFS, CIFS (green=on, grey=off)  |
+| FTP Access         | FTP hostname + port number                      |
+
+================================================================================
+
+ACCESS TABLE
+| Column        | Type    | Description                                 |
+|---------------|---------|---------------------------------------------|
+| Authorized IP | Text    | IP address or CIDR block                    |
+| FTP           | Toggle  | Enable/disable FTP access for this IP       |
+| NFS           | Toggle  | Enable/disable NFS access for this IP       |
+| CIFS          | Toggle  | Enable/disable CIFS access for this IP      |
+| Actions       | Button  | Revoke (delete) access                      |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| + Add button     | Open modal to add new IP access                     |
+| Toggle switches  | Enable/disable protocol for specific IP             |
+| Revoke button    | Open confirmation modal, delete access on confirm   |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/backupftp
+- Returns backup storage info (quota, usage, hostname)
+
+GET /vps/{serviceName}/backupftp/access
+- Returns list of authorized IPs with their protocol permissions
+
+POST /vps/{serviceName}/backupftp/access
+- Body: { ipBlock: string, ftp: boolean, nfs: boolean, cifs: boolean }
+- Adds new IP access
+
+PUT /vps/{serviceName}/backupftp/access/{ipBlock}
+- Updates protocol permissions for existing IP
+
+DELETE /vps/{serviceName}/backupftp/access/{ipBlock}
+- Revokes access for specified IP
+
+================================================================================
+
+NOTES
+- FTP is the default protocol, always available
+- NFS useful for Linux/Unix backup scripts
+- CIFS (SMB) useful for Windows-based backup
+- Progress bar shows storage usage percentage
+- IP addresses can include CIDR notation for ranges
+
+================================================================================

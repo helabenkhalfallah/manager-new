@@ -1,0 +1,109 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.page-snapshot-manage.svg
+Route: /bare-metal/vps/{serviceName}/snapshots
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Snapshot management page for VPS. Displays the current snapshot details with
+actions to restore, create new, or delete. Includes info about single snapshot
+limitation.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| 2026-01-01 14:30:00          | GET /vps/{serviceName}/snapshot → creationDate|
+| Before system update         | GET /vps/{serviceName}/snapshot → description |
+| 12.5 GB                      | GET /vps/{serviceName}/snapshot → size        |
+| Available                    | GET /vps/{serviceName}/snapshot → state       |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+4. RIGHT PANEL (1096px)
+   - Header: "Snapshot" title + description
+   - Snapshot card:
+     - Current Snapshot section header
+     - Details: Creation date, Description, Size, Status
+     - Action buttons: Restore, New snapshot, Delete
+   - Info message box (blue)
+
+================================================================================
+
+SNAPSHOT DETAILS
+| Field          | Description                                        |
+|----------------|----------------------------------------------------|
+| Creation date  | Date and time when snapshot was taken              |
+| Description    | User-provided description of snapshot purpose      |
+| Size           | Disk space used by snapshot                        |
+| Status         | Available, Creating, Restoring, Error              |
+
+================================================================================
+
+ACTION BUTTONS
+| Button        | Style    | Action                                     |
+|---------------|----------|--------------------------------------------|
+| Restore       | Primary  | Open restore confirmation modal            |
+| New snapshot  | Secondary| Open create snapshot modal with description|
+| Delete        | Danger   | Open delete confirmation modal             |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| Restore          | Opens modal to confirm VPS restore from snapshot    |
+| New snapshot     | Opens modal with description input field            |
+| Delete           | Opens confirmation modal (danger action)            |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/snapshot
+- Returns current snapshot details
+
+POST /vps/{serviceName}/snapshot
+- Body: { description: string }
+- Creates new snapshot (replaces existing)
+
+POST /vps/{serviceName}/snapshot/restore
+- Restores VPS from current snapshot
+
+DELETE /vps/{serviceName}/snapshot
+- Deletes current snapshot
+
+================================================================================
+
+STATES
+| Snapshot State | Badge Color | Available Actions            |
+|----------------|-------------|------------------------------|
+| Available      | Green       | All actions enabled          |
+| Creating       | Yellow      | All actions disabled         |
+| Restoring      | Yellow      | All actions disabled         |
+| Error          | Red         | Delete enabled, others disabled|
+
+================================================================================
+
+INFO MESSAGE
+"Only one snapshot can be kept at a time. Creating a new snapshot will
+replace the existing one."
+
+================================================================================
+
+NOTES
+- VPS can only have ONE snapshot at a time
+- Creating new snapshot replaces existing one
+- Restore operation causes VPS downtime
+- Snapshot size depends on used disk space
+- Description helps identify snapshot purpose
+
+================================================================================

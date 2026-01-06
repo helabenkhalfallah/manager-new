@@ -1,0 +1,53 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-delete-listener.svg
+Route:   /public-cloud/network/load-balancer/{loadBalancerId}/listener/{listenerId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| listener-http-01         | GET /cloud/.../listener/{id} → name           |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 180px
+- Border radius: 8px
+
+# MODAL HEADER
+- Warning icon: yellow circle (#FEF3C7) with ⚠ symbol
+- Title: "Delete un listener"
+- Separator line below
+
+# MODAL BODY
+- Confirmation text: "Voulez-vous delete le listener"
+- Listener name in bold on second line: "listener-http-01"
+
+# BUTTONS
+| Button | Type   | Position | Color   |
+|--------|--------|----------|---------|
+| Cancel | Ghost  | Left     | Gray    |
+| Delete | Danger | Right    | #DC2626 |
+
+# BUTTON STYLES
+- Cancel: transparent background, gray border and text (#6B7280)
+- Delete: red background (#DC2626), white text
+
+# INTERACTIONS
+- Click "Cancel" → Close modal without action
+- Click "Delete" → Delete listener and associated L7 policies
+
+# WARNING
+Deleting a listener will also delete:
+- All associated L7 policies
+- All L7 rules within those policies
+
+# API ENDPOINTS
+DELETE /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}
+
+================================================================================

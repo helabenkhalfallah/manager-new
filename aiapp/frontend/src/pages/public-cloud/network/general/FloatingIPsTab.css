@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD NETWORK GENERAL FLOATINGIPSTAB - Tab styles
+   ============================================================ */
+
+.floating-i-ps-tab { padding: 0; }
+.floating-i-ps-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.floating-i-ps-tab .info-text { color: #666; }

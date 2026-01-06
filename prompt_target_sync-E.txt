@@ -1,0 +1,445 @@
+# =============================================================================
+# PROMPT: SYNC-E - Vérification et Validation Finale
+# =============================================================================
+#
+# OBJECTIF: Vérifier que la synchronisation est complète et sans erreurs
+#           - Build sans erreurs
+#           - Arborescence finale = arborescence cible
+#
+# PREREQUIS:
+#   - SYNC-A terminé (arbo cible définie)
+#   - SYNC-B terminé (arbo actuelle extraite)
+#   - SYNC-C terminé (TODOs créés)
+#   - SYNC-D terminé (TODOs exécutés, tous en -done)
+#
+# MODE D'EXECUTION: Automatique, par lots de 5 erreurs, sans intervention humaine
+# DUREE ESTIMEE: Variable selon nombre d'erreurs à corriger
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PROMPTS PRECEDENTS
+# -----------------------------------------------------------------------------
+#
+# SYNC-A: /home/ubuntu/prompt_target_sync-A.txt
+#   - Tâches 0-3: Extraction arbo cible depuis prompt_target.*.txt
+#   - Output: sync-arbo.global.target.txt
+#
+# SYNC-B: /home/ubuntu/prompt_target_sync-B.txt
+#   - Tâche 4: Extraction arbo actuelle depuis aiapp/frontend/
+#   - Output: sync-arbo-global-current.txt, sync-arbo-global-current-files.txt
+#
+# SYNC-C: /home/ubuntu/prompt_target_sync-C.txt
+#   - Tâches 5-6: Création des TODOs de synchronisation
+#   - Output: sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt (et consolidés)
+#
+# SYNC-D: /home/ubuntu/prompt_target_sync-D.txt
+#   - Tâche 7: Exécution des TODOs
+#   - Output: sync-arbo-done.*.txt (TODOs terminés)
+#
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# REGLES ABSOLUES
+# -----------------------------------------------------------------------------
+
+INTERDIT:
+  - Scripts Bash ou Python (tout doit être fait par le LLM)
+  - Hallucinations (ne rien inventer, utiliser les fichiers de référence)
+  - Passer à la tâche suivante si la tâche courante n'est pas terminée
+
+OBLIGATOIRE:
+  - Corriger par lots de 5 erreurs maximum à la fois
+  - Vérifier le build après chaque lot de corrections
+  - Documenter chaque correction effectuée
+  - Atteindre 0 différences entre target et new
+
+# -----------------------------------------------------------------------------
+# CHEMINS DE REFERENCE
+# -----------------------------------------------------------------------------
+
+REFERENCE (pour corrections):
+  - /home/ubuntu/action-code/todo/sync-arbo-global-current-files.txt  # Anciens chemins
+  - /home/ubuntu/action-code/todo/sync-arbo-done.*.txt                # Actions effectuées
+  - /home/ubuntu/prompt_target.NAV1.NAV2.txt                          # Specs de référence
+
+INPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo.global.target.txt         # Arbo cible
+
+OUTPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo-global.new.txt            # Arbo finale
+
+# =============================================================================
+# TACHE 8: BUILD ET CORRECTION DES ERREURS
+# =============================================================================
+
+## SOUS-TACHE 8a: Vérifier qu'il n'y a plus de TODOs
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Lister les fichiers sync-arbo-todo.*.txt restants
+  2. SI des TODOs restent:
+     - Afficher "ERREUR: TODOs non terminés"
+     - Lister les fichiers
+     - STOPPER et retourner à SYNC-D
+
+  3. SI aucun TODO:
+     - Afficher "Tous les TODOs sont terminés (sync-arbo-done.*)"
+     - Continuer vers 8b
+
+## SOUS-TACHE 8b: Premier build
+# -----------------------------------------------------------------------------
+
+ACTION:
+  ```
+  cd /home/ubuntu/aiapp/frontend
+  npm run build:dev 2>&1
+  ```
+
+ANALYSE DU RESULTAT:
+
+  SI BUILD OK (exit 0, pas d'erreurs):
+    - Afficher "BUILD OK - Aucune erreur de compilation"
+    - PASSER directement à la tâche 9
+
+  SI BUILD FAIL:
+    - Capturer les erreurs
+    - Identifier les erreurs d'import (les plus courantes)
+    - Continuer vers 8c
+
+## SOUS-TACHE 8c: Correction des erreurs (par lots de 5)
+# -----------------------------------------------------------------------------
+
+BOUCLE (répéter jusqu'à build OK):
+
+  1. ANALYSER les erreurs de build:
+     ```
+     Types d'erreurs attendues:
+     - "Cannot find module './ancien/chemin'"
+     - "Module not found: './tabs/XXX'"
+     - "Unable to resolve path to module"
+     ```
+
+  2. POUR chaque lot de 5 erreurs:
+
+     a) IDENTIFIER le fichier en erreur:
+        ```
+        Exemple: src/pages/general/billing/index.tsx
+        Erreur: Cannot find module './tabs/general/GeneralTab'
+        ```
+
+     b) RETROUVER l'ancien chemin dans sync-arbo-global-current-files.txt:
+        ```
+        Ancien: src/pages/general/billing/tabs/general/GeneralTab.tsx
+        ```
+
+     c) RETROUVER le nouveau chemin dans sync-arbo-done.*.txt:
+        ```
+        Chercher dans: sync-arbo-done.general.billing.general.dashboard.txt
+        Nouveau: src/pages/general/billing/general/Dashboard.tsx
+        ```
+
+     d) CORRIGER l'import dans le fichier:
+        ```
+        OLD: import { GeneralTab } from './tabs/general/GeneralTab';
+        NEW: import { Dashboard } from './general/Dashboard';
+        ```
+
+     e) DOCUMENTER la correction:
+        ```
+        FIXED: src/pages/general/billing/index.tsx
+          - OLD: import './tabs/general/GeneralTab'
+          - NEW: import './general/Dashboard'
+        ```
+
+  3. RELANCER le build après chaque lot de 5 corrections:
+     ```
+     npm run build:dev 2>&1
+     ```
+
+  4. SI nouvelles erreurs:
+     - Analyser les nouvelles erreurs
+     - Continuer avec le lot suivant
+
+  5. SI mêmes erreurs persistent:
+     - Approfondir l'analyse
+     - Vérifier les exports/imports circulaires
+     - Vérifier les noms de composants
+
+PROGRESSION:
+  - Afficher "Lot X traité - N erreurs corrigées - M erreurs restantes"
+
+## SOUS-TACHE 8d: Validation du build
+# -----------------------------------------------------------------------------
+
+QUAND build réussit:
+
+  1. CONFIRMER:
+     ```
+     npm run build:dev
+     # Exit code: 0
+     # No errors
+     ```
+
+  2. DOCUMENTER les corrections effectuées:
+     ```
+     Écrire dans action-code/todo/sync-arbo-fixes.txt:
+
+     # =================================================================
+     # CORRECTIONS EFFECTUEES - SYNC-E Tâche 8
+     # =================================================================
+     # Généré le: YYYY-MM-DD HH:MM
+     # Total corrections: N
+     # =================================================================
+
+     ## Fichier: src/pages/general/billing/index.tsx
+     - OLD: import { GeneralTab } from './tabs/general/GeneralTab';
+     - NEW: import { Dashboard } from './general/Dashboard';
+
+     ## Fichier: src/pages/iam/general/index.tsx
+     - OLD: import { GroupsTab } from './tabs/groups/GroupsTab';
+     - NEW: import { Groups } from './groups/Groups';
+
+     ...
+     ```
+
+  3. AFFICHER:
+     - "=== TACHE 8 TERMINEE ==="
+     - "Build OK - N corrections effectuées"
+     - PASSER à la tâche 9
+
+# =============================================================================
+# TACHE 9: EXTRAIRE LA NOUVELLE ARBORESCENCE
+# =============================================================================
+
+## SOUS-TACHE 9a: Scanner l'arborescence finale
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Scanner les répertoires:
+     - /home/ubuntu/aiapp/frontend/src/pages/
+     - /home/ubuntu/aiapp/frontend/public/locales/
+
+  2. Traiter par lots de 5 NAV1 (comme SYNC-B)
+
+  3. Écrire dans sync-arbo-global.new.txt:
+     ```
+     # =================================================================
+     # ARBORESCENCE FINALE - new_manager (après SYNC)
+     # =================================================================
+     # Généré le: YYYY-MM-DD HH:MM
+     # Source: aiapp/frontend/src/pages/ + public/locales/
+     # =================================================================
+
+     # --- PAGES ---
+     aiapp/frontend/src/pages/
+     ├── bare-metal/                         # NAV1
+     │   ├── dedicated/                      # NAV2
+     │   │   ├── general/                    # NAV3
+     │   │   │   ├── Dashboard.tsx           # NAV4
+     │   │   │   └── Settings.tsx            # NAV4
+     │   │   └── network/                    # NAV3
+     │   │       └── Interfaces.tsx          # NAV4
+     │   └── ...
+     ├── general/                            # NAV1
+     │   └── ...
+     └── ...
+
+     # --- LOCALES ---
+     aiapp/frontend/public/locales/
+     └── ...
+     ```
+
+VALIDATION:
+  - Le fichier sync-arbo-global.new.txt existe
+  - Contient tous les NAV1/NAV2/NAV3/NAV4
+  - Format identique à sync-arbo.global.target.txt
+
+## SOUS-TACHE 9b: Point de contrôle
+# -----------------------------------------------------------------------------
+
+VERIFICATIONS:
+  - [ ] sync-arbo-global.new.txt existe et est complet
+  - [ ] Pas de répertoire tabs/ restant
+  - [ ] Pas de répertoire Modal/ restant
+  - [ ] Annotations NAV1/NAV2/NAV3/NAV4 présentes
+
+SI OK:
+  - Afficher "=== TACHE 9 TERMINEE ==="
+  - PASSER à la tâche 10
+
+SI INCOMPLET:
+  - Compléter le fichier
+  - Revérifier
+
+# =============================================================================
+# TACHE 10: COMPARAISON TARGET vs NEW
+# =============================================================================
+
+## SOUS-TACHE 10a: Comparer les arborescences
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. LIRE sync-arbo.global.target.txt (cible attendue)
+  2. LIRE sync-arbo-global.new.txt (résultat obtenu)
+  3. COMPARER ligne par ligne
+
+  4. IDENTIFIER les différences:
+     ```
+     Types de différences possibles:
+
+     A) MANQUANT dans new (existe dans target mais pas dans new):
+        - Répertoire non créé
+        - Fichier non déplacé
+
+     B) EXTRA dans new (existe dans new mais pas dans target):
+        - Répertoire legacy non supprimé (tabs/, Modal/)
+        - Fichier non prévu
+
+     C) NOM DIFFERENT:
+        - Casse différente (Dashboard vs dashboard)
+        - Suffixe non retiré (GeneralTab vs General)
+     ```
+
+## SOUS-TACHE 10b: Rapport de comparaison
+# -----------------------------------------------------------------------------
+
+ECRIRE dans action-code/todo/sync-arbo-comparison.txt:
+```
+# =================================================================
+# COMPARAISON TARGET vs NEW
+# =================================================================
+# Généré le: YYYY-MM-DD HH:MM
+# =================================================================
+
+## RESUME
+- Différences totales: N
+- Manquants dans new: X
+- Extra dans new: Y
+- Noms différents: Z
+
+## DETAILS
+
+### MANQUANTS (dans target, absent de new)
+- aiapp/frontend/src/pages/xxx/yyy/zzz/
+- ...
+
+### EXTRA (dans new, absent de target)
+- aiapp/frontend/src/pages/xxx/tabs/        # Legacy à supprimer
+- aiapp/frontend/src/pages/xxx/Modal/       # Legacy à supprimer
+- ...
+
+### NOMS DIFFERENTS
+- TARGET: xxx/Dashboard.tsx
+  NEW:    xxx/DashboardTab.tsx
+
+## CONCLUSION
+- [ ] 0 différences → SYNC COMPLETE
+- [ ] Différences → Corrections nécessaires
+```
+
+## SOUS-TACHE 10c: Validation finale
+# -----------------------------------------------------------------------------
+
+SI 0 DIFFERENCES:
+  ```
+  Afficher:
+  ═══════════════════════════════════════════════════════════════════
+  ██████╗  ██████╗ ███╗   ██╗███████╗
+  ██╔══██╗██╔═══██╗████╗  ██║██╔════╝
+  ██║  ██║██║   ██║██╔██╗ ██║█████╗
+  ██║  ██║██║   ██║██║╚██╗██║██╔══╝
+  ██████╔╝╚██████╔╝██║ ╚████║███████╗
+  ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚══════╝
+
+  SYNCHRONISATION COMPLETE - 0 DIFFERENCES
+  ═══════════════════════════════════════════════════════════════════
+
+  Résumé:
+  - Target: sync-arbo.global.target.txt
+  - New: sync-arbo-global.new.txt
+  - Build: OK
+  - Différences: 0
+
+  L'arborescence new_manager correspond exactement à la cible.
+  ```
+
+  - Afficher "=== TACHE 10 TERMINEE ==="
+  - Afficher "=== SYNC-E TERMINE ==="
+  - Afficher "=== SYNCHRONISATION GLOBALE TERMINEE ==="
+
+SI DIFFERENCES:
+  ```
+  Afficher:
+  ⚠️  DIFFERENCES DETECTEES: N
+
+  Actions requises:
+  1. Analyser sync-arbo-comparison.txt
+  2. Corriger les différences manuellement ou relancer SYNC-D
+  3. Relancer SYNC-E
+  ```
+
+  - Lister les corrections nécessaires
+  - STOPPER pour intervention ou correction automatique
+
+# =============================================================================
+# RESUME DU WORKFLOW
+# =============================================================================
+#
+#   PREREQUIS: SYNC-A + SYNC-B + SYNC-C + SYNC-D terminés
+#       │
+#       ▼
+#   TACHE 8: Build et corrections
+#       │
+#       ├─► 8a: Vérifier aucun TODO restant
+#       │
+#       ├─► 8b: Premier build
+#       │
+#       ├─► 8c: Corriger erreurs (lots de 5) ──► BOUCLE jusqu'à build OK
+#       │
+#       └─► 8d: Documenter les corrections
+#       │
+#       ▼
+#   TACHE 9: Extraire nouvelle arborescence
+#       │
+#       ├─► 9a: Scanner (lots de 5 NAV1)
+#       │       → sync-arbo-global.new.txt
+#       │
+#       └─► 9b: Valider le fichier
+#       │
+#       ▼
+#   TACHE 10: Comparaison finale
+#       │
+#       ├─► 10a: Comparer target vs new
+#       │
+#       ├─► 10b: Générer rapport
+#       │        → sync-arbo-comparison.txt
+#       │
+#       └─► 10c: Validation
+#       │
+#       ▼
+#   SI 0 DIFFERENCES:
+#       SYNC-E TERMINE ✓
+#       SYNCHRONISATION GLOBALE TERMINEE ✓
+#   │
+#   SI DIFFERENCES:
+#       Corrections nécessaires
+#       Relancer SYNC-D ou corrections manuelles
+#
+# =============================================================================
+# FICHIERS DE REFERENCE POUR CORRECTIONS
+# =============================================================================
+#
+# Pour retrouver un ancien chemin:
+#   → sync-arbo-global-current-files.txt
+#
+# Pour retrouver une action effectuée:
+#   → sync-arbo-done.NAV1.NAV2.NAV3.NAV4.txt
+#
+# Pour connaître la structure cible:
+#   → prompt_target.NAV1.NAV2.txt
+#   → sync-arbo.global.target.txt
+#
+# =============================================================================
+# FIN DU PROMPT
+# =============================================================================

@@ -1,0 +1,64 @@
+# Cahier des Charges : network/cdn - Onglet Domains
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion des domains CDN
+- **URL** : /network/cdn/{serviceName}?tab=domains
+- **Objectif** : Gérer les domains associés au CDN
+
+## 2. STRUCTURE PAGE
+- Header avec titre service
+- Onglets avec Domains actif
+- Bouton "+ Add"
+- Tableau des domains
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation onglets
+- **OdsCard** : Conteneur principal
+- **OdsButton** : "+ Add" (primary)
+- **OdsTable** : Liste des domains
+- **OdsBadge** : active (vert), configuring (jaune)
+- **OdsButton** : Configurer, Purge, Delete
+
+## 4. ONGLETS
+| Onglet | Active |
+|--------|-------|
+| General | - |
+| Domains | ✓ |
+| Statistics | - |
+| Tasks | - |
+
+## 5. COLONNES TABLEAU
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Domain | Text bold | Nom du domain |
+| CNAME | Monospace muted | Cible CDN |
+| Statut | Badge | active/configuring |
+| Actions | Buttons | Configurer, Purge, Delete |
+
+## 6. BADGES STATUT
+| Statut | Badge | Couleur |
+|--------|-------|---------|
+| active | success | Vert |
+| configuring | warning | Jaune |
+
+## 7. BOUTONS ACTIONS LIGNE
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Configurer | Outline gris | Configuration avancée |
+| Purge | Outline gris | Ouvre modal purge |
+| Delete | Danger rouge | Supprime le domain |
+
+## 8. DONNÉES EXEMPLE
+| Domain | CNAME | Statut |
+|---------|-------|--------|
+| www.example.com | cdn-abc123.ovh.net | active |
+| static.example.com | cdn-abc123.ovh.net | active |
+| api.example.com | cdn-abc123.ovh.net | configuring |
+
+## 9. APIS & ENDPOINTS
+- GET /cdn/dedicated/{serviceName}/domains - Liste domains
+- POST /cdn/dedicated/{serviceName}/domains - Add domain
+- DELETE /cdn/dedicated/{serviceName}/domains/{domain} - Delete
+- POST /cdn/dedicated/{serviceName}/domains/{domain}/flush - Purge
+
+

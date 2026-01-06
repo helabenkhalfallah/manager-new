@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK OVHCLOUD-CONNECT GENERAL DATACENTERTAB - Tab styles
+   ============================================================ */
+
+.datacenter-tab { padding: 0; }
+.datacenter-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.datacenter-tab .info-text { color: #666; }

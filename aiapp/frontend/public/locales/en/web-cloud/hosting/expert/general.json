@@ -1,0 +1,38 @@
+{
+  "title": "Expert configuration",
+  "description": "Advanced hosting settings.",
+  "loading": "Loading...",
+  "sections": {
+    "runtime": "Runtime",
+    "firewall": "Firewall",
+    "logs": "Logs",
+    "envvars": "Environment variables"
+  },
+  "runtime": {
+    "title": "Runtime configuration",
+    "phpVersion": "PHP version",
+    "engine": "Engine",
+    "environment": "Environment"
+  },
+  "firewall": {
+    "title": "Application firewall",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "rules": "Rules"
+  },
+  "logs": {
+    "title": "Logs",
+    "access": "Access logs",
+    "error": "Error logs",
+    "download": "Download"
+  },
+  "envvars": {
+    "title": "Environment variables",
+    "add": "Add a variable",
+    "empty": "No variables defined"
+  },
+  "actions": {
+    "save": "Save",
+    "reset": "Reset"
+  }
+}

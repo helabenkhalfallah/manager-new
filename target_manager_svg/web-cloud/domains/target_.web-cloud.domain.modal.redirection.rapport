@@ -1,0 +1,50 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal.redirection.svg
+Date: 2026-01-05
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE NAV1 (Header OVH)
+   [N/A] Modal - NAV1 non requis (overlay sur page existante)
+
+3. STRUCTURE NAV2 (Sous-header)
+   [N/A] Modal - NAV2 non requis (overlay sur page existante)
+
+4. STRUCTURE CONTENT
+   [N/A] Modal - Structure LEFT/RIGHT PANEL non applicable
+
+5. STRUCTURE MODAL
+   [OK] Modal centre sur la page avec overlay
+   [OK] Largeur modal: 700px - Conforme
+   [OK] Hauteur modal: 500px - Conforme
+   [OK] Header modal avec titre et bouton fermer
+   [OK] Footer modal avec boutons Annuler/Ajouter
+   [OK] Contenu: formulaire ajout redirection
+
+6. ELEMENTS VISUELS
+   [OK] Overlay fond: rgba(0,0,0,0.4)
+   [OK] Modal shadow: drop-shadow
+   [OK] Border radius: 8px
+   [OK] Champ source (sous-domain)
+   [OK] Selection type redirection (301, 302, iFrame)
+   [OK] Champ URL destination
+   [OK] Option inclure parametres URL
+   [OK] Champ titre page (pour iFrame)
+
+7. COULEURS
+   [OK] bg-main: #F6F6F9
+   [OK] bg-white: #FFFFFF
+   [OK] btn-primary: #0050D7
+   [OK] card-selected: #0050D7
+   [OK] checkbox-checked: #0050D7
+   [OK] text-dark: #1F2937
+   [OK] text-muted: #6B7280
+
+================================================================================
+VERDICT: CONFORME (Modal)
+================================================================================

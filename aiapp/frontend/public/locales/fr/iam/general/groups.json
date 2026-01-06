@@ -1,0 +1,42 @@
+{
+  "title": "Groupes",
+  "description": "Gérez les groupes d'utilisateurs",
+  "loading": "Chargement...",
+  "errors": {
+    "notAuthenticated": "Authentification requise",
+    "loadError": "Erreur lors du chargement"
+  },
+  "count": "{{count}} groupe(s)",
+  "createButton": "Créer un groupe",
+  "empty": {
+    "title": "Aucun groupe",
+    "description": "Créez votre premier groupe pour organiser vos utilisateurs"
+  },
+  "columns": {
+    "name": "Nom",
+    "owner": "Propriétaire",
+    "resources": "Ressources",
+    "createdAt": "Date de création",
+    "actions": "Actions"
+  },
+  "common": {
+    "readOnly": "Lecture seule"
+  },
+  "field": {
+    "name": "Nom",
+    "description": "Description",
+    "members": "Membres",
+    "createdAt": "Date de création",
+    "role": "Rôle"
+  },
+  "action": {
+    "add": "Créer un groupe",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "addMember": "Ajouter un membre",
+    "removeMember": "Retirer"
+  },
+  "confirm": {
+    "delete": "Voulez-vous vraiment supprimer ce groupe ?"
+  }
+}

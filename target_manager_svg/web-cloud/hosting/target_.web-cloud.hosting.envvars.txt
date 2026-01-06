@@ -1,0 +1,92 @@
+# Cahier des Charges : web-cloud/hosting - Environment Variables
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page listing avec tableau
+**Fonction:** Gérer les variables d'environnement de l'hébergement
+**Contexte:** Hébergement Web
+
+## 2. DIMENSIONS
+
+- Page: 1440x700px
+- Background: #F9FAFB
+- Table: 1100x380px
+
+## 3. NAVIGATION
+
+### Breadcrumb
+- Web Cloud › Hébergements › hosting123 › Variables d'environnement
+
+### Titre page
+- "Variables d'environnement" (24px, font-weight: 600)
+
+## 4. ACTIONS
+
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Actions ▼ | Secondary outline | Dropdown menu |
+
+## 5. DATAGRID
+
+### Colonnes
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Clé | 270px | DATABASE_URL |
+| Type | 150px | string/password/boolean |
+| Valeur | 350px | mysql://user:***@host/db |
+| Statut | 210px | Badge Créée/En création |
+| Actions | 70px | Menu ⋮ |
+
+### Types de variables
+- string
+- password (masqué ••••••••••••)
+- boolean
+
+### Badges Statut
+| Statut | Fond | Texte |
+|--------|------|-------|
+| Créée | #DEF7EC | #03543F |
+| En création | #FEF3C7 | #92400E |
+
+### Menu Actions (⋮)
+- Modifier
+- Supprimer
+
+## 6. EXEMPLES DE VARIABLES
+
+| Clé | Type | Valeur |
+|-----|------|--------|
+| DATABASE_URL | string | mysql://user:***@host/db |
+| APP_ENV | string | production |
+| API_KEY | password | •••••••••••• |
+| DEBUG_MODE | boolean | false |
+| SMTP_HOST | string | ssl0.ovh.net |
+
+## 7. APIS & ENDPOINTS
+
+```
+GET /hosting/web/{serviceName}/envVar
+POST /hosting/web/{serviceName}/envVar
+PUT /hosting/web/{serviceName}/envVar/{key}
+DELETE /hosting/web/{serviceName}/envVar/{key}
+```
+
+## 8. TRADUCTIONS (i18n)
+
+```json
+{
+  "environment_variables": "Variables d'environnement",
+  "key": "Clé",
+  "type": "Type",
+  "value": "Valeur",
+  "status": "Statut",
+  "actions": "Actions",
+  "string": "string",
+  "password": "password",
+  "boolean": "boolean",
+  "created": "Créée",
+  "creating": "En création",
+  "edit": "Modifier",
+  "delete": "Supprimer"
+}
+```

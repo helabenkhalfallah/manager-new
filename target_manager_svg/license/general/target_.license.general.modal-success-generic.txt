@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-success-generic.svg
+Route: /license (modal: generic success)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Generic success modal for completed operations.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Success modal with:
+   - Green header
+   - Checkmark icon
+   - Success message
+   - Operation reference
+   - Close button
+
+# MODAL STYLE
+- Header: bg-success (#DEF7EC), text-success (#059669)
+- Large checkmark in green circle
+- Centered content
+
+# USE CASES
+- License successfully created
+- License successfully renewed
+- License successfully moved
+- License successfully terminated
+- Configuration successfully updated
+
+# DYNAMIC ELEMENTS
+- Success message can vary
+- Operation reference unique to each operation
+
+================================================================================

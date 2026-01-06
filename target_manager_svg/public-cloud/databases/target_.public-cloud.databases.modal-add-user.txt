@@ -1,0 +1,51 @@
+# Cahier des Charges : public-cloud/databases - Modal Add user
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Add un user
+- **Type** : Modal formulaire
+- **Objectif** : Create un nouvel user pour le service
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 500x440px
+- Header avec titre et description
+- Formulaire avec 4 champs
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom d'user
+- **OdsInput** : Groupe (optionnel selon engine)
+- **OdsSelect** : Rôles
+- **OdsInput** : Keys (optionnel selon engine)
+- **OdsButton** : Cancel, Create un user
+
+## 4. TITRE
+"Add un user"
+
+## 5. DESCRIPTION
+"Create et configurer un nouvel user pour votre service."
+
+## 6. CHAMPS DU FORMULAIRE
+| Champ | Type | Placeholder | Requis |
+|-------|------|-------------|--------|
+| Nom d'user | Input | name | Oui |
+| Groupe | Input | group | Selon engine |
+| Rôles | Select | Sélectionnez un rôle | Selon engine |
+| Keys | Input | - | Selon engine (Redis) |
+
+### Notes par engine
+- **PostgreSQL/MySQL** : username, roles (readWrite, read, admin)
+- **MongoDB** : username, group, roles
+- **Redis** : username, keys, categories, commands
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Create un user | Primary | Droite | POST user |
+
+## 8. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/database/{engine}/{serviceId}/user
+  - Body: { name, group?, roles?, keys? }
+  - Create un user

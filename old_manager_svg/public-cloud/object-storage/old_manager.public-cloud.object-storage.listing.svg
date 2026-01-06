@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-primary" font-size="14" font-weight="600">Storage</text>
+  <rect x="115" y="85" width="55" height="3" fill="#0050D7"/>
+  <text x="195" y="75" class="text-muted" font-size="14">Network</text>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(20, 20)">
+      <text x="0" y="0" class="text-dark" font-size="18" font-weight="600">Object Storage</text>
+      <text x="0" y="25" class="text-muted" font-size="12">Hebergez votre catalogue de donnees avec notre solution de stockage S3</text>
+
+      <!-- Tabs NAV4 -->
+      <g transform="translate(0, 55)">
+        <rect x="0" y="0" width="130" height="36" rx="4" fill="#0050D7"/>
+        <text x="65" y="23" class="text-white" font-size="12" text-anchor="middle">Mes conteneurs</text>
+        <text x="165" y="23" class="text-muted" font-size="12">Utilisateurs S3</text>
+        <text x="280" y="23" class="text-muted" font-size="12">Configurations</text>
+      </g>
+
+      <!-- Toolbar -->
+      <g transform="translate(0, 110)">
+        <rect x="0" y="0" width="250" height="36" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+        <text x="15" y="23" class="text-muted" font-size="12">Rechercher...</text>
+
+        <rect x="270" y="0" width="120" height="36" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+        <text x="285" y="23" class="text-muted" font-size="12">Region ▼</text>
+
+        <rect x="410" y="0" width="120" height="36" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+        <text x="425" y="23" class="text-muted" font-size="12">Type ▼</text>
+
+        <rect x="1082" y="0" width="270" height="36" rx="4" class="bg-primary"/>
+        <text x="1217" y="23" class="text-white" font-size="12" text-anchor="middle">+ Creer un conteneur</text>
+      </g>
+
+      <!-- Table -->
+      <g transform="translate(0, 165)">
+        <rect x="0" y="0" width="1352" height="40" class="table-header" rx="4"/>
+        <rect x="0" y="36" width="1352" height="4" class="table-header"/>
+        <text x="20" y="26" class="text-dark" font-size="11" font-weight="600">Nom</text>
+        <text x="280" y="26" class="text-dark" font-size="11" font-weight="600">Region</text>
+        <text x="450" y="26" class="text-dark" font-size="11" font-weight="600">Type</text>
+        <text x="600" y="26" class="text-dark" font-size="11" font-weight="600">Objets</text>
+        <text x="720" y="26" class="text-dark" font-size="11" font-weight="600">Taille</text>
+        <text x="870" y="26" class="text-dark" font-size="11" font-weight="600">Visibilite</text>
+        <text x="1020" y="26" class="text-dark" font-size="11" font-weight="600">Date creation</text>
+        <text x="1180" y="26" class="text-dark" font-size="11" font-weight="600">Statut</text>
+
+        <!-- Row 1 -->
+        <rect x="0" y="41" width="1352" height="50" fill="#FFFFFF"/>
+        <text x="20" y="72" class="text-primary" font-size="12">production-assets</text>
+        <text x="280" y="72" class="text-dark" font-size="12">GRA</text>
+        <rect x="450" y="58" width="90" height="22" rx="4" fill="#DBEAFE"/>
+        <text x="495" y="73" class="text-primary" font-size="10" text-anchor="middle">S3 Standard</text>
+        <text x="600" y="72" class="text-dark" font-size="12">15,842</text>
+        <text x="720" y="72" class="text-dark" font-size="12">128.5 GB</text>
+        <text x="870" y="72" class="text-dark" font-size="12">Prive</text>
+        <text x="1020" y="72" class="text-dark" font-size="12">10/12/2025</text>
+        <rect x="1180" y="58" width="55" height="22" rx="11" class="bg-success"/>
+        <text x="1207" y="73" class="text-success" font-size="10" text-anchor="middle">Actif</text>
+        <text x="1310" y="72" class="text-muted" font-size="16">⋮</text>
+        <line x1="0" y1="91" x2="1352" y2="91" class="divider"/>
+
+        <!-- Row 2 -->
+        <rect x="0" y="92" width="1352" height="50" fill="#F9FAFB"/>
+        <text x="20" y="122" class="text-primary" font-size="12">static-website</text>
+        <text x="280" y="122" class="text-dark" font-size="12">SBG</text>
+        <rect x="450" y="108" width="90" height="22" rx="4" fill="#DBEAFE"/>
+        <text x="495" y="123" class="text-primary" font-size="10" text-anchor="middle">S3 Standard</text>
+        <text x="600" y="122" class="text-dark" font-size="12">234</text>
+        <text x="720" y="122" class="text-dark" font-size="12">2.1 GB</text>
+        <text x="870" y="122" class="text-dark" font-size="12">Public</text>
+        <text x="1020" y="122" class="text-dark" font-size="12">15/11/2025</text>
+        <rect x="1180" y="108" width="55" height="22" rx="11" class="bg-success"/>
+        <text x="1207" y="123" class="text-success" font-size="10" text-anchor="middle">Actif</text>
+        <text x="1310" y="122" class="text-muted" font-size="16">⋮</text>
+        <line x1="0" y1="142" x2="1352" y2="142" class="divider"/>
+
+        <!-- Row 3 -->
+        <rect x="0" y="143" width="1352" height="50" fill="#FFFFFF"/>
+        <text x="20" y="173" class="text-primary" font-size="12">backups-archive</text>
+        <text x="280" y="173" class="text-dark" font-size="12">BHS</text>
+        <rect x="450" y="159" width="120" height="22" rx="4" fill="#F3F4F6"/>
+        <text x="510" y="174" class="text-muted" font-size="10" text-anchor="middle">S3 High Perf</text>
+        <text x="600" y="173" class="text-dark" font-size="12">8,421</text>
+        <text x="720" y="173" class="text-dark" font-size="12">890.2 GB</text>
+        <text x="870" y="173" class="text-dark" font-size="12">Prive</text>
+        <text x="1020" y="173" class="text-dark" font-size="12">20/09/2025</text>
+        <rect x="1180" y="159" width="55" height="22" rx="11" class="bg-success"/>
+        <text x="1207" y="174" class="text-success" font-size="10" text-anchor="middle">Actif</text>
+        <text x="1310" y="173" class="text-muted" font-size="16">⋮</text>
+        <line x1="0" y1="193" x2="1352" y2="193" class="divider"/>
+
+        <!-- Row 4 -->
+        <rect x="0" y="194" width="1352" height="50" fill="#F9FAFB"/>
+        <text x="20" y="224" class="text-primary" font-size="12">media-uploads</text>
+        <text x="280" y="224" class="text-dark" font-size="12">GRA</text>
+        <rect x="450" y="210" width="90" height="22" rx="4" fill="#DBEAFE"/>
+        <text x="495" y="225" class="text-primary" font-size="10" text-anchor="middle">S3 Standard</text>
+        <text x="600" y="224" class="text-dark" font-size="12">45,123</text>
+        <text x="720" y="224" class="text-dark" font-size="12">1.2 TB</text>
+        <text x="870" y="224" class="text-dark" font-size="12">Prive</text>
+        <text x="1020" y="224" class="text-dark" font-size="12">05/01/2026</text>
+        <rect x="1180" y="210" width="55" height="22" rx="11" class="bg-success"/>
+        <text x="1207" y="225" class="text-success" font-size="10" text-anchor="middle">Actif</text>
+        <text x="1310" y="224" class="text-muted" font-size="16">⋮</text>
+      </g>
+
+      <!-- Action menu expanded -->
+      <g transform="translate(1140, 270)">
+        <rect x="0" y="0" width="180" height="170" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="15" y="30" class="text-dark" font-size="12">Voir les objets</text>
+        <line x1="0" y1="45" x2="180" y2="45" class="divider"/>
+        <text x="15" y="70" class="text-dark" font-size="12">Ajouter un objet</text>
+        <line x1="0" y1="85" x2="180" y2="85" class="divider"/>
+        <text x="15" y="110" class="text-dark" font-size="12">Configurer CORS</text>
+        <line x1="0" y1="125" x2="180" y2="125" class="divider"/>
+        <text x="15" y="155" fill="#DC2626" font-size="12" font-family="Source Sans Pro">Supprimer</text>
+      </g>
+
+      <g transform="translate(0, 430)">
+        <text x="0" y="0" class="text-muted" font-size="12">4 conteneurs - 2.2 TB utilises</text>
+      </g>
+    </g>
+  </g>
+</svg>

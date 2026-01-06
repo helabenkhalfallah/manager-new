@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-2fa-sms-edit.svg
+Route:   /general/account/profile/security/2fa/sms/edit (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| My personal phone     | GET /me/accessRestriction/sms/{id} → description |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x300)
+   - Header: Edit SMS authentication + close button
+   - Wizard step indicator (1/1)
+   - Section: Edit description
+   - Form: Description input field
+   - Help text: character limit
+   - Buttons: Cancel / Save
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Save → PUT /me/accessRestriction/sms/{id}
+
+API ENDPOINTS
+- GET /me/accessRestriction/sms/{id} - Get SMS 2FA device details
+- PUT /me/accessRestriction/sms/{id} - Update SMS 2FA device description
+
+================================================================================

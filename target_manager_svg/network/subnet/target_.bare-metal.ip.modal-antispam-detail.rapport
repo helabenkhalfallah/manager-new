@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-antispam-detail.svg
+Check Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: MODAL - ALTERNATIVE LAYOUT
+
+================================================================================
+EXPECTED FULL-PAGE LAYOUT:
+--------------------------------------------------------------------------------
+| Criteria                    | Expected        | Actual          | Status    |
+|-----------------------------|-----------------|-----------------|-----------|
+| viewBox                     | 0 0 1440 900    | 0 0 750 500     | MODAL     |
+| width                       | 1440            | 750             | MODAL     |
+| height                      | 900             | 500             | MODAL     |
+| NAV1 y=0 height=50px        | Yes             | No              | MODAL     |
+| NAV2 y=50 height=40px       | Yes             | No              | MODAL     |
+| Content y=105               | Yes             | No              | MODAL     |
+| LEFT PANEL x=24 w=280       | Yes             | No              | MODAL     |
+| RIGHT PANEL x=320 w=1096    | Yes             | No              | MODAL     |
+================================================================================
+
+NOTES:
+- This is a MODAL component (standalone modal view)
+- Canvas is modal-sized: 750x500px
+- Modal at position (50, 30) with 650x440px dimensions
+- Blue header with "Details Antispam" title
+- Search field for filtering
+- Table showing spam details:
+  - Date, IP destination, Score spam, Message ID
+- Spam scores shown with colored badges (red/yellow)
+- Pagination and Close button
+- Appropriate for antispam detail modal
+
+VERDICT: ACCEPTABLE (Standalone modal component)
+================================================================================

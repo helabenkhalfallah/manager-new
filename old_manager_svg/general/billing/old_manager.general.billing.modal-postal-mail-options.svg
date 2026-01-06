@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <!-- Background page (dimmed) -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- Overlay -->
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <!-- Modal Container -->
+  <g transform="translate(420, 280)" class="modal-shadow">
+    <!-- Modal Background -->
+    <rect x="0" y="0" width="600" height="340" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="340" rx="8" class="border"/>
+
+    <!-- Modal Header with info icon -->
+    <rect x="0" y="0" width="600" height="60" rx="8" fill="#DBEAFE"/>
+    <rect x="0" y="52" width="600" height="8" fill="#DBEAFE"/>
+
+    <!-- Info icon -->
+    <circle cx="35" cy="30" r="16" fill="#0050D7"/>
+    <text x="35" y="36" class="text-white" font-size="16" text-anchor="middle" font-weight="600">?</text>
+
+    <!-- Modal Title -->
+    <text x="65" y="37" class="text-info" font-size="16" font-weight="600">Options d'envoi postal</text>
+
+    <!-- Close button -->
+    <g transform="translate(555, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">×</text>
+    </g>
+
+    <!-- Modal Content -->
+    <g transform="translate(30, 90)">
+      <!-- Message -->
+      <text x="0" y="0" class="text-dark" font-size="14">Souhaitez-vous activer l'envoi postal de vos factures ?</text>
+
+      <text x="0" y="40" class="text-muted" font-size="13">En activant cette option, vous recevrez vos factures</text>
+      <text x="0" y="60" class="text-muted" font-size="13">par courrier postal à l'adresse de facturation de votre compte.</text>
+
+      <!-- Info box -->
+      <rect x="0" y="90" width="540" height="60" rx="6" fill="#DBEAFE"/>
+      <text x="20" y="115" class="text-info" font-size="12">ℹ️ Cette option peut entraîner des frais supplémentaires.</text>
+      <text x="20" y="135" class="text-info" font-size="12">Consultez les conditions tarifaires pour plus d'informations.</text>
+    </g>
+
+    <!-- Modal Footer -->
+    <g transform="translate(30, 270)">
+      <!-- Secondary button (No) -->
+      <rect x="0" y="0" width="120" height="40" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+      <text x="60" y="26" class="text-primary" font-size="13" text-anchor="middle">Non</text>
+
+      <!-- Primary button (Yes) -->
+      <rect x="420" y="0" width="120" height="40" rx="4" class="bg-primary"/>
+      <text x="480" y="26" class="text-white" font-size="13" text-anchor="middle">Oui</text>
+    </g>
+  </g>
+</svg>

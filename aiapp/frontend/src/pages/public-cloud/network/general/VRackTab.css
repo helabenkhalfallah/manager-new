@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD NETWORK GENERAL VRACKTAB - Tab styles
+   ============================================================ */
+
+.v-rack-tab { padding: 0; }
+.v-rack-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.v-rack-tab .info-text { color: #666; }

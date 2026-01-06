@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-backup-upgrade.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de changement d'offre de sauvegarde (upgrade vers Premium).
+Liste les nouvelles fonctionnalités et demande validation.
+
+# STRUCTURE MODAL
+- Header: "Changement de l'offre de sauvegarde"
+- Warning banner: Impact sur autres datacenters
+- Description: Changement Advanced → Premium
+- Liste des fonctionnalités Premium
+- Checkbox validation réplication
+- Footer: Annuler / Passer à Premium
+
+# FONCTIONNALITÉS PREMIUM
+- Rapport personnalisable
+- Sauvegarde chiffrée
+- 28 points de rétention minimum
+- 2 sauvegardes complètes minimum
+- Réplication hors site
+- 1 rétention mensuelle sur 1 an
+
+# INTERACTIONS
+- Checkbox obligatoire pour valider
+- Clic "Passer à Premium" → PUT API + fermeture modal
+
+# API ENDPOINTS
+- PUT /dedicatedCloud/{sn}/backup/upgrade → upgrade offre backup
+
+================================================================================

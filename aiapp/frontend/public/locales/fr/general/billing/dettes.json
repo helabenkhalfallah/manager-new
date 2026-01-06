@@ -1,0 +1,41 @@
+{
+  "title": "Dettes",
+  "loading": "Chargement des dettes...",
+  "empty": {
+    "title": "Aucune dette",
+    "description": "Vous n'avez aucune dette en cours."
+  },
+  "emptyHint": "Vous êtes à jour de vos paiements",
+  "columns": {
+    "id": "N° Dette",
+    "amount": "Montant",
+    "dueDate": "Échéance",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "actions": {
+    "pay": "Payer",
+    "details": "Détails"
+  },
+  "status": {
+    "pending": "En attente",
+    "overdue": "En retard",
+    "paid": "Payée"
+  },
+  "errors": {
+    "loadFailed": "Échec du chargement des dettes"
+  },
+  "summary": {
+    "due": "Dû",
+    "pending": "En attente",
+    "todo": "À payer"
+  },
+  "table": {
+    "actions": "Actions",
+    "amount": "Montant",
+    "date": "Date",
+    "dueAmount": "Montant dû",
+    "dueDate": "Date d'échéance",
+    "id": "N° Dette"
+  }
+}

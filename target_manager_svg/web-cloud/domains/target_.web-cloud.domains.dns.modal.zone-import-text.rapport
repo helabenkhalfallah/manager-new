@@ -1,0 +1,58 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-import-text.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (text import dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS zone text import modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(370, 100)
+[OK] Modal dimensions: 700x700px with rx="8" border radius
+[OK] Modal header: OVH Blue (#000E9C) header
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Importer une zone DNS (texte)" with OVH Blue (line 35)
+- Info banner (bg-info)
+- Warning banner about overwriting existing records (bg-warning)
+- Zone destination display (readonly)
+- Large text area for BIND zone content (660x280px)
+- Placeholder showing BIND format example
+- Import options checkboxes:
+  * Validate syntax before import (checked)
+  * Keep NS records (unchecked)
+- Help text about expected format
+- Footer: Cancel + Validate + Import buttons
+
+TEXTAREA CONTENT:
+--------------------------------------------------------------------------------
+[OK] Monospace font for zone content
+[OK] BIND format example with $TTL, SOA, NS, A, CNAME, MX records
+[OK] Proper indentation shown
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro (main), monospace (textarea)
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Info banner: bg-info (#DBEAFE), text-info (#1E40AF)
+[OK] Warning banner: bg-warning (#FEF3C7), text-warning (#D97706)
+[OK] Text colors: text-dark, text-muted, text-white
+
+VERDICT: CONFORME (Modal/Text import type)
+================================================================================

@@ -1,0 +1,51 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.access.pack-xdsl.modal-deconsolidation-contract.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: NON-CONFORMANT (MODAL)
+
+================================================================================
+ANALYSIS
+================================================================================
+
+This SVG is a MODAL component, not a full-page layout.
+
+| Criteria                    | Expected        | Actual          | Status |
+|-----------------------------|-----------------|-----------------|--------|
+| viewBox                     | 0 0 1440 900    | 0 0 600 520     | MODAL  |
+| Canvas width                | 1440px          | 600px           | MODAL  |
+| Canvas height               | 900px           | 520px           | MODAL  |
+
+================================================================================
+MODAL STRUCTURE ANALYSIS
+================================================================================
+
+Type: Modal dialog (overlay with centered modal box)
+Purpose: Contract validation for unbundling operation
+Dimensions: 600x520px
+
+Elements detected:
+- Overlay background (semi-transparent)
+- Modal container (500x460px at x=50, y=30)
+- Header with title "Contrat de degroupage"
+- Close button (x)
+- Content section with service details
+- Warning banner (yellow)
+- Checkboxes (3 items for contract acceptance)
+- Info banner (blue)
+- Action buttons (Cancel, Validate)
+
+================================================================================
+NOTES
+================================================================================
+
+This file follows the MODAL design pattern, not the full-page layout.
+Modal SVGs are exempt from the standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL
+conformity requirements.
+
+Conformity check: PASS (as modal component)
+
+================================================================================

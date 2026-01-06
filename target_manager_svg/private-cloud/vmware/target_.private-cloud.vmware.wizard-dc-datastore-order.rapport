@@ -1,0 +1,26 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-dc-datastore-order.svg
+Type: Component (wizard)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Wizard component (dimensions variables OK)
+- Stepper avec etapes conformes
+- Datastore selection cards conformes
+- Couleurs conformes au design system OVH
+
+STRUCTURE:
+- Wizard header
+- Datastore type selection
+- Size configuration
+- Order confirmation
+- Navigation buttons
+
+REMARQUES:
+- Component wizard conforme au design system
+================================================================================

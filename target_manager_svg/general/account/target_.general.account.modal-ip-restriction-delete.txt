@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-ip-restriction-delete.svg
+Route:   /general/account/profile/security/ip-restrictions/delete (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| 192.168.1.0/24        | GET /me/accessRestriction/ip/{id} → ip |
+| Main office           | GET /me/accessRestriction/ip/{id} → description |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x220)
+   - Header: Error style (red) - Delete IP restriction
+   - Content: Confirmation question
+   - IP details: IP address + description
+   - Buttons: Cancel / Delete (danger)
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Delete → DELETE /me/accessRestriction/ip/{id}
+
+API ENDPOINTS
+- GET /me/accessRestriction/ip/{id} - Get IP restriction details
+- DELETE /me/accessRestriction/ip/{id} - Delete IP restriction
+
+================================================================================

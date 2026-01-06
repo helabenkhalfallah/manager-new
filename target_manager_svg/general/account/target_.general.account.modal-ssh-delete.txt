@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-ssh-delete.svg
+Route:   /general/account/profile/security/ssh/delete (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| My main key (RSA 4096)| GET /me/sshKey/{keyName} → name + type |
+| SHA256:abc123...      | GET /me/sshKey/{keyName} → fingerprint |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x220)
+   - Header: Error style (red) - Delete SSH key
+   - Content: Confirmation question
+   - Key details: Name + fingerprint
+   - Buttons: Cancel / Delete (danger)
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Delete → DELETE /me/sshKey/{keyName}
+
+API ENDPOINTS
+- GET /me/sshKey/{keyName} - Get SSH key details
+- DELETE /me/sshKey/{keyName} - Delete SSH key
+
+================================================================================

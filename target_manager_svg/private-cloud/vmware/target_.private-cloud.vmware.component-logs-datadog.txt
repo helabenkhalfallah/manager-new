@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-logs-datadog.svg
+Type:    Composant (Row avec Action Menu)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Composant de configuration Logs Datadog avec badge d'état et menu d'actions.
+Affiché dans la section Options du dashboard VMware.
+
+# DIMENSIONS
+- Largeur: 450px
+- Hauteur: 100px
+
+# ÉTATS
+
+| État | Badge | Actions |
+|------|-------|---------|
+| Activé | #DEF7EC / #059669 | Configurer, Désactiver |
+| Désactivé | #F3F4F6 / #6B7280 | Activer |
+
+# API
+- GET /dedicatedCloud/{sn}/option/datadog → status
+- POST /dedicatedCloud/{sn}/option/datadog/enable
+- POST /dedicatedCloud/{sn}/option/datadog/disable
+
+# USAGE
+Section "Options VMware" du dashboard General.
+
+================================================================================

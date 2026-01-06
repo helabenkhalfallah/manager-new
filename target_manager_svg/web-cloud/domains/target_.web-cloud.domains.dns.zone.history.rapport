@@ -1,0 +1,89 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.zone.history.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: PAGE (full interface with NAV1/NAV2/Panels)
+--------------------------------------------------------------------------------
+
+NAV1 HEADER (y=0, height=50px):
+--------------------------------------------------------------------------------
+[OK] Background: #000E9C (bg-header)
+[OK] Height: 50px (rect height="50")
+[OK] Position: y=0
+[OK] Web Cloud active with white underline indicator
+[OK] User badge present at right
+
+NAV2 SUBHEADER (y=50, height=40px):
+--------------------------------------------------------------------------------
+[OK] Background: #FFFFFF (bg-white)
+[OK] Height: 40px (y=50 to y=89)
+[OK] Position: y=50
+[OK] Border at y=89 (divider class)
+[OK] "Domains et DNS" active with #0050D7 indicator
+
+CONTENT AREA (y=105):
+--------------------------------------------------------------------------------
+[OK] Content starts at y=105 (transform translate(0, 105))
+
+LEFT PANEL:
+--------------------------------------------------------------------------------
+[OK] Position: x=24 (transform translate(24, 0))
+[OK] Width: 280px
+[OK] Height: 765px
+[OK] NAV3 Groupement: General | DNS (active) | Expert
+[OK] Search field below NAV3
+[OK] Service list with selected item
+
+RIGHT PANEL:
+--------------------------------------------------------------------------------
+[OK] Position: x=320 (transform translate(320, 0))
+[OK] Width: 1096px
+[OK] Height: 765px
+[OK] Service title: "example.com"
+[OK] NAV4 tabs with Zone DNS active
+[OK] NAV5 sub-tabs: Gestion Zone | History (active)
+
+PAGE CONTENT:
+--------------------------------------------------------------------------------
+- Title: "History des modifications"
+- Period filter dropdown (30 jours)
+- Timeline with vertical connector
+- History entries (4 visible):
+  * Ajout enregistrement A - 30/12/2025
+  * Modification enregistrement MX - 29/12/2025
+  * Deletion enregistrement TXT - 28/12/2025
+  * Reinitialisation zone - 20/12/2025
+- Each entry with:
+  * Timeline dot (primary for recent, muted for older)
+  * Action description
+  * Details
+  * User info
+  * Timestamp
+  * Restore button
+- Guide link at bottom
+
+TIMELINE STYLING:
+--------------------------------------------------------------------------------
+[OK] Vertical line connecting entries
+[OK] Colored dots: primary (#0050D7) for most recent, muted (#6B7280) for older
+[OK] Entry cards with proper spacing
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] All colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-outline for restore buttons
+[OK] Timeline visual hierarchy correct
+
+VERDICT: CONFORME (Full page type)
+================================================================================

@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenters.svg
+Route:   /private-cloud/vmware?id={sn}&tab=datacenters
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Liste des datacenters d'un service VMware Private Cloud.
+Affiche les ressources CPU/RAM/Disk et les VMs de chaque datacenter.
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: {serviceName} - Datacenters
+   - NAV4: Datacenters tab actif
+   - Bannière info migration legacy
+   - Toolbar: Refresh, Search, "+ Ajouter un datacenter"
+   - Table des datacenters
+
+# COLONNES TABLEAU
+| Colonne | Width | Source |
+|---------|-------|--------|
+| Datacenter | 120px | datacenter.name |
+| Gamme | 120px | datacenter.commercialRange |
+| CPU | 100px | datacenter.cpuTotal |
+| RAM | 100px | datacenter.ramTotal |
+| Disk | 100px | datacenter.diskTotal |
+| VMs | 80px | datacenter.vmCount |
+| VM Windows | 120px | datacenter.windowsVmCount |
+| VM licenciées | 120px | datacenter.licensedVmCount |
+| État | 90px | datacenter.state |
+| Actions | 50px | ⋮ menu |
+
+# INTERACTIONS
+- Clic "+ Ajouter un datacenter" → Modal création
+- Clic ⋮ → Menu (Commander host, Commander datastore, Supprimer)
+- Clic datacenter → Dashboard datacenter
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter → liste datacenters
+- POST /dedicatedCloud/{sn}/datacenter → créer datacenter
+- DELETE /dedicatedCloud/{sn}/datacenter/{dc} → supprimer
+
+================================================================================

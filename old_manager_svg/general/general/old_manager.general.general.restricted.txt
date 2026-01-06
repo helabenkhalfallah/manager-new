@@ -1,0 +1,58 @@
+# Cahier des Charges : home/restricted - Accès Restreint
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Page d'accès restreint IAM
+- **URL** : /restricted
+- **Objectif** : Informer l'User d'un manque de permissions
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar avec infos User (sous-User)
+- Bouton déconnexion
+- Zone centrale avec message erreur
+- Cartes de guides tutoriels
+
+## 3. COMPOSANTS UI
+- **OdsEmptyState** : État d'erreur
+- **OdsIcon** : Avertissement (rouge)
+- **OdsText** : Messages d'erreur
+- **OdsCard** : Cartes tutoriels (3)
+- **OdsBadge** : "Tutoriel"
+- **OdsLink** : "En sRefund plus"
+
+## 4. SIDEBAR USER
+| Élément | Valeur |
+|---------|--------|
+| Avatar | Initiales (cercle bleu) |
+| Compte | ab12345-ovh/user1 |
+| Rôle | "Connecté en tant que sous-User" |
+| Action | "Me déconnecter" |
+| Langue | "🌐 Changer la langue de l'interface" |
+
+## 5. MESSAGE ERREUR
+| Élément | Valeur |
+|---------|--------|
+| Icône | ! (cercle rouge) |
+| Titre | "Accès restreint" |
+| L1 | "L'accès à l'espace client OVHcloud nécessite des droits nécessaires sur votre compte" |
+| L2 | "comme décrit dans le guide ci-dessous :" |
+| Action | "Veuillez contacter votre administrateur pour ajouter ces permissions." |
+
+## 6. CARTES TUTORIELS
+| Carte | Titre | Description |
+|-------|-------|-------------|
+| 1 | Se connecter à l'espace client OVHcloud avec l'IAM | Droits minimums pour connexion |
+| 2 | Créer des politiques IAM depuis votre espace client | Donner des droits d'accès UI |
+| 3 | Créer des politiques IAM via API | Donner des droits d'accès API |
+
+## 7. STYLE BADGE
+| Propriété | Valeur |
+|-----------|--------|
+| Text | "Tutoriel" |
+| Fond | Indigo clair #E0E7FF |
+| Texte | Indigo #4338CA |
+
+## 8. APIS & ENDPOINTS
+- Aucune API (page statique d'erreur)
+
+

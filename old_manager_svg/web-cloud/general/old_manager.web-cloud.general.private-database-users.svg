@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Web Cloud</text>
+  <rect x="105" y="46" width="70" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Domaines</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Hebergement</text>
+  <text x="230" y="75" class="text-muted" font-size="14">Emails</text>
+  <text x="290" y="75" class="text-primary" font-size="14" font-weight="600">Base de donnees</text>
+  <rect x="285" y="85" width="110" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(20, 20)">
+      <!-- Header -->
+      <text x="0" y="-5" class="text-muted" font-size="11">Web Cloud Database</text>
+      <text x="0" y="20" class="text-dark" font-size="20" font-weight="600">sqlprive123456.mysql</text>
+      <text x="0" y="42" class="text-muted" font-size="12" font-style="italic">Ma base production</text>
+
+      <!-- Tabs (NAV4) -->
+      <g transform="translate(0, 70)">
+        <text x="0" y="23" class="text-muted" font-size="12">Informations generales</text>
+        <rect x="150" y="0" width="140" height="36" rx="4" fill="#0050D7"/>
+        <text x="220" y="23" class="text-white" font-size="12" text-anchor="middle">Utilisateurs et droits</text>
+        <text x="330" y="23" class="text-muted" font-size="12">Bases de donnees</text>
+        <text x="470" y="23" class="text-muted" font-size="12">IPs autorisees</text>
+        <text x="580" y="23" class="text-muted" font-size="12">Metriques</text>
+        <text x="670" y="23" class="text-muted" font-size="12">Logs</text>
+        <text x="730" y="23" class="text-muted" font-size="12">Configuration</text>
+        <text x="850" y="23" class="text-muted" font-size="12">Taches</text>
+      </g>
+
+      <!-- Add user button -->
+      <g transform="translate(1110, 65)">
+        <rect x="0" y="0" width="220" height="40" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="110" y="26" class="text-primary" font-size="12" text-anchor="middle">+ Ajouter un utilisateur</text>
+      </g>
+
+      <!-- Users table -->
+      <g transform="translate(0, 130)">
+        <rect x="0" y="0" width="1050" height="40" class="table-header" rx="4"/>
+        <rect x="0" y="36" width="1050" height="4" class="table-header"/>
+        <text x="20" y="26" class="text-dark" font-size="11" font-weight="600">Nom d'utilisateur</text>
+        <text x="350" y="26" class="text-dark" font-size="11" font-weight="600">Date de creation</text>
+        <text x="650" y="26" class="text-dark" font-size="11" font-weight="600">Bases autorisees</text>
+
+        <!-- User 1 -->
+        <rect x="0" y="41" width="1050" height="50" fill="#FFFFFF"/>
+        <text x="20" y="72" class="text-dark" font-size="12" font-weight="500">app_user</text>
+        <text x="350" y="72" class="text-dark" font-size="12">15/01/2025</text>
+        <text x="650" y="72" class="text-dark" font-size="12">production_db, cache_db</text>
+        <g transform="translate(950, 55)">
+          <rect x="0" y="0" width="80" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="40" y="21" class="text-muted" font-size="11" text-anchor="middle">Actions ▼</text>
+        </g>
+        <line x1="0" y1="91" x2="1050" y2="91" class="divider"/>
+
+        <!-- User 2 -->
+        <rect x="0" y="92" width="1050" height="50" fill="#F9FAFB"/>
+        <text x="20" y="122" class="text-dark" font-size="12" font-weight="500">backup_user</text>
+        <text x="350" y="122" class="text-dark" font-size="12">20/01/2025</text>
+        <text x="650" y="122" class="text-dark" font-size="12">production_db (lecture seule)</text>
+        <g transform="translate(950, 105)">
+          <rect x="0" y="0" width="80" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="40" y="21" class="text-muted" font-size="11" text-anchor="middle">Actions ▼</text>
+        </g>
+        <line x1="0" y1="142" x2="1050" y2="142" class="divider"/>
+
+        <!-- User 3 -->
+        <rect x="0" y="143" width="1050" height="50" fill="#FFFFFF"/>
+        <text x="20" y="173" class="text-dark" font-size="12" font-weight="500">admin_user</text>
+        <text x="350" y="173" class="text-dark" font-size="12">10/12/2024</text>
+        <text x="650" y="173" class="text-dark" font-size="12">Toutes les bases (admin)</text>
+        <g transform="translate(950, 155)">
+          <rect x="0" y="0" width="80" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="40" y="21" class="text-muted" font-size="11" text-anchor="middle">Actions ▼</text>
+        </g>
+        <line x1="0" y1="193" x2="1050" y2="193" class="divider"/>
+
+        <!-- User 4 with action menu open -->
+        <rect x="0" y="194" width="1050" height="50" fill="#F9FAFB"/>
+        <text x="20" y="224" class="text-dark" font-size="12" font-weight="500">dev_readonly</text>
+        <text x="350" y="224" class="text-dark" font-size="12">28/02/2025</text>
+        <text x="650" y="224" class="text-dark" font-size="12">dev_db (lecture seule)</text>
+        <g transform="translate(950, 205)">
+          <rect x="0" y="0" width="80" height="32" rx="4" fill="#0050D7"/>
+          <text x="40" y="21" class="text-white" font-size="11" text-anchor="middle">Actions ▲</text>
+        </g>
+      </g>
+
+      <!-- Action menu dropdown -->
+      <g transform="translate(880, 340)">
+        <rect x="0" y="0" width="160" height="120" rx="4" fill="#FFFFFF" stroke="#E5E7EB" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.1))"/>
+        <text x="15" y="28" class="text-dark" font-size="12">Changer mot de passe</text>
+        <line x1="0" y1="40" x2="160" y2="40" class="divider"/>
+        <text x="15" y="63" class="text-dark" font-size="12">Gerer les droits</text>
+        <line x1="0" y1="75" x2="160" y2="75" class="divider"/>
+        <text x="15" y="98" class="text-danger" font-size="12">Supprimer</text>
+      </g>
+
+      <!-- Count -->
+      <g transform="translate(0, 420)">
+        <text x="0" y="0" class="text-muted" font-size="12">4 utilisateurs</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+{
+  "errors": {
+    "loadError": "Erreur de chargement",
+    "acceptError": "Erreur lors de l'acceptation"
+  },
+  "contracts": {
+    "errors": {
+      "acceptError": "Erreur lors de l'acceptation du contrat"
+    },
+    "status": {
+      "accepted": "Accepté",
+      "toSign": "À signer",
+      "refused": "Refusé"
+    },
+    "loading": "Chargement des contrats...",
+    "count": "{{count}} contrat(s)",
+    "pendingSection": "Contrats en attente de signature ({{count}})",
+    "acceptedSection": "Contrats acceptés ({{count}})",
+    "contractNumber": "Contrat",
+    "acceptDate": "Date d'acceptation",
+    "accept": "Accepter",
+    "accepting": "Acceptation...",
+    "empty": {
+      "title": "Aucun contrat",
+      "description": "Vous n'avez pas de contrat associé à votre compte."
+    }
+  },
+  "columns": {
+    "contract": "Contrat",
+    "date": "Date",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Télécharger PDF",
+    "accept": "Accepter",
+    "accepting": "Acceptation..."
+  },
+  "status": {
+    "accepted": "Accepté",
+    "pending": "En attente",
+    "refused": "Refusé"
+  },
+  "detail": {
+    "accept": "Accepter le contrat",
+    "accepting": "Acceptation...",
+    "back": "Retour à la liste",
+    "contractDate": "Date du contrat",
+    "contractName": "Nom du contrat",
+    "contractText": "Texte du contrat",
+    "date": "Date",
+    "downloadPDF": "Télécharger PDF",
+    "id": "N° Contrat",
+    "information": "Informations",
+    "loading": "Chargement...",
+    "notFound": "Contrat non trouvé",
+    "title": "Détail contrat"
+  },
+  "modal": {
+    "agreement": {
+      "acceptError": "Erreur lors de l'acceptation",
+      "confirmRead": "Je confirme avoir lu et accepté ce contrat",
+      "description": "Veuillez lire attentivement le contrat avant de l'accepter",
+      "downloadPdf": "Télécharger le PDF",
+      "loadError": "Erreur de chargement du contrat",
+      "loading": "Chargement...",
+      "title": "Accepter le contrat"
+    }
+  }
+}

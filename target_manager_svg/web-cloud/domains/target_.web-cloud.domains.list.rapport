@@ -1,0 +1,47 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domains.list.svg
+Date: 2026-01-05
+================================================================================
+
+1. CANVAS & VIEWBOX
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE PAGE PRINCIPALE
+   [OK] NAV1 - Header OVH (y=0, h=50px, #000E9C)
+   [OK] NAV1 - "Web Cloud" actif avec indicateur blanc
+   [OK] NAV2 - Sous-header (y=50, h=40px, #FFFFFF)
+   [OK] NAV2 - "Domains et DNS" actif avec indicateur #0050D7
+   [OK] Content area (y=105)
+
+3. LEFT PANEL
+   [OK] Position x=24
+   [OK] Width=280px
+   [OK] Height=765px
+   [OK] NAV3 Groupement (General, DNS, Expert)
+   [OK] Recherche sous NAV3 (y=56)
+   [OK] Compteur services
+   [OK] Liste services avec selection
+
+4. RIGHT PANEL
+   [OK] Position x=320
+   [OK] Width=1096px (calcul: 1416-320)
+   [OK] Height=765px
+   [OK] Titre "Noms de domain"
+   [OK] Toolbar (refresh, search, export CSV, commander)
+   [OK] Table avec colonnes (Nom, Expiration, DNSSEC, Anycast, Statut, Actions)
+   [OK] Pagination
+
+5. DESIGN SYSTEM
+   [OK] Couleurs conformes
+   [OK] Font-family: Source Sans Pro
+   [OK] Badges statut (Active, Expire)
+   [OK] Rayons corrects (rx=8 panels, rx=4 boutons)
+
+6. CONFORMITE GLOBALE
+   Score: 100%
+   Statut: CONFORME
+
+================================================================================

@@ -1,0 +1,16 @@
+RAPPORT SVG VERIFICATION
+========================
+File: target_.network.vrack-services.modal-add-endpoint.svg
+
+CHECKS:
+- Canvas: OK - viewBox="0 0 1440 900" width=1440 height=900
+- NAV1: N/A - Modal overlay with dimmed background
+- NAV2: N/A - Modal overlay
+- LEFT PANEL: N/A - Modal overlay
+- RIGHT PANEL: N/A - Modal overlay
+
+NOTE: This is a modal overlay on full page canvas.
+Modal is centered at x=370, y=100, width=700, height=650.
+Background shows dimmed page with header and sidebar.
+
+STATUS: OK (Modal on full canvas)

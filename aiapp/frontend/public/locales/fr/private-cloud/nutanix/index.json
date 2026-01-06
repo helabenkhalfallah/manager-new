@@ -1,0 +1,15 @@
+{
+  "loading": "Chargement...",
+  "noService": {
+    "title": "Sélectionnez un cluster Nutanix"
+  },
+  "error": {
+    "retry": "Réessayer"
+  },
+  "tabs": {
+    "general": "Général",
+    "nodes": "Nodes",
+    "ips": "IPs",
+    "tasks": "Tâches"
+  }
+}

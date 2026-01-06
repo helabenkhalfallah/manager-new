@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.dns-management.svg
+Route:   /web-cloud/domain/{domainName}/dns-servers
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain → item                          |
+| dns1.ovh.net          | /domain/{d}/nameServer → host           |
+| 213.186.33.99         | /domain/{d}/nameServer → ip             |
+| Active                 | /domain/{d}/nameServer/status           |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Domains et DNS actif
+3. LEFT PANEL - Liste domains/zones
+4. RIGHT PANEL
+   - Header: {domainName}
+   - NAV3: 10 tabs (Serveurs DNS actif)
+   - Warning banner: Si moins de 2 serveurs DNS
+   - Toolbar:
+     - [+ Add un serveur DNS]
+     - [Réinitialiser serveurs DNS]
+     - [Activer DNS Anycast]
+   - Table serveurs DNS
+     - Colonnes: Serveur DNS, IP associée, Statut, Actions
+     - Context menu: Edit, Delete
+
+# INTERACTIONS
+- Clic "+ Add" → Modal ajout serveur
+- Clic "Réinitialiser" → Modal confirmation reset vers OVH
+- Clic "Activer DNS Anycast" → Page commande Anycast
+- Clic "⋮" → Context menu (Edit, Delete)
+- Clic "Edit" → Modal édition serveur
+- Clic "Delete" → Modal confirmation deletion
+
+# API ENDPOINTS
+GET /domain/{domain}/nameServer - Liste serveurs DNS
+POST /domain/{domain}/nameServer - Add/Edit serveurs
+DELETE /domain/{domain}/nameServer/{id} - Delete serveur
+GET /domain/{domain}/nameServer/status - Statut serveurs
+POST /order/domain/zone/{zone}/dnsAnycast - Commander Anycast
+
+================================================================================

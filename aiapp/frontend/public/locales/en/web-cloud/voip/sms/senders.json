@@ -1,0 +1,29 @@
+{
+  "title": "Senders",
+  "description": "Manage SMS sender names",
+  "table": {
+    "sender": "Sender",
+    "status": "Status",
+    "type": "Type",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "Pending validation",
+    "refused": "Refused"
+  },
+  "types": {
+    "alpha": "Alphanumeric",
+    "numeric": "Numeric",
+    "virtual": "Virtual"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "validate": "Validate"
+  },
+  "add": "Add sender",
+  "empty": "No senders configured",
+  "loading": "Loading...",
+  "error": "Loading error"
+}

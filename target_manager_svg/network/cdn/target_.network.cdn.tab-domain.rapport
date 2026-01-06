@@ -1,0 +1,49 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.tab-domain.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITY CHECK
+
+| Criteria                  | Expected        | Actual          | Status |
+|---------------------------|-----------------|-----------------|--------|
+| viewBox                   | 0 0 1440 900    | 0 0 1440 850    | FAIL   |
+| Canvas width              | 1440            | 1440            | OK     |
+| Canvas height             | 900             | 850             | FAIL   |
+| NAV1 height               | 50px            | 60px            | FAIL   |
+| NAV1 y position           | 0               | 0               | OK     |
+| NAV1 background           | #000E9C         | #000E9C         | OK     |
+| NAV2 y position           | 50              | N/A             | FAIL   |
+| NAV2 height               | 40px            | N/A             | FAIL   |
+| Content y position        | 105             | 100             | FAIL   |
+| LEFT PANEL x              | 24              | 0               | FAIL   |
+| LEFT PANEL width          | 280px           | 240px           | FAIL   |
+| RIGHT PANEL x             | 320             | 280             | FAIL   |
+| RIGHT PANEL width         | 1096px          | 1100px          | FAIL   |
+
+## ISSUES FOUND
+
+1. CRITICAL: viewBox height is 850 instead of 900
+2. CRITICAL: NAV1 height is 60px instead of 50px
+3. CRITICAL: Missing NAV2 layer - uses old sidebar layout
+4. CRITICAL: LEFT PANEL uses 240px sidebar instead of 280px panel
+5. CRITICAL: Layout does not follow NAV1-NAV4 structure
+
+## STRUCTURE ANALYSIS
+
+Current structure:
+- Header (60px) with OVH branding
+- Sidebar (240px) on left
+- Content area at x=280
+
+Expected structure:
+- NAV1 (50px) header
+- NAV2 (40px) sub-header
+- LEFT PANEL (280px) at x=24
+- RIGHT PANEL (1096px) at x=320
+
+## RECOMMENDATION
+
+REDESIGN REQUIRED - SVG does not follow the target manager design system.

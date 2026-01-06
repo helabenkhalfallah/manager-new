@@ -1,0 +1,35 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: old_manager.web-cloud.domains.modal-dnssec-activate.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Found:    viewBox="0 0 1440 900"
+   Status:   OK
+
+2. SVG TYPE: MODAL OVERLAY
+   This is a modal dialog overlaying the full page.
+   Modal dimensions: 500x350 (centered at x=470, y=250)
+
+3. NAV1/NAV2/PANELS
+   Status:   N/A (Modal overlay - background only)
+   Note:     Modal overlays don't show NAV structure (covered by overlay)
+
+================================================================================
+SUMMARY
+================================================================================
+Type:         Modal Overlay (Full Page)
+ViewBox:      1440x900 (CONFORME)
+Conformity:   100% for modal overlay type
+
+NOTES:
+- Uses semi-transparent background overlay
+- Modal properly centered on 1440x900 canvas
+- Design follows OVH modal pattern
+================================================================================

@@ -1,0 +1,79 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.dedicated.page-network-interfaces.svg
+Route:   /bare-metal/dedicated/{serviceName}/network-interfaces
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| eth0                     | GET /dedicated/server/{serviceName}/networkInterfaceController → name |
+| 00:1a:2b:3c:4d:5e        | → mac                                         |
+| Public                   | → type (public, vrack, ipmi)                  |
+| 1 Gbps                   | → bandwidth                                   |
+| Up / Down                | → status                                      |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Dedicated Servers active)
+3. Content Area (no left panel - direct page)
+   - Page title: "Network Interfaces"
+   - Description text
+   - Interfaces table
+
+# TABLE COLUMNS
+
+| Column     | Width   | Content                           |
+|------------|---------|-----------------------------------|
+| Interface  | ~160px  | Interface name (eth0, eth1, ipmi) |
+| MAC        | ~250px  | MAC address                       |
+| Type       | ~200px  | Badge: Public/vRack/IPMI          |
+| Bandwidth  | ~200px  | Speed (100 Mbps, 1 Gbps, 10 Gbps) |
+| Status     | ~200px  | Badge: Up (green) / Down (red)    |
+| Actions    | ~100px  | Overflow menu (⋮)                 |
+
+# TYPE BADGES
+
+| Type   | Background | Text Color | Description           |
+|--------|------------|------------|-----------------------|
+| Public | #EFF6FF    | #0050D7    | Public network        |
+| vRack  | #F3E8FF    | #7C3AED    | Private vRack network |
+| IPMI   | #FEF3C7    | #D97706    | Management interface  |
+
+# STATUS BADGES
+
+| Status | Background | Text Color | Description      |
+|--------|------------|------------|------------------|
+| Up     | #DCFCE7    | #059669    | Interface active |
+| Down   | #FEE2E2    | #DC2626    | Interface down   |
+
+# SAMPLE DATA
+
+| Interface | MAC               | Type   | Bandwidth | Status |
+|-----------|-------------------|--------|-----------|--------|
+| eth0      | 00:1a:2b:3c:4d:5e | Public | 1 Gbps    | Up     |
+| eth1      | 00:1a:2b:3c:4d:5f | vRack  | 10 Gbps   | Up     |
+| ipmi      | 00:1a:2b:3c:4d:60 | IPMI   | 100 Mbps  | Up     |
+| eth2      | 00:1a:2b:3c:4d:61 | Public | 1 Gbps    | Down   |
+
+# INTERACTIONS
+
+- Click Actions (⋮) → Context menu (Configure, Edit, etc.)
+- Click row → Select interface for details
+- Type badges are read-only indicators
+- Status reflects real-time interface state
+
+# API ENDPOINTS
+
+GET /dedicated/server/{serviceName}/networkInterfaceController
+  → List all network interfaces
+
+GET /dedicated/server/{serviceName}/networkInterfaceController/{mac}
+  → Get interface details
+
+================================================================================

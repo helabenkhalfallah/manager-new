@@ -1,0 +1,41 @@
+# Cahier des Charges : network/cdn - Modal activer rule de cache
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation
+- **Contexte** : Page rules de cache CDN
+- **Objectif** : Activer une rule de cache désactivée
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 400px |
+| Modal hauteur | 160px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Message confirmation
+- **OdsButton** : Cancel, Activer
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Activer la rule de cache" |
+| Fond | Vert (#D1FAE5) |
+| Couleur texte | Vert (#10B981) |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+| Élément | Description |
+|---------|-------------|
+| Message | "Êtes-vous sûr de vouloir activer cette rule ?" |
+| Rule | ".jpg, .png, .gif" (gras) |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Farm modal |
+| Activer | Success (vert) | Active la rule |
+
+## 7. APIS & ENDPOINTS
+- PUT /cdn/{serviceName}/domains/{domain}/cacheRules/{ruleId} - Activer rule (status: on)
+

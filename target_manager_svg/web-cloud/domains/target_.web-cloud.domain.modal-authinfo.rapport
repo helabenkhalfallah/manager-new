@@ -1,0 +1,53 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domain.modal-authinfo.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Found:    viewBox="0 0 1440 550"
+   Status:   FAIL - Height is 550 instead of 900
+
+2. NAV1 (Header OVH)
+   Expected: y=0, height=50px, fill=#000E9C
+   Found:    No header (modal overlay only)
+   Status:   N/A - Modal component with overlay
+
+3. NAV2 (Sous-header)
+   Expected: y=50, height=40px
+   Found:    No NAV2 (modal overlay covers page)
+   Status:   N/A - Modal component
+
+4. CONTENT AREA
+   Expected: y=105
+   Found:    Modal at g transform="translate(370, 75)"
+   Status:   N/A - Modal component
+
+5. LEFT PANEL
+   Expected: x=24, width=280px
+   Found:    No left panel (modal only)
+   Status:   N/A - Modal component
+
+6. RIGHT PANEL
+   Expected: x=320, width=1096px
+   Found:    No right panel (modal only)
+   Status:   N/A - Modal component
+
+================================================================================
+SUMMARY
+================================================================================
+Conformity Score: 0/1 (applicable checks)
+Status: NON-CONFORMANT
+
+Issues:
+- Canvas height incorrect (550 vs 900)
+
+Note: This is a modal component with overlay. Only viewBox check applies.
+
+Recommendation: Fix viewBox height to 900
+================================================================================

@@ -1,0 +1,21 @@
+{
+  "title": "Ceph Storage",
+  "description": "Manage your Ceph clusters.",
+  "loading": "Loading...",
+  "empty": "No Ceph cluster",
+  "noService": {
+    "title": "No Ceph service selected"
+  },
+  "error": {
+    "loading": "Loading error"
+  },
+  "tabs": {
+    "general": "General information",
+    "pools": "Pools",
+    "users": "Users",
+    "ips": "IP Addresses",
+    "space": "Space",
+    "health": "Health",
+    "tasks": "Tasks"
+  }
+}

@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (Network actif) - height: 50px -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="600" y="32" class="text-white" font-size="14" font-weight="600">Network</text>
+  <rect x="595" y="46" width="60" height="3" fill="#FFFFFF"/>
+  <text x="680" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <text x="800" y="32" class="text-white" font-size="14" opacity="0.7">Licenses</text>
+  <!-- Badge utilisateur -->
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 - Sous-header (General actif) - height: 40px -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="85" width="55" height="3" class="bg-primary"/>
+  <text x="120" y="75" class="text-muted" font-size="14">Subnet</text>
+  <text x="180" y="75" class="text-muted" font-size="14">vRack</text>
+  <text x="235" y="75" class="text-muted" font-size="14">Load Balancer</text>
+  <text x="345" y="75" class="text-muted" font-size="14">CDN</text>
+  <text x="385" y="75" class="text-muted" font-size="14">OVHcloud Connect</text>
+  <text x="520" y="75" class="text-muted" font-size="14">VPN</text>
+  <text x="560" y="75" class="text-muted" font-size="14">Anti-DDoS</text>
+  <text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+
+  <!-- CONTENT AREA - FULL WIDTH (y: 105) -->
+  <g transform="translate(24, 105)">
+    <!-- Page Header -->
+    <text x="0" y="24" class="text-dark" font-size="24" font-weight="600">Network</text>
+    <text x="0" y="48" class="text-muted" font-size="14">Manage your OVHcloud network resources</text>
+    
+    <!-- Region Filter -->
+    <g transform="translate(1220, 8)">
+      <rect width="170" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+      <text x="16" y="23" class="text-muted" font-size="12">Region:</text>
+      <text x="65" y="23" class="text-dark" font-size="12">All regions</text>
+      <text x="150" y="23" class="text-muted" font-size="12">▼</text>
+    </g>
+
+    <!-- Service Cards Grid -->
+    <g transform="translate(0, 80)">
+      <!-- Row 1 -->
+      <!-- Card 1: Subnet -->
+      <g transform="translate(0, 0)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DBEAFE"/>
+        <text x="44" y="52" class="text-primary" font-size="24" text-anchor="middle">🌐</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Subnet</text>
+        <text x="84" y="54" class="text-muted" font-size="11">IP addresses and blocks</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">312</text>
+        <text x="70" y="95" class="text-muted" font-size="12">IPs</text>
+        <text x="110" y="95" class="text-dark" font-size="18" font-weight="600">24</text>
+        <text x="140" y="95" class="text-muted" font-size="12">blocks</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+
+      <!-- Card 2: vRack -->
+      <g transform="translate(354, 0)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#E0E7FF"/>
+        <text x="44" y="52" fill="#4338CA" font-size="24" text-anchor="middle">🔗</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">vRack</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Private network interconnection</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">3</text>
+        <text x="50" y="95" class="text-muted" font-size="12">vRack</text>
+        <text x="100" y="95" class="text-dark" font-size="18" font-weight="600">24</text>
+        <text x="130" y="95" class="text-muted" font-size="12">services</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+
+      <!-- Card 3: Load Balancer -->
+      <g transform="translate(708, 0)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#FEF3C7"/>
+        <text x="44" y="52" fill="#92400E" font-size="24" text-anchor="middle">⚖️</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Load Balancer</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Traffic distribution</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">5</text>
+        <text x="50" y="95" class="text-muted" font-size="12">services</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+
+      <!-- Card 4: CDN -->
+      <g transform="translate(1062, 0)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DCFCE7"/>
+        <text x="44" y="52" fill="#166534" font-size="24" text-anchor="middle">📡</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">CDN</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Content delivery network</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">2</text>
+        <text x="40" y="95" class="text-muted" font-size="12">services</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+
+      <!-- Row 2 -->
+      <!-- Card 5: OVHcloud Connect -->
+      <g transform="translate(0, 160)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#FCE7F3"/>
+        <text x="44" y="52" fill="#BE185D" font-size="24" text-anchor="middle">🔌</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">OVHcloud Connect</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Direct network connections</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">1</text>
+        <text x="40" y="95" class="text-muted" font-size="12">connection</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+
+      <!-- Card 6: VPN -->
+      <g transform="translate(354, 160)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#FEE2E2"/>
+        <text x="44" y="52" fill="#DC2626" font-size="24" text-anchor="middle">🔒</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">VPN</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Secure tunnels</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">4</text>
+        <text x="50" y="95" class="text-muted" font-size="12">tunnels</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+
+      <!-- Card 7: Anti-DDoS VAC -->
+      <g transform="translate(708, 160)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DEF7EC"/>
+        <text x="44" y="52" fill="#03543F" font-size="24" text-anchor="middle">🛡️</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Anti-DDoS VAC</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Automatic DDoS protection</text>
+        <rect x="20" y="85" width="80" height="24" rx="12" class="bg-success"/>
+        <text x="60" y="101" fill="#03543F" font-size="11" text-anchor="middle">Active</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Configure →</text>
+      </g>
+
+      <!-- Card 8: Anti-DDoS Game -->
+      <g transform="translate(1062, 160)">
+        <rect width="330" height="140" rx="8" class="bg-white"/>
+        <rect width="330" height="140" rx="8" class="border"/>
+        <rect x="20" y="20" width="48" height="48" rx="8" fill="#DBEAFE"/>
+        <text x="44" y="52" class="text-primary" font-size="24" text-anchor="middle">🎮</text>
+        <text x="84" y="36" class="text-dark" font-size="15" font-weight="600">Anti-DDoS Game</text>
+        <text x="84" y="54" class="text-muted" font-size="11">Gaming server protection</text>
+        <text x="20" y="95" class="text-dark" font-size="28" font-weight="700">2</text>
+        <text x="40" y="95" class="text-muted" font-size="12">protected IPs</text>
+        <text x="20" y="120" class="text-primary" font-size="12">Manage →</text>
+      </g>
+    </g>
+
+    <!-- Guides Section -->
+    <g transform="translate(0, 430)">
+      <text x="0" y="20" class="text-dark" font-size="16" font-weight="600">Guides</text>
+      
+      <g transform="translate(0, 40)">
+        <rect width="1392" height="100" rx="8" class="bg-white"/>
+        <rect width="1392" height="100" rx="8" class="border"/>
+        
+        <g transform="translate(30, 25)">
+          <text x="0" y="16" class="text-primary" font-size="14">📖</text>
+          <text x="25" y="16" class="text-primary" font-size="13">Configure a vRack</text>
+          <text x="25" y="34" class="text-muted" font-size="11">Connect your services in a private network</text>
+        </g>
+        
+        <g transform="translate(350, 25)">
+          <text x="0" y="16" class="text-primary" font-size="14">📖</text>
+          <text x="25" y="16" class="text-primary" font-size="13">Set up Anti-DDoS protection</text>
+          <text x="25" y="34" class="text-muted" font-size="11">Protect your infrastructure from attacks</text>
+        </g>
+        
+        <g transform="translate(700, 25)">
+          <text x="0" y="16" class="text-primary" font-size="14">📖</text>
+          <text x="25" y="16" class="text-primary" font-size="13">Create a VPN tunnel</text>
+          <text x="25" y="34" class="text-muted" font-size="11">Secure connection between sites</text>
+        </g>
+        
+        <g transform="translate(1000, 25)">
+          <text x="0" y="16" class="text-primary" font-size="14">📖</text>
+          <text x="25" y="16" class="text-primary" font-size="13">Configure Load Balancer</text>
+          <text x="25" y="34" class="text-muted" font-size="11">Distribute traffic across servers</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

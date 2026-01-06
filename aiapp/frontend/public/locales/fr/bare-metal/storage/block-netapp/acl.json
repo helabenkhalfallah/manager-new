@@ -1,0 +1,34 @@
+{
+  "title": "ACL",
+  "description": "Gérez les listes de contrôle d'accès.",
+  "loading": "Chargement des ACL...",
+  "empty": "Aucune ACL configurée",
+  "add": "Ajouter une ACL",
+  "columns": {
+    "ip": "Adresse IP",
+    "type": "Type",
+    "permissions": "Permissions",
+    "actions": "Actions"
+  },
+  "permissions": {
+    "read": "Lecture",
+    "write": "Écriture",
+    "readWrite": "Lecture/Écriture"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "add": {
+      "title": "Ajouter une ACL",
+      "ip": "Adresse IP ou CIDR",
+      "permissions": "Permissions",
+      "submit": "Ajouter"
+    },
+    "delete": {
+      "title": "Supprimer l'ACL",
+      "confirm": "Voulez-vous vraiment supprimer cette ACL ?"
+    }
+  }
+}

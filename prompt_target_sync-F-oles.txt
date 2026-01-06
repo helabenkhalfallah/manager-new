@@ -1,0 +1,9 @@
+F: execute 1 par 1, lot de 5 fichiers, puis recommencer jusqu'à finir. regardons action-code/todo/sync-arbo.general.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.public-cloud.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.private-cloud.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.public-cloud.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.bare-metal.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.network.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.iam.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+regardons action-code/todo/sync-arbo.license.target.txt directement. dis moi tout ce qu'il faut encore corriger pour être à la cible ?
+après chaque NAV1; regarde la compilation: cd /home/ubuntu/aiapp/frontend && npm run build:dev

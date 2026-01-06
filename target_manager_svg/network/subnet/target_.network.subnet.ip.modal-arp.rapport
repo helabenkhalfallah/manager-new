@@ -1,0 +1,47 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-arp.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 500 400     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 500x400px
+- Modal container: 450x350px
+- Header: Blue #000E9C (OVH style) - CORRECT
+- Close button: Present (x)
+- Content: ARP blocking status and logs
+
+STATUS DISPLAY:
+- Status: Badge "Bloquee" (red/error)
+- Blocked since: Date/time display
+- Remaining time: Seconds counter
+- Logs: Dark terminal-style code block with green text
+
+ACTIONS:
+- Unblock button: "Debloquer l'IP"
+- Close button: Footer
+
+DESIGN NOTES:
+- Uses Source Sans Pro font - CORRECT
+- Header uses OVH blue #000E9C - CORRECT
+- Terminal-style logs display is appropriate
+- Red badge for blocked status
+
+VERDICT: CONFORME (Modal type - Status display)
+- This is an ARP status/management modal
+- Follows OVH design patterns correctly
+- Proper header with OVH blue
+- Good use of terminal-style for logs
+
+================================================================================

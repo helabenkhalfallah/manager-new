@@ -1,0 +1,114 @@
+{
+  "loading": "Loading...",
+  "universes": {
+    "general": "Home",
+    "home": "Home",
+    "publicCloud": "Public Cloud",
+    "privateCloud": "Hosted Private Cloud",
+    "bareMetal": "Bare Metal Cloud",
+    "webCloud": "Web Cloud",
+    "network": "Network",
+    "iam": "IAM / Security",
+    "license": "Licenses",
+    "telecom": "Telecom"
+  },
+  "sections": {
+    "general": {
+      "general": "Dashboard",
+      "account": "My Account",
+      "billing": "Billing",
+      "support": "Support",
+      "carbon": "Carbon Calculator",
+      "api": "API"
+    },
+    "home": {
+      "dashboard": "Dashboard",
+      "account": "My Account",
+      "billing": "Billing",
+      "support": "Support",
+      "carbon": "Carbon Calculator",
+      "api": "API"
+    },
+    "publicCloud": {
+      "home": "Home",
+      "project": "Project",
+      "instances": "Instances",
+      "blockStorage": "Block Storage",
+      "objectStorage": "Object Storage",
+      "databases": "Databases",
+      "kubernetes": "Kubernetes",
+      "registry": "Container Registry",
+      "ai": "AI & Machine Learning",
+      "loadBalancer": "Load Balancer"
+    },
+    "privateCloud": {
+      "home": "Home",
+      "vmware": "VMware",
+      "nutanix": "Nutanix",
+      "sap": "SAP HANA"
+    },
+    "bareMetal": {
+      "home": "Home",
+      "dedicated": "Dedicated Servers",
+      "vps": "VPS",
+      "nasha": "NAS-HA",
+      "netapp": "NetApp",
+      "housing": "Housing"
+    },
+    "webCloud": {
+      "home": "Home",
+      "domainsDns": "Domains & DNS",
+      "hosting": "Hosting",
+      "wordpress": "WordPress",
+      "emails": "Emails & Collab",
+      "voip": "VoIP",
+      "access": "Access"
+    },
+    "network": {
+      "home": "Home",
+      "ip": "IP",
+      "vrack": "vRack",
+      "loadBalancer": "Load Balancer",
+      "cdn": "CDN",
+      "cloudConnect": "Cloud Connect",
+      "vrackServices": "vRack Services",
+      "security": "Network Security"
+    },
+    "iam": {
+      "home": "Identities & Access",
+      "secret": "Secret Manager",
+      "okms": "Key Management",
+      "hsm": "Hardware Security Module",
+      "dbaasLogs": "Logs Data Platform",
+      "metrics": "Metrics & Monitoring"
+    },
+    "license": {
+      "home": "Licenses"
+    }
+  },
+  "sidebar": {
+    "viewList": "List view",
+    "viewGrid": "Grid view",
+    "search": "Search...",
+    "list": "List",
+    "all": "All",
+    "noResults": "No results"
+  },
+  "userMenu": {
+    "account": "My Account",
+    "billing": "Billing",
+    "support": "Support",
+    "logout": "Sign out",
+    "supportLevel": {
+      "standard": "Standard",
+      "premium": "Premium",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "role": {
+      "admin": "Administrator",
+      "technical": "Technical",
+      "billing": "Billing"
+    }
+  }
+}

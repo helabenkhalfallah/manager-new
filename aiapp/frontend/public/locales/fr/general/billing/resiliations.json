@@ -1,0 +1,39 @@
+{
+  "title": "Résiliations",
+  "description": "Services en cours de résiliation",
+  "empty": "Aucune résiliation en cours",
+  "loading": "Chargement...",
+  "columns": {
+    "service": "Service",
+    "resiliationDate": "Date de résiliation",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "table": {
+    "service": "Service",
+    "type": "Type",
+    "terminationDate": "Date de résiliation",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "actions": {
+    "cancel": "Annuler la résiliation",
+    "details": "Détails",
+    "undo": "Annuler"
+  },
+  "status": {
+    "pending": "En attente",
+    "confirmed": "Confirmée"
+  },
+  "errors": {
+    "loadFailed": "Erreur de chargement",
+    "undoFailed": "Échec de l'annulation"
+  },
+  "confirm": {
+    "undo": "Voulez-vous vraiment annuler cette résiliation ?"
+  },
+  "info": {
+    "title": "Information",
+    "description": "Les services listés ci-dessous sont en cours de résiliation. Vous pouvez annuler une résiliation avant la date effective."
+  }
+}

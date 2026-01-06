@@ -1,0 +1,69 @@
+{
+  "title": "Projets",
+  "searchPlaceholder": "Rechercher un projet...",
+  "selectProject": "Selectionnez un projet",
+  "noDescription": "Aucune description",
+  "tabs": {
+    "general": "General",
+    "resources": "Ressources",
+    "quota": "Quota",
+    "iam": "IAM",
+    "kms": "KMS",
+    "observability": "Observabilite",
+    "invoicing": "Facturation"
+  },
+  "general": {
+    "title": "Informations generales",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "projectId": "ID du projet",
+    "projectName": "Nom du projet",
+    "description": "Description",
+    "status": "Statut",
+    "creationDate": "Date de creation"
+  },
+  "resources": {
+    "title": "Ressources",
+    "usage": "Utilisation",
+    "empty": "Aucune ressource"
+  },
+  "quota": {
+    "title": "Quotas",
+    "description": "Utilisation des ressources par region",
+    "request": "Demander une augmentation",
+    "empty": "Aucun quota"
+  },
+  "iam": {
+    "title": "Gestion des accès",
+    "addUser": "Ajouter un utilisateur",
+    "delete": "Supprimer",
+    "empty": "Aucun utilisateur",
+    "confirmDelete": "Voulez-vous vraiment retirer cet utilisateur du projet ?"
+  },
+  "kms": {
+    "title": "Key Management Service",
+    "createKey": "Créer une clé",
+    "empty": "Aucune clé",
+    "details": "Détails de la clé",
+    "delete": "Supprimer la clé",
+    "confirmDelete": "Voulez-vous vraiment supprimer cette clé ?"
+  },
+  "obs": {
+    "title": "Observabilite",
+    "metrics": "Metriques",
+    "logs": "Logs",
+    "alerts": "Alertes",
+    "noAlerts": "Aucune alerte",
+    "enableMetrics": "Activer les metriques"
+  },
+  "billing": {
+    "title": "Facturation",
+    "currentUsage": "Consommation actuelle",
+    "forecast": "Prevision fin de mois",
+    "details": "Detail de la consommation",
+    "type": "Type",
+    "region": "Region",
+    "quantity": "Quantite",
+    "price": "Prix"
+  }
+}

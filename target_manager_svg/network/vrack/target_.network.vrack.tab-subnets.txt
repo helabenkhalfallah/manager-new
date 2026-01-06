@@ -1,0 +1,48 @@
+# Cahier des Charges : network/vrack-services - Onglet Sous-networkx
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion des sous-networkx
+- **URL** : /network/vrack-services/{id}/subnets
+- **Objectif** : Create et gérer les sous-networkx
+
+## 2. STRUCTURE PAGE
+- Onglets (Sous-network actif)
+- Bandeau info bleu
+- Bouton creation
+- Datagrid sous-networkx
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation onglets
+- **OdsMessage** : Info limitation (bleu)
+- **OdsButton** : "+ Create un sous-network"
+- **OdsDatagrid** : Liste sous-networkx
+- **OdsActionMenu** : Actions par ligne
+
+## 4. MESSAGE INFO
+| Propriété | Valeur |
+|-----------|--------|
+| Style | Info (bleu #DBEAFE) |
+| Icône | ℹ️ |
+| Texte | "Vous ne pouvez create qu'un sous-network par vRack Services pour le moment." |
+
+## 5. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Nom | Text | subnet-production |
+| Plage d'addresss | Text | 10.0.0.0/24 |
+| Plage d'addresss du service | Text | 10.0.0.0/27 |
+| VLAN | Text muted | Pas de VLAN |
+| Actions | Menu ⋮ | Actions |
+
+## 6. ACTION MENU
+| Action | Style |
+|--------|-------|
+| Edit le sous-network | Normal |
+| Delete le sous-network | Danger |
+
+## 7. APIS & ENDPOINTS
+- GET /vrackServices/{id}/subnets - Liste
+- POST /vrackServices/{id}/subnets - Create
+- PUT /vrackServices/{id}/subnets/{subnetId} - Edit
+- DELETE /vrackServices/{id}/subnets/{subnetId} - Delete
+

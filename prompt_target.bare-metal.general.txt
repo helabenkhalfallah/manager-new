@@ -1,0 +1,308 @@
+# PROMPT TARGET - NAV1: bare-metal / NAV2: general (Hub)
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+
+Version: v3.0 (2026-01-03)
+
+================================================================================
+## 1. ARBORESCENCE
+================================================================================
+
+### NAV1: bare-metal
+Position: Header bleu OVH (height: 50px)
+Label: Bare Metal Cloud
+Etat: ACTIF (selectionne)
+
+### NAV2: general
+Position: Sous-header blanc (height: 40px)
+Label: General
+Tabs visibles: [General] [Dedicated Server] [VPS] [Storage]
+Tab actif: General
+
+### NAV3: AUCUN (FULL WIDTH)
+**⚠️ NAV2=general n'a PAS de sidecar.**
+- ❌ PAS de LEFT PANEL
+- ✅ PAGE PRINCIPALE sur 100% de la largeur
+- ✅ Hub = récap de TOUS les services Bare Metal
+
+### NAV4: AUCUN
+Page Hub sans tabs - contenu direct.
+
+================================================================================
+## 2. SPECS LAYOUT
+================================================================================
+
+### Dimensions (TOLERANCE: 0px)
+| Element | Valeur |
+|---------|--------|
+| NAV1 height | 50px |
+| NAV2 height | 40px |
+| Gap NAV2->Content | 24px |
+| Content max-width | 1400px |
+| Content margins | 24px |
+| Tuiles gap | 24px |
+| Tuile width | 280px |
+| Tuile height | 180px |
+
+### Couleurs
+| Element | Couleur |
+|---------|---------|
+| Primary | #0050D7 |
+| Success | #16A34A |
+| Warning | #F59E0B |
+| Danger | #DC2626 |
+| Background | #F9FAFB |
+| Card background | #FFFFFF |
+| Border | #E5E7EB |
+| Text primary | #1F2937 |
+| Text secondary | #6B7280 |
+
+================================================================================
+## 3. PAGE DETAILLEE - HUB
+================================================================================
+
+Layout: Full width (pas de sidecar), contenu centre
+
+### 3.1 Header page
+
+| Element | Valeur |
+|---------|--------|
+| Titre | Bare Metal Cloud |
+| Style | H1, #1F2937 |
+
+---
+
+### 3.2 Section Produits (tuiles NAV2)
+
+Layout: 3 tuiles horizontales, wrap sur ecrans < 1200px
+Position: Sous le titre
+
+#### Tuile Serveurs
+| Champ | Valeur |
+|-------|--------|
+| Icone | server (48px, #0050D7) |
+| Titre | Serveurs dedies |
+| Description | Infrastructure bare metal haute performance |
+| Compteur | {count} services |
+| Lien | Acceder -> |
+| Hover | Border #0050D7, shadow |
+| Action click | Navigue vers NAV2=dedicated |
+
+#### Tuile VPS
+| Champ | Valeur |
+|-------|--------|
+| Icone | vps (48px, #0050D7) |
+| Titre | Serveurs virtuels |
+| Description | VPS performants et evolutifs |
+| Compteur | {count} services |
+| Lien | Acceder -> |
+| Action click | Navigue vers NAV2=vps |
+
+#### Tuile Storage
+| Champ | Valeur |
+|-------|--------|
+| Icone | storage (48px, #0050D7) |
+| Titre | Storage |
+| Description | NAS-HA, NetApp, Ceph |
+| Compteur | {count} services |
+| Detail ligne 1 | - {nasha} NAS-HA |
+| Detail ligne 2 | - {netapp} NetApp |
+| Detail ligne 3 | - {ceph} Ceph |
+| Lien | Acceder -> |
+| Action click | Navigue vers NAV2=storage |
+
+---
+
+### 3.3 Section Services recents
+
+Layout: Tableau pleine largeur avec header
+
+#### Header section
+| Element | Valeur |
+|---------|--------|
+| Titre | Services recents |
+| Lien droit | Voir tout -> |
+
+#### Tableau services recents
+| Colonne | Largeur | Type | Description |
+|---------|---------|------|-------------|
+| Type | 120px | Badge | Icone + label (NAS-HA, Ceph, Serveur, VPS) |
+| Nom | flex | Link | Nom du service (lien cliquable) |
+| Statut | 100px | Badge | Actif (vert), Inactif (gris), Erreur (rouge) |
+| Region | 80px | Text | Code region (GRA, SBG, BHS) |
+| Derniere activite | 180px | Text | Temps relatif (Il y a X heures) |
+
+#### Regles
+- Maximum 5 lignes affichees
+- Tri par derniere activite (plus recent en premier)
+- Tous types de services confondus (cross-NAV2)
+- Click ligne = navigation vers service
+
+---
+
+### 3.4 Section Alertes
+
+Layout: Liste cards alertes
+Position: Sous "Services recents"
+
+#### Condition affichage
+- Visible uniquement si alertes actives > 0
+- Masquee completement si aucune alerte
+
+#### Card alerte
+| Element | Description |
+|---------|-------------|
+| Icone gauche | Warning triangle (orange) ou Error circle (rouge) |
+| Texte principal | {nom_service}: {description_alerte} |
+| Texte secondaire | Temps relatif (Il y a X jours) |
+| Action click | Navigue vers le service concerne |
+| Border gauche | 4px couleur selon severite |
+
+#### Niveaux de severite
+| Niveau | Icone | Couleur border | Exemple |
+|--------|-------|----------------|---------|
+| Warning | triangle-warning | #F59E0B | Espace disque > 70% |
+| Error | circle-x | #DC2626 | Service injoignable |
+| Info | info-circle | #0050D7 | Maintenance planifiee |
+
+================================================================================
+## 4. APIS
+================================================================================
+
+### Compteurs par NAV2
+| Methode | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /dedicated/server | Nombre serveurs dedies |
+| GET | /vps | Nombre VPS |
+| GET | /dedicated/nasha | Nombre NAS-HA |
+| GET | /storage/netapp | Nombre NetApp |
+| GET | /dedicated/ceph | Nombre Ceph |
+
+### Services recents
+| Methode | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /me/api/logs | Logs API recents |
+| - | Aggregation frontend | Dernieres modifications par service |
+
+### Alertes
+| Methode | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /me/notification | Notifications compte |
+| GET | /dedicated/ceph/{id}/health | Sante Ceph (pour alertes) |
+
+================================================================================
+## 5. LIENS ENTRE PAGES
+================================================================================
+
+| Depuis | Action | Vers |
+|--------|--------|------|
+| Hub | Click tuile Serveurs | NAV1=bare-metal NAV2=dedicated |
+| Hub | Click tuile VPS | NAV1=bare-metal NAV2=vps |
+| Hub | Click tuile Storage | NAV1=bare-metal NAV2=storage |
+| Hub | Click ligne service recent | Page detail du service (NAV2 correspondant) |
+| Hub | Click alerte | Page detail du service concerne |
+
+================================================================================
+## 6. ETATS SPECIAUX
+================================================================================
+
+### 6.1 Nouvel utilisateur (aucun service)
+
+| Element | Changement |
+|---------|------------|
+| Tuiles | Compteurs a "0 services" |
+| Tuiles | Lien "Commander" au lieu de "Acceder" |
+| Services recents | Section masquee |
+| Alertes | Section masquee |
+| Message bienvenue | Banner bleu "Bienvenue sur Bare Metal Cloud" |
+
+### 6.2 Chargement
+
+| Element | Valeur |
+|---------|--------|
+| Tuiles | Skeleton loading (pulse gris) |
+| Tableau | Skeleton 5 lignes |
+
+### 6.3 Erreur chargement
+
+| Element | Valeur |
+|---------|--------|
+| Message | Impossible de charger les donnees |
+| Bouton | Reessayer |
+| Style | Bandeau orange warning |
+
+================================================================================
+## 7. RESPONSIVE
+================================================================================
+
+### Desktop (>1200px)
+- 4 tuiles en ligne
+- Tableau pleine largeur
+
+### Tablet (768-1200px)
+- 2 tuiles par ligne (grille 2x2)
+- Tableau avec scroll horizontal
+
+### Mobile (<768px)
+- 1 tuile par ligne
+- Tableau simplifie (Type, Nom, Statut)
+
+================================================================================
+## 8. FICHIERS .ss ASSOCIES
+================================================================================
+
+| Fichier | Description |
+|---------|-------------|
+| target_.bare-metal.general.ss | Hub principal |
+| target_.bare-metal.general.onboarding.ss | Empty state / onboarding |
+| target_.bare-metal.general.loading.ss | Etat chargement |
+| target_.bare-metal.general.hover-kpi.ss | Hover sur KPI |
+| target_.bare-metal.general.hover-service.ss | Hover sur service |
+| target_.bare-metal.general.hover-alerte.ss | Hover sur alerte |
+
+Localisation: `/home/ubuntu/target_manager_svg/bare-metal/general/`
+
+================================================================================
+## 9. RAPPEL STRUCTURE SIDECAR (pour autres NAV2)
+================================================================================
+
+Pour les autres NAV2 (dedicated, vps, storage):
+
+**Type A: Sidecar simple**
+```
++-------------------------+
+| LEFT PANEL (280px)      |
++-------------------------+
+| NAV3: [General]         |
++-------------------------+
+| Region: [EU-West (GRA)] |  <- Optionnel
++-------------------------+
+| [Rechercher...]         |
++-------------------------+
+| * Tous les serveurs     |  <- ALL toujours en 1er
+| o ns1234.ip-51-68.eu    |
+| o ns5678.ip-51-68.eu    |
++-------------------------+
+```
+
+**Header .ss Type A:**
+```
+# NAV1: bare-metal | NAV2: dedicated | NAV3: General / Liste serveurs (ALL 1er) | NAV4: General
+```
+
+================================================================================
+FIN PROMPT TARGET
+================================================================================

@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-delete-account.svg
+Route:   /general/account/profile/gdpr/delete-account (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| (DELETE confirmation) | User input                      |
+| (password)            | User input                      |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (700x450)
+   - Header: Error style (red) - Delete my OVHcloud account
+   - Warning message (bold red)
+   - Consequences list (bullet points)
+   - Confirmation input: Type "DELETE"
+   - Password input
+   - Buttons: Cancel / Delete (disabled until confirmed)
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Type "DELETE" → Enable delete button
+- Delete → DELETE /me/terminate
+
+API ENDPOINTS
+- DELETE /me/terminate - Delete OVHcloud account
+
+================================================================================

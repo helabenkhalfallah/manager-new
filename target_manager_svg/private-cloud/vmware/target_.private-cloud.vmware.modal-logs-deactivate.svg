@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-error { fill: #DC2626; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Overlay -->
+  <rect width="560" height="300" fill="#000000" opacity="0.5"/>
+
+  <!-- Modal -->
+  <rect x="40" y="35" width="480" height="230" rx="8" class="bg-white"/>
+  <rect x="40" y="35" width="480" height="230" rx="8" class="border"/>
+
+  <!-- Header (Warning) -->
+  <rect x="40" y="35" width="480" height="56" rx="8" class="bg-warning"/>
+  <rect x="40" y="83" width="480" height="8" class="bg-warning"/>
+  <text x="65" y="71" class="text-warning" font-size="14" font-weight="600">Attention, vous allez désactiver la collecte des logs</text>
+  <text x="490" y="71" class="text-warning" font-size="18">×</text>
+  <line x1="40" y1="91" x2="520" y2="91" stroke="#FDE68A"/>
+
+  <!-- Content -->
+  <g transform="translate(65, 110)">
+    <text x="0" y="15" class="text-dark" font-size="13">La désactivation de ce service entraînera l'arrêt de la</text>
+    <text x="0" y="35" class="text-dark" font-size="13">collecte et de la visualisation des logs.</text>
+    <text x="0" y="70" class="text-dark" font-size="13" font-weight="600">Voulez-vous continuer ?</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="40" y1="215" x2="520" y2="215" stroke="#E5E7EB"/>
+
+  <g transform="translate(230, 228)">
+    <rect x="0" y="0" width="100" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="50" y="23" class="text-dark" font-size="12" text-anchor="middle">Fermer</text>
+
+    <rect x="115" y="0" width="120" height="36" rx="4" class="bg-error"/>
+    <text x="175" y="23" class="text-white" font-size="12" text-anchor="middle">Désactiver</text>
+  </g>
+</svg>

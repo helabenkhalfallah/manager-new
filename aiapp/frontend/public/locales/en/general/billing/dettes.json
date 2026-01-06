@@ -1,0 +1,41 @@
+{
+  "title": "Debts",
+  "loading": "Loading debts...",
+  "empty": {
+    "title": "No debts",
+    "description": "You have no outstanding debts."
+  },
+  "emptyHint": "All your payments are up to date",
+  "columns": {
+    "id": "Debt #",
+    "amount": "Amount",
+    "dueDate": "Due date",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "pay": "Pay",
+    "details": "Details"
+  },
+  "status": {
+    "pending": "Pending",
+    "overdue": "Overdue",
+    "paid": "Paid"
+  },
+  "errors": {
+    "loadFailed": "Failed to load debts"
+  },
+  "summary": {
+    "due": "Due",
+    "pending": "Pending",
+    "todo": "To pay"
+  },
+  "table": {
+    "actions": "Actions",
+    "amount": "Amount",
+    "date": "Date",
+    "dueAmount": "Due amount",
+    "dueDate": "Due date",
+    "id": "Debt #"
+  }
+}

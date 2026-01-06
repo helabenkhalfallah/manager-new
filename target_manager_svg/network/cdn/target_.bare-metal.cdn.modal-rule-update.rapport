@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.bare-metal.cdn.modal-rule-update.svg
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK: MODAL OVERLAY SUR PAGE
+
+1. DIMENSIONS
+   [X] viewBox: "0 0 1440 900" - CONFORME
+   [X] width/height: 1440x900 - CONFORME
+
+2. NAV1 (Header OVH)
+   [X] height: 50px - CONFORME
+   [X] y position: 0 - CONFORME
+   [X] background: #000E9C - CONFORME
+   [X] Bare Metal Cloud actif - CONFORME
+
+3. NAV2
+   [X] y position: 50 - CONFORME
+   [X] height: 40px - CONFORME
+   [X] border-bottom a y=89 - CONFORME
+   [X] CDN actif avec indicateur - CONFORME
+
+4. MODAL OVERLAY
+   [X] Overlay semi-transparent sur page complete
+   [X] Modal centree: 600x360 a position (420, 250)
+   [X] Header avec accent bar bleu
+   [X] Stepper 2 etapes
+
+5. CONTENU MODAL
+   - Titre: "Modifier le TTL de la regle"
+   - Stepper: 1-Nouveau TTL, 2-Confirmation
+   - Info regle: .jpg,.png,.gif
+   - Note: Seul le TTL peut etre modifie
+   - Champs: TTL actuel (lecture), Nouveau TTL (input)
+   - Actions: Annuler/Suivant
+
+6. VERDICT
+   TYPE: Modal wizard overlay sur page
+   STATUS: CONFORME - Layout page + modal wizard correct
+
+   NOTES:
+   - Page complete visible sous overlay
+   - Modal wizard avec stepper
+   - Accent bar bleu sur header modal
+   - Input pour nouveau TTL bien structure
+
+================================================================================

@@ -1,0 +1,48 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-rule-delete.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (delete confirmation)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 500 220" (500x220)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 500px (overlay), 400px (modal)
+- Height: 220px (overlay), 160px (modal)
+- Position: x=50, y=30
+- Header: Error style (fill=#FEE2E2)
+  - Title: "Supprimer la regle" (#DC2626)
+  - Close button (x) in red
+- Content:
+  - Warning question about rule deletion
+  - Rule details: "Pattern: *.jpg, *.png - TTL: 3600s"
+- Buttons: Annuler + Supprimer (#DC2626)
+
+DESIGN TOKENS CHECK:
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal background: #FFFFFF
+[OK] Error header: #FEE2E2
+[OK] Error text: #DC2626
+[OK] Error button: #DC2626
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Modal dialog - Delete type)
+- Modal dialogs have different dimensions by design
+- Error/danger styling correctly applied
+- Design tokens correctly applied
+================================================================================

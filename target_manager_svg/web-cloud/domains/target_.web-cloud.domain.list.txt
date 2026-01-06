@@ -1,0 +1,65 @@
+# Cahier des Charges : web - Liste des Domains
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste des noms de Domain
+- **Type** : Datagrid avec recherche et actions
+- **Objectif** : Voir et gérer tous les Domains du compte
+
+## 2. STRUCTURE PAGE
+- Sidebar gauche avec menu "NOMS DE DOMAIN"
+- Breadcrumb : "Noms de Domain"
+- Titre principal "Mes Domains"
+- Barre recherche + bouton Order
+- Datagrid des Domains
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsInput** : Recherche Domain
+- **OdsButton** : Orderr un Domain (primary)
+- **OdsDatagrid** : Liste Domains
+- **OdsBadge** : Statut (Actif, Expire bientôt)
+- **OdsPagination** : Navigation
+
+## 4. HEADER
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Mes Domains" |
+| Description | "Gérez tous vos noms de Domain OVHcloud." |
+| Recherche | Placeholder "Rechercher un Domain..." |
+| Bouton | "+ Orderr un Domain" (primary) |
+
+## 5. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Domain | Link bleu | Nom de Domain cliquable |
+| Expiration | Date | Date d'expiration (orange si proche) |
+| Renewal | Text | Automatique / Manuel |
+| DNSSEC | Text | Actif (vert) / Inactif |
+| Status | Badge | Actif / Expire bientôt |
+| Actions | Menu ⋮ | Actions contextuelles |
+
+## 6. BADGES STATUT
+| Statut | Couleur | Condition |
+|--------|---------|-----------|
+| Actif | Vert | Domain OK |
+| Expire bientôt | Orange | < 30 jours |
+
+## 7. EXEMPLES DONNÉES
+| Domain | Expiration | Renewal | DNSSEC | Status |
+|---------|------------|----------------|--------|--------|
+| monsite.fr | 15/03/2025 | Automatique | Actif | Actif |
+| example-shop.com | 01/02/2025 | Automatique | Inactif | Actif |
+| mon-blog.net | 10/01/2025 | Manuel | Inactif | Expire bientôt |
+| mycompany.eu | 20/06/2025 | Automatique | Actif | Actif |
+
+## 8. PAGINATION
+| Élément | Valeur |
+|---------|--------|
+| Compteur | "4 Domains" |
+| Pages | "Page 1 sur 1" |
+
+## 9. APIS & ENDPOINTS
+- GET /domain - Liste des Domains
+- GET /domain/{domain} - Détails Domain
+- POST /order/domain - Orderr un Domain
+

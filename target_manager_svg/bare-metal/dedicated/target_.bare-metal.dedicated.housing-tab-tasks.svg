@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="110" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">Dedicated</text>
+  <rect x="105" y="85" width="65" height="3" class="bg-primary"/>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+      <rect x="0" y="0" width="280" height="44" rx="8" fill="#F9FAFB"/>
+      <rect x="12" y="10" width="80" height="24" rx="4" class="bg-primary"/>
+      <text x="52" y="26" class="text-white" font-size="11" text-anchor="middle">General</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+      <rect x="12" y="56" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="78" class="text-muted" font-size="12">🔍 Rechercher...</text>
+      <text x="12" y="112" class="text-muted" font-size="11">1 housing</text>
+      <rect x="8" y="124" width="264" height="40" rx="4" fill="#E8F0FE"/>
+      <text x="20" y="149" class="text-dark" font-size="12">housing-abc123</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <!-- HEADER PAGE -->
+        <text x="0" y="28" class="text-dark" font-size="18" font-weight="600">housing-abc123</text>
+        <text x="0" y="48" class="text-muted" font-size="12">Roubaix (RBX-A1-R12) • 🟢 OK</text>
+
+        <!-- NAV4 - Tabs -->
+        <g transform="translate(0, 60)">
+          <rect x="0" y="0" width="100" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="50" y="17" class="text-primary" font-size="12" text-anchor="middle">Dashboard</text>
+          <rect x="108" y="0" width="80" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="148" y="17" class="text-primary" font-size="12" text-anchor="middle">Backup</text>
+          <rect x="196" y="0" width="65" height="26" rx="4" class="bg-primary"/>
+          <text x="228" y="17" class="text-white" font-size="12" text-anchor="middle">Tasks</text>
+        </g>
+
+        <!-- CONTENU Tasks Tab -->
+        <g transform="translate(0, 100)">
+          <!-- Toolbar -->
+          <rect x="0" y="0" width="32" height="32" rx="4" fill="white" stroke="#0050D7"/>
+          <text x="12" y="22" class="text-primary" font-size="14">↻</text>
+          <rect x="40" y="0" width="200" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+          <text x="52" y="21" class="text-muted" font-size="11">🔍 Rechercher une tâche...</text>
+
+          <!-- Table -->
+          <g transform="translate(0, 50)">
+            <!-- Header -->
+            <rect x="0" y="0" width="1020" height="40" fill="#F9FAFB" stroke="#E5E7EB"/>
+            <text x="20" y="25" class="text-muted" font-size="11" font-weight="600">ID</text>
+            <text x="120" y="25" class="text-muted" font-size="11" font-weight="600">Type</text>
+            <text x="350" y="25" class="text-muted" font-size="11" font-weight="600">Date</text>
+            <text x="550" y="25" class="text-muted" font-size="11" font-weight="600">Statut</text>
+            <text x="700" y="25" class="text-muted" font-size="11" font-weight="600">Commentaire</text>
+
+            <!-- Row 1 -->
+            <rect x="0" y="40" width="1020" height="45" fill="white" stroke="#E5E7EB"/>
+            <text x="20" y="68" class="text-dark" font-size="12">#12345678</text>
+            <text x="120" y="68" class="text-dark" font-size="12">backupFTP/password</text>
+            <text x="350" y="68" class="text-dark" font-size="12">04/01/2026 14:32</text>
+            <rect x="550" y="55" width="70" height="20" rx="10" class="bg-success"/>
+            <text x="565" y="69" class="text-success" font-size="10">Terminée</text>
+            <text x="700" y="68" class="text-muted" font-size="11">Reset mot de passe FTP</text>
+
+            <!-- Row 2 -->
+            <rect x="0" y="85" width="1020" height="45" fill="white" stroke="#E5E7EB"/>
+            <text x="20" y="113" class="text-dark" font-size="12">#12345677</text>
+            <text x="120" y="113" class="text-dark" font-size="12">backupFTP/access/add</text>
+            <text x="350" y="113" class="text-dark" font-size="12">03/01/2026 10:15</text>
+            <rect x="550" y="100" width="70" height="20" rx="10" class="bg-success"/>
+            <text x="565" y="114" class="text-success" font-size="10">Terminée</text>
+            <text x="700" y="113" class="text-muted" font-size="11">Ajout accès 192.168.1.20</text>
+
+            <!-- Row 3 -->
+            <rect x="0" y="130" width="1020" height="45" fill="white" stroke="#E5E7EB"/>
+            <text x="20" y="158" class="text-dark" font-size="12">#12345676</text>
+            <text x="120" y="158" class="text-dark" font-size="12">reboot</text>
+            <text x="350" y="158" class="text-dark" font-size="12">02/01/2026 08:00</text>
+            <rect x="550" y="145" width="70" height="20" rx="10" class="bg-warning"/>
+            <text x="560" y="159" class="text-warning" font-size="10">En cours</text>
+            <text x="700" y="158" class="text-muted" font-size="11">Redémarrage soft</text>
+          </g>
+
+          <!-- Pagination -->
+          <g transform="translate(0, 260)">
+            <text x="0" y="16" class="text-muted" font-size="11">Affichage 1-3 sur 15</text>
+            <g transform="translate(880, 0)">
+              <rect x="0" y="0" width="28" height="26" rx="4" fill="#E5E7EB"/>
+              <text x="14" y="17" class="text-muted" font-size="12" text-anchor="middle">‹</text>
+              <rect x="34" y="0" width="28" height="26" rx="4" class="bg-primary"/>
+              <text x="48" y="17" class="text-white" font-size="11" text-anchor="middle">1</text>
+              <rect x="68" y="0" width="28" height="26" rx="4" fill="white" stroke="#0050D7"/>
+              <text x="82" y="17" class="text-primary" font-size="11" text-anchor="middle">2</text>
+              <rect x="102" y="0" width="28" height="26" rx="4" fill="white" stroke="#0050D7"/>
+              <text x="116" y="17" class="text-primary" font-size="12" text-anchor="middle">›</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

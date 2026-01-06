@@ -1,0 +1,15 @@
+/* GENERAL / ACCOUNT / PROFILE / EXPERT - IamTab Styles */
+.iam-tab { padding: 0; }
+.iam-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.iam-settings { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+.iam-settings h4 { font-size: 15px; font-weight: 600; margin: 0 0 16px 0; }
+.iam-option { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e0e0e0; }
+.iam-option:last-child { border-bottom: none; }
+.iam-option-label { font-size: 14px; }
+.iam-option-desc { font-size: 12px; color: #666; margin-top: 4px; }
+.iam-toggle { width: 48px; height: 24px; background: #ccc; border-radius: 12px; position: relative; cursor: pointer; transition: background 0.2s; }
+.iam-toggle.active { background: #0050d7; }
+.iam-toggle::after { content: ""; position: absolute; width: 20px; height: 20px; background: white; border-radius: 50%; top: 2px; left: 2px; transition: left 0.2s; }
+.iam-toggle.active::after { left: 26px; }
+.iam-link { display: inline-block; margin-top: 16px; color: #0050d7; text-decoration: none; font-size: 14px; }
+.iam-link:hover { text-decoration: underline; }

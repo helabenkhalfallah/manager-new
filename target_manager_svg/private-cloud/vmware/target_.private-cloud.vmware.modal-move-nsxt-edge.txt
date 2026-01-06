@@ -1,0 +1,41 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-move-nsxt-edge.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de relocalisation d'un NSX Edge vers un autre datastore.
+Permet de déplacer le NSX Edge pour optimiser les ressources.
+
+# STRUCTURE MODAL
+- Header gris: "Relocaliser un NSX Edge"
+- Formulaire:
+  - Sélection NSX Edge
+  - Sélection datastore destination
+  - Info durée opération
+- Footer: Annuler / Relocaliser (grisé si non sélectionné)
+
+# CHAMPS FORMULAIRE
+| Champ | Type | Requis |
+|-------|------|--------|
+| NSX Edge | select | Oui |
+| Datastore destination | select | Oui |
+
+# INTERACTIONS
+- Sélection NSX Edge → Liste déroulante
+- Sélection datastore → Liste déroulante
+- Clic "Relocaliser" → POST API + fermeture modal
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → liste NSX Edge
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/datastore → liste datastores
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge/{id}/relocate → relocaliser
+
+# NOTES
+- Opération peut prendre plusieurs minutes
+- NSX Edge reste opérationnel pendant la relocalisation
+
+================================================================================

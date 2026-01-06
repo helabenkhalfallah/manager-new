@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .bg-error { fill: #FEE2E2; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .action-menu { fill: #FFFFFF; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+  <text x="220" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 - Sous-header -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-primary" font-size="14" font-weight="600">Storage</text>
+  <rect x="115" y="85" width="55" height="3" fill="#0050D7"/>
+  <text x="200" y="75" class="text-muted" font-size="14">Network</text>
+  <text x="280" y="75" class="text-muted" font-size="14">Containers</text>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <rect x="12" y="12" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="34" class="text-muted" font-size="12">🔍 Rechercher...</text>
+
+      <text x="12" y="70" class="text-muted" font-size="11" font-weight="600">STORAGE</text>
+      <text x="12" y="100" class="text-muted" font-size="13">Block Storage</text>
+      <rect x="0" y="110" width="280" height="36" fill="#E8F0FE"/>
+      <text x="12" y="133" class="text-primary" font-size="13">Volume Backup</text>
+      <text x="12" y="165" class="text-muted" font-size="13">Object Storage</text>
+      <text x="12" y="195" class="text-muted" font-size="13">Cold Archive</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 20)">
+        <!-- Header -->
+        <text x="0" y="0" class="text-dark" font-size="18" font-weight="600">Volume Backup</text>
+
+        <!-- Guides button -->
+        <rect x="950" y="-12" width="100" height="32" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="1000" y="8" class="text-primary" font-size="12" text-anchor="middle">Guides ▾</text>
+
+        <!-- Toolbar -->
+        <g transform="translate(0, 35)">
+          <rect x="0" y="0" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="20" y="23" class="text-primary" font-size="12">+ Créer un backup</text>
+        </g>
+
+        <!-- Datagrid -->
+        <g transform="translate(0, 90)">
+          <!-- Table Header -->
+          <rect x="0" y="0" width="1056" height="40" class="table-header"/>
+          <text x="20" y="26" class="text-dark" font-size="11" font-weight="600">Nom</text>
+          <text x="170" y="26" class="text-dark" font-size="11" font-weight="600">ID</text>
+          <text x="350" y="26" class="text-dark" font-size="11" font-weight="600">Région</text>
+          <text x="470" y="26" class="text-dark" font-size="11" font-weight="600">Volume</text>
+          <text x="620" y="26" class="text-dark" font-size="11" font-weight="600">Date création</text>
+          <text x="770" y="26" class="text-dark" font-size="11" font-weight="600">Capacité</text>
+          <text x="880" y="26" class="text-dark" font-size="11" font-weight="600">Statut</text>
+          <line x1="0" y1="40" x2="1056" y2="40" class="divider"/>
+
+          <!-- Row 1 -->
+          <rect x="0" y="41" width="1056" height="50" fill="#FFFFFF"/>
+          <text x="20" y="72" class="text-dark" font-size="12">backup-web-prod</text>
+          <text x="170" y="72" class="text-muted" font-size="11">a1b2c3d4-e5f6</text>
+          <text x="350" y="72" class="text-dark" font-size="12">GRA11</text>
+          <text x="470" y="72" class="text-primary" font-size="12">vol-database</text>
+          <text x="620" y="72" class="text-dark" font-size="12">05/01/2026 14:30</text>
+          <text x="770" y="72" class="text-dark" font-size="12">100 GiB</text>
+          <rect x="880" y="58" width="60" height="22" rx="11" class="bg-success"/>
+          <text x="910" y="73" class="text-success" font-size="10" text-anchor="middle">available</text>
+          <!-- Action menu button -->
+          <text x="1020" y="72" class="text-muted" font-size="16">⋮</text>
+          <line x1="0" y1="91" x2="1056" y2="91" class="divider"/>
+
+          <!-- Row 2 -->
+          <rect x="0" y="92" width="1056" height="50" fill="#F9FAFB"/>
+          <text x="20" y="122" class="text-dark" font-size="12">backup-api-staging</text>
+          <text x="170" y="122" class="text-muted" font-size="11">f7g8h9i0-j1k2</text>
+          <text x="350" y="122" class="text-dark" font-size="12">SBG5</text>
+          <text x="470" y="122" class="text-primary" font-size="12">vol-api</text>
+          <text x="620" y="122" class="text-dark" font-size="12">04/01/2026 10:15</text>
+          <text x="770" y="122" class="text-dark" font-size="12">50 GiB</text>
+          <rect x="880" y="108" width="60" height="22" rx="11" class="bg-warning"/>
+          <text x="910" y="123" class="text-warning" font-size="10" text-anchor="middle">creating</text>
+          <text x="1020" y="122" class="text-muted" font-size="16">⋮</text>
+          <line x1="0" y1="142" x2="1056" y2="142" class="divider"/>
+
+          <!-- Row 3 -->
+          <rect x="0" y="143" width="1056" height="50" fill="#FFFFFF"/>
+          <text x="20" y="173" class="text-dark" font-size="12">backup-logs</text>
+          <text x="170" y="173" class="text-muted" font-size="11">l3m4n5o6-p7q8</text>
+          <text x="350" y="173" class="text-dark" font-size="12">GRA11</text>
+          <text x="470" y="173" class="text-primary" font-size="12">vol-logs</text>
+          <text x="620" y="173" class="text-dark" font-size="12">03/01/2026 22:00</text>
+          <text x="770" y="173" class="text-dark" font-size="12">200 GiB</text>
+          <rect x="880" y="159" width="60" height="22" rx="11" class="bg-success"/>
+          <text x="910" y="174" class="text-success" font-size="10" text-anchor="middle">available</text>
+          <text x="1020" y="173" class="text-muted" font-size="16">⋮</text>
+        </g>
+
+        <!-- Action Menu OPEN (pour row 1) -->
+        <g transform="translate(920, 200)">
+          <rect x="0" y="0" width="160" height="100" rx="6" class="action-menu"/>
+          <rect x="0" y="0" width="160" height="100" rx="6" stroke="#E5E7EB" fill="none"/>
+          <text x="15" y="28" class="text-dark" font-size="12">Restaurer</text>
+          <line x1="10" y1="40" x2="150" y2="40" class="divider"/>
+          <text x="15" y="58" class="text-dark" font-size="12">Créer un volume</text>
+          <line x1="10" y1="70" x2="150" y2="70" class="divider"/>
+          <text x="15" y="88" fill="#DC2626" font-size="12" font-family="Source Sans Pro">Supprimer</text>
+        </g>
+
+        <!-- Pagination -->
+        <g transform="translate(0, 320)">
+          <text x="0" y="16" class="text-muted" font-size="11">Affichage 1-3 sur 3</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

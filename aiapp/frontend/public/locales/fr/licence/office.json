@@ -1,0 +1,94 @@
+{
+  "title": "Licence Office 365",
+  "description": "Gérez vos licences Microsoft 365.",
+  "loading": "Chargement...",
+  "fields": {
+    "plan": "Plan",
+    "users": "Utilisateurs",
+    "maxUsers": "Utilisateurs max"
+  },
+  "tabs": {
+    "general": "Informations",
+    "users": "Utilisateurs"
+  },
+  "plans": {
+    "business": "Business",
+    "businessBasic": "Business Basic",
+    "businessStandard": "Business Standard",
+    "businessPremium": "Business Premium",
+    "enterprise": "Enterprise"
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "add": "Ajouter un utilisateur",
+    "empty": "Aucun utilisateur",
+    "columns": {
+      "name": "Nom",
+      "email": "Email",
+      "status": "Statut"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    }
+  },
+  "orderModal": {
+    "title": "Commander une licence Office 365",
+    "fields": {
+      "plan": "Plan",
+      "users": "Nombre d'utilisateurs"
+    },
+    "submit": "Commander"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "adding": "Ajout en cours...",
+    "creating": "Création en cours..."
+  },
+  "addUser": {
+    "title": "Ajouter un utilisateur",
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "licenseType": "Type de licence"
+    },
+    "placeholders": {
+      "firstName": "Entrez le prénom",
+      "lastName": "Entrez le nom",
+      "email": "utilisateur@domaine.com"
+    },
+    "hints": {
+      "email": "Cet email sera utilisé pour la connexion"
+    },
+    "errors": {
+      "firstNameRequired": "Le prénom est requis",
+      "lastNameRequired": "Le nom est requis",
+      "emailInvalid": "Adresse email invalide",
+      "generic": "Une erreur est survenue"
+    },
+    "submit": "Ajouter l'utilisateur"
+  },
+  "createTenant": {
+    "title": "Créer un tenant",
+    "fields": {
+      "tenantName": "Nom du tenant",
+      "adminEmail": "Email administrateur",
+      "plan": "Plan"
+    },
+    "placeholders": {
+      "tenantName": "mon-entreprise",
+      "adminEmail": "admin@domaine.com"
+    },
+    "hints": {
+      "tenantName": "Choisissez un nom unique pour votre tenant",
+      "adminEmail": "Email du premier administrateur"
+    },
+    "errors": {
+      "tenantNameRequired": "Le nom du tenant est requis",
+      "adminEmailInvalid": "Email administrateur invalide",
+      "generic": "Une erreur est survenue"
+    },
+    "submit": "Créer le tenant"
+  }
+}

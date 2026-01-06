@@ -1,0 +1,25 @@
+{
+  "title": "Groupes de sécurité",
+  "description": "Gérez vos groupes de sécurité.",
+  "loading": "Chargement...",
+  "empty": "Aucun groupe de sécurité",
+  "create": "Créer un groupe",
+  "columns": {
+    "name": "Nom",
+    "description": "Description",
+    "rules": "Règles",
+    "actions": "Actions"
+  },
+  "actions": {
+    "editRules": "Modifier les règles",
+    "delete": "Supprimer"
+  },
+  "rules": {
+    "direction": "Direction",
+    "protocol": "Protocole",
+    "port": "Port",
+    "source": "Source",
+    "ingress": "Entrant",
+    "egress": "Sortant"
+  }
+}

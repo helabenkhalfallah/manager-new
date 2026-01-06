@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-datastore-order.svg
+Type: Component (Modal) - 600x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal autonome
+[OK] Dimensions: 600x550
+[OK] Header: #F3F4F6
+[OK] Shadow filter applied
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Commander un datastore"
+- Formulaire:
+  - Dropdown Datacenter
+  - Type datastore: vSAN (selected) / NFS
+  - Radio buttons pour selection
+  - Dropdown Profil performance
+  - Dropdown Capacite
+- Prix mensuel estime: 120,00 EUR HT/mois
+- Boutons Annuler / Commander
+
+================================================================================

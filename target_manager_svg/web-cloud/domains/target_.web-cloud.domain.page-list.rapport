@@ -1,0 +1,49 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domain.page-list.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1100 550" (expected: "0 0 1440 900")
+[FAIL] width: 1100 (expected: 1440)
+[FAIL] height: 550 (expected: 900)
+
+[FAIL] NAV1 (Header OVH):
+  - Missing NAV1 header at y=0
+  - No #000E9C header found
+  - Expected height=50px
+
+[FAIL] NAV2 (Sub-header):
+  - Missing NAV2 at y=50
+  - No white sub-header found
+  - Expected height=40px
+
+[FAIL] Content Area:
+  - Content does not start at y=105
+  - Uses different layout structure
+
+[FAIL] LEFT PANEL:
+  - Missing standard LEFT PANEL at x=24
+  - No 280px width panel found
+
+[FAIL] RIGHT PANEL:
+  - Missing standard RIGHT PANEL at x=320
+  - No 1096px width panel found
+
+SUMMARY
+================================================================================
+Total Checks: 7
+Passed: 0
+Failed: 7
+
+CONFORMITY: NON-COMPLIANT
+
+NOTES:
+- This SVG uses a completely different layout (1100x550)
+- Missing OVH header and navigation structure
+- Needs complete redesign to match target specifications
+================================================================================

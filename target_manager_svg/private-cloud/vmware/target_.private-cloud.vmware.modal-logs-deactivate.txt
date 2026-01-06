@@ -1,0 +1,30 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-logs-deactivate.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de confirmation de désactivation de la collecte des logs.
+Affiche un avertissement sur les conséquences de l'action.
+
+# STRUCTURE MODAL
+- Header warning: Message d'avertissement
+- Body: Explication des conséquences + question confirmation
+- Footer: Fermer / Désactiver (bouton danger)
+
+# CONSÉQUENCES
+- Arrêt de la collecte des logs
+- Arrêt de la visualisation des logs
+- Données existantes potentiellement perdues
+
+# INTERACTIONS
+- Clic "Désactiver" → DELETE API + fermeture modal
+- Clic "Fermer" ou × → Fermeture modal sans action
+
+# API ENDPOINTS
+- DELETE /dedicatedCloud/{sn}/logs → désactiver collecte logs
+
+================================================================================

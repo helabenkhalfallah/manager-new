@@ -1,0 +1,125 @@
+# Cahier des Charges : general/billing/subscription-tile
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.general.billing.subscription-tile.svg |
+| **NAV1** | general |
+| **NAV2** | billing |
+| **Type** | Composant tile |
+| **Description** | Tuile d'abonnement affichée sur les pages de service |
+
+---
+
+## 2. DIMENSIONS
+
+| Élément | Valeur |
+|---------|--------|
+| Largeur tile | 450px |
+| Hauteur tile | 350px |
+| Border radius | 8px |
+
+---
+
+## 3. HEADER TILE
+
+| Élément | Valeur |
+|---------|--------|
+| Background | #F9FAFB |
+| Hauteur | 45px |
+| Titre | Abonnement |
+
+---
+
+## 4. CONTENU
+
+### 4.1 Date de création
+
+| Élément | Valeur |
+|---------|--------|
+| Label | Date de création |
+| Format | 15 juin 2024 |
+
+### 4.2 Statut
+
+| Élément | Valeur |
+|---------|--------|
+| Label | Statut |
+| Badge | Actif (background #DEF7EC, text #059669) |
+
+### 4.3 Engagement
+
+| Élément | Valeur |
+|---------|--------|
+| Label | Engagement |
+| Valeur | Engagé jusqu'au 15/06/2026 |
+| Lien | Gérer l'engagement → |
+
+### 4.4 renewal automatique
+
+| Élément | Valeur |
+|---------|--------|
+| Label | renewal automatique |
+| Lien | Configurer le renewal → |
+
+### 4.5 Prochaine échéance
+
+| Élément | Valeur |
+|---------|--------|
+| Label | Prochaine échéance |
+| Format | 02 février 2026 |
+
+### 4.6 Lien résiliation
+
+| Élément | Valeur |
+|---------|--------|
+| Texte | Résilier mon engagement → |
+| Couleur | #DC2626 (danger) |
+
+---
+
+## 5. BANNIÈRE PROMOTIONNELLE
+
+| Élément | Valeur |
+|---------|--------|
+| Container | 930×60px, background #DEF7EC |
+| Icône | 🎉 |
+| Message | Offre spéciale : Économisez 20% en prolongeant votre engagement ! |
+| Lien | S'engager avec réduction → |
+
+---
+
+## 6. APIS & ENDPOINTS
+
+### 6.1 Obtenir les informations d'abonnement
+
+```
+GET /services/{serviceId}
+```
+
+### 6.2 Obtenir l'engagement
+
+```
+GET /services/{serviceId}/billing/engagement
+```
+
+---
+
+## 7. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `subscription_tile_title` | Abonnement |
+| `subscription_tile_creation_date` | Date de création |
+| `subscription_tile_status` | Statut |
+| `subscription_tile_status_active` | Actif |
+| `subscription_tile_engagement` | Engagement |
+| `subscription_tile_engaged_until` | Engagé jusqu'au {date} |
+| `subscription_tile_manage_engagement` | Gérer l'engagement |
+| `subscription_tile_autorenew` | renewal automatique |
+| `subscription_tile_configure_renew` | Configurer le renewal |
+| `subscription_tile_next_billing` | Prochaine échéance |
+| `subscription_tile_terminate` | Résilier mon engagement |
+| `subscription_tile_promo` | Offre spéciale : Économisez {percent}% en prolongeant votre engagement ! |
+| `subscription_tile_commit_discount` | S'engager avec réduction |

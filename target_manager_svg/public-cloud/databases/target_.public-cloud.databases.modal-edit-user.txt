@@ -1,0 +1,46 @@
+# Cahier des Charges : public-cloud/databases - Modal Edit user
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Edit un user
+- **Type** : Modal formulaire
+- **Objectif** : Edit les propriétés d'un user existant
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 500x400px
+- Header avec titre
+- Formulaire avec champs
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom d'user (disabled)
+- **OdsInput** : Groupe
+- **OdsSelect** : Rôles
+- **OdsButton** : Cancel, Edit
+
+## 4. TITRE
+"Edit un user"
+
+## 5. CHAMPS DU FORMULAIRE
+| Champ | Type | État | Valeur |
+|-------|------|------|--------|
+| Nom d'user | Input | Disabled | admin_user |
+| Groupe | Input | Éditable | default_group |
+| Rôles | Select | Éditable | readWrite@mydb |
+
+### Notes
+- Le nom d'user n'est pas modifiable
+- Fond grisé pour le champ disabled
+- Les rôles peuvent être modifiés selon l'engine
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Edit | Primary | Droite | PUT user |
+
+## 7. APIS & ENDPOINTS
+- PUT /cloud/project/{projectId}/database/{engine}/{serviceId}/user/{userId}
+  - Body: { group?, roles? }
+  - Edit un user

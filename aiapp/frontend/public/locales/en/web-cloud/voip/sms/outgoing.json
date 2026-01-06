@@ -1,0 +1,26 @@
+{
+  "title": "Sent SMS",
+  "description": "Outgoing SMS history",
+  "table": {
+    "date": "Date",
+    "recipient": "Recipient",
+    "message": "Message",
+    "status": "Status",
+    "credits": "Credits"
+  },
+  "status": {
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "failed": "Failed",
+    "pending": "Pending"
+  },
+  "filters": {
+    "dateRange": "Date range",
+    "status": "Status"
+  },
+  "empty": "No SMS sent",
+  "loading": "Loading...",
+  "error": "Loading error",
+  "export": "Export",
+  "compose": "New SMS"
+}

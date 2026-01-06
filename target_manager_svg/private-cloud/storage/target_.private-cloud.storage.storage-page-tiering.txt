@@ -1,0 +1,68 @@
+# Cahier des Charges : private/storage - Page Tiering
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page tiering Storage
+- **Contexte** : Storage - Optimisation
+- **Objectif** : Gérer le déplacement auto des données
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1100px |
+| Page hauteur | 500px |
+| Background | #F9FAFB |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et descriptions
+- **OdsCard** : Cartes tiers
+- **OdsProgress** : Utilisation par tier
+- **OdsButton** : Ajouter règle
+- **OdsDatagrid** : Liste des règles
+- **OdsBadge** : État règle
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Tiering de Storage" |
+| Description | "Politique de déplacement automatique des données." |
+
+## 5. CARTES TIERS
+| Tier | Icône | Couleur fond | Description |
+|------|-------|--------------|-------------|
+| Tier 1 - Performance | ⚡ | #EFF6FF | NVMe SSD - IOPS élevés |
+| Tier 2 - Standard | ◉ | #DCFCE7 | SSD SATA - Équilibré |
+| Tier 3 - Archive | 📦 | #FEF3C7 | HDD - Capacité |
+
+## 6. COULEURS PROGRESS TIERS
+| Tier | Couleur |
+|------|---------|
+| Tier 1 | #0050D7 |
+| Tier 2 | #16A34A |
+| Tier 3 | #F59E0B |
+
+## 7. COLONNES RÈGLES
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Règle | 280px | Nom descriptif |
+| Condition | 300px | Critère déclenchement |
+| Action | 250px | Action à exécuter |
+| État | 150px | Badge Actif/Inactif |
+
+## 8. EXEMPLES RÈGLES
+| Règle | Condition | Action |
+|-------|-----------|--------|
+| Données chaudes → Tier 1 | Accès > 10x/jour | Promouvoir vers NVMe |
+| Données froides → Archive | Non accédé > 90 jours | Déplacer vers HDD |
+
+## 9. BADGE ÉTAT
+| État | Fond | Texte |
+|------|------|-------|
+| Actif | #DCFCE7 | #16A34A |
+| Inactif | #F9FAFB | #6B7280 |
+
+## 10. APIS & ENDPOINTS
+- GET /storage/tiers - Liste tiers
+- GET /storage/tiering/rules - Liste règles
+- POST /storage/tiering/rules - Créer règle
+- PUT /storage/tiering/rules/{id} - Modifier règle
+

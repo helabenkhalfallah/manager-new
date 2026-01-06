@@ -1,0 +1,7 @@
+/* ============================================================
+   GENERAL SUPPORT GENERAL CHATMAXTAB - Tab styles
+   ============================================================ */
+
+.chat-max-tab { padding: 0; }
+.chat-max-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.chat-max-tab .info-text { color: #666; }

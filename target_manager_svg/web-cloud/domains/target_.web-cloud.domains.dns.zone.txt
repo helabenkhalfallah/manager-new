@@ -1,0 +1,63 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.dns-zone.svg
+Route:   /web-cloud/domain/{domainName}/zone
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain/zone → item                     |
+| @, www                | /domain/zone/{z}/record → subDomain     |
+| A, AAAA, CNAME, MX    | /domain/zone/{z}/record → fieldType     |
+| 3600                  | /domain/zone/{z}/record → ttl           |
+| 213.186.33.5          | /domain/zone/{z}/record → target        |
+| 1-5 sur 12            | Pagination API                          |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Domains et DNS actif
+3. LEFT PANEL - Liste domains/zones
+4. RIGHT PANEL
+   - Header: {domainName}
+   - NAV3: 10 tabs (Zone DNS actif)
+   - Description zone
+   - Toolbar:
+     - + Add entrée
+     - 📥 Importer (texte/fichier)
+     - 📤 Exporter
+     - 🔄 Reset
+     - ⏱ TTL par défaut
+     - 📜 History
+     - 🔍 Filtre
+   - Table records DNS
+     - Colonnes: Sous-domain, Type, TTL, Cible, Actions
+     - Badges colorés par type
+   - Pagination
+
+# TYPES DNS (couleurs badges)
+- A: #DBEAFE (bleu clair)
+- AAAA: #FEE2E2 (rouge clair)
+- CNAME: #D1FAE5 (vert clair)
+- MX: #FEF3C7 (jaune)
+- TXT: #E0E7FF (violet clair)
+- NS: #F3F4F6 (gris)
+- SRV: #FCE7F3 (rose)
+- CAA: #FFEDD5 (orange clair)
+
+# API ENDPOINTS
+GET /domain/zone/{zone}/record - Liste records
+POST /domain/zone/{zone}/record - Create record
+PUT /domain/zone/{zone}/record/{id} - Edit
+DELETE /domain/zone/{zone}/record/{id} - Delete
+POST /domain/zone/{zone}/refresh - Rafraîchir zone
+POST /domain/zone/{zone}/reset - Réinitialiser
+GET /domain/zone/{zone}/export - Exporter
+POST /domain/zone/{zone}/import - Importer
+GET /domain/zone/{zone}/history - History
+
+================================================================================

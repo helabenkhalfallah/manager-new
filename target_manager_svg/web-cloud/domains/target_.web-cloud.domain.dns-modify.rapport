@@ -1,0 +1,52 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domain.dns-modify.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" (correct)
+[PASS] Canvas dimensions: 1440x900 (correct)
+[FAIL] NAV1 Header: height=60px at y=0 (expected: height=50px)
+[PASS] NAV1 Background: #000E9C (correct)
+[FAIL] NAV2 Sub-header: NOT PRESENT as standard structure
+[FAIL] LEFT PANEL: width=240px at x=0 (expected: width=280px at x=24)
+[FAIL] RIGHT PANEL: NOT PRESENT (modal overlay covers content)
+
+ANALYSIS
+================================================================================
+Type: PAGE WITH MODAL OVERLAY
+Description: DNS entry modification modal overlay on page.
+Layout issues:
+- Header height is 60px instead of 50px
+- Left sidebar at x=0 with width=240px
+- No proper NAV2 structure
+- Modal overlay covers right side of page
+
+Content structure:
+- OVHcloud logo header
+- Left sidebar with domain selected
+- Modal overlay (dark background)
+- Modal dialog "Modifier l'entree DNS" containing:
+  - Sous-Domain field (www)
+  - Type dropdown (CNAME)
+  - TTL field (3600)
+  - Cible field (example.com.)
+  - Info banner about DNS propagation
+  - Action buttons (Annuler, Enregistrer)
+
+RECOMMENDATION
+================================================================================
+Needs adjustment to base page layout:
+1. Reduce NAV1 height to 50px
+2. Add NAV2 at y=50 with height=40px
+3. Move LEFT PANEL to x=24 with width=280px
+4. Add proper RIGHT PANEL structure at x=320
+
+The modal overlay itself is correctly positioned over the page content.
+
+STATUS: NON-CONFORMANT (base layout)
+================================================================================

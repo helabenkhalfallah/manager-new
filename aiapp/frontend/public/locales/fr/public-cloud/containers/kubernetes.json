@@ -1,0 +1,59 @@
+{
+  "title": "Managed Kubernetes",
+  "description": "Clusters Kubernetes managés.",
+  "loading": "Chargement...",
+  "empty": "Aucun cluster",
+  "create": "Créer un cluster",
+  "columns": {
+    "name": "Nom",
+    "version": "Version",
+    "region": "Région",
+    "nodes": "Nœuds",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "table": {
+    "name": "Nom",
+    "version": "Version",
+    "region": "Région",
+    "nodes": "Nœuds",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "ready": "Prêt",
+    "installing": "Installation",
+    "updating": "Mise à jour",
+    "error": "Erreur",
+    "deleting": "Suppression"
+  },
+  "actions": {
+    "create": "Créer un cluster",
+    "kubeconfig": "Télécharger kubeconfig",
+    "dashboard": "Dashboard",
+    "addNode": "Ajouter un nœud",
+    "upgrade": "Mettre à jour",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un cluster Kubernetes",
+      "name": "Nom du cluster",
+      "version": "Version Kubernetes",
+      "region": "Région",
+      "nodePool": "Node Pool",
+      "flavor": "Flavor des nœuds",
+      "nodeCount": "Nombre de nœuds",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le cluster",
+      "confirm": "Voulez-vous vraiment supprimer ce cluster ?",
+      "warning": "Toutes les workloads seront perdues."
+    }
+  },
+  "empty": {
+    "message": "Aucun cluster Kubernetes trouvé",
+    "description": "Créez votre premier cluster pour commencer à utiliser Managed Kubernetes."
+  }
+}

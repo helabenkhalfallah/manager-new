@@ -1,0 +1,39 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.modal-otb-link.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions reduites attendues)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 550 420" width="550" height="420"
+- Attendu pour modal: Variable selon contenu
+- Statut: CONFORME (modal)
+
+STRUCTURE MODAL:
+- Overlay present: OUI (rect bg-overlay)
+- Modal container: OUI (rect x=25 y=25 width=500 height=370)
+- Header: OUI (rect x=25 y=25 height=50)
+- Titre: "Lier a un OverTheBox"
+- Bouton fermeture (x): OUI
+- Boutons action: OUI (Cancel + Lier)
+
+DESIGN SYSTEM:
+- Couleurs conformes: OUI
+- Police Source Sans Pro: OUI
+- Radius boutons (rx=4): OUI
+- Radius modal (rx=8): OUI
+
+CONTENU SPECIFIQUE:
+- Champ recherche: OUI
+- Liste OTB selectionnable: OUI (3 items)
+- Item selectionne avec check: OUI
+- Banniere info: OUI
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Type modal - ne s'applique pas aux criteres full-page
+================================================================================

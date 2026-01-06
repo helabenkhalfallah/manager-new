@@ -1,0 +1,15 @@
+
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+
+
+prompt
+"""
+lis les consignes et execute prompt_static propose moi une strategie pour mettre à jour 
+"""

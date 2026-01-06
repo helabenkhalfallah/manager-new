@@ -1,0 +1,40 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.access.overthebox.warning-not-found.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CORRECT
+[PASS] width: 1440 - CORRECT
+[PASS] height: 900 - CORRECT
+
+[PASS] NAV1: height=50px at y=0 - CORRECT
+       - rect width="1440" height="50" class="bg-header"
+       - Full NAV1 items present
+
+[PASS] NAV2: height=40px at y=50 - CORRECT
+       - rect x="0" y="50" width="1440" height="40" class="bg-white"
+       - Full NAV2 items present with "Acces" active
+
+[PASS] Content starts at y=105 - CORRECT
+       - g transform="translate(0, 105)"
+
+[PASS] LEFT PANEL: x=24, width=280px - CORRECT
+       - rect x="0" y="0" width="280" height="765"
+
+[PASS] RIGHT PANEL: x=320, width=1096px - CORRECT
+       - g transform="translate(320, 0)"
+       - rect x="0" y="0" width="1096" height="765"
+
+OVERALL STATUS: CONFORMANT
+================================================================================
+Notes:
+- Full page layout with LEFT and RIGHT panels
+- Warning state displayed in RIGHT panel
+- Design system colors correctly applied
+- Both panels correctly sized and positioned
+================================================================================

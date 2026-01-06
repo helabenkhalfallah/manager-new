@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tile-nsxt.svg
+Type: Component (Tile) - 380x180
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant tile/card autonome
+[OK] Dimensions: 380x180
+[OK] Border-radius: rx="8"
+[OK] Design system colors: Correct (#1F2937, #6B7280, #0050D7, etc.)
+[OK] Badges statut avec couleurs semantiques
+
+================================================================================
+DETAILS
+================================================================================
+
+- Tile "Options VMware"
+- Section NSX-T avec:
+  - Badge global "Active" (vert #DCFCE7)
+  - Lien "Voir par datacenter"
+- Liste datacenters expandee:
+  - dc-rbx-1: Active
+  - dc-rbx-2: Desactive (rouge #FEE2E2)
+
+================================================================================

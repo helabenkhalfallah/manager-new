@@ -1,0 +1,7 @@
+OK
+- viewBox="0 0 1440 900" OK
+- NAV1: y=0 height=50px fill=#000E9C OK
+- NAV2: y=50 height=40px OK
+- Content area: Starts at y=105 OK
+- LEFT PANEL: x=24 width=280px OK
+- RIGHT PANEL: x=320 width=1096px OK

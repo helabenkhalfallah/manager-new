@@ -1,0 +1,27 @@
+{
+  "title": "Métriques",
+  "description": "Visualisez les métriques de votre NAS.",
+  "loading": "Chargement...",
+  "period": {
+    "hour": "1 heure",
+    "day": "24 heures",
+    "week": "7 jours",
+    "month": "30 jours"
+  },
+  "metrics": {
+    "iops": "IOPS",
+    "iopsDesc": "Opérations d'entrée/sortie par seconde",
+    "throughput": "Débit",
+    "throughputDesc": "Taux de transfert de données en Mo/s",
+    "latency": "Latence",
+    "latencyDesc": "Temps de réponse en millisecondes",
+    "spaceUsage": "Utilisation espace",
+    "connections": "Connexions",
+    "connectionsDesc": "Nombre de connexions actives"
+  },
+  "charts": {
+    "iops": "IOPS (lecture/écriture)",
+    "throughput": "Débit (Mo/s)",
+    "latency": "Latence (ms)"
+  }
+}

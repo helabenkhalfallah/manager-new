@@ -1,0 +1,67 @@
+# Cahier des Charges : network/vrack - Page Order
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Order de vRack (page complète)
+- **URL** : /network/vrack/order
+- **Objectif** : Orderr un vRack avec workflow complet
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar Network
+- Zone principale formulaire Order
+- Titre et description
+- Section Contracts
+- Bouton Orderr
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre "Order de vRack"
+- **OdsMessage** : Bandeau info gratuit
+- **OdsCard** : Zone Contracts
+- **OdsLink** : Liens vers Contracts PDF
+- **OdsCheckbox** : Acceptation
+- **OdsButton** : Orderr
+
+## 4. CONTENU PRINCIPAL
+| Élément | Contenu |
+|---------|---------|
+| Titre | "Order de vRack" |
+| Sous-titre | "La Order de ce service est gratuite. Votre vRack sera livré en quelques minutes." |
+
+## 5. BANDEAU GRATUIT
+| Propriété | Valeur |
+|-----------|--------|
+| Style | Success (vert) |
+| Icône | ✓ |
+| Texte | "La Order d'un vRack est entièrement gratuite" |
+
+## 6. SECTION CONTRACTS
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Acceptation des conditions d'utilisation" |
+| Description | "Pour continuer la Order de votre vRack, merci de lire et d'accepter le(s) Contract(s) ci-dessous :" |
+
+### Liens Contracts
+| Contract | Type |
+|---------|------|
+| 📄 Conditions Générales de Services OVHcloud | Lien PDF |
+| 📄 Conditions Particulières vRack | Lien PDF |
+
+## 7. CHECKBOX
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "J'ai pris connaissance et j'accepte les termes des Contracts suivants" |
+| Requis | Oui |
+| État initial | Décoché |
+
+## 8. BOUTON ORDER
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Orderr" |
+| Style | Primary (180x50px) |
+| Condition | Actif si checkbox coché |
+
+## 9. APIS & ENDPOINTS
+- GET /order/vrack/new - Préparer Order
+- POST /order/vrack/new - Valider Order
+- GET /me/agreements - Liste des Contracts
+

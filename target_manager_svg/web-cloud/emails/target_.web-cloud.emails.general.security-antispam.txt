@@ -1,0 +1,80 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.security-antispam.svg
+Route:   /web-cloud/emails/{domain}/security-antispam
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| Niveau: Modéré                | GET /email/domains/{d}/antispam → level|
+| 23 emails en quarantaine      | → quarantineCount                      |
+| Règle personnalisée           | GET /email/domains/{d}/antispam/rules  |
+| spam@*.ru                     | → pattern                              |
+| Bloquer                       | → action (block/allow/quarantine)      |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Sécurité ACTIF)
+   - NAV4: DNS Config | Antispam (actif) | Signature
+   - Card Niveau protection
+   - Card Règles personnalisées
+   - Card Quarantaine
+
+# NAV4 - SOUS-TABS SÉCURITÉ
+
+| # | Tab        | Route               | Contenu                    |
+|---|------------|---------------------|----------------------------|
+| 1 | DNS Config | /security           | MX, SPF, DKIM, DMARC, SRV  |
+| 2 | Antispam   | /security-antispam  | Règles, quarantaine        |
+| 3 | Signature  | /security-signature | Disclaimer entreprise      |
+
+# NIVEAUX PROTECTION ANTISPAM
+
+| Niveau     | Description                              |
+|------------|------------------------------------------|
+| Désactivé  | Pas de filtrage antispam                 |
+| Faible     | Filtrage minimal, peu de faux positifs   |
+| Modéré     | Équilibre filtrage/faux positifs         |
+| Strict     | Filtrage agressif, plus de faux positifs |
+
+# COLONNES TABLE RÈGLES
+
+| Colonne    | Largeur | Contenu                        |
+|------------|---------|--------------------------------|
+| Pattern    | 300px   | Motif email/domain            |
+| Type       | 150px   | Email / Domain / IP           |
+| Action     | 150px   | Bloquer / Autoriser / Quarant. |
+| Créée le   | 150px   | Date creation                  |
+| Actions    | 150px   | ✎ Edit, × Delete        |
+
+# INTERACTIONS
+
+- Clic niveau protection → Modal changement niveau
+- Clic "+ Add règle" → Modal creation règle
+- Clic "Voir quarantaine" → Liste emails en quarantaine
+- Clic ✎ → Modal edit règle
+- Clic × → Modal confirm deletion
+
+# API ENDPOINTS
+
+GET    /email/domains/{domain}/antispam          → Config antispam
+PUT    /email/domains/{domain}/antispam          → Edit niveau
+GET    /email/domains/{domain}/antispam/rules    → Liste règles
+POST   /email/domains/{domain}/antispam/rules    → Create règle
+PUT    /email/domains/{d}/antispam/rules/{id}    → Edit règle
+DELETE /email/domains/{d}/antispam/rules/{id}    → Delete règle
+GET    /email/domains/{domain}/antispam/quarantine → Liste quarantaine
+POST   /email/domains/{d}/antispam/quarantine/{id}/release → Libérer email
+DELETE /email/domains/{d}/antispam/quarantine/{id} → Delete email
+
+================================================================================

@@ -1,0 +1,45 @@
+# Cahier des Charges : network/vrack-services - Modal Create endpoint
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Page creation Service Endpoint
+- **URL** : /network/vrack-services/{id}/endpoints/create
+- **Objectif** : Create un nouveau endpoint
+
+## 2. STRUCTURE PAGE
+- Lien retour
+- Titre
+- Description explicative
+- Formulaire
+- Boutons
+
+## 3. COMPOSANTS UI
+- **OdsLink** : Retour
+- **OdsText** : Titre et description
+- **OdsSelect** : Type service / Nom service / Sous-network
+- **OdsButton** : Create / Cancel
+
+## 4. DESCRIPTION
+```
+Le Service Endpoint vous permet d'exposer vos services managés par OVHcloud sur le vRack,
+via une ou plusieurs addresss IP, selon le type de service. L'address IP du Service Endpoint
+appartient à la plage d'addresss de service définie dans le sous-network sélectionné.
+```
+
+## 5. CHAMPS FORMULAIRE
+| Champ | Type | Obligatoire | Exemple |
+|-------|------|-------------|---------|
+| Type du service managé | Select | Oui | Enterprise File Storage |
+| Nom du service managé | Select | Oui | efs-prod-storage-01 |
+| Sous-network | Select | Oui | subnet-prod - 10.0.0.0/24 |
+
+## 6. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Create un Service Endpoint | Primary | Valider |
+| Cancel | Outline | Retour |
+
+## 7. APIS & ENDPOINTS
+- GET /vrackServices/{id}/availableServices - Services éligibles
+- GET /vrackServices/{id}/subnets - Sous-networkx disponibles
+- POST /vrackServices/{id}/endpoints - Create endpoint
+

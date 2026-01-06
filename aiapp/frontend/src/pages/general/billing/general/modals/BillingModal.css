@@ -1,0 +1,336 @@
+/* ============================================================
+   BILLING MODALS - Base styles shared by all billing modals
+   Préfixe: .billing-modal-
+   ============================================================ */
+
+/* --- Overlay --- */
+.billing-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* --- Modal Container --- */
+.billing-modal {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.billing-modal-sm {
+  max-width: 400px;
+}
+
+.billing-modal-lg {
+  max-width: 680px;
+}
+
+/* --- Header --- */
+.billing-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.billing-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.billing-modal-close {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--color-neutral-500);
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.billing-modal-close:hover {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
+}
+
+/* --- Body --- */
+.billing-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.billing-modal-description {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--color-neutral-600);
+  line-height: 1.5;
+}
+
+/* --- Form Elements --- */
+.billing-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.billing-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.billing-modal-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-neutral-700);
+}
+
+.billing-modal-label-required::after {
+  content: " *";
+  color: #DC2626;
+}
+
+.billing-modal-input,
+.billing-modal-select,
+.billing-modal-textarea {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 6px;
+  background: #FFFFFF;
+  transition: all 0.15s ease;
+}
+
+.billing-modal-input:focus,
+.billing-modal-select:focus,
+.billing-modal-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(0, 80, 215, 0.1);
+}
+
+.billing-modal-input:disabled,
+.billing-modal-select:disabled {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+  cursor: not-allowed;
+}
+
+.billing-modal-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.billing-modal-hint {
+  font-size: 12px;
+  color: var(--color-neutral-500);
+}
+
+.billing-modal-error-text {
+  font-size: 12px;
+  color: #DC2626;
+}
+
+/* --- Checkbox & Radio --- */
+.billing-modal-checkbox-group,
+.billing-modal-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.billing-modal-checkbox,
+.billing-modal-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.billing-modal-checkbox input,
+.billing-modal-radio input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary-500);
+}
+
+.billing-modal-checkbox span,
+.billing-modal-radio span {
+  font-size: 14px;
+  color: var(--color-neutral-700);
+}
+
+/* --- Info Box --- */
+.billing-modal-info {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1E40AF;
+}
+
+.billing-modal-info svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.billing-modal-warning {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+.billing-modal-danger {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+/* --- Footer --- */
+.billing-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-neutral-200);
+  background: var(--color-neutral-050);
+}
+
+/* --- Buttons --- */
+.billing-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.billing-modal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.billing-modal-btn-primary {
+  background: var(--color-primary-500);
+  color: #FFFFFF;
+}
+
+.billing-modal-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-600);
+}
+
+.billing-modal-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.billing-modal-btn-secondary:hover:not(:disabled) {
+  background: var(--color-neutral-100);
+}
+
+.billing-modal-btn-danger {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.billing-modal-btn-danger:hover:not(:disabled) {
+  background: #B91C1C;
+}
+
+.billing-modal-btn-success {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.billing-modal-btn-success:hover:not(:disabled) {
+  background: #059669;
+}
+
+/* --- Loading State --- */
+.billing-modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.billing-modal-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-500);
+  border-radius: 50%;
+  animation: billing-modal-spin 0.8s linear infinite;
+}
+
+@keyframes billing-modal-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Summary List --- */
+.billing-modal-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-neutral-050);
+  border-radius: 8px;
+}
+
+.billing-modal-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.billing-modal-summary-label {
+  font-size: 13px;
+  color: var(--color-neutral-600);
+}
+
+.billing-modal-summary-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-900);
+}
+
+.billing-modal-summary-total {
+  border-top: 1px solid var(--color-neutral-200);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.billing-modal-summary-total .billing-modal-summary-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary-600);
+}

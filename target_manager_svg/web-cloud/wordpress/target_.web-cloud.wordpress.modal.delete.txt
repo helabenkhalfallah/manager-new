@@ -1,0 +1,44 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.delete.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                   | Source API                                |
+|-------------------------------|-------------------------------------------|
+| {nicHandle}                   | Session user                              |
+| www.monsite-wordpress.com     | Selected website FQDN                     |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 600x320
+- Barre rouge en haut (danger)
+- Header: Icone warning + Titre + bouton close
+- Contenu:
+  - Question de confirmation
+  - FQDN du site (readonly, fond gris)
+  - Warning texte irreversible
+- Footer: Cancel + Delete (rouge)
+
+# DESIGN DANGER
+| Element        | Style                      |
+|----------------|----------------------------|
+| Top stripe     | 4px, #DC2626 (rouge)       |
+| Icon circle    | #FEE2E2 (rouge clair)      |
+| Icon           | &#x26A0; rouge             |
+| Bouton delete  | #DC2626 (rouge)            |
+
+# INTERACTIONS
+- Clic Cancel → Ferme modal
+- Clic Delete → DELETE API deletion site
+- Clic X → Ferme modal
+
+# API ENDPOINTS
+DELETE /hosting/wordpress/{serviceName}/website/{websiteId}
+
+================================================================================

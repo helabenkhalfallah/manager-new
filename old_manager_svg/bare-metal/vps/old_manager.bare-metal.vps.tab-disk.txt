@@ -1,0 +1,73 @@
+# Cahier des Charges : bare-metal/vps - Onglet Disks
+
+## 1. VUE D'ENSEMBLE
+- **Onglet** : Disks
+- **Type** : Page gestion Disks
+- **Objectif** : Visualiser et gérer les Disks du VPS
+
+## 2. STRUCTURE PAGE
+- Breadcrumb
+- Titre
+- Onglets navigation
+- Bouton Orderr
+- Cartes Disks (2)
+- Info box
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : 6 onglets
+- **OdsButton** : Orderr un Disk (primary)
+- **OdsCard** : 2 cartes Disks
+- **OdsBadge** : Principal (info), Additionnel (success), Sain (success)
+- **OdsProgressBar** : Utilisation Disk
+- **OdsMessage** : Info box
+- **OdsLink** : Augmenter/Gérer
+
+## 4. ONGLETS
+| Onglet | État |
+|--------|------|
+| Tableau de bord | - |
+| Backup | - |
+| Snapshot | - |
+| IP | - |
+| Disks | ✅ Actif |
+| Monitoring | - |
+
+## 5. CARTE DISK PRINCIPAL
+| Champ | Valeur |
+|-------|--------|
+| Titre | 💾 Disk principal |
+| Badge | Principal |
+| Type | SSD NVMe |
+| Capacité | 80 GB |
+| Utilisé | 45 GB (56%) |
+| État | Sain ✅ |
+| Barre progression | 56% (bleu) |
+| Action | Augmenter la capacité → |
+
+## 6. CARTE DISK ADDITIONNEL
+| Champ | Valeur |
+|-------|--------|
+| Titre | 💾 Disk additionnel |
+| Badge | Additionnel |
+| Type | SSD NVMe |
+| Capacité | 100 GB |
+| Utilisé | 23 GB (23%) |
+| État | Sain ✅ |
+| Barre progression | 23% (vert) |
+| Action | Gérer ce Disk → |
+
+## 7. INFO BOX
+| Contenu |
+|---------|
+| ℹ️ Disks additionnels |
+| Vous pouvez ajouter des Disks supplémentaires à votre VPS pour augmenter votre espace de Storage. |
+| Les Disks additionnels sont facturés séparément selon leur capacité. |
+
+## 8. APIS & ENDPOINTS
+- GET /vps/{serviceName}/disks
+  - Liste des Disks
+- GET /vps/{serviceName}/datacenter
+  - Options Disks disponibles
+- POST /order/cart/{cartId}/vps/{serviceName}/additionalDisk
+  - Orderr Disk additionnel

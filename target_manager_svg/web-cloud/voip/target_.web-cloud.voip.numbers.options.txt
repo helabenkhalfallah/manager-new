@@ -1,0 +1,72 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.numbers.options.svg
+Route:   /web-cloud/voip/sip/numbers/{serviceName}/options
+Version: v1 (2025-12-31)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| 0033912349999            | Route param {serviceName}                     |
+| Options enregistrement   | GET /telephony/{ba}/easyHunting/{sn}          |
+| Number présenté          | GET /telephony/{ba}/number/{sn}/options       |
+| Plafond consommation     | GET /telephony/{ba}/serviceInfos              |
+| Intégrations             | Configuration locale + webhooks               |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers du groupe
+4. RIGHT PANEL
+   - Header: Number
+   - NAV3: ... | [Options]
+   - Card Options generales (toggles)
+   - Card Affichage number
+   - Card Sécurité
+   - Card Intégrations
+
+# CARD OPTIONS GÉNÉRALES
+Toggles activables/désactivables:
+- Enregistrement des calls (actif)
+- Annonce d'enregistrement (actif)
+- Filtrage des calls (inactif)
+- Bouton "Save"
+
+# CARD AFFICHAGE NUMÉRO
+- Number présenté aux callés (modifiable)
+- Options radio:
+  - Afficher number du groupe
+  - Afficher number de l'agent
+  - Masquer le number (anonyme)
+
+# CARD SÉCURITÉ
+- Plafond de consommation mensuel (dropdown montant)
+- Toggle alertes dépassement à 80%
+
+# CARD INTÉGRATIONS
+- CRM Salesforce: Statut connecté/non connecté
+- Webhook: Configuration URL de notification
+
+# TOGGLES
+- Activé: Fond vert #059669, cercle à droite
+- Désactivé: Fond gris #E5E7EB, cercle à gauche
+
+# INTERACTIONS
+- Clic toggle → Bascule état
+- Clic "Edit" number → Modal édition
+- Clic radio → Sélection exclusive
+- Clic "Save" → Backup options
+- Clic "Configurer" intégration → Modal configuration
+
+# API ENDPOINTS
+GET /telephony/{ba}/easyHunting/{sn}              → Options generales
+PUT /telephony/{ba}/easyHunting/{sn}              → Edit options
+GET /telephony/{ba}/number/{sn}/options           → Options number
+PUT /telephony/{ba}/number/{sn}/options           → Edit options number
+GET /telephony/{ba}/serviceInfos                  → Infos facturation/plafond
+
+================================================================================

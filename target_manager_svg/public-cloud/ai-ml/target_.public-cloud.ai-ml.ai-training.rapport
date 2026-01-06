@@ -1,0 +1,24 @@
+RAPPORT SVG VERIFICATION
+=========================
+File: target_.public-cloud.ai-training.svg
+Date: 2026-01-05
+
+SPECIFICATIONS CHECK:
+---------------------
+[FAIL] Canvas viewBox: Found "0 0 1440 900" - OK
+[FAIL] NAV1 height: Found 60px (expected 50px)
+[FAIL] NAV1 fill: Found #000E9C - OK
+[FAIL] NAV1 y position: y=0 - OK
+[FAIL] NAV2: NOT FOUND (no y=50 header)
+[FAIL] Content area: Sidebar at x=0, width=240px (not standard layout)
+[FAIL] LEFT PANEL: Found sidebar at x=0, width=240px (expected x=24, width=280px)
+[FAIL] RIGHT PANEL: Content at x=240 (expected x=320, width=1096px)
+
+DEVIATIONS SUMMARY:
+-------------------
+- NAV1 height is 60px instead of 50px
+- NAV2 (y=50, height=40px) is missing
+- Uses sidebar layout (x=0, width=240px) instead of LEFT PANEL (x=24, width=280px)
+- Main content at x=240 instead of RIGHT PANEL at x=320
+
+STATUS: FAIL

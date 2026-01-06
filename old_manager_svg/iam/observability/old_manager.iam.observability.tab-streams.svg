@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .table-header { fill: #F9FAFB; }
+      .row-hover { fill: #F3F4F6; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (y=0, h=50) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="600" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="680" y="32" class="text-white" font-size="14" font-weight="600">IAM / Sécurité</text>
+  <rect x="675" y="46" width="95" height="3" fill="#FFFFFF"/>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 - Sous-header (y=50, h=40) -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Identités</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Groupes</text>
+  <text x="200" y="75" class="text-muted" font-size="14">Politiques</text>
+  <text x="290" y="75" class="text-muted" font-size="14">Logs</text>
+  <text x="350" y="75" class="text-primary" font-size="14" font-weight="600">Logs Data Platform</text>
+  <rect x="345" y="85" width="130" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT AREA with LEFT + RIGHT panels -->
+  <g transform="translate(0, 105)">
+    <!-- LEFT PANEL (x=24, w=280) -->
+    <rect x="24" y="0" width="280" height="765" rx="8" class="bg-white"/>
+    <rect x="24" y="0" width="280" height="765" rx="8" class="border"/>
+
+    <g transform="translate(24, 0)">
+      <!-- Search -->
+      <rect x="12" y="12" width="256" height="36" rx="4" class="bg-neutral-100"/>
+      <text x="24" y="35" class="text-muted" font-size="12">Rechercher...</text>
+
+      <!-- Filter + count -->
+      <text x="12" y="72" class="text-muted" font-size="11">Filtrer</text>
+      <text x="220" y="72" class="text-muted" font-size="11">4 services</text>
+
+      <!-- Service list -->
+      <rect x="0" y="85" width="280" height="50" fill="#E8F0FE"/>
+      <line x1="0" y1="135" x2="280" y2="135" class="divider"/>
+      <text x="12" y="110" class="text-dark" font-size="12" font-weight="500">ldp-logs-production</text>
+      <rect x="210" y="100" width="50" height="18" rx="9" class="bg-success"/>
+      <text x="235" y="113" class="text-success" font-size="9" text-anchor="middle">Actif</text>
+
+      <rect x="0" y="135" width="280" height="50" class="bg-white"/>
+      <line x1="0" y1="185" x2="280" y2="185" class="divider"/>
+      <text x="12" y="160" class="text-dark" font-size="12">ldp-monitoring</text>
+      <rect x="210" y="150" width="50" height="18" rx="9" class="bg-success"/>
+      <text x="235" y="163" class="text-success" font-size="9" text-anchor="middle">Actif</text>
+
+      <rect x="0" y="185" width="280" height="50" class="bg-white"/>
+      <line x1="0" y1="235" x2="280" y2="235" class="divider"/>
+      <text x="12" y="210" class="text-dark" font-size="12">ldp-staging</text>
+      <rect x="210" y="200" width="50" height="18" rx="9" class="bg-success"/>
+      <text x="235" y="213" class="text-success" font-size="9" text-anchor="middle">Actif</text>
+    </g>
+
+    <!-- RIGHT PANEL (x=320, w=1096) -->
+    <rect x="320" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+    <rect x="320" y="0" width="1096" height="765" rx="8" class="border"/>
+
+    <g transform="translate(340, 20)">
+      <!-- Title -->
+      <text x="0" y="20" class="text-dark" font-size="18" font-weight="600">ldp-logs-production</text>
+      <rect x="220" y="5" width="50" height="20" rx="10" class="bg-success"/>
+      <text x="245" y="19" class="text-success" font-size="10" text-anchor="middle">Actif</text>
+
+      <!-- NAV4 - Tabs -->
+      <g transform="translate(0, 45)">
+        <text x="0" y="15" class="text-muted" font-size="12">Accueil</text>
+        <text x="70" y="15" class="text-primary" font-size="12" font-weight="500">Streams</text>
+        <rect x="65" y="22" width="50" height="2" fill="#0050D7"/>
+        <text x="140" y="15" class="text-muted" font-size="12">Inputs</text>
+        <text x="200" y="15" class="text-muted" font-size="12">Index</text>
+        <text x="260" y="15" class="text-muted" font-size="12">Alias</text>
+        <text x="320" y="15" class="text-muted" font-size="12">Dashboards</text>
+        <text x="410" y="15" class="text-muted" font-size="12">Rôles</text>
+        <text x="470" y="15" class="text-muted" font-size="12">Tokens</text>
+        <line x1="0" y1="30" x2="1056" y2="30" class="divider"/>
+      </g>
+
+      <!-- Streams content -->
+      <g transform="translate(0, 85)">
+        <text x="0" y="0" class="text-dark" font-size="15" font-weight="700">Data streams</text>
+        <text x="0" y="20" class="text-muted" font-size="12">Gérez vos flux de données et leurs configurations</text>
+
+        <!-- Add button -->
+        <rect x="900" y="-15" width="156" height="36" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="920" y="5" class="text-primary" font-size="12">+ Ajouter un flux</text>
+
+        <!-- Table -->
+        <g transform="translate(0, 40)">
+          <!-- Table header -->
+          <rect x="0" y="0" width="1056" height="36" class="table-header"/>
+          <line x1="0" y1="36" x2="1056" y2="36" class="divider"/>
+
+          <text x="10" y="23" class="text-dark" font-size="10" font-weight="600">Titre</text>
+          <text x="140" y="23" class="text-dark" font-size="10" font-weight="600">Indexation</text>
+          <text x="220" y="23" class="text-dark" font-size="10" font-weight="600">Rétention</text>
+          <text x="300" y="23" class="text-dark" font-size="10" font-weight="600">Stockage</text>
+          <text x="380" y="23" class="text-dark" font-size="10" font-weight="600">Archives</text>
+          <text x="450" y="23" class="text-dark" font-size="10" font-weight="600">Alertes</text>
+          <text x="510" y="23" class="text-dark" font-size="10" font-weight="600">Abonnés</text>
+          <text x="580" y="23" class="text-dark" font-size="10" font-weight="600">Modifié</text>
+          <text x="660" y="23" class="text-dark" font-size="10" font-weight="600">Partagé</text>
+          <text x="1020" y="23" class="text-dark" font-size="10" font-weight="600">Actions</text>
+
+          <!-- Row 1 -->
+          <rect x="0" y="36" width="1056" height="45" class="bg-white"/>
+          <line x1="0" y1="81" x2="1056" y2="81" class="divider"/>
+          <text x="10" y="63" class="text-dark" font-size="11">access-logs-prod</text>
+          <rect x="140" y="50" width="55" height="18" rx="9" class="bg-success"/>
+          <text x="167" y="63" class="text-success" font-size="9" text-anchor="middle">Activée</text>
+          <text x="220" y="63" class="text-dark" font-size="11">14 jours</text>
+          <rect x="300" y="50" width="55" height="18" rx="9" class="bg-info"/>
+          <text x="327" y="63" class="text-info" font-size="9" text-anchor="middle">2.4 Go</text>
+          <text x="380" y="63" class="text-dark" font-size="11">23</text>
+          <text x="450" y="63" class="text-dark" font-size="11">5</text>
+          <text x="510" y="63" class="text-dark" font-size="11">3</text>
+          <text x="580" y="63" class="text-dark" font-size="11">02/01/2026</text>
+          <text x="660" y="63" class="text-dark" font-size="11">-</text>
+          <circle cx="1030" cy="58" r="2" fill="#6B7280"/>
+          <circle cx="1038" cy="58" r="2" fill="#6B7280"/>
+          <circle cx="1046" cy="58" r="2" fill="#6B7280"/>
+
+          <!-- Row 2 -->
+          <rect x="0" y="81" width="1056" height="45" class="bg-white"/>
+          <line x1="0" y1="126" x2="1056" y2="126" class="divider"/>
+          <text x="10" y="108" class="text-dark" font-size="11">error-logs</text>
+          <rect x="140" y="95" width="55" height="18" rx="9" class="bg-success"/>
+          <text x="167" y="108" class="text-success" font-size="9" text-anchor="middle">Activée</text>
+          <text x="220" y="108" class="text-dark" font-size="11">1 mois</text>
+          <rect x="300" y="95" width="55" height="18" rx="9" class="bg-info"/>
+          <text x="327" y="108" class="text-info" font-size="9" text-anchor="middle">856 Mo</text>
+          <text x="380" y="108" class="text-dark" font-size="11">12</text>
+          <text x="450" y="108" class="text-dark" font-size="11">8</text>
+          <text x="510" y="108" class="text-dark" font-size="11">1</text>
+          <text x="580" y="108" class="text-dark" font-size="11">01/01/2026</text>
+          <text x="660" y="108" class="text-dark" font-size="11">-</text>
+          <circle cx="1030" cy="103" r="2" fill="#6B7280"/>
+          <circle cx="1038" cy="103" r="2" fill="#6B7280"/>
+          <circle cx="1046" cy="103" r="2" fill="#6B7280"/>
+
+          <!-- Row 3 - with menu open -->
+          <rect x="0" y="126" width="1056" height="45" class="row-hover"/>
+          <line x1="0" y1="171" x2="1056" y2="171" class="divider"/>
+          <text x="10" y="153" class="text-dark" font-size="11">audit-trail</text>
+          <rect x="140" y="140" width="60" height="18" rx="9" class="bg-warning"/>
+          <text x="170" y="153" class="text-warning" font-size="9" text-anchor="middle">Désactivée</text>
+          <text x="220" y="153" class="text-dark" font-size="11">3 mois</text>
+          <text x="300" y="153" class="text-muted" font-size="11">-</text>
+          <text x="380" y="153" class="text-dark" font-size="11">45</text>
+          <text x="450" y="153" class="text-dark" font-size="11">2</text>
+          <text x="510" y="153" class="text-dark" font-size="11">0</text>
+          <text x="580" y="153" class="text-dark" font-size="11">28/12/2025</text>
+          <text x="660" y="153" class="text-dark" font-size="11">-</text>
+          <circle cx="1030" cy="148" r="2" fill="#0050D7"/>
+          <circle cx="1038" cy="148" r="2" fill="#0050D7"/>
+          <circle cx="1046" cy="148" r="2" fill="#0050D7"/>
+
+          <!-- Action menu dropdown -->
+          <g transform="translate(860, 160)">
+            <rect x="0" y="0" width="180" height="260" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+            <text x="15" y="28" class="text-dark" font-size="11">Éditer</text>
+            <line x1="10" y1="40" x2="170" y2="40" class="divider"/>
+            <text x="15" y="60" class="text-dark" font-size="11">Accéder à Graylog</text>
+            <line x1="10" y1="72" x2="170" y2="72" class="divider"/>
+            <text x="15" y="92" class="text-dark" font-size="11">Copier le token</text>
+            <line x1="10" y1="104" x2="170" y2="104" class="divider"/>
+            <text x="15" y="124" class="text-dark" font-size="11">Copier l'ID du stream</text>
+            <line x1="10" y1="136" x2="170" y2="136" class="divider"/>
+            <text x="15" y="156" class="text-dark" font-size="11">Suivre en direct</text>
+            <line x1="10" y1="168" x2="170" y2="168" class="divider"/>
+            <text x="15" y="188" class="text-dark" font-size="11">Gérer les alertes</text>
+            <line x1="10" y1="200" x2="170" y2="200" class="divider"/>
+            <text x="15" y="220" class="text-dark" font-size="11">Gérer les archives</text>
+            <line x1="10" y1="232" x2="170" y2="232" class="divider"/>
+            <text x="15" y="252" fill="#DC2626" font-size="11" font-family="Source Sans Pro, sans-serif">Supprimer</text>
+          </g>
+
+          <!-- Row 4 -->
+          <rect x="0" y="171" width="1056" height="45" class="bg-white"/>
+          <line x1="0" y1="216" x2="1056" y2="216" class="divider"/>
+          <text x="10" y="198" class="text-dark" font-size="11">security-events</text>
+          <rect x="140" y="185" width="55" height="18" rx="9" class="bg-success"/>
+          <text x="167" y="198" class="text-success" font-size="9" text-anchor="middle">Activée</text>
+          <text x="220" y="198" class="text-dark" font-size="11">1 an</text>
+          <rect x="300" y="185" width="55" height="18" rx="9" class="bg-info"/>
+          <text x="327" y="198" class="text-info" font-size="9" text-anchor="middle">15.2 Go</text>
+          <text x="380" y="198" class="text-dark" font-size="11">156</text>
+          <text x="450" y="198" class="text-dark" font-size="11">12</text>
+          <text x="510" y="198" class="text-dark" font-size="11">5</text>
+          <text x="580" y="198" class="text-dark" font-size="11">03/01/2026</text>
+          <text x="660" y="198" class="text-dark" font-size="11">Oui</text>
+          <circle cx="1030" cy="193" r="2" fill="#6B7280"/>
+          <circle cx="1038" cy="193" r="2" fill="#6B7280"/>
+          <circle cx="1046" cy="193" r="2" fill="#6B7280"/>
+
+          <!-- Row 5 -->
+          <rect x="0" y="216" width="1056" height="45" class="bg-white"/>
+          <line x1="0" y1="261" x2="1056" y2="261" class="divider"/>
+          <text x="10" y="243" class="text-dark" font-size="11">application-metrics</text>
+          <rect x="140" y="230" width="55" height="18" rx="9" class="bg-success"/>
+          <text x="167" y="243" class="text-success" font-size="9" text-anchor="middle">Activée</text>
+          <text x="220" y="243" class="text-dark" font-size="11">14 jours</text>
+          <rect x="300" y="230" width="55" height="18" rx="9" class="bg-info"/>
+          <text x="327" y="243" class="text-info" font-size="9" text-anchor="middle">1.1 Go</text>
+          <text x="380" y="243" class="text-dark" font-size="11">8</text>
+          <text x="450" y="243" class="text-dark" font-size="11">3</text>
+          <text x="510" y="243" class="text-dark" font-size="11">2</text>
+          <text x="580" y="243" class="text-dark" font-size="11">02/01/2026</text>
+          <text x="660" y="243" class="text-dark" font-size="11">-</text>
+          <circle cx="1030" cy="238" r="2" fill="#6B7280"/>
+          <circle cx="1038" cy="238" r="2" fill="#6B7280"/>
+          <circle cx="1046" cy="238" r="2" fill="#6B7280"/>
+        </g>
+
+        <!-- Pagination -->
+        <g transform="translate(0, 350)">
+          <text x="0" y="0" class="text-muted" font-size="11">Page 1 sur 3</text>
+          <text x="970" y="0" class="text-muted" font-size="11">12 résultats</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

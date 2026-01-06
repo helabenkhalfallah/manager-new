@@ -1,0 +1,26 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.dedicated.housing-onboarding.svg
+Route:   /bare-metal/dedicated/housing/{serviceName}/onboarding
+Version: v1 (2026-01-04)
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal Cloud actif)
+2. NAV2 - Section (Dedicated actif)
+3. Onboarding card centré avec:
+   - Titre de bienvenue
+   - 3 étapes guidées (baie, réseau, backup)
+   - Bouton CTA vers dashboard
+
+INTERACTIONS
+- Clic étape → Navigation vers section correspondante
+- Clic CTA → Redirige vers dashboard
+- Dismiss onboarding → Stocke préférence utilisateur
+
+API ENDPOINTS
+GET /me/preferences → Vérifie si onboarding déjà vu
+PUT /me/preferences → Marque onboarding comme complété
+
+================================================================================

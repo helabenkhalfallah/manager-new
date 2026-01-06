@@ -1,0 +1,121 @@
+{
+  "title": "API Keys",
+  "description": "Manage your API keys and tokens.",
+  "loading": "Loading keys...",
+  "empty": "No API keys",
+  "create": "Create an API key",
+  "columns": {
+    "name": "Name",
+    "applicationId": "Application ID",
+    "createdAt": "Creation date",
+    "expiration": "Expiration",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expired",
+    "revoked": "Revoked"
+  },
+  "actions": {
+    "view": "View",
+    "revoke": "Revoke",
+    "delete": "Delete",
+    "regenerate": "Regenerate"
+  },
+  "modal": {
+    "create": {
+      "title": "Create an API key",
+      "name": "Key name",
+      "description": "Description",
+      "expiration": "Validity period",
+      "permissions": "Permissions",
+      "submit": "Create"
+    },
+    "revoke": {
+      "title": "Revoke key",
+      "confirm": "Do you really want to revoke this key?",
+      "warning": "This action is irreversible."
+    },
+    "delete": {
+      "title": "Delete key",
+      "confirm": "Do you really want to delete this key?"
+    }
+  },
+  "errors": {
+    "loadFailed": "Error loading keys",
+    "createFailed": "Error creating key"
+  },
+  "nav3": {
+    "kms": "Key Management",
+    "hsm": "HSM"
+  },
+  "kms": {
+    "title": "Key Management Service",
+    "description": "Manage encryption keys",
+    "selectService": "Select a service",
+    "createKey": "Create a key",
+    "noKeys": "No encryption keys",
+    "keyName": "Key name",
+    "keyType": "Key type",
+    "keySize": "Key size",
+    "keyState": "State",
+    "keyCreated": "Created",
+    "keyActions": "Actions",
+    "rotate": "Rotate key",
+    "selectKeyFirst": "Select a key first",
+    "permissions": "Permissions",
+    "addPermission": "Add permission",
+    "noPermissions": "No permissions configured",
+    "permissionsHint": "Configure access permissions for this key",
+    "grantedAt": "Granted at",
+    "versions": "Key versions",
+    "rotateKey": "Rotate key",
+    "noVersions": "No versions",
+    "current": "Current",
+    "createdAt": "Created at",
+    "activate": "Activate",
+    "deactivate": "Deactivate"
+  },
+  "hsm": {
+    "title": "Hardware Security Module",
+    "description": "Manage HSM devices",
+    "selectHsmFirst": "Select an HSM first",
+    "partitions": "Partitions",
+    "createPartition": "Create partition",
+    "noPartitions": "No partitions",
+    "serial": "Serial number",
+    "slotsUsage": "Slots usage",
+    "users": "Users",
+    "addUser": "Add user",
+    "noUsers": "No users",
+    "userName": "Username",
+    "userRole": "Role",
+    "userPartitions": "Partitions",
+    "lastLogin": "Last login",
+    "activity": "Activity",
+    "loginEvents": "Login events",
+    "keyOperations": "Key operations",
+    "partitionEvents": "Partition events",
+    "configEvents": "Configuration events",
+    "noActivity": "No recent activity"
+  },
+  "tabs": {
+    "general": "Overview",
+    "versions": "Versions",
+    "permissions": "Permissions",
+    "partitions": "Partitions",
+    "users": "Users",
+    "activity": "Activity"
+  },
+  "common": {
+    "all": "All",
+    "refresh": "Refresh",
+    "loading": "Loading...",
+    "view": "View",
+    "manage": "Manage",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete"
+  }
+}

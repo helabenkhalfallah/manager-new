@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-netboot.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/netboot
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| dedicated-cluster-01           | GET /dedicated/cluster/{clusterId} → name     |
+| node-01                        | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| ns12345.ip-51-123-45.eu        | → serviceName                                 |
+| Hard Disk                      | GET /dedicated/server/{serviceName}/boot → bootId |
+| Rescue kernels                 | GET /dedicated/server/{serviceName}/boot/{bootId} |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Back link: Netboot Configuration
+   - Current configuration display
+   - Stepper: 1. Boot Mode | 2. Confirmation
+   - Boot mode cards: Hard Disk / Rescue / Network
+   - Info banner: Rescue mode description
+   - Rescue kernel selector (conditional)
+   - Auth method cards: Password / SSH Key / Both
+   - Email notification field
+   - Actions: Next / Cancel
+
+# INTERACTIONS
+- Click boot mode card → Select boot mode
+- Click auth method card → Select authentication
+- Click Next → Proceed to confirmation
+- Click Cancel → Return to previous page
+
+# API ENDPOINTS
+GET /dedicated/server/{serviceName}/boot
+GET /dedicated/server/{serviceName}/boot/{bootId}
+PUT /dedicated/server/{serviceName} (change boot)
+POST /dedicated/server/{serviceName}/reboot
+
+================================================================================

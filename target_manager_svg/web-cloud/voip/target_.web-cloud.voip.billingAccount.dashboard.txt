@@ -1,0 +1,138 @@
+# Cahier des Charges : telecom/billingAccount - Dashboard
+
+## 1. VUE D'ENSEMBLE
+
+**Écran** : Dashboard du groupe de facturation télécom
+**Objectif** : Vue synthétique du groupe avec actions rapides, informations, consommation et parc téléphonique
+**Contexte** : Page principale après sélection d'un billingAccount
+
+## 2. LAYOUT & STRUCTURE
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Header OVHcloud - Telecom                                   │
+├─────────────────────────────────────────────────────────────┤
+│ [Warning Banner - Groupe suspendu]                          │
+├─────────────────────────────────────────────────────────────┤
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐            │
+│ │   Actions   │ │ Informations│ │ Consommation│            │
+│ │             │ │             │ │  (pie chart)│            │
+│ └─────────────┘ └─────────────┘ └─────────────┘            │
+├─────────────────────────────────────────────────────────────┤
+│ Parc téléphones                                             │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐                     │
+│ │ Phone 1  │ │ Phone 2  │ │ Phone 3  │      [pagination]   │
+│ └──────────┘ └──────────┘ └──────────┘                     │
+├─────────────────────────────────────────────────────────────┤
+│ Dernières Invoices (tableau + ActionMenu)                   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Layout** : 3 colonnes égales (320px) pour les cards principales
+
+## 3. COMPOSANTS UI
+
+### Warning Banner
+- Fond jaune (#FEF3C7), bordure orange (#F59E0B)
+- Icône ⚠
+- Lien "Régulariser la situation"
+
+### Card Actions
+- Liste de liens avec flèche →
+- Badge compteur pour "Portabilités en cours"
+- Actions :
+  - Orderr une ligne
+  - Orderr un numéro
+  - Portabilités en cours (avec badge count)
+  - Demander une portabilité
+  - Convertir en VoiceFax
+
+### Card Informations
+- Labels muted + valeurs
+- Champs : Statut, Lignes, Numéros, Fax
+
+### Card Consommation
+- Pie chart (Appels, SMS, Fax)
+- Légende couleurs : Appels (#0050D7), SMS (#10B981), Fax (#F59E0B)
+- Montant hors forfait en rouge (#DC2626)
+
+### Parc téléphones
+- Cards horizontales avec infos téléphone
+- Icône 📞
+- Infos : Modèle, Ligne, Description, MAC
+- Pagination simple (‹ ›)
+
+### Dernières Invoices
+- Tableau : Date, Montant, Payée, Actions
+- ActionMenu avec options :
+  - Télécharger PDF
+  - Télécharger CSV émis
+  - Télécharger CSV reçus
+
+## 4. DONNÉES & COLONNES
+
+### Tableau Invoices
+| Colonne | Type | Format |
+|---------|------|--------|
+| Date | date | DD/MM/YYYY |
+| Montant | currency | XX,XX € |
+| Payée | boolean | Oui/Non (vert/rouge) |
+| Actions | ActionMenu | 3 options |
+
+## 5. ACTIONS & INTERACTIONS
+
+### Liens Actions
+- Orderr une ligne → `/telecom/orders/lines`
+- Orderr un numéro → `/telecom/orders/alias`
+- Portabilités en cours → `/telecom/{billingAccount}/portabilities`
+- Demander une portabilité → `/telecom/{billingAccount}/portability/order`
+- Convertir en VoiceFax → modal conversion
+
+### ActionMenu Invoices
+- Télécharger PDF → GET `/telephony/{billingAccount}/bill/{billId}/pdf`
+- Télécharger CSV émis → GET `/telephony/{billingAccount}/bill/{billId}/outboundCsv`
+- Télécharger CSV reçus → GET `/telephony/{billingAccount}/bill/{billId}/inboundCsv`
+
+## 6. APIS & ENDPOINTS
+
+### GET (lecture)
+```
+GET /telephony/{billingAccount}
+GET /telephony/{billingAccount}/line
+GET /telephony/{billingAccount}/number
+GET /telephony/{billingAccount}/fax
+GET /telephony/{billingAccount}/billingAccount
+GET /telephony/{billingAccount}/bill
+GET /telephony/{billingAccount}/line/{serviceName}/phone
+```
+
+### Téléchargements
+```
+GET /telephony/{billingAccount}/bill/{billId}/document
+```
+
+## 7. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| dashboard_title | Tableau de bord |
+| actions_title | Actions |
+| information_title | Informations |
+| consumption_title | Consommation |
+| phones_title | Parc téléphones |
+| bills_title | Dernières Invoices |
+| order_line | Orderr une ligne |
+| order_number | Orderr un numéro |
+| portabilities_in_progress | Portabilités en cours |
+| request_portability | Demander une portabilité |
+| convert_voicefax | Convertir en VoiceFax |
+| status | Statut |
+| lines | Lignes |
+| numbers | Numéros |
+| fax | Fax |
+| out_of_bundle | Hors forfait en cours |
+| download_pdf | Télécharger PDF |
+| download_csv_outbound | Télécharger CSV émis |
+| download_csv_inbound | Télécharger CSV reçus |
+| group_suspended | Votre groupe est suspendu |
+| regularize | Régulariser la situation |

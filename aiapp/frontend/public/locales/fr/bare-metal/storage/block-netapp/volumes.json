@@ -1,0 +1,34 @@
+{
+  "title": "Volumes",
+  "description": "Gérez vos volumes de stockage.",
+  "loading": "Chargement des volumes...",
+  "empty": "Aucun volume",
+  "create": "Créer un volume",
+  "columns": {
+    "name": "Nom",
+    "size": "Taille",
+    "protocol": "Protocole",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "resize": "Redimensionner",
+    "snapshot": "Créer un snapshot"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un volume",
+      "name": "Nom du volume",
+      "size": "Taille (Go)",
+      "protocol": "Protocole",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le volume",
+      "confirm": "Voulez-vous vraiment supprimer ce volume ?",
+      "warning": "Cette action est irréversible."
+    }
+  }
+}

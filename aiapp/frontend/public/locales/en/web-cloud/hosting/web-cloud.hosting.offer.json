@@ -1,0 +1,27 @@
+{
+  "title": "Offer details",
+  "description": "Information about your hosting plan.",
+  "loading": "Loading...",
+  "offer": {
+    "name": "Offer name",
+    "state": "State"
+  },
+  "fields": {
+    "offer": "Offer",
+    "diskSpace": "Disk space",
+    "diskUsage": "Usage",
+    "domains": "Domains",
+    "databases": "Databases",
+    "ftpAccounts": "FTP accounts",
+    "emails": "Email addresses"
+  },
+  "usage": {
+    "used": "Used",
+    "available": "Available",
+    "total": "Total"
+  },
+  "actions": {
+    "upgrade": "Upgrade to a higher offer",
+    "viewDetails": "View details"
+  }
+}

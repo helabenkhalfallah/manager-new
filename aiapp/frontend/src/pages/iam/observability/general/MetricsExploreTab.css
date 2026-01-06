@@ -1,0 +1,24 @@
+/* IAM / OBSERVABILITY / METRICS - ExploreTab Styles */
+.metrics-explore-tab { padding: 0; }
+.explore-controls { margin-bottom: 20px; }
+.query-bar { display: flex; gap: 12px; }
+.query-bar input { flex: 1; padding: 10px 16px; border: 1px solid #e0e0e0; border-radius: 4px; font-family: monospace; font-size: 14px; }
+.query-bar select { padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 4px; }
+.query-bar .btn-query { padding: 10px 24px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; }
+.query-bar .btn-query:hover { background: #003d9e; }
+.query-bar .btn-query:disabled { background: #ccc; cursor: not-allowed; }
+.explore-results { min-height: 300px; }
+.results-table { overflow-x: auto; }
+.results-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.results-table th { text-align: left; padding: 12px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0; font-weight: 600; }
+.results-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+.results-table .timestamp { color: #666; white-space: nowrap; font-size: 12px; }
+.results-table .metric { font-family: monospace; color: #0050d7; }
+.results-table .value { font-family: monospace; font-weight: 600; }
+.results-table .labels { font-size: 11px; color: #666; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+.empty-state { padding: 60px; text-align: center; background: #f8f9fa; border-radius: 8px; }
+.empty-state p { color: #666; margin-bottom: 20px; }
+.query-examples { margin-top: 16px; }
+.query-examples h4 { font-size: 14px; margin-bottom: 12px; }
+.query-examples code { display: inline-block; margin: 4px; padding: 8px 12px; background: #e9ecef; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.query-examples code:hover { background: #dee2e6; }

@@ -1,0 +1,19 @@
+{
+  "title": "Stockage",
+  "subtitle": "Services de stockage Public Cloud",
+  "description": "Services de stockage Public Cloud.",
+  "tabs": {
+    "general": "Vue d'ensemble",
+    "block": "Block Storage",
+    "object": "Object Storage",
+    "archive": "Cloud Archive",
+    "backups": "Backups",
+    "bkp": "Backups",
+    "snapshots": "Snapshots",
+    "snap": "Snapshots"
+  },
+  "noProject": {
+    "title": "Aucun projet sélectionné",
+    "description": "Sélectionnez un projet pour voir le stockage."
+  }
+}

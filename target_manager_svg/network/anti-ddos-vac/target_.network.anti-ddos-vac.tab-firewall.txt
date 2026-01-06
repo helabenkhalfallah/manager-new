@@ -1,0 +1,73 @@
+# Cahier des Charges : network/security - Onglet Firewall
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Rules de firewall d'un bloc IP
+- **URL** : /network/security/{ip}?tab=firewall
+- **Objectif** : Gérer les rules de firewall Network
+
+## 2. STRUCTURE PAGE
+- Breadcrumb et titre
+- Onglets avec "Firewall" actif
+- Bouton "+ Add une rule"
+- Tableau des rules
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation onglets
+- **OdsButton** : "+ Add une rule" (primary)
+- **OdsTable** : Liste des rules
+- **OdsBadge** : Action (permit/deny)
+- **OdsButton** : Delete (danger)
+
+## 4. ONGLETS
+| Onglet | Active |
+|--------|-------|
+| Vue d'ensemble | - |
+| Attacks | - |
+| Firewall | ✓ |
+
+## 5. COLONNES TABLEAU
+| Colonne | Type | Description |
+|---------|------|-------------|
+| # | Number | Numéro de séquence |
+| Action | Badge | permit/deny |
+| Protocole | Text | TCP/UDP/* |
+| Source | Monospace | IP:Port |
+| Destination | Monospace | IP:Port |
+| Actions | Button | Delete |
+
+## 6. BADGES ACTION
+| Action | Badge | Couleur |
+|--------|-------|---------|
+| permit | success | Vert |
+| deny | error | Rouge |
+
+## 7. BOUTON SUPPRIMER
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "Delete" |
+| Fond | Rouge clair #FEE2E2 |
+| Bordure | #FECACA |
+| Texte | Rouge #991B1B |
+
+## 8. DONNÉES EXEMPLE
+| # | Action | Proto | Source | Dest | Actions |
+|---|--------|-------|--------|------|---------|
+| 1 | permit | TCP | *:* | *:22 | Delete |
+| 2 | permit | TCP | *:* | *:80 | Delete |
+| 3 | permit | TCP | *:* | *:443 | Delete |
+| 4 | deny | UDP | 10.0.0.0/8:* | *:* | Delete |
+| 19 | deny | * | *:* | *:* | (rule par défaut) |
+
+## 9. RÈGLE PAR DÉFAUT
+| Propriété | Valeur |
+|-----------|--------|
+| Séquence | 19 (dernière) |
+| Action | deny |
+| Note | "(rule par défaut)" - non supprimable |
+
+## 10. APIS & ENDPOINTS
+- GET /ip/{ip}/firewall/{ipOnFirewall}/rule - Liste rules
+- POST /ip/{ip}/firewall/{ipOnFirewall}/rule - Create rule
+- DELETE /ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence} - Delete
+
+

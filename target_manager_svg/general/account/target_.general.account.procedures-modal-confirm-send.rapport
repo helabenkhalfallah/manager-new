@@ -1,0 +1,19 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.general.procedures.modal-confirm-send.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME (MODAL)
+
+NOTE: Ce fichier est un composant modal (600x340) et non une page complete.
+Les modals n'ont pas besoin de suivre les specs de layout standard.
+
+DIMENSIONS:
+- viewBox="0 0 600 340" - Correct pour un modal
+- width="600" height="340" - Correct pour un modal
+
+TYPE: Modal de confirmation d'envoi de documents
+
+================================================================================

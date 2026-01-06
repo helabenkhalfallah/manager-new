@@ -1,0 +1,44 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.policies.components-condition-list.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME
+
+================================================================================
+CRITERES VERIFIES:
+================================================================================
+
+1. viewBox="0 0 1440 900"
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status:  OK
+
+2. NAV1 height=50px
+   Attendu: height="50" (y=0)
+   Trouve:  height="50" (NAV1 Header OVH)
+   Status:  OK
+
+3. NAV2 y=50
+   Attendu: y="50" height="40"
+   Trouve:  x="0" y="50" width="1440" height="40"
+   Status:  OK
+
+4. LEFT PANEL x=24 w=280
+   Attendu: x="24" width="280"
+   Trouve:  translate(24, 0) x="0" width="280"
+   Status:  OK
+
+5. RIGHT PANEL x=320 w=1096
+   Attendu: x="320" width="1096"
+   Trouve:  translate(320, 0) x="0" width="1096"
+   Status:  OK
+
+================================================================================
+PROBLEMES DETECTES:
+================================================================================
+Aucun - Structure conforme au design system target
+
+================================================================================

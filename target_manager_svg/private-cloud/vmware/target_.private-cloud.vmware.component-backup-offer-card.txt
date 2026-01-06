@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-backup-offer-card.svg
+Type:    Composant (Cards)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Composant affichant les 3 offres Veeam Backup disponibles pour VMware.
+Utilisé dans la modal de sélection d'offre backup.
+
+# DIMENSIONS
+- Largeur: 700px
+- Hauteur: 350px
+
+# OFFRES
+
+| Offre | Prix | Rétention | Features |
+|-------|------|-----------|----------|
+| Standard | 0,09€/VM | 14 points | Base |
+| Advanced | 0,14€/VM | 28 points | + Rapport, Chiffrement |
+| Premium | 0,22€/VM | 28+ points | + Réplication, Annuel |
+
+# ÉTATS CARDS
+- Non sélectionné: Border gris #E5E7EB
+- Sélectionné: Border bleu #0050D7 + background #DBEAFE
+- Offre actuelle: Badge bleu "Offre actuelle"
+
+# USAGE
+Modal de configuration Veeam Backup dans tab General ou Security.
+
+================================================================================

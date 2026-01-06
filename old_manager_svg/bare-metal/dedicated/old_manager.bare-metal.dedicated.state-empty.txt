@@ -1,0 +1,51 @@
+# Cahier des Charges : bare-metal/dedicated - État Vide (Sélection)
+
+## 1. VUE D'ENSEMBLE
+- **Page** : État vide - aucun serveur sélectionné
+- **Type** : Split view avec liste et zone vide
+- **Objectif** : Inviter l'User à sélectionner un serveur
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud Manager
+- Sidebar gauche avec liste serveurs
+- Zone principale vide
+
+## 3. COMPOSANTS UI
+- **OdsSidebar** : Liste des serveurs
+- **OdsInput** : Recherche
+- **OdsBadge** : Compteur serveurs
+- **OdsListItem** : Serveurs avec indicateur état
+- **OdsEmptyState** : Zone centrale
+
+## 4. SIDEBAR SERVEURS
+### Header
+- **Titre** : "Serveurs dédiés"
+- **Badge** : 3 (compteur)
+
+### Recherche
+- **Placeholder** : "Rechercher un serveur..."
+
+### Liste serveurs
+| État | Serveur | Info |
+|------|---------|------|
+| 🟢 Running | ns1234567.ip-12-34-56.eu | Advance-1 | rbx1 |
+| 🟢 Running | ns7654321.ip-98-76-54.eu | Rise-1 | gra3 |
+| 🔴 Stopped | ns9999999.ip-11-22-33.eu | Scale-3 | sbg5 |
+
+## 5. ZONE PRINCIPALE (VIDE)
+### Empty State
+- **Icône** : 🖥️ (serveur stylisé, grisé)
+- **Message** : "Sélectionnez un serveur"
+
+## 6. INTERACTIONS
+- Clic sur un serveur → Affiche le dashboard du serveur
+- Recherche → Filtre la liste des serveurs
+- Indicateurs d'état :
+  - 🟢 Vert : Serveur en fonctionnement
+  - 🔴 Rouge : Serveur arrêté/erreur
+
+## 7. APIS & ENDPOINTS
+- GET /dedicated/server
+  - Liste des serveurs dédiés du compte
+- GET /dedicated/server/{serviceName}
+  - Informations basiques du serveur

@@ -1,0 +1,31 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.iam.components.account-identities.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+=== ANALYSE ===
+
+viewBox: "0 0 1440 900" - CONFORME
+width/height: 1440x900 - CONFORME
+
+NAV1 (Header OVH):
+- rect width="1440" height="50" class="bg-header" - CONFORME
+- y=0, height=50px, fill=#000E9C - CONFORME
+
+NAV2 (Sous-header):
+- rect x="0" y="50" width="1440" height="40" - CONFORME
+- y=50, height=40px - CONFORME
+
+LEFT PANEL:
+- g transform="translate(24, 0)" - CONFORME (x=24)
+- rect x="0" y="0" width="280" height="765" - CONFORME (w=280)
+
+RIGHT PANEL:
+- g transform="translate(320, 0)" - CONFORME (x=320)
+- rect x="0" y="0" width="1096" height="765" - CONFORME (w=1096)
+
+=== DETAILS ===
+Page conforme au design system target.
+Structure LEFT/RIGHT PANEL respectee.
+Composant de liste des identites comptes.

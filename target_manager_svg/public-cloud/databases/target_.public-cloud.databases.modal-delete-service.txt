@@ -1,0 +1,59 @@
+# Cahier des Charges : public-cloud/databases - Modal Delete le service
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete le service
+- **Type** : Modal confirmation critique
+- **Objectif** : Confirm la deletion définitive d'un service de base de données
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 500x320px
+- Header avec fond jaune warning
+- Message de confirmation
+- Champ de saisie TERMINATE
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsMessage** : Header warning (fond jaune)
+- **OdsInput** : Champ de confirmation
+- **OdsButton** : Cancel, Delete
+
+## 4. TITRE
+"Delete le service"
+
+## 5. HEADER WARNING
+- Fond: Jaune (#FEF3C7)
+- Indique une action dangereuse
+
+## 6. MESSAGE
+"Etes-vous sur de vouloir delete le service {service_name} ?"
+
+### Variables
+- `{service_name}` : Nom du service (ex: my-postgresql-db)
+
+## 7. CHAMPS DU FORMULAIRE
+| Champ | Type | Placeholder | Validation |
+|-------|------|-------------|------------|
+| Confirmation | Input | TERMINATE | Doit être exactement "TERMINATE" |
+
+### Label
+"Entrez « TERMINATE » pour confirm votre choix."
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Delete | Primary | Droite | DELETE service |
+
+### État du bouton
+- Désactivé tant que "TERMINATE" n'est pas saisi correctement
+
+## 9. AVERTISSEMENTS
+- Action irréversible
+- Toutes les données seront perdues
+- Les backups ne sont pas supprimées automatiquement
+
+## 10. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/database/service/{serviceId}
+  - Delete le service

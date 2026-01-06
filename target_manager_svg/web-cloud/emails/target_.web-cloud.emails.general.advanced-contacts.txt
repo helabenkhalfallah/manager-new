@@ -1,0 +1,79 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.advanced-contacts.svg
+Route:   /web-cloud/emails/{domain}/advanced-contacts
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| Jean Dupont                   | GET /email/exchange/{d}/contacts → displayName |
+| jean.dupont@partenaire.fr     | → externalEmail                        |
+| Partenaire SARL               | → company                              |
+| +33 6 12 34 56 78             | → phone                                |
+| 15/12/2025                    | → createdAt                            |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Avancé ACTIF)
+   - NAV4: General | Contacts (actif) | Audit | Appareils
+   - Toolbar: Add, Importer, Exporter, Recherche
+   - Bannière info
+   - Table contacts externes
+   - Pagination
+
+# NAV4 - SOUS-TABS AVANCÉ
+
+| # | Tab       | Route               | Contenu                     |
+|---|-----------|---------------------|-----------------------------|
+| 1 | General   | /advanced           | Dashboard fonctionnalités   |
+| 2 | Contacts  | /advanced-contacts  | Contacts partagés Exchange  |
+| 3 | Audit     | /advanced-audit     | Logs d'activité             |
+| 4 | Appareils | /advanced-devices   | Appareils mobiles connectés |
+
+# COLONNES TABLE
+
+| Colonne        | Largeur | Contenu                        |
+|----------------|---------|--------------------------------|
+| Nom            | 200px   | Avatar initiales + nom complet |
+| Email externe  | 220px   | Adresse email du contact       |
+| Société        | 160px   | Nom de l'entreprise            |
+| Phone      | 160px   | Number ou "-"                  |
+| Créé le        | 140px   | Date creation                  |
+| Actions        | 100px   | ✎ Edit, × Delete        |
+
+# INTERACTIONS
+
+- Clic "+ Add contact" → Modal creation contact
+- Clic "↑ Importer" → Modal import CSV/vCard
+- Clic "↓ Exporter" → Téléloading CSV/vCard
+- Clic ✎ → Modal edit contact
+- Clic × → Modal confirm deletion
+
+# RESTRICTIONS
+
+⚠️ Les contacts externes Exchange sont UNIQUEMENT disponibles pour :
+- Exchange (toutes versions)
+
+Les contacts apparaissent dans le carnet d'adresses global (GAL) de tous les users Exchange du domain.
+
+# API ENDPOINTS
+
+GET    /email/exchange/{org}/{domain}/contacts       → Liste contacts
+POST   /email/exchange/{org}/{domain}/contacts       → Create contact
+GET    /email/exchange/{org}/{d}/contacts/{id}       → Details contact
+PUT    /email/exchange/{org}/{d}/contacts/{id}       → Edit contact
+DELETE /email/exchange/{org}/{d}/contacts/{id}       → Delete contact
+POST   /email/exchange/{org}/{domain}/contacts/import → Import CSV/vCard
+GET    /email/exchange/{org}/{domain}/contacts/export → Export CSV/vCard
+
+================================================================================

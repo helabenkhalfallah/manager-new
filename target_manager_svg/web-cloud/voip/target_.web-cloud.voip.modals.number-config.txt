@@ -1,0 +1,72 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.modal.number-config.svg
+Modal:   Configuration d'un number (alias)
+Context: Page Number - Configuration
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| +33 800 123 456       | Route param {serviceName}                     |
+| easyHunting           | GET /telephony/{ba}/number/{sn} → featureType |
+| File d'attente        | number → configType                           |
+| Séquentielle          | number → strategy                             |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre + bouton close
+2. CONTENT
+   - Info number (bandeau)
+   - Sélecteur type de configuration (3 cards)
+   - Dropdown Stratégie de distribution
+   - Dropdown Musique d'attente
+   - Options (checkboxes)
+3. FOOTER - Boutons Save / Cancel
+
+# DIMENSIONS
+- Width: 600px
+- Height: 550px
+- Padding: 24px
+
+# TYPES DE CONFIGURATION
+| Type | Description |
+|------|-------------|
+| File d'attente | Distribution des calls aux agents |
+| SVI Menu | Menu vocal interactif avec choix |
+| Renvoi direct | Redirection vers une line unique |
+
+# STRATÉGIES DE DISTRIBUTION
+| Stratégie | Description |
+|-----------|-------------|
+| Séquentielle | Les agents sont callés l'un après l'autre |
+| Simultanée | Tous les agents sonnent en même temps |
+| Cyclique | Round-robin entre les agents |
+| Aléatoire | Un agent choisi au hasard |
+| Moins d'calls | L'agent ayant pris le moins d'calls |
+
+# OPTIONS
+| Option | Description |
+|--------|-------------|
+| Position file | Annonce la position d'attente |
+| Enregistrement | Enregistre tous les calls |
+| Débordement | Redirige vers email si timeout |
+| Filtrage horaire | Différents comportements selon l'heure |
+
+# INTERACTIONS
+- Clic ✕ → Close modal
+- Clic type config → Sélectionner
+- Dropdown stratégie → Choisir stratégie
+- Clic "Changer" musique → Modal upload audio
+- Checkbox → Activer/désactiver option
+- Clic "Save" → PUT API + close
+
+# API ENDPOINTS
+GET /telephony/{ba}/number/{sn}              → Config number
+PUT /telephony/{ba}/number/{sn}              → Edit config
+GET /telephony/{ba}/number/{sn}/easyHunting  → Config easyHunting
+
+================================================================================

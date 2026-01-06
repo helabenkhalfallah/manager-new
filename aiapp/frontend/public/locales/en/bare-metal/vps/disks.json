@@ -1,0 +1,32 @@
+{
+  "title": "Disks",
+  "description": "Manage your VPS disks",
+  "loading": "Loading...",
+  "error": "Error loading",
+  "empty": "No disks found",
+  "bandwidthLimit": "Bandwidth limit",
+  "id": "ID",
+  "field": {
+    "name": "Name",
+    "size": "Size",
+    "type": "Type",
+    "state": "State",
+    "primary": "Primary",
+    "additional": "Additional"
+  },
+  "type": {
+    "ssd": "SSD",
+    "hdd": "HDD",
+    "nvme": "NVMe"
+  },
+  "state": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "error": "Error"
+  },
+  "action": {
+    "add": "Add disk",
+    "remove": "Remove",
+    "resize": "Resize"
+  }
+}

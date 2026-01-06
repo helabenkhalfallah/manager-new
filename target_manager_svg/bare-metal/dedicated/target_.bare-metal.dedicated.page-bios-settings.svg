@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .btn-primary { fill: #0050D7; }
+      .btn-outline { stroke: #0050D7; stroke-width: 1; fill: #FFFFFF; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .bg-warning { fill: #FEF3C7; }
+      .toggle-on { fill: #0050D7; }
+      .toggle-off { fill: #E5E7EB; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Home</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="120" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Dedicated Servers</text>
+  <rect x="35" y="85" width="110" height="3" class="bg-primary"/>
+  <text x="170" y="75" class="text-muted" font-size="14">VPS</text>
+
+  <!-- Content Area -->
+  <g transform="translate(40, 120)">
+    <!-- Header -->
+    <text x="0" y="24" class="text-dark" font-size="22" font-weight="600">BIOS Settings</text>
+    <text x="0" y="54" class="text-muted" font-size="13">Manage the BIOS settings of your dedicated server.</text>
+
+    <!-- Settings form -->
+    <g transform="translate(0, 90)">
+      <rect x="0" y="0" width="1000" height="500" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1000" height="500" rx="8" class="border"/>
+
+      <!-- Boot mode -->
+      <g transform="translate(30, 30)">
+        <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Boot Mode</text>
+        <g transform="translate(0, 25)">
+          <!-- UEFI option (selected) -->
+          <g transform="translate(0, 0)">
+            <rect x="0" y="0" width="200" height="50" rx="4" fill="#EFF6FF" stroke="#0050D7"/>
+            <circle cx="25" cy="25" r="10" fill="#0050D7"/>
+            <circle cx="25" cy="25" r="4" fill="white"/>
+            <text x="50" y="30" class="text-dark" font-size="13">UEFI</text>
+          </g>
+          <!-- Legacy option -->
+          <g transform="translate(220, 0)">
+            <rect x="0" y="0" width="200" height="50" rx="4" fill="white" stroke="#E5E7EB"/>
+            <circle cx="25" cy="25" r="10" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+            <text x="50" y="30" class="text-dark" font-size="13">Legacy BIOS</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- C-States -->
+      <g transform="translate(30, 130)">
+        <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">C-States (Power Saving)</text>
+        <g transform="translate(0, 25)">
+          <rect x="0" y="0" width="40" height="22" rx="11" class="toggle-on"/>
+          <circle cx="28" cy="11" r="8" fill="white"/>
+          <text x="60" y="16" class="text-muted" font-size="13">Enabled</text>
+        </g>
+      </g>
+
+      <!-- Hyper-Threading -->
+      <g transform="translate(30, 200)">
+        <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Hyper-Threading</text>
+        <g transform="translate(0, 25)">
+          <rect x="0" y="0" width="40" height="22" rx="11" class="toggle-on"/>
+          <circle cx="28" cy="11" r="8" fill="white"/>
+          <text x="60" y="16" class="text-muted" font-size="13">Enabled</text>
+        </g>
+      </g>
+
+      <!-- Virtualization -->
+      <g transform="translate(30, 270)">
+        <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Virtualization (VT-x/AMD-V)</text>
+        <g transform="translate(0, 25)">
+          <rect x="0" y="0" width="40" height="22" rx="11" class="toggle-on"/>
+          <circle cx="28" cy="11" r="8" fill="white"/>
+          <text x="60" y="16" class="text-muted" font-size="13">Enabled</text>
+        </g>
+      </g>
+
+      <!-- SGX -->
+      <g transform="translate(30, 340)">
+        <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Intel SGX</text>
+        <g transform="translate(0, 25)">
+          <rect x="0" y="0" width="40" height="22" rx="11" class="toggle-off"/>
+          <circle cx="12" cy="11" r="8" fill="white"/>
+          <text x="60" y="16" class="text-muted" font-size="13">Disabled</text>
+        </g>
+      </g>
+
+      <!-- Save button -->
+      <g transform="translate(30, 420)">
+        <rect x="0" y="0" width="120" height="40" rx="4" class="btn-primary"/>
+        <text x="60" y="26" class="text-white" font-size="13" text-anchor="middle">Save</text>
+      </g>
+    </g>
+
+    <!-- Warning -->
+    <g transform="translate(0, 610)">
+      <rect x="0" y="0" width="1000" height="40" rx="4" class="bg-warning"/>
+      <text x="20" y="26" class="text-warning" font-size="12">Warning: Changes require a server reboot to be applied.</text>
+    </g>
+  </g>
+</svg>

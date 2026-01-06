@@ -1,0 +1,27 @@
+{
+  "title": "Tâches",
+  "description": "Historique des opérations.",
+  "loading": "Chargement...",
+  "empty": "Aucune tâche",
+  "selectIp": "Sélectionnez une adresse IP",
+  "noTasks": "Aucune tâche à afficher",
+  "columns": {
+    "id": "ID",
+    "type": "Type",
+    "status": "Statut",
+    "createdAt": "Date",
+    "completedAt": "Terminé"
+  },
+  "table": {
+    "function": "Fonction",
+    "status": "Statut",
+    "startDate": "Date de début",
+    "lastUpdate": "Dernière mise à jour"
+  },
+  "status": {
+    "pending": "En attente",
+    "running": "En cours",
+    "completed": "Terminé",
+    "failed": "Échoué"
+  }
+}

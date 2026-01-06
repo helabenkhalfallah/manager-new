@@ -1,0 +1,57 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-order-quota.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Wizard (quota order)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 600 450" (600x450)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 600px (overlay), 500px (modal)
+- Height: 450px (overlay), 390px (modal)
+- Position: x=50, y=30
+- Header: Standard style (fill=#F9FAFB)
+  - Title: "Commander du quota CDN"
+  - Close button (x)
+- Stepper: 3 steps (compact circles)
+  - Step 1: Active (#0050D7)
+  - Step 2-3: Inactive (#E5E7EB)
+- Content:
+  - Radio options: 100Go, 500Go, 1To, 10To with prices
+  - First option selected (#0050D7)
+  - Info box: Blue (#DBEAFE) with quota info
+- Buttons: Cancel + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal background: #FFFFFF
+[OK] Header background: #F9FAFB
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB
+[OK] Radio selected: #0050D7
+[OK] Info box: #DBEAFE (blue)
+[OK] Info text: #0050D7
+[OK] Primary button: #0050D7
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Modal wizard)
+- Modal dialogs have different dimensions by design
+- Compact stepper for modal context
+- Radio selection working properly
+- Design tokens correctly applied
+================================================================================

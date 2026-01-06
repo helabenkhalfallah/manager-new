@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Storage</text>
+  <text x="190" y="75" class="text-muted" font-size="14">Network</text>
+  <text x="270" y="75" class="text-primary" font-size="14" font-weight="600">AI & Machine Learning</text>
+  <rect x="265" y="85" width="140" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(20, 20)">
+      <text x="0" y="0" class="text-dark" font-size="18" font-weight="600">AI Dashboard</text>
+      <text x="0" y="25" class="text-muted" font-size="12">Gerez vos ressources AI et Machine Learning</text>
+
+      <!-- Tabs NAV4 -->
+      <g transform="translate(0, 55)">
+        <rect x="0" y="0" width="130" height="36" rx="4" fill="#0050D7"/>
+        <text x="65" y="23" class="text-white" font-size="12" text-anchor="middle">Tableau de bord</text>
+        <text x="165" y="23" class="text-muted" font-size="12">Utilisateurs</text>
+        <text x="270" y="23" class="text-muted" font-size="12">Tokens</text>
+        <text x="355" y="23" class="text-muted" font-size="12">Docker registries</text>
+        <text x="490" y="23" class="text-muted" font-size="12">Depots Git prives</text>
+        <text x="620" y="23" class="text-muted" font-size="12">Datastores S3</text>
+      </g>
+
+      <!-- Dashboard tiles row 1 -->
+      <g transform="translate(0, 115)">
+        <!-- AI Notebooks tile -->
+        <rect x="0" y="0" width="320" height="180" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="20" y="30" class="text-dark" font-size="14" font-weight="600">AI Notebooks</text>
+        <rect x="20" y="50" width="60" height="60" rx="8" fill="#DBEAFE"/>
+        <text x="50" y="88" class="text-primary" font-size="24" text-anchor="middle">📓</text>
+        <text x="100" y="70" class="text-dark" font-size="28" font-weight="700">3</text>
+        <text x="100" y="95" class="text-muted" font-size="11">notebooks actifs</text>
+        <text x="20" y="140" class="text-muted" font-size="11">Environnements Jupyter pour</text>
+        <text x="20" y="158" class="text-muted" font-size="11">vos experimentations ML</text>
+
+        <!-- AI Training tile -->
+        <rect x="340" y="0" width="320" height="180" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="360" y="30" class="text-dark" font-size="14" font-weight="600">AI Training</text>
+        <rect x="360" y="50" width="60" height="60" rx="8" fill="#FEF3C7"/>
+        <text x="390" y="88" fill="#D97706" font-size="24" text-anchor="middle">🏋️</text>
+        <text x="440" y="70" class="text-dark" font-size="28" font-weight="700">5</text>
+        <text x="440" y="95" class="text-muted" font-size="11">jobs en cours</text>
+        <text x="360" y="140" class="text-muted" font-size="11">Entrainement de modeles</text>
+        <text x="360" y="158" class="text-muted" font-size="11">avec GPU haute performance</text>
+
+        <!-- AI Deploy tile -->
+        <rect x="680" y="0" width="320" height="180" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="700" y="30" class="text-dark" font-size="14" font-weight="600">AI Deploy</text>
+        <rect x="700" y="50" width="60" height="60" rx="8" fill="#DEF7EC"/>
+        <text x="730" y="88" fill="#059669" font-size="24" text-anchor="middle">🚀</text>
+        <text x="780" y="70" class="text-dark" font-size="28" font-weight="700">2</text>
+        <text x="780" y="95" class="text-muted" font-size="11">apps deployees</text>
+        <text x="700" y="140" class="text-muted" font-size="11">Deploiement de modeles</text>
+        <text x="700" y="158" class="text-muted" font-size="11">en production via API</text>
+      </g>
+
+      <!-- Dashboard tiles row 2 -->
+      <g transform="translate(0, 315)">
+        <!-- Resources usage -->
+        <rect x="0" y="0" width="500" height="200" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="20" y="30" class="text-dark" font-size="14" font-weight="600">Utilisation des ressources</text>
+        
+        <text x="20" y="70" class="text-muted" font-size="11">GPU</text>
+        <rect x="100" y="58" width="350" height="16" rx="4" fill="#F3F4F6"/>
+        <rect x="100" y="58" width="210" height="16" rx="4" fill="#0050D7"/>
+        <text x="460" y="70" class="text-dark" font-size="11">60%</text>
+
+        <text x="20" y="105" class="text-muted" font-size="11">vCPU</text>
+        <rect x="100" y="93" width="350" height="16" rx="4" fill="#F3F4F6"/>
+        <rect x="100" y="93" width="140" height="16" rx="4" fill="#059669"/>
+        <text x="460" y="105" class="text-dark" font-size="11">40%</text>
+
+        <text x="20" y="140" class="text-muted" font-size="11">RAM</text>
+        <rect x="100" y="128" width="350" height="16" rx="4" fill="#F3F4F6"/>
+        <rect x="100" y="128" width="280" height="16" rx="4" fill="#D97706"/>
+        <text x="460" y="140" class="text-dark" font-size="11">80%</text>
+
+        <text x="20" y="175" class="text-muted" font-size="11">Stockage</text>
+        <rect x="100" y="163" width="350" height="16" rx="4" fill="#F3F4F6"/>
+        <rect x="100" y="163" width="87" height="16" rx="4" fill="#6B7280"/>
+        <text x="460" y="175" class="text-dark" font-size="11">25%</text>
+
+        <!-- Recent activity -->
+        <rect x="520" y="0" width="480" height="200" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="540" y="30" class="text-dark" font-size="14" font-weight="600">Activite recente</text>
+        
+        <text x="540" y="65" class="text-muted" font-size="11">Il y a 5 min</text>
+        <text x="640" y="65" class="text-dark" font-size="12">Notebook "experiment-01" demarre</text>
+
+        <text x="540" y="95" class="text-muted" font-size="11">Il y a 15 min</text>
+        <text x="640" y="95" class="text-dark" font-size="12">Job "training-bert-v2" termine</text>
+
+        <text x="540" y="125" class="text-muted" font-size="11">Il y a 1h</text>
+        <text x="640" y="125" class="text-dark" font-size="12">App "inference-api" redemarree</text>
+
+        <text x="540" y="155" class="text-muted" font-size="11">Il y a 2h</text>
+        <text x="640" y="155" class="text-dark" font-size="12">Token "api-prod" regenere</text>
+
+        <text x="540" y="185" class="text-primary" font-size="11">Voir tout l'historique →</text>
+      </g>
+
+      <!-- Quick actions -->
+      <g transform="translate(0, 535)">
+        <rect x="0" y="0" width="1000" height="80" rx="8" fill="#F9FAFB"/>
+        <text x="20" y="30" class="text-dark" font-size="13" font-weight="500">Actions rapides</text>
+
+        <rect x="20" y="45" width="180" height="28" rx="4" fill="#0050D7"/>
+        <text x="110" y="63" class="text-white" font-size="11" text-anchor="middle">+ Nouveau Notebook</text>
+
+        <rect x="215" y="45" width="180" height="28" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="305" y="63" class="text-primary" font-size="11" text-anchor="middle">+ Nouveau Job</text>
+
+        <rect x="410" y="45" width="180" height="28" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="500" y="63" class="text-primary" font-size="11" text-anchor="middle">+ Deployer App</text>
+
+        <rect x="605" y="45" width="180" height="28" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="695" y="63" class="text-dark" font-size="11" text-anchor="middle">Documentation</text>
+      </g>
+    </g>
+  </g>
+</svg>

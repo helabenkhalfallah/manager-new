@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-datacenter-manage-nsx.svg
+Type: Full Page with Modal (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900 (viewBox="0 0 1440 900")
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] LEFT PANEL: x=24, width=280px
+[OK] RIGHT PANEL: x=320, width=1096px
+[OK] Design system colors: Correct
+[OK] Modal overlay: rgba(0,0,0,0.5)
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page complete avec modal superpose
+- Modal: Modifier les noeuds NSX Edge
+- 3 cartes de taille NSX Edge: Medium (actuel), Large (selectionne), Extra Large
+- Radio buttons pour selection
+- Banniere info bleue #DBEAFE
+- Prix indique: 0,02EUR HT/vCPU/mois
+- Boutons Annuler / Confirmer
+
+================================================================================

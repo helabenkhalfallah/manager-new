@@ -1,0 +1,9 @@
+DEVIATION: Non-standard canvas and structure
+- viewBox="0 0 1200 600" (expected: 0 0 1440 900)
+- Width 1200px, Height 600px (expected: 1440x900)
+- NAV1: height=56px (expected: 50px)
+- NAV2: Missing
+- LEFT PANEL: Missing
+- RIGHT PANEL: Missing standard structure
+- Content area: Does not start at y=105
+- Service mapper component with different layout

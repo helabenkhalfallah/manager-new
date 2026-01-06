@@ -1,0 +1,62 @@
+# Cahier des Charges : public-cloud/object-storage - Edit Règle Réplication
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Edit une règle de réplication
+- **Type** : Modal formulaire édition
+- **Objectif** : Edit une règle de réplication existante
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal blanche (600x640px)
+- Barre orange en haut (modification)
+- Titre + bouton close
+- Formulaire avec valeurs existantes
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Identifiant, priorité
+- **OdsSelect** : Container destination, classe storage
+- **OdsToggle** : Statut, Delete markers
+- **OdsButton** : Cancel (outline), Edit (primary)
+
+## 4. HEADER
+- **Barre orange** : Indicateur édition
+- **Titre** : "Edit une règle de réplication"
+- **Bouton close** : ×
+
+## 5. FORMULAIRE
+
+### Identifiant de la règle
+- **Input** : "replication-rule-001"
+- **Helper** : "Un identifiant unique pour cette règle de réplication (3-255 caractères)"
+
+### Container de destination
+- **Select** : "backup-container-gra"
+- **Helper** : "Le container de destination où les objets seront répliqués"
+
+### Priorité
+- **Input** : 100 (120px)
+- **Helper** : "La priorité de la règle (1-999)"
+
+### Section : Options de réplication supplémentaires
+
+#### Classe de storage en destination
+- **Select** : "Standard"
+
+#### Statut
+- **Toggle** : ● Activé (bleu)
+
+#### Réplication des marqueurs de deletion
+- **Toggle** : ○ Désactivé (gris)
+
+## 6. BOUTONS
+- Cancel (outline primary)
+- Edit (primary)
+
+## 7. APIS & ENDPOINTS
+- PUT /cloud/project/{projectId}/storage/{containerId}/replication/{ruleId}
+  - Body: { destination, priority, storageClass, status, deleteMarkerReplication }
+  - Modifie la règle de réplication
+- GET /cloud/project/{projectId}/storage/{containerId}/replication/{ruleId}
+  - Récupère les details de la règle

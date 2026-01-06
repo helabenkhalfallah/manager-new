@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.modal.account-delete.svg
+Route:   /web-cloud/emails/{domain}/account/{account} (modal)
+Action:  DELETE /email/domain/{domain}/account/{account}
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source                        |
+|---------------------------|-------------------------------|
+| contact@mondomain.fr     | {account}@{domain}            |
+| contact                   | Input confirmation user|
+
+================================================================================
+
+STRUCTURE MODAL
+1. Overlay sombre
+2. Container 450x320px centre
+3. Header rouge: Titre deletion
+4. Body:
+   - Banniere warning
+   - Info compte a delete
+   - Input confirmation
+5. Footer: Cancel/Delete (rouge)
+
+VALIDATION
+- L'user doit taper le nom du compte (sans @domain)
+- Bouton Delete desactive tant que confirmation incorrecte
+
+API ENDPOINT
+DELETE /email/domain/{domain}/account/{account}
+
+================================================================================

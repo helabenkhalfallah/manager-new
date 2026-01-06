@@ -1,0 +1,15 @@
+{
+  "title": "Espace de stockage",
+  "description": "Visualisez l'utilisation de l'espace.",
+  "loading": "Chargement...",
+  "totalSpace": "Espace total",
+  "usedSpace": "Espace utilisé",
+  "availableSpace": "Espace disponible",
+  "usagePercent": "Utilisation",
+  "perPool": "Par pool",
+  "chart": {
+    "title": "Répartition de l'espace",
+    "used": "Utilisé",
+    "available": "Disponible"
+  }
+}

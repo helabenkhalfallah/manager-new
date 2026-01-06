@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK NETAPP ACLTAB - Tab styles
+   ============================================================ */
+
+.acl-tab { padding: 0; }
+.acl-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.acl-tab .info-text { color: #666; }

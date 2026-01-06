@@ -1,0 +1,15 @@
+/* GENERAL / ACCOUNT / SECURITY / AUTH / 2FA - Styles */
+.twofa-tab { padding: 0; }
+.twofa-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.twofa-status { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.status-badge { padding: 6px 12px; border-radius: 4px; font-weight: 500; }
+.status-badge.enabled { background: #d4edda; color: #155724; }
+.status-badge.disabled { background: #f8d7da; color: #721c24; }
+.twofa-setup { background: #f5f5f5; padding: 24px; border-radius: 8px; }
+.qr-code { text-align: center; margin: 16px 0; }
+.qr-code img { max-width: 200px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 4px; }
+.form-group input { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 200px; }
+.btn-primary { background: #0050d3; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.btn-danger { background: #dc3545; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }

@@ -1,0 +1,44 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-delete-node.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (Dialog Confirmation avec details)
+Note: Modale de confirmation de suppression avec informations
+
+## DIMENSIONS
+- viewBox: "0 0 600 400" (MODAL - dimensions adaptees)
+- width: 600
+- height: 400
+
+## STRUCTURE MODAL
+- Overlay: OK (rgba(0,0,0,0.5))
+- Container: 500x340px avec rx="8"
+- Header: Titre "Delete un noeud" avec close (x)
+- Toggle: Affichage prix Heure/Mois
+- Content:
+  - Nombre de noeuds actuels (3)
+  - Reduction facture: 45,00 EUR HT (text-success #059669)
+- Warning box: Fond rouge (#FEF2F2)
+  - "Attention : cette action est irreversible"
+  - "Les donnees du noeud seront definitivement supprimees"
+- Footer: Boutons Cancel/Valider (danger #DC2626)
+
+## CONFORMITE MODALE
+[OK] Overlay semi-transparent
+[OK] Container avec border-radius
+[OK] Shadow effect (drop-shadow)
+[OK] Header avec titre et close button
+[OK] Separateur ligne
+[OK] Toggle switch pour unite prix
+[OK] Montant en vert (economie)
+[OK] Warning box rouge
+[OK] Bouton danger (#DC2626)
+[OK] Boutons d'action (Cancel/Valider)
+[OK] Couleurs conformes
+[OK] Font-family: Source Sans Pro
+
+## VERDICT: CONFORME (Modal Confirmation)
+================================================================================

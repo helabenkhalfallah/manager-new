@@ -1,0 +1,74 @@
+#!/bin/bash
+# old_manager.telecom.pack.order-follow-up.txt
+# Suivi de Order pack xDSL
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.order-follow-up.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Suivi de Order
+
+DESCRIPTION:
+Suivi détaillé de la Order et installation d'un pack xDSL.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack xDSL > Suivi Order                │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📋 Suivi de votre Order #{orderId}                          │
+│                                                                 │
+│  Pack: xDSL Pro - VDSL2                                         │
+│  Adresse: 123 Rue de Paris, 75001 PARIS                         │
+│                                                                 │
+│  Progression globale:                                           │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ✅───────✅───────✅───────🔵───────○───────○               ││
+│  │ Order  Validation Production RDV Tech Installation Actif ││
+│  │ 15/12    16/12     17/12     En cours                       ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Détail des étapes:                                             │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ✅ 15/12 09:30 - Order validée                           ││
+│  │    Votre Order a été enregistrée.                        ││
+│  │                                                             ││
+│  │ ✅ 16/12 14:00 - Validation technique                       ││
+│  │    L'éligibilité de votre ligne a été confirmée.            ││
+│  │                                                             ││
+│  │ ✅ 17/12 10:00 - Production en cours                        ││
+│  │    Votre ligne est en cours de création chez l'opérateur.   ││
+│  │                                                             ││
+│  │ 🔵 En attente - Rendez-vous technicien                      ││
+│  │    Prise de rendez-vous pour l'intervention.                ││
+│  │    [Choisir un créneau]                                     ││
+│  │                                                             ││
+│  │ ○ À venir - Installation                                    ││
+│  │ ○ À venir - Activation                                      ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  📦 Suivi colis modem:                                          │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ Transporteur: Chronopost  │  N°: 1234567890                 ││
+│  │ Status: En cours de livraison  │  [Suivre le colis]         ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  ❓ Une question ?  [Contacter le support]                      │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /pack/xdsl/{packName}/tasks
+GET /freefax/mainService
+GET /me/order/{orderId}/followUp
+GET /xdsl/{serviceName}/orderFollowUp
+
+COMPONENTS:
+- oui-progress-tracker (progression)
+- oui-timeline (étapes détaillées)
+- oui-message (info colis)
+- oui-button (actions)
+- oui-link (suivi externe)
+
+STATE: pack-order-follow-up
+EOF

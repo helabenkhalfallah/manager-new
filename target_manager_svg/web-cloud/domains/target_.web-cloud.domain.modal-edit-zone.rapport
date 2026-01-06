@@ -1,0 +1,50 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-edit-zone.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL FULL-SCREEN (avec overlay)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 1440 750"
+- width: 1440
+- height: 750
+
+CONFORMITE FULL-SCREEN: PARTIELLEMENT CONFORME
+- Largeur 1440px correcte
+- Hauteur 750px (au lieu de 900px standard)
+- Overlay rgba(0,0,0,0.4)
+- Modal large 900x690
+
+STRUCTURE DETECTEE:
+- Background #F9FAFB avec overlay
+- Modal centree (translate 270,30)
+- Header "Modifier une entree DNS"
+- Wizard steps (1-Modification, 2-Resume)
+- Formulaire: Type, Sous-domaine, TTL, Cible
+- Panel aide lateral
+- Info bloc "Valeur actuelle"
+- Footer avec Annuler/Suivant
+
+DESIGN SYSTEM:
+- [OK] Overlay correct
+- [OK] Header #F3F4F6
+- [OK] Wizard step actif #0050D7
+- [OK] Wizard step inactif #E5E7EB
+- [OK] Input fields avec bordure #E5E7EB
+- [OK] Info bloc #E8F0FE
+- [OK] Help panel #F9FAFB
+- [OK] Bouton primary #0050D7
+- [OK] Police Source Sans Pro
+
+REMARQUES:
+- Hauteur non standard (750 vs 900) - acceptable pour modal wizard
+- Structure wizard bien implementee
+- Panel aide contextuel bien positionne
+
+NOTE: SVG modal wizard - dimensions adaptees
+================================================================================
+STATUT: CONFORME AVEC REMARQUES
+================================================================================

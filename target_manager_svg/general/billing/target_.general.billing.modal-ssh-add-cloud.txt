@@ -1,0 +1,52 @@
+# Cahier des Charges : home/billing - Modal add clé SSH Cloud
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de sélection
+- **Contexte** : Page clés SSH
+- **Objectif** : Add une clé SSH existante à un projet Public Cloud
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 450px |
+| Modal hauteur | 260px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsSelect** : Projet Public Cloud
+- **OdsText** : Instructions
+- **OdsButton** : Cancel, Add
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Add une clé SSH" |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+
+### Titre section
+| Texte |
+|-------|
+| "Sélectionner un projet Cloud" |
+
+### Champ
+| Champ | Type | Valeur exemple |
+|-------|------|----------------|
+| Projet Public Cloud * | Select | "Mon projet PCI - abc123" |
+
+### Aide
+| Texte |
+|-------|
+| "La clé SSH sera ajoutée au projet sélectionné et pourra être utilisée lors de la création de nouvelles instances." |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Ferme modal |
+| Add | Primary | Ajoute la clé au projet |
+
+## 7. APIS & ENDPOINTS
+- GET /cloud/project - Liste des projets PCI
+- POST /cloud/project/{projectId}/sshkey - Add clé SSH au projet
+

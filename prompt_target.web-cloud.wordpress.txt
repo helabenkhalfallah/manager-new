@@ -1,0 +1,1338 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - Web Cloud > Wordpress
+================================================================================
+
+| Element                            | Valeur                                                        |
+|------------------------------------|---------------------------------------------------------------|
+| **Prompt**                         | /home/ubuntu/prompt_target.web-cloud.wordpress.txt            |
+| **Destination finale utilisateur** | /home/ubuntu/target_manager_svg/web-cloud/wordpress/          |
+| **Destination Claude (outputs)**   | /mnt/user-data/outputs/target_manager_svg/web-cloud/wordpress/|
+
+Version: v8 (2026-01-01) - Conformité NAV3/NAV4 terminologie + CSS specs
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+Changelog v8:
+- FIX: `.wp-nav3-btn { font-size: 11px }` (aligné prompt_target.txt NAV3=11px)
+- FIX: Terminologie clarifiée - NAV3 dans LEFT PANEL, NAV4 dans RIGHT PANEL
+- FIX: `--font-family` priorité 'Source Sans Pro' dans globals.css
+
+Changelog v7:
+- FIX: `.wp-sidebar` ajout `flex-shrink: 0` (empêche compression)
+- FIX: `.wp-main` ajout `min-width: 0` (empêche débordement)
+- FIX: `.wp-nav3-btn` ajout `flex: 1` (boutons égaux)
+- Clarification terminologie: NAV3=sidebar selector, NAV4=right panel tabs
+
+Changelog v6:
+- NAV3 selector dans sidebar (bouton "Général" actif, largeur auto)
+- NAV4 tabs toujours visibles ET CLIQUABLES dans right panel
+- Sans service: Général=Onboarding, autres tabs=contenu vide
+- Header dynamique: titre service OU "WordPress Managé" + subtitle
+
+Changelog v5:
+- NAV3 selector ajouté dans sidebar
+- NAV4 tabs toujours visibles dans right panel
+
+================================================================================
+
+##############################################################################
+# 0. VISION PRODUIT - WORDPRESS MANAGÉ
+##############################################################################
+
+### Principes fondamentaux
+
+1. **WordPress clé en main** : Installation, mise à jour, sécurité gérés par OVH
+2. **Plusieurs sites** : Un client peut avoir plusieurs instances WordPress
+3. **Offers différenciées** : Start, Pro, Business avec features croissantes
+4. **Quick actions** : Accès admin WP, visiter site, vider cache en 1 clic
+5. **Domains multiples** : Domaine principal + alias avec SSL individuel
+6. **Performances intégrées** : CDN, cache serveur, optimisations
+
+### Offers WordPress
+
+| Offer | Badge | Storage | CDN | Staging | Backup |
+|-------|-------|----------|-----|---------|--------|
+| **Start** | `Start` | 10 Go | ❌ | ❌ | Quotidien |
+| **Pro** | `Pro` | 50 Go | ✅ | ❌ | Quotidien |
+| **Business** | `Business` | 100 Go | ✅ | ✅ | Horaire |
+
+### États d'un site WordPress
+
+| État | Badge | Couleur | Description |
+|------|-------|---------|-------------|
+| active | 🟢 Actif | #10B981 | Site opérationnel |
+| installing | 🟡 Installation | #F59E0B | En cours d'installation |
+| updating | 🟡 Mise à jour | #F59E0B | Mise à jour en cours |
+| suspended | 🔴 Suspendu | #EF4444 | Site suspendu |
+| error | 🔴 Erreur | #EF4444 | Problème technique |
+
+### Modèle de données
+
+```
+SITE WORDPRESS
+├── Identité
+│   ├── serviceName: "wp-abc123"
+│   ├── displayName: "mon-blog.fr"
+│   ├── url: "https://mon-blog.fr"
+│   └── state: active | installing | updating | suspended
+│
+├── Versions
+│   ├── wordpressVersion: "6.4.2"
+│   ├── phpVersion: "8.2"
+│   └── updateAvailable: true | false
+│
+├── Configuration
+│   ├── offer: Start | Pro | Business
+│   ├── datacenter: "rbx1" | "gra1" | "sbg1"
+│   ├── sslEnabled: true
+│   ├── cdnEnabled: true (Pro/Business)
+│   └── autoUpdate: true | false
+│
+├── Admin
+│   ├── adminUser: "admin"
+│   └── adminUrl: "https://mon-blog.fr/wp-admin"
+│
+├── Domains
+│   ├── primary: "mon-blog.fr"
+│   └── aliases: ["www.mon-blog.fr", "monblog.com"]
+│
+├── Extensions
+│   ├── themes: [{ name, version, active, updateAvailable }]
+│   └── plugins: [{ name, version, active, updateAvailable }]
+│
+└── Sauvegardes
+    ├── automatic: [{ date, size, status }]
+    └── manual: [{ date, size, status, note }]
+```
+
+##############################################################################
+# 1. RAPPEL RÈGLES CRITIQUES (voir prompt_target.txt)
+##############################################################################
+
+❌ INTERDIT : Afficher le SVG dans la conversation
+✅ OBLIGATOIRE : tee vers /mnt/user-data/outputs/ + present_files
+✅ FICHIERS PAR PAIRE : target_.{route}.svg + target_.{route}.txt
+
+##############################################################################
+# 2. ARBORESCENCE NAV COMPLÈTE (IMPLÉMENTATION RÉELLE v6)
+##############################################################################
+
+```
+NAV1: Web Cloud (x=510)
+│
+└── NAV2: Wordpress (indicateur sous "Wordpress")
+    │
+    ├── /web-cloud/wordpress (INDEX)
+    │   │
+    │   │   LEFT PANEL (280px)
+    │   │   ├── NAV3 Selector: [Général] (1 bouton actif)
+    │   │   ├── 🔍 Rechercher...
+    │   │   ├── N site(s)
+    │   │   ├── Liste services (scrollable)
+    │   │   └── [+ Nouveau site] → Modal CreateWebsite
+    │   │
+    │   │   RIGHT PANEL (flex)
+    │   │   ├── Header dynamique (titre + actions)
+    │   │   ├── NAV3 Tabs (6 boutons cliquables)
+    │   │   └── Contenu tab actif
+    │   │
+    │   └── NAV3: 6 onglets (TOUS CLIQUABLES)
+    │       │
+    │       ├── [1] Général (/general) ← Défaut ✅ FONCTIONNEL
+    │       │   │
+    │       │   │   Sans service → ONBOARDING (offers + création)
+    │       │   │   Avec service → DASHBOARD:
+    │       │   │
+    │       │   ├── QUICK ACTIONS (4 boutons):
+    │       │   │   [Accéder admin] → lien externe /wp-admin
+    │       │   │   [Visiter site] → lien externe URL site
+    │       │   │   [Vider cache] → API flushCache
+    │       │   │   [Reset MDP] → API resetAdminPassword
+    │       │   │
+    │       │   ├── INFO WORDPRESS (card gauche):
+    │       │   │   État (🟢/🟡/🔴), Version WP, PHP, URL, Admin
+    │       │   │   [Mettre à jour WP] si updateAvailable
+    │       │   │
+    │       │   ├── INFO TECHNIQUE (card droite):
+    │       │   │   Offer, Datacenter, SSL, CDN, Auto-update
+    │       │   │   Création, Expiration
+    │       │   │
+    │       │   └── ZONE DANGER:
+    │       │       [Supprimer] → Modal DeleteWebsite
+    │       │
+    │       ├── [2] Domains (/domains) ⚠️ API NON DISPONIBLE
+    │       │   │
+    │       │   │   Message: "Gestion des domains non disponible"
+    │       │   │   [Ouvrir le Manager OVH] → lien externe
+    │       │   │
+    │       │   └── APIs manquantes:
+    │       │       GET/POST/DELETE /managedCMS/resource/{sn}/domains
+    │       │
+    │       ├── [3] Performance (/performance) ⚠️ API NON DISPONIBLE
+    │       │   │
+    │       │   │   Message: "Statistiques non disponibles"
+    │       │   │   [Ouvrir le Manager OVH] → lien externe
+    │       │   │
+    │       │   └── APIs manquantes:
+    │       │       GET/POST /managedCMS/resource/{sn}/cdn
+    │       │       GET/POST /managedCMS/resource/{sn}/cache
+    │       │
+    │       ├── [4] Extensions (/extensions) ⚠️ API NON DISPONIBLE
+    │       │   │
+    │       │   │   Message: "Gestion extensions non disponible"
+    │       │   │   [Ouvrir le Manager OVH] → lien externe
+    │       │   │   ⚠️ PAS DE NAV4 (API non disponible)
+    │       │   │
+    │       │   └── APIs manquantes:
+    │       │       GET/POST /managedCMS/resource/{sn}/theme
+    │       │       GET/POST /managedCMS/resource/{sn}/plugin
+    │       │
+    │       ├── [5] Sauvegardes (/backups) ⚠️ API NON DISPONIBLE
+    │       │   │
+    │       │   │   Message: "Sauvegardes non disponibles"
+    │       │   │   [Ouvrir le Manager OVH] → lien externe
+    │       │   │
+    │       │   └── APIs manquantes:
+    │       │       GET/POST/DELETE /managedCMS/resource/{sn}/backup
+    │       │
+    │       └── [6] Tâches (/tasks) ✅ FONCTIONNEL
+    │           │
+    │           ├── HEADER:
+    │           │   Titre + badge "N en cours"
+    │           │   [✓ Auto-refresh] toggle
+    │           │   [↻ Actualiser] bouton
+    │           │
+    │           ├── FILTRES (3 boutons toggle):
+    │           │   [Toutes (N)] [En cours (N)] [Terminées (N)]
+    │           │
+    │           ├── TABLE:
+    │           │   Opération | Statut | Début | Fin
+    │           │
+    │           └── INFO:
+    │               "Actualisation auto toutes les 30s"
+```
+
+### RÉCAPITULATIF NIVEAUX NAV
+
+| Niveau | Visuel | Position | Exemples WordPress |
+|--------|--------|----------|-------------------|
+| **NAV1** | Header bleu 50px | y=0 | Web Cloud (x=510) |
+| **NAV2** | Sous-header blanc 40px | y=50 | Wordpress (x=345) |
+| **NAV3** | Bouton toggle dans LEFT PANEL | top left panel | [Général] |
+| **NAV4** | 6 boutons dans RIGHT PANEL | après header | Général, Domains, Performance... |
+| **Sous-tabs** | Sous-tabs NAV4 (non implémenté) | - | ⚠️ Extensions: Thèmes/Plugins (API manquante) |
+| **ACTIONS** | Boutons + liens | Variable | Quick actions, Zone danger, Filtres |
+
+### MODALES DISPONIBLES
+
+| Modal | Déclencheur | Status |
+|-------|-------------|--------|
+| CreateWebsiteModal | Sidebar [+ Nouveau site] | ✅ |
+| ImportWebsiteModal | Onboarding [Importer] | ✅ |
+| DeleteWebsiteModal | GeneralTab [Supprimer] | ✅ |
+| AddDomainModal | - | ⚠️ Non utilisé (API manquante) |
+| ConfigureSslModal | - | ⚠️ Non utilisé (API manquante) |
+| ConfigureCdnModal | - | ⚠️ Non utilisé (API manquante) |
+| RestoreBackupModal | - | ⚠️ Non utilisé (API manquante) |
+
+### APIs FONCTIONNELLES (implémentées)
+
+| Endpoint | Usage |
+|----------|-------|
+| GET /managedCMS/resource | Liste resources |
+| GET /managedCMS/resource/{id} | Détails resource |
+| GET /managedCMS/resource/{id}/website | Liste websites |
+| GET /managedCMS/resource/{id}/website/{wid} | Détails website |
+| POST /managedCMS/resource/{id}/website | Créer website |
+| DELETE /managedCMS/resource/{id}/website/{wid} | Supprimer website |
+| GET /managedCMS/resource/{id}/website/{wid}/task | Liste tâches |
+| POST /managedCMS/resource/{id}/flushCache | Vider cache |
+| POST /managedCMS/resource/{id}/resetAdminPassword | Reset MDP |
+| POST /managedCMS/resource/{id}/update | MAJ WordPress |
+
+##############################################################################
+# 3. NAV1 - HEADER OVH
+##############################################################################
+
+Item actif: "Web Cloud" (x=510)
+
+```svg
+<!-- NAV1 - Web Cloud actif -->
+<rect width="1440" height="50" class="bg-header"/>
+<text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+<text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+<text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+<text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+<text x="510" y="32" class="text-white" font-size="14" font-weight="600">Web Cloud</text>
+<rect x="505" y="46" width="75" height="3" fill="#FFFFFF"/>
+<text x="620" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+```
+
+##############################################################################
+# 4. NAV2 - WEB CLOUD
+##############################################################################
+
+Position: y=50, height=40px, background=#FFFFFF, border-bottom=#E5E7EB
+Item actif: "Wordpress" (indicateur bleu dessous)
+
+| Item            | X    | État           |
+|-----------------|------|----------------|
+| Accueil         | 40   | muted          |
+| Domains et DNS | 110  | muted          |
+| Hébergement     | 240  | muted          |
+| Wordpress       | 345  | **active**     |
+| Emails          | 430  | muted          |
+| VoIP            | 500  | muted          |
+| Accès           | 550  | muted          |
+| Guides          | 1350 | primary        |
+
+```svg
+<!-- NAV2 WEB CLOUD - Wordpress actif -->
+<rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+<line x1="0" y1="89" x2="1440" y2="89" stroke="#E5E7EB"/>
+<text x="40" y="75" class="text-muted" font-size="14">Accueil</text>
+<text x="110" y="75" class="text-muted" font-size="14">Domains et DNS</text>
+<text x="240" y="75" class="text-muted" font-size="14">Hébergement</text>
+<text x="345" y="75" class="text-primary" font-size="14" font-weight="600">Wordpress</text>
+<rect x="340" y="85" width="70" height="3" fill="#0050D7"/>
+<text x="430" y="75" class="text-muted" font-size="14">Emails</text>
+<text x="500" y="75" class="text-muted" font-size="14">VoIP</text>
+<text x="550" y="75" class="text-muted" font-size="14">Accès</text>
+<text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+```
+
+##############################################################################
+# 5. NAV4 - TABS WORDPRESS dans RIGHT PANEL (6 onglets)
+##############################################################################
+
+Route: /web-cloud/wordpress/{serviceName}/{tab}
+
+**TERMINOLOGIE OFFICIELLE:**
+- NAV3 = Groupement dans LEFT PANEL (bouton "Général" au-dessus de recherche)
+- NAV4 = Fonction dans RIGHT PANEL (les 6 tabs: Général, Domains, etc.)
+
+**RÈGLE: NAV4 TOUJOURS VISIBLE ET CLIQUABLE**
+- Tous les tabs sont cliquables, avec ou sans service sélectionné
+- Sans service: clic sur tab → contenu vide (sauf Général → Onboarding)
+- Avec service: clic sur tab → affiche le contenu correspondant
+
+| #  | Tab          | X    | W    | Route         | Sans service (contenu) |
+|----|--------------|------|------|---------------|------------------------|
+| 1  | Général      | 0    | 65   | /general      | Onboarding             |
+| 2  | Domains     | 69   | 70   | /domains      | Vide                   |
+| 3  | Performance  | 143  | 95   | /performance  | Vide                   |
+| 4  | Extensions   | 242  | 80   | /extensions   | Vide                   |
+| 5  | Sauvegardes  | 326  | 90   | /backups      | Vide                   |
+| 6  | Tâches       | 420  | 55   | /tasks        | Vide                   |
+
+```svg
+<!-- NAV4 WORDPRESS (RIGHT PANEL) - Général actif -->
+<g transform="translate(0, 38)">
+  <rect x="0" y="0" width="65" height="26" rx="4" class="bg-primary"/>
+  <text x="32" y="17" class="text-white" font-size="11" text-anchor="middle">Général</text>
+
+  <rect x="69" y="0" width="70" height="26" rx="4" class="btn-outline"/>
+  <text x="104" y="17" class="text-primary" font-size="11" text-anchor="middle">Domains</text>
+
+  <rect x="143" y="0" width="95" height="26" rx="4" class="btn-outline"/>
+  <text x="190" y="17" class="text-primary" font-size="11" text-anchor="middle">Performance</text>
+
+  <rect x="242" y="0" width="80" height="26" rx="4" class="btn-outline"/>
+  <text x="282" y="17" class="text-primary" font-size="11" text-anchor="middle">Extensions</text>
+
+  <rect x="326" y="0" width="90" height="26" rx="4" class="btn-outline"/>
+  <text x="371" y="17" class="text-primary" font-size="11" text-anchor="middle">Sauvegardes</text>
+
+  <rect x="420" y="0" width="55" height="26" rx="4" class="btn-outline"/>
+  <text x="447" y="17" class="text-primary" font-size="11" text-anchor="middle">Tâches</text>
+</g>
+```
+
+##############################################################################
+# 6. NAV4 - SOUS-TABS EXTENSIONS
+##############################################################################
+
+### Extensions (NAV3=extensions) - 2 sous-tabs
+
+| # | Tab     | Route               |
+|---|---------|---------------------|
+| 1 | Thèmes  | /extensions         |
+| 2 | Plugins | /extensions-plugins |
+
+```svg
+<!-- NAV4 Extensions - Thèmes actif -->
+<g transform="translate(0, 70)">
+  <text x="0" y="14" class="text-primary" font-size="12" font-weight="500">Thèmes</text>
+  <rect x="0" y="18" width="50" height="2" fill="#0050D7"/>
+  
+  <text x="70" y="14" class="text-muted" font-size="12">Plugins</text>
+</g>
+```
+
+##############################################################################
+# 7. LEFT PANEL - SERVICE ITEMS
+##############################################################################
+
+Position: x=24, y=105, width=280px
+
+### 7.0 Structure Left Panel
+
+```
+┌─────────────────────────────────────┐
+│  [Général]                          │  ← NAV3 selector (1 bouton actif)
+├─────────────────────────────────────┤
+│  🔍 Rechercher...                   │  ← Search
+├─────────────────────────────────────┤
+│  N site(s)                          │  ← Count
+├─────────────────────────────────────┤
+│  🌐  mon-blog.fr              [Actif]│  ← Service items (scrollable)
+│      PHP 8.2 · Pro                  │
+├─────────────────────────────────────┤
+│  [+ Nouveau site]                   │  ← Action button
+└─────────────────────────────────────┘
+```
+
+### CSS Specs Critiques (v7)
+
+```css
+/* LEFT PANEL - Sidebar */
+.wp-sidebar {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  flex-shrink: 0;  /* CRITIQUE: empêche compression */
+}
+
+/* RIGHT PANEL - Main */
+.wp-main {
+  flex: 1;
+  min-width: 0;    /* CRITIQUE: empêche débordement */
+}
+
+/* NAV3 Selector (dans sidebar) */
+.wp-nav3-selector {
+  display: flex;
+  gap: 4px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.wp-nav3-btn {
+  flex: 1;         /* CRITIQUE: boutons égaux */
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 11px; /* SPEC: NAV3 tabs = 11px (prompt_target.txt) */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.wp-nav3-btn.active {
+  background: #0050D7;
+  color: #FFFFFF;
+  border-color: #0050D7;
+}
+```
+
+### 7.1 Service Item WordPress
+
+```svg
+<!-- Service item WordPress sélectionné -->
+<g transform="translate(6, 0)">
+  <rect x="0" y="0" width="268" height="88" rx="6" class="row-selected"/>
+  
+  <!-- Icône + Nom -->
+  <text x="12" y="22" font-size="16">🌐</text>
+  <text x="36" y="22" class="text-dark" font-size="13" font-weight="600">{displayName}</text>
+  
+  <!-- Version WP -->
+  <text x="12" y="42" class="text-muted" font-size="11">WordPress {wpVersion}</text>
+  
+  <!-- État -->
+  <circle cx="18" cy="58" r="5" fill="{stateColor}"/>
+  <text x="28" y="62" class="text-dark" font-size="11">{stateLabel}</text>
+  
+  <!-- Offer + Datacenter -->
+  <text x="12" y="80" class="text-muted" font-size="10">{offer} · {datacenter}</text>
+</g>
+```
+
+### 7.2 Variantes Service Item
+
+**Site actif:**
+```
+╔════════════════════════════════╗
+║ 🌐 mon-blog.fr                 ║ ← Sélectionné
+║ WordPress 6.4.2                ║
+║ 🟢 Actif                       ║
+║ Pro · rbx1                     ║
+╚════════════════════════════════╝
+```
+
+**Site avec MAJ disponible:**
+```
+┌────────────────────────────────┐
+│ 🌐 test-site.ovh               │
+│ WordPress 6.3.1                │
+│ 🟡 MAJ disponible              │ ← Alerte
+│ Start · sbg1                   │
+└────────────────────────────────┘
+```
+
+**Site en cours d'installation:**
+```
+┌────────────────────────────────┐
+│ 🌐 nouveau-site.fr             │
+│ WordPress --                   │
+│ 🟡 Installation...             │
+│ Business · gra1                │
+└────────────────────────────────┘
+```
+
+**Site suspendu:**
+```
+┌────────────────────────────────┐
+│ 🌐 ancien-site.com             │
+│ WordPress 6.2.0                │
+│ 🔴 Suspendu                    │
+│ Start · sbg1                   │
+└────────────────────────────────┘
+```
+
+##############################################################################
+# 8. RIGHT PANEL - CONTENU PAR TAB
+##############################################################################
+
+Position: x=320, y=105, width=1096px
+
+### 8.0 Comportement général
+
+**RÈGLE CRITIQUE: Header + NAV4 TOUJOURS VISIBLES ET CLIQUABLES**
+
+Le right panel affiche TOUJOURS:
+1. Header (titre dynamique + actions si service sélectionné)
+2. NAV4 tabs (6 boutons, TOUS cliquables)
+3. Contenu du tab actif (ou vide si pas de service)
+
+| État | Header | NAV4 | Contenu tab |
+|------|--------|------|-------------|
+| Aucun service + Général | "WordPress Managé" + subtitle | Tous cliquables | **Onboarding** |
+| Aucun service + autre tab | "WordPress Managé" + subtitle | Tous cliquables | **Vide** |
+| Service sélectionné | Nom site + meta + actions | Tous cliquables | Tab correspondant |
+
+### Logique de rendu du contenu
+
+```
+if (loading) → Spinner
+else if (!selectedWebsite) →
+    if (activeTab === 'general') → Onboarding
+    else → null (vide)
+else if (error) → Message erreur
+else if (legacyDetails) → renderTab()
+else → null
+```
+
+### 8.1 Header Right Panel
+
+**Avec service sélectionné:**
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ mon-blog.fr                                          [📝 Admin WP]     │
+│ WordPress 6.4.2 · PHP 8.2 · Pro                      [🌐 Visiter]      │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+**Sans service (ou aucun service):**
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ WordPress Managé                                                        │
+│ Hébergement WordPress optimisé avec mises à jour automatiques          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.2 Tab Général
+
+**Comportement conditionnel:**
+- Service sélectionné → Affiche dashboard WordPress
+- Aucun service → Affiche **Onboarding** (voir section 8.2.1)
+
+#### 8.2.1 Général SANS service (Onboarding)
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ WordPress Managé                                                        │
+│ Hébergement WordPress optimisé avec mises à jour automatiques          │
+├─────────────────────────────────────────────────────────────────────────┤
+│  NAV4: [Général✓] [Domains○] [Performances○] [Extensions○] [Sauv○] [Tâches○] │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│                              🌐                                         │
+│                        WordPress Managé                                 │
+│    Créez et gérez vos sites WordPress avec un hébergement optimisé,   │
+│    des mises à jour automatiques et des sauvegardes quotidiennes.      │
+│                                                                         │
+│    ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐  │
+│    │ 🚀           │ │ 🔒           │ │ 🔄           │ │ 💾           │  │
+│    │ Performance  │ │ Sécurité     │ │ MAJ auto     │ │ Backups      │  │
+│    │ optimisée    │ │ renforcée    │ │              │ │ quotidiens   │  │
+│    └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘  │
+│                                                                         │
+│    ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐          │
+│    │     Start       │ │   ⭐ Pro        │ │    Business     │          │
+│    │  4,99€/mois     │ │   9,99€/mois    │ │  24,99€/mois    │          │
+│    │  · 1 site WP    │ │  · 5 sites WP   │ │  · 10 sites WP  │          │
+│    │  · 20 Go        │ │  · 100 Go       │ │  · 500 Go       │          │
+│    │  · SSL          │ │  · CDN inclus   │ │  · CDN + HTTP/3 │          │
+│    └─────────────────┘ └─────────────────┘ └─────────────────┘          │
+│                                                                         │
+│              [+ Créer un site]    [Importer un site]                    │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+#### 8.2.2 Général AVEC service sélectionné
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ QUICK ACTIONS                                                           │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  [📝 Accéder à l'admin WordPress]   [🌐 Visiter le site]               │
+│                                                                         │
+│  [🗑 Vider le cache]   [🔑 Réinitialiser mot de passe]                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────┐  ┌───────────────────────────────────────┐
+│ WORDPRESS                    │  │ TECHNIQUE                             │
+│ ──────────────────────────── │  │ ───────────────────────────────────── │
+│                              │  │                                       │
+│  État     🟢 Actif           │  │  Offer        Pro                     │
+│  Version  6.4.2              │  │  Datacenter   rbx1                    │
+│  PHP      8.2                │  │  SSL          🟢 Let's Encrypt        │
+│                              │  │  CDN          🟢 Actif                │
+│  URL      mon-blog.fr        │  │  Auto-update  🟢 Activé               │
+│  Admin    admin              │  │                                       │
+│                              │  │  Création     15/01/2024              │
+│  [⬆ Mettre à jour WP]        │  │  Expiration   15/01/2025              │
+│                              │  │                                       │
+└──────────────────────────────┘  └───────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ⚠️ ZONE DANGER                                          [🗑 Supprimer] │
+│ La suppression est définitive et irréversible.                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.3 Tab Domains
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Domains                                           [+ Ajouter domaine] │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ Domaine              │ Type       │ SSL             │ Actions     │   │
+│ ├──────────────────────┼────────────┼─────────────────┼─────────────┤   │
+│ │ 🌐 mon-blog.fr       │ Principal  │ 🟢 Let's Encrypt│ [🔒 SSL]    │   │
+│ │    www.mon-blog.fr   │ Alias auto │ 🟢 Inclus       │             │   │
+│ ├──────────────────────┼────────────┼─────────────────┼─────────────┤   │
+│ │ 🌐 monblog.com       │ Alias      │ 🟢 Let's Encrypt│ [🔒][×]     │   │
+│ │    Redirige → mon-blog.fr                                         │   │
+│ ├──────────────────────┼────────────┼─────────────────┼─────────────┤   │
+│ │ 🌐 blog.exemple.fr   │ Alias      │ 🔴 Non configuré│ [🔒][×]     │   │
+│ │    ⚠️ Vérifiez la configuration DNS                               │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ CONFIGURATION DNS REQUISE                                         │   │
+│ ├───────────────────────────────────────────────────────────────────┤   │
+│ │  Pour ajouter un domaine, configurez ces enregistrements DNS :   │   │
+│ │                                                                   │   │
+│ │  Type    Nom       Valeur                                        │   │
+│ │  A       @         1.2.3.4                                       │   │
+│ │  CNAME   www       mon-blog.fr.                                  │   │
+│ │                                                                   │   │
+│ │  [📋 Copier la configuration]                                     │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.4 Tab Performances
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Performances                                                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────┐       │
+│  │ CDN                         │  │ CACHE                       │       │
+│  │ ─────────────────────────── │  │ ─────────────────────────── │       │
+│  │                             │  │                             │       │
+│  │  🟢 Activé                  │  │  Cache serveur  🟢 Actif    │       │
+│  │                             │  │  Cache navigateur 🟢 Actif  │       │
+│  │  Fournisseur: OVHcloud CDN  │  │                             │       │
+│  │  Points de présence: 19     │  │  Dernière purge:            │       │
+│  │                             │  │  29/12/2025 14:32           │       │
+│  │  Bande passante ce mois:    │  │                             │       │
+│  │  12.4 Go / Illimité         │  │  [🗑 Vider le cache]        │       │
+│  │                             │  │                             │       │
+│  │  [⚙ Configurer CDN]         │  │                             │       │
+│  │  [× Désactiver]             │  │                             │       │
+│  │                             │  │                             │       │
+│  └─────────────────────────────┘  └─────────────────────────────┘       │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ OPTIMISATIONS                                                    │  │
+│  ├───────────────────────────────────────────────────────────────────┤  │
+│  │                                                                   │  │
+│  │  Compression GZIP           🟢 Activé                            │  │
+│  │  Compression Brotli         🟢 Activé                            │  │
+│  │  HTTP/2                     🟢 Activé                            │  │
+│  │  HTTP/3 (QUIC)              🟢 Activé                            │  │
+│  │                                                                   │  │
+│  │  Images WebP                🟡 Plugin recommandé                 │  │
+│  │  Lazy Loading               🟡 Plugin recommandé                 │  │
+│  │                                                                   │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ 💡 Conseil: Installez un plugin de cache comme WP Super Cache    │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.5 Tab Extensions - Thèmes
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ NAV4: [Thèmes] | Plugins                                                │
+│       ▔▔▔▔▔▔▔▔                                                           │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  THÈMES INSTALLÉS  (3)                                                  │
+│                                                                         │
+│  ┌─────────────────────┐  ┌─────────────────────┐  ┌─────────────────┐  │
+│  │  ┌───────────────┐  │  │  ┌───────────────┐  │  │  ┌───────────┐  │  │
+│  │  │   🎨          │  │  │  │   🎨          │  │  │  │   🎨      │  │  │
+│  │  │   Aperçu      │  │  │  │   Aperçu      │  │  │  │   Aperçu  │  │  │
+│  │  │   Thème       │  │  │  │   Thème       │  │  │  │   Thème   │  │  │
+│  │  └───────────────┘  │  │  └───────────────┘  │  │  └───────────┘  │  │
+│  │  Flavor flavor      │  │  flavor flavor      │  │  flavor flavor  │  │
+│  │  v2.1.0             │  │  v1.4.2             │  │  v3.0.1         │  │
+│  │  🟢 Actif           │  │                     │  │  ⬆️ MAJ dispo   │  │
+│  └─────────────────────┘  └─────────────────────┘  └─────────────────┘  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.6 Tab Extensions - Plugins
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ NAV4: [Thèmes] | Plugins                                                │
+│                 ▔▔▔▔▔▔▔▔                                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  PLUGINS INSTALLÉS  (8)                       [⬆ Tout mettre à jour (3)]│
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ Plugin                       │ Version │ Statut     │ Actions     │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 Yoast SEO                 │ 21.6    │ 🟢 Actif   │ [⏸]         │  │
+│  │    ⬆️ Mise à jour: 21.7 disponible                   │ [⬆]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 WooCommerce               │ 8.4.0   │ 🟢 Actif   │ [⏸]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 Contact Form 7            │ 5.8.6   │ 🟢 Actif   │ [⏸]         │  │
+│  │    ⬆️ Mise à jour: 5.8.7 disponible                  │ [⬆]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 Akismet Anti-spam         │ 5.3     │ 🟢 Actif   │ [⏸]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 Jetpack                   │ 12.9    │ ⚪ Inactif │ [▶]         │  │
+│  │    ⬆️ Mise à jour: 13.0 disponible                   │ [⬆]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 WP Super Cache            │ 1.9.4   │ 🟢 Actif   │ [⏸]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 Elementor                 │ 3.18    │ 🟢 Actif   │ [⏸]         │  │
+│  ├──────────────────────────────┼─────────┼────────────┼─────────────┤  │
+│  │ 🔌 UpdraftPlus Backup        │ 1.23    │ ⚪ Inactif │ [▶]         │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ ⚠️ 3 mises à jour disponibles · [↻ Vérifier maintenant]          │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.7 Tab Sauvegardes
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Sauvegardes                                    [+ Créer une sauvegarde] │
+│ Sauvegardes automatiques quotidiennes · Rétention 14 jours             │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ Date                   │ Type        │ Taille   │ Statut│ Actions │  │
+│  ├────────────────────────┼─────────────┼──────────┼───────┼─────────┤  │
+│  │ 29/12/2025 03:00       │ 🔄 Auto     │ 245 Mo   │ ✓     │ [↩]     │  │
+│  ├────────────────────────┼─────────────┼──────────┼───────┼─────────┤  │
+│  │ 28/12/2025 03:00       │ 🔄 Auto     │ 243 Mo   │ ✓     │ [↩]     │  │
+│  ├────────────────────────┼─────────────┼──────────┼───────┼─────────┤  │
+│  │ 27/12/2025 15:42       │ 📌 Manuel   │ 242 Mo   │ ✓     │ [↩] [×] │  │
+│  │    Note: Avant mise à jour WooCommerce                             │  │
+│  ├────────────────────────┼─────────────┼──────────┼───────┼─────────┤  │
+│  │ 27/12/2025 03:00       │ 🔄 Auto     │ 240 Mo   │ ✓     │ [↩]     │  │
+│  ├────────────────────────┼─────────────┼──────────┼───────┼─────────┤  │
+│  │ 26/12/2025 03:00       │ 🔄 Auto     │ 238 Mo   │ ✓     │ [↩]     │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ ℹ️ Sauvegardes auto: 14 jours · Manuelles: jusqu'à suppression    │  │
+│  │    Espace utilisé: 2.8 Go / 10 Go                                │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 9. MODALES PRINCIPALES
+##############################################################################
+
+### 9.1 Modal Créer site WordPress
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Créer un site WordPress                                          [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Nom du site                                                             │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ mon-nouveau-blog                                                │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Domaine                                                                 │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ mon-nouveau-blog.fr                                             │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│ 💡 Vous pourrez ajouter d'autres domains plus tard                    │
+│                                                                         │
+│ Offer                                                                   │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ○ Start           10 Go · SSL · Backup quotidien      4,99 €/mois │   │
+│ │ ● Pro             50 Go · SSL · CDN · Backup          9,99 €/mois │   │
+│ │ ○ Business        100 Go · SSL · CDN · Staging       19,99 €/mois │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ Datacenter                                                              │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ Gravelines (gra1) - France                                   ▾ │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Identifiants admin WordPress                                            │
+│ ┌──────────────────────────┐  ┌──────────────────────────────────┐     │
+│ │ admin                    │  │ ••••••••••••              👁 🔄 │     │
+│ └──────────────────────────┘  └──────────────────────────────────┘     │
+│ Utilisateur                    Mot de passe                            │
+│                                                                         │
+│                                        [Annuler]  [Créer le site]       │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.2 Modal Importer site WordPress
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Importer un site WordPress existant                              [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ URL du site actuel                                                      │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ https://mon-ancien-site.com                                     │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Accès FTP/SFTP                                                          │
+│ ┌──────────────────────────┐  ┌──────────────────────────────────┐     │
+│ │ ftp.hebergeur.com        │  │ 21                               │     │
+│ └──────────────────────────┘  └──────────────────────────────────┘     │
+│ Hôte                           Port                                    │
+│ ┌──────────────────────────┐  ┌──────────────────────────────────┐     │
+│ │ ftp_user                 │  │ ••••••••••••                  👁 │     │
+│ └──────────────────────────┘  └──────────────────────────────────┘     │
+│ Utilisateur                    Mot de passe                            │
+│                                                                         │
+│ Accès base de données                                                   │
+│ ┌──────────────────────────┐  ┌──────────────────────────────────┐     │
+│ │ db.hebergeur.com         │  │ 3306                             │     │
+│ └──────────────────────────┘  └──────────────────────────────────┘     │
+│ Hôte                           Port                                    │
+│ ┌──────────────────────────┐  ┌──────────────────────────────────┐     │
+│ │ db_user                  │  │ ••••••••••••                  👁 │     │
+│ └──────────────────────────┘  └──────────────────────────────────┘     │
+│ Utilisateur                    Mot de passe                            │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ nom_base_de_donnees                                             │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│ Nom de la base                                                         │
+│                                                                         │
+│ ⚠️ L'import peut prendre plusieurs heures selon la taille du site.     │
+│                                                                         │
+│                                        [Annuler]  [Lancer l'import]     │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.3 Modal Ajouter domaine
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Ajouter un domaine                                               [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Domaine à ajouter                                                       │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ www.monautre-domaine.com                                        │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Type                                                                    │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ● Alias (redirige vers le domaine principal)                      │   │
+│ │ ○ Multisite (installation WordPress séparée)                      │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ⚠️ Configuration DNS requise                                      │   │
+│ │                                                                   │   │
+│ │ Avant d'ajouter ce domaine, configurez ces enregistrements :     │   │
+│ │                                                                   │   │
+│ │ Type    Nom       Valeur                                         │   │
+│ │ A       @         1.2.3.4                                        │   │
+│ │ CNAME   www       mon-blog.fr.                                   │   │
+│ │                                                                   │   │
+│ │ [📋 Copier]                                                       │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ □ Activer SSL (Let's Encrypt) automatiquement                          │
+│                                                                         │
+│                                        [Annuler]  [Ajouter]             │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.4 Modal Configurer SSL
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Configurer SSL pour monblog.com                                  [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Certificat SSL                                                          │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ● Let's Encrypt (gratuit, renewal automatique)             │   │
+│ │ ○ Certificat personnalisé (import)                                │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ Forcer HTTPS                                                            │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ● Oui (recommandé) - Redirection HTTP → HTTPS                     │   │
+│ │ ○ Non - Autoriser HTTP et HTTPS                                   │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ℹ️ Le certificat Let's Encrypt sera généré automatiquement.       │   │
+│ │    Assurez-vous que le DNS pointe vers nos serveurs.             │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│                                        [Annuler]  [Activer SSL]         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.5 Modal Restaurer sauvegarde
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Restaurer une sauvegarde                                         [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Sauvegarde sélectionnée                                                 │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ 📅 27/12/2025 15:42                                               │   │
+│ │ 📌 Manuel · 242 Mo                                                │   │
+│ │ Note: Avant mise à jour WooCommerce                              │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ Que souhaitez-vous restaurer ?                                          │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ● Tout (fichiers + base de données)                               │   │
+│ │ ○ Fichiers uniquement                                             │   │
+│ │ ○ Base de données uniquement                                      │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ⚠️ ATTENTION                                                      │   │
+│ │                                                                   │   │
+│ │ La restauration va remplacer les données actuelles.              │   │
+│ │ Une sauvegarde automatique sera créée avant la restauration.     │   │
+│ │                                                                   │   │
+│ │ Le site sera temporairement indisponible pendant l'opération.    │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│                                        [Annuler]  [Restaurer]           │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.6 Modal Supprimer site
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Supprimer le site WordPress                                      [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ⚠️ ATTENTION - ACTION IRRÉVERSIBLE                                │   │
+│ │                                                                   │   │
+│ │ Vous êtes sur le point de supprimer définitivement :             │   │
+│ │                                                                   │   │
+│ │ 🌐 mon-blog.fr                                                    │   │
+│ │                                                                   │   │
+│ │ Cette action supprimera :                                        │   │
+│ │ • Tous les fichiers WordPress                                    │   │
+│ │ • La base de données                                             │   │
+│ │ • Toutes les sauvegardes                                         │   │
+│ │ • La configuration SSL/CDN                                       │   │
+│ │                                                                   │   │
+│ │ Cette action est IRRÉVERSIBLE.                                   │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ Pour confirmer, tapez le nom du site : mon-blog.fr                     │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │                                                                 │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│                                        [Annuler]  [Supprimer]           │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 10. APIs WORDPRESS
+##############################################################################
+
+### 10.1 APIs Sites WordPress
+| Méthode | Endpoint                              | Description             |
+|---------|---------------------------------------|-------------------------|
+| GET     | /managedCMS/resource                  | Liste tous les sites    |
+| GET     | /managedCMS/resource/{serviceName}    | Détails site            |
+| POST    | /managedCMS/resource                  | Créer site              |
+| DELETE  | /managedCMS/resource/{serviceName}    | Supprimer site          |
+| GET     | /managedCMS/resource/{sn}/serviceInfos| Infos abonnement        |
+
+### 10.2 APIs Actions WordPress
+| Méthode | Endpoint                                      | Description           |
+|---------|-----------------------------------------------|-----------------------|
+| POST    | /managedCMS/resource/{sn}/resetAdminPassword  | Reset MDP admin       |
+| POST    | /managedCMS/resource/{sn}/update              | Mettre à jour WP      |
+| POST    | /managedCMS/resource/{sn}/flushCache          | Vider le cache        |
+
+### 10.3 APIs Domains
+| Méthode | Endpoint                                    | Description           |
+|---------|---------------------------------------------|-----------------------|
+| GET     | /managedCMS/resource/{sn}/domains           | Liste domains        |
+| POST    | /managedCMS/resource/{sn}/domains           | Ajouter domaine       |
+| DELETE  | /managedCMS/resource/{sn}/domains/{domain}  | Supprimer domaine     |
+| GET     | /managedCMS/resource/{sn}/domains/{d}/ssl   | État SSL              |
+| POST    | /managedCMS/resource/{sn}/domains/{d}/ssl   | Activer SSL           |
+
+### 10.4 APIs Performances
+| Méthode | Endpoint                                | Description           |
+|---------|-----------------------------------------|-----------------------|
+| GET     | /managedCMS/resource/{sn}/cdn           | État CDN              |
+| POST    | /managedCMS/resource/{sn}/cdn/enable    | Activer CDN           |
+| POST    | /managedCMS/resource/{sn}/cdn/disable   | Désactiver CDN        |
+| GET     | /managedCMS/resource/{sn}/cache         | État cache            |
+| POST    | /managedCMS/resource/{sn}/cache/flush   | Vider cache           |
+
+### 10.5 APIs Extensions
+| Méthode | Endpoint                                      | Description           |
+|---------|-----------------------------------------------|-----------------------|
+| GET     | /managedCMS/resource/{sn}/themes              | Liste thèmes          |
+| POST    | /managedCMS/resource/{sn}/themes/{name}/update| MAJ thème             |
+| GET     | /managedCMS/resource/{sn}/plugins             | Liste plugins         |
+| POST    | /managedCMS/resource/{sn}/plugins/{name}/update| MAJ plugin           |
+| POST    | /managedCMS/resource/{sn}/plugins/{name}/activate| Activer plugin     |
+| POST    | /managedCMS/resource/{sn}/plugins/{name}/deactivate| Désactiver plugin|
+| POST    | /managedCMS/resource/{sn}/plugins/updateAll   | MAJ tous plugins      |
+
+### 10.6 APIs Sauvegardes
+| Méthode | Endpoint                                      | Description           |
+|---------|-----------------------------------------------|-----------------------|
+| GET     | /managedCMS/resource/{sn}/backups             | Liste sauvegardes     |
+| POST    | /managedCMS/resource/{sn}/backups             | Créer sauvegarde      |
+| POST    | /managedCMS/resource/{sn}/backups/{id}/restore| Restaurer             |
+| DELETE  | /managedCMS/resource/{sn}/backups/{id}        | Supprimer (manuel)    |
+
+### 10.7 APIs Tâches
+| Méthode | Endpoint                                | Description           |
+|---------|-----------------------------------------|-----------------------|
+| GET     | /managedCMS/resource/{sn}/tasks         | Liste tâches          |
+| GET     | /managedCMS/resource/{sn}/tasks/{id}    | Détails tâche         |
+
+### 10.8 APIs Import
+| Méthode | Endpoint                                | Description           |
+|---------|-----------------------------------------|-----------------------|
+| POST    | /managedCMS/resource/import             | Importer site         |
+| GET     | /managedCMS/resource/import/{id}/status | Statut import         |
+
+##############################################################################
+# 11. VARIABLES DYNAMIQUES
+##############################################################################
+
+| Variable           | Source                                        |
+|--------------------|-----------------------------------------------|
+| {serviceName}      | ID technique du service                       |
+| {displayName}      | Nom affiché (généralement le domaine)         |
+| {url}              | URL complète du site                          |
+| {adminUrl}         | URL admin WordPress (/wp-admin)               |
+| {state}            | active, installing, updating, suspended       |
+| {stateColor}       | #10B981, #F59E0B, #EF4444                     |
+| {stateLabel}       | Actif, Installation..., Mise à jour..., etc. |
+| {wpVersion}        | Version WordPress                             |
+| {phpVersion}       | Version PHP                                   |
+| {updateAvailable}  | true/false                                    |
+| {offer}            | Start, Pro, Business                          |
+| {datacenter}       | rbx1, gra1, sbg1                              |
+| {sslEnabled}       | true/false                                    |
+| {cdnEnabled}       | true/false                                    |
+| {autoUpdate}       | true/false                                    |
+| {adminUser}        | Nom utilisateur admin WP                      |
+| {creation}         | Date création                                 |
+| {expiration}       | Date expiration                               |
+| {nicHandle}        | Session utilisateur                           |
+
+##############################################################################
+# 12. ARBORESCENCE REACT IMPLÉMENTÉE (new_manager)
+##############################################################################
+
+Status: ✅ STRUCTURE COMPLÈTE (2026-01-01)
+Couverture UI: 100% | APIs fonctionnelles: 2/6 tabs (Général, Tâches)
+
+### Comportement NAV3 (index.tsx v6)
+
+| État | Header | NAV4 tabs | Contenu |
+|------|--------|-----------|---------|
+| Loading | "WordPress Managé" + subtitle | Tous cliquables | Spinner |
+| Aucun service + Général | "WordPress Managé" + subtitle | Tous cliquables | **Onboarding.tsx** |
+| Aucun service + autre | "WordPress Managé" + subtitle | Tous cliquables | **Vide (null)** |
+| Service + Général | Nom site + actions | Tous cliquables | GeneralTab.tsx |
+| Service + Domains | Nom site + actions | Tous cliquables | DomainsTab.tsx |
+| Service + Performance | Nom site + actions | Tous cliquables | PerformanceTab.tsx |
+| Service + Extensions | Nom site + actions | Tous cliquables | ExtensionsTab.tsx (sous-tabs) |
+| Service + Sauvegardes | Nom site + actions | Tous cliquables | BackupsTab.tsx |
+| Service + Tâches | Nom site + actions | Tous cliquables | TasksTab.tsx |
+
+### Clés i18n utilisées
+- `title`: "WordPress Managé"
+- `subtitle`: "Hébergement WordPress optimisé avec mises à jour automatiques"
+- `nav3.general`: "Général" (bouton sidebar)
+
+### Structure fichiers React
+
+```
+/home/ubuntu/aiapp/frontend/src/pages/web-cloud/wordpress/
+│
+├── index.tsx                      # Page principale (split left/right)
+├── wordpress.types.ts             # Types TypeScript partagés
+├── wordpress.css                  # Styles page (280px sidebar, 16px gap)
+├── tabs.ts                        # Export des tabs
+├── Modals.css                     # Styles modales partagés
+│
+├── Onboarding.tsx                 # Onboarding (aucun site)
+├── GeneralTab.tsx                 # Tab 1: Général
+├── GeneralTab.service.ts          # API calls général
+├── GeneralTab.css                 # Styles général
+│
+├── domains/
+│   ├── DomainsTab.tsx             # Tab 2: Domains
+│   ├── DomainsTab.service.ts
+│   └── DomainsTab.css
+│
+├── performance/
+│   ├── PerformanceTab.tsx         # Tab 3: Performance
+│   ├── PerformanceTab.service.ts
+│   └── PerformanceTab.css
+│
+├── extensions/
+│   ├── ExtensionsTab.tsx          # Tab 4: Extensions (NAV4 container)
+│   ├── ThemesTab.tsx              # NAV4-1: Thèmes
+│   ├── PluginsTab.tsx             # NAV4-2: Plugins
+│   ├── Extensions.service.ts
+│   └── Extensions.css
+│
+├── backups/
+│   ├── BackupsTab.tsx             # Tab 5: Sauvegardes
+│   ├── BackupsTab.service.ts
+│   └── BackupsTab.css
+│
+├── tasks/
+│   ├── TasksTab.tsx               # Tab 6: Tâches
+│   ├── TasksTab.service.ts
+│   └── TasksTab.css
+│
+├── CreateWebsiteModal.tsx         # Modal: Créer site
+├── ImportWebsiteModal.tsx         # Modal: Importer site
+├── DeleteWebsiteModal.tsx         # Modal: Supprimer site
+├── RestoreBackupModal.tsx         # Modal: Restaurer backup
+├── AddDomainModal.tsx             # Modal: Ajouter domaine
+├── ConfigureSslModal.tsx          # Modal: Configurer SSL
+└── ConfigureCdnModal.tsx          # Modal: Configurer CDN
+```
+
+TOTAL: 33 fichiers (tsx/ts/css)
+
+### Locales i18n
+
+```
+/home/ubuntu/aiapp/frontend/public/locales/
+├── fr/web-cloud/wordpress/index.json   # 478 clés
+└── en/web-cloud/wordpress/index.json   # 478 clés
+```
+
+### Matrice Target SVG → React
+
+| Target SVG | Composant React | Status |
+|------------|-----------------|--------|
+| index | index.tsx | ✅ |
+| onboarding | Onboarding.tsx | ✅ |
+| general | GeneralTab.tsx | ✅ |
+| domains | DomainsTab.tsx | ✅ |
+| performance | PerformanceTab.tsx | ✅ |
+| extensions.themes | ThemesTab.tsx | ✅ |
+| extensions.plugins | PluginsTab.tsx | ✅ |
+| backups | BackupsTab.tsx | ✅ |
+| tasks | TasksTab.tsx | ✅ |
+| modal-create | CreateWebsiteModal.tsx | ✅ |
+| modal-import | ImportWebsiteModal.tsx | ✅ |
+| modal-delete | DeleteWebsiteModal.tsx | ✅ |
+| modal-backup-restore | RestoreBackupModal.tsx | ✅ |
+| modal-domain-add | AddDomainModal.tsx | ✅ |
+| modal-ssl | ConfigureSslModal.tsx | ✅ |
+| modal-cdn | ConfigureCdnModal.tsx | ✅ |
+
+### Conformité Layout CSS
+
+| Spec | Valeur | Status |
+|------|--------|--------|
+| Left panel width | 280px | ✅ |
+| Left panel flex-shrink | 0 (empêche compression) | ✅ |
+| Right panel min-width | 0 (empêche débordement) | ✅ |
+| NAV3 sidebar selector | 1 bouton "Général" avec `flex: 1`, font-size: 11px | ✅ |
+| Gap panels | 16px | ✅ |
+| Margin top après NAV2 | 15px | ✅ |
+| NAV4 tabs (right panel) | 6 boutons outline/filled, tous cliquables, font-size: 12px | ✅ |
+| NAV4 comportement sans service | Général=Onboarding, autres=vide | ✅ |
+| Header dynamique | titre/subtitle conditionnel | ✅ |
+| Service item | ~88px height | ✅ |
+
+##############################################################################
+# 13. ARBORESCENCE FICHIERS TARGET (SVG)
+##############################################################################
+
+Convention de nommage: `target_.NAV1.NAV2.NAV3.NAV4.ext`
+- NAV1 = web-cloud
+- NAV2 = wordpress
+- NAV3 = tab (general, domains, extensions, modal...)
+- NAV4 = sous-tab ou type modal (themes, plugins, create, delete...)
+- ext = svg | txt | json
+
+Structure: **PLATE** (pas de sous-dossiers)
+
+```
+/home/ubuntu/target_manager_svg/web-cloud/wordpress/
+│
+│ # PAGES PRINCIPALES (NAV3 seul)
+├── target_.web-cloud.wordpress.index.svg|txt|json
+├── target_.web-cloud.wordpress.onboarding.svg|txt|json
+├── target_.web-cloud.wordpress.general.svg|txt|json
+├── target_.web-cloud.wordpress.domains.svg|txt|json
+├── target_.web-cloud.wordpress.performance.svg|txt|json
+├── target_.web-cloud.wordpress.backups.svg|txt|json
+├── target_.web-cloud.wordpress.tasks.svg|txt|json
+│
+│ # EXTENSIONS avec NAV4 (sous-tabs)
+├── target_.web-cloud.wordpress.extensions.themes.svg|txt|json
+├── target_.web-cloud.wordpress.extensions.plugins.svg|txt|json
+│
+│ # MODALES (NAV3=modal, NAV4=action)
+├── target_.web-cloud.wordpress.modal.create.svg|txt|json
+├── target_.web-cloud.wordpress.modal.import.svg|txt|json
+├── target_.web-cloud.wordpress.modal.delete.svg|txt|json
+├── target_.web-cloud.wordpress.modal.ssl.svg|txt|json
+├── target_.web-cloud.wordpress.modal.cdn.svg|txt|json
+├── target_.web-cloud.wordpress.modal.domain-add.svg|txt|json
+└── target_.web-cloud.wordpress.modal.backup-restore.svg|txt|json
+```
+
+TOTAL: 16 écrans × 3 fichiers (svg+txt+json) = 48 fichiers
+
+##############################################################################
+# 14. WORKFLOW GÉNÉRATION
+##############################################################################
+
+Pour chaque écran:
+□ Lire prompt_target.txt (design system)
+□ Lire ce fichier (NAV, APIs)
+□ Consulter SVG existants si dispo
+□ Générer SVG avec shell template + NAV appropriées
+□ Générer TXT documentation
+□ Sauvegarder dans /mnt/user-data/outputs/target_manager_svg/web-cloud/wordpress/
+
+### Ordre de génération recommandé
+
+**Phase 1 - Structure principale**
+1. target_.web-cloud.wordpress.index
+2. target_.web-cloud.wordpress.general
+3. target_.web-cloud.wordpress.onboarding
+
+**Phase 2 - Tabs principaux**
+4. target_.web-cloud.wordpress.domains
+5. target_.web-cloud.wordpress.performance
+6. target_.web-cloud.wordpress.extensions.themes
+7. target_.web-cloud.wordpress.extensions.plugins
+8. target_.web-cloud.wordpress.backups
+9. target_.web-cloud.wordpress.tasks
+
+**Phase 3 - Modales création/import**
+10. target_.web-cloud.wordpress.modal.create
+11. target_.web-cloud.wordpress.modal.import
+
+**Phase 4 - Modales actions**
+12. target_.web-cloud.wordpress.modal.domain-add
+13. target_.web-cloud.wordpress.modal.ssl
+14. target_.web-cloud.wordpress.modal.backup-restore
+15. target_.web-cloud.wordpress.modal.delete
+16. target_.web-cloud.wordpress.modal.cdn
+
+================================================================================
+FIN PROMPT TARGET WEB CLOUD > WORDPRESS
+================================================================================

@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-api.svg
+Type: Page acces API
+Dimensions: 1100x550
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #F9FAFB (bg), #FFFFFF (cards), #0050D7 (primary)
+- Typographie: system-ui + monospace - OK
+- Cards: rx="8" - OK
+
+STRUCTURE:
+- Header titre: OK
+- 2 cards endpoints: vCenter API + NSX-T API
+- Endpoints copiables: OK
+- Versions API: OK
+- Section Tokens API: OK
+- Bouton + Creer token: OK
+- Tableau tokens: OK
+- Colonnes: Nom, Scope, Cree le, Expire le, Etat, Actions
+- Badge "Expire bientot": OK
+- Menu actions: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Cards endpoints clairs
+[OK] Tableau tokens complet
+[OK] Badge expiration warning
+
+================================================================================

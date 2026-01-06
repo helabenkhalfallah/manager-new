@@ -1,0 +1,58 @@
+#!/bin/bash
+# old_manager.telecom.pack.order-follow.txt
+# Liste des Orders en cours pack xDSL
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.order-follow.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Orders en cours
+
+DESCRIPTION:
+Liste des Orders et installations en cours pour les packs xDSL.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack xDSL > Orders en cours            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📋 Mes Orders en cours                                      │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ Order     │ Pack          │ Étape        │ Date   │ ⚙️   ││
+│  ├──────────────┼───────────────┼──────────────┼────────┼──────┤│
+│  │ #123456789   │ xDSL Pro      │ 🔵 RDV Tech  │ 15/12  │ [→]  ││
+│  │              │ 75001 PARIS   │              │        │      ││
+│  ├──────────────┼───────────────┼──────────────┼────────┼──────┤│
+│  │ #123456790   │ Fibre FTTH    │ 🟡 Production│ 18/12  │ [→]  ││
+│  │              │ 69001 LYON    │              │        │      ││
+│  ├──────────────┼───────────────┼──────────────┼────────┼──────┤│
+│  │ #123456791   │ xDSL Start    │ ✅ Livraison │ 20/12  │ [→]  ││
+│  │              │ 13001 MARSEIL │ modem        │        │      ││
+│  └──────────────┴───────────────┴──────────────┴────────┴──────┘│
+│                                                                 │
+│  Légende:                                                       │
+│  ✅ Terminé  🔵 Action requise  🟡 En cours  🔴 Incident        │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ℹ️ Cliquez sur une Order pour voir le détail et les      ││
+│  │    actions disponibles (choix RDV, suivi colis, etc.)       ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Historique des Orders terminées:  [Voir l'historique]       │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /pack/xdsl
+GET /pack/xdsl/{packName}/tasks
+GET /me/order
+
+COMPONENTS:
+- oui-datagrid (liste Orders)
+- oui-status (indicateurs étape)
+- oui-button (voir détail)
+- oui-message (légende)
+
+STATE: pack-order-follow
+EOF

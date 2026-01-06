@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-error { fill: #FEE2E2; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="230" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="390" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="490" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="580" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="660" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1350" y="29" class="text-white" font-size="12" text-anchor="middle">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon account</text>
+  <text x="210" y="75" class="text-primary" font-size="14" font-weight="600">Invoicing</text>
+  <rect x="205" y="86" width="70" height="3" fill="#0050D7"/>
+  <text x="300" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- Modal -->
+  <rect x="370" y="180" width="700" height="380" rx="8" class="bg-white"/>
+
+  <!-- Modal Header -->
+  <rect x="370" y="180" width="700" height="60" rx="8" fill="#FFFFFF"/>
+  <text x="400" y="218" class="text-dark" font-size="18" font-weight="600">Terminate private database</text>
+  <text x="1040" y="218" class="text-muted" font-size="18">×</text>
+  <line x1="370" y1="240" x2="1070" y2="240" class="divider"/>
+
+  <!-- Error Message -->
+  <rect x="400" y="260" width="640" height="70" rx="4" class="bg-error"/>
+  <text x="430" y="285" class="text-error" font-size="13">Warning</text>
+  <text x="430" y="305" fill="#991B1B" font-family="Source Sans Pro" font-size="12">Terminating your private database will permanently delete</text>
+  <text x="430" y="320" fill="#991B1B" font-family="Source Sans Pro" font-size="12">all data it contains.</text>
+
+  <!-- Service Info -->
+  <rect x="400" y="350" width="640" height="80" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="430" y="380" class="text-muted" font-size="11">SERVICE</text>
+  <text x="430" y="400" class="text-dark" font-size="14" font-weight="600">sqlprive-abc123.privatesql</text>
+  <text x="430" y="420" class="text-muted" font-size="12">Private SQL - MySQL 8.0 - 512 Mo RAM</text>
+
+  <!-- Description -->
+  <text x="400" y="460" class="text-dark" font-size="13">Your database will be terminated at the end of the billing period.</text>
+
+  <!-- Buttons -->
+  <rect x="400" y="500" width="100" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="450" y="526" class="text-dark" font-size="13" text-anchor="middle">Cancel</text>
+
+  <rect x="940" y="500" width="100" height="40" rx="4" fill="#DC2626"/>
+  <text x="990" y="526" class="text-white" font-size="13" text-anchor="middle">Terminate</text>
+</svg>

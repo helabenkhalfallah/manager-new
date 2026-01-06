@@ -1,0 +1,51 @@
+{
+  "errors": {
+    "loadError": "Loading error"
+  },
+  "columns": {
+    "code": "Code",
+    "amount": "Amount",
+    "balance": "Balance",
+    "date": "Date",
+    "openDate": "Open date",
+    "lastUpdate": "Last update"
+  },
+  "vouchers": {
+    "empty": {
+      "title": "No vouchers",
+      "description": "You have no active vouchers on your account."
+    }
+  },
+  "actions": {
+    "adding": "Adding..."
+  },
+  "movements": {
+    "back": "Back",
+    "columns": {
+      "amount": "Amount",
+      "balance": "Balance",
+      "date": "Date",
+      "description": "Description",
+      "operation": "Operation"
+    },
+    "credit": "Credit",
+    "debit": "Debit",
+    "empty": {
+      "description": "No movements found",
+      "title": "No movements"
+    },
+    "loading": "Loading...",
+    "title": "Movements"
+  },
+  "modal": {
+    "add": {
+      "codeLabel": "Voucher code",
+      "codePlaceholder": "Enter your code",
+      "description": "Add a voucher to your account",
+      "errorEmpty": "Please enter a code",
+      "errorInvalid": "Invalid code",
+      "hint": "The code is on your voucher",
+      "title": "Add a voucher"
+    }
+  }
+}

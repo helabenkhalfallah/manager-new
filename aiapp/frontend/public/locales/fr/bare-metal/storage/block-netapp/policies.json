@@ -1,0 +1,38 @@
+{
+  "title": "Politiques",
+  "description": "Gérez les politiques de snapshots automatiques.",
+  "loading": "Chargement des politiques...",
+  "empty": "Aucune politique configurée",
+  "create": "Créer une politique",
+  "columns": {
+    "name": "Nom",
+    "schedule": "Planification",
+    "retention": "Rétention",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "schedule": {
+    "daily": "Quotidien",
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuel"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "enable": "Activer",
+    "disable": "Désactiver"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer une politique",
+      "name": "Nom de la politique",
+      "schedule": "Planification",
+      "retention": "Nombre de snapshots à conserver",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer la politique",
+      "confirm": "Voulez-vous vraiment supprimer cette politique ?"
+    }
+  }
+}

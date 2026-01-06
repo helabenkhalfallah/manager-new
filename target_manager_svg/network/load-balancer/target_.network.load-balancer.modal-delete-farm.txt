@@ -1,0 +1,58 @@
+# Cahier des Charges : network/load-balancer - Modal Delete Farm
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation danger
+- **Déclencheur** : Action "Delete" dans le menu farm
+- **Objectif** : Confirm la deletion d'une farm
+
+## 2. STRUCTURE MODAL
+- Overlay sombre (50% opacité)
+- Modal centrée compacte (500x250px)
+- Header avec titre et bouton close
+- Message de confirmation
+- Footer avec boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsText** : Titre et message
+- **OdsButton** : Cancel (outline), Delete (danger)
+
+## 4. HEADER MODAL
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Delete la farm" |
+| Bouton close | × (coin droit) |
+| Séparateur | Ligne grise |
+
+## 5. CONTENU
+| Élément | Texte |
+|---------|-------|
+| Question | "Êtes-vous sûr de vouloir delete la farm" |
+| Nom farm | "farm-web-prod (78901)" (gras) |
+| Ponctuation | "?" |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Position | Dimensions |
+|--------|-------|----------|------------|
+| Cancel | Outline (bordure grise) | Centre-droite | 80x40px |
+| Delete | Danger (rouge #DC2626) | Droite | 100x40px |
+
+## 7. COMPORTEMENT
+| Action | Résultat |
+|--------|----------|
+| Clic Cancel | Farm la modal sans action |
+| Clic Delete | Supprime la farm et ses servers |
+| Clic × | Farm la modal sans action |
+| Clic overlay | Farm la modal sans action |
+
+## 8. AVERTISSEMENTS
+- La deletion est **irréversible**
+- Tous les servers de la farm seront également supprimés
+- Les frontends liés à cette farm perdront leur configuration
+
+## 9. APIS & ENDPOINTS
+- DELETE /ipLoadbalancing/{serviceName}/http/farm/{farmId} - Delete farm HTTP
+- DELETE /ipLoadbalancing/{serviceName}/tcp/farm/{farmId} - Delete farm TCP
+- DELETE /ipLoadbalancing/{serviceName}/udp/farm/{farmId} - Delete farm UDP
+
+

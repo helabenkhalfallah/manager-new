@@ -1,0 +1,46 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.optin.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: FULL PAGE
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status      |
+|----------------------------|-----------------|-----------------|-------------|
+| viewBox                    | 0 0 1440 900    | 0 0 1440 900    | OK          |
+| Canvas width               | 1440            | 1440            | OK          |
+| Canvas height              | 900             | 900             | OK          |
+| NAV1 (y=0, h=50)           | y=0, h=50       | y=0, h=50       | OK          |
+| NAV1 background            | #000E9C         | #000E9C         | OK          |
+| NAV2 (y=50, h=40)          | y=50, h=40      | y=50, h=40      | OK          |
+| NAV2 background            | #FFFFFF         | #FFFFFF         | OK          |
+| Content (y=105)            | y=105           | y=105           | OK          |
+| LEFT PANEL (x=24, w=280)   | x=24, w=280     | x=24, w=280     | OK          |
+| RIGHT PANEL (x=320, w=1096)| x=320, w=1096   | x=320, w=1096   | OK          |
+--------------------------------------------------------------------------------
+
+DETAILED CHECKS:
+- NAV1: Web Cloud active, indicator at y=46
+- NAV2: "Domains et DNS" active with indicator at y=85
+- LEFT PANEL:
+  - NAV3 Groupement with General/DNS/Expert tabs
+  - Search field at y=56
+  - Service counter at y=100
+  - Service list with selected item
+- RIGHT PANEL:
+  - Breadcrumb navigation
+  - Title "Configuration WHOIS"
+  - Info banner about data protection
+  - Settings card with toggle switches
+  - Save button
+
+VERDICT: CONFORME
+--------------------------------------------------------------------------------
+This SVG fully matches the standard target layout specifications.
+All dimensions and positions are correct.
+
+================================================================================

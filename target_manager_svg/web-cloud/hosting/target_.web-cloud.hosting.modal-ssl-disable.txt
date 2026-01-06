@@ -1,0 +1,62 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-ssl-disable.svg
+Route:   /web-cloud/hosting/{serviceName}/ssl (modal disable SSL)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Type certificate              | GET /hosting/web/{sn}/ssl → provider          |
+| Domains couverts            | ssl → domainNumber                            |
+| Date expiration              | ssl → validityEnd                             |
+| Statut                       | ssl → status                                  |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Header danger (rouge)
+2. Bannière warning sécurité
+3. Info certificate actuel
+4. Liste des conséquences
+5. Checkbox confirmation
+6. Footer avec boutons
+
+CONSEQUENCES DESACTIVATION
+| Impact            | Description                          |
+|-------------------|--------------------------------------|
+| Navigateurs       | Affichage "Non sécurisé"             |
+| Données           | Transmission non chiffrée            |
+| SEO               | Pénalité classement Google           |
+| Confiance         | Baisse crédibilité site              |
+| APIs              | Incompatibilité certaines APIs       |
+
+CERTIFICAT ACTUEL
+| Champ       | Description                |
+|-------------|----------------------------|
+| Type        | Let's Encrypt, Sectigo...  |
+| Domains    | Nombre domains couverts   |
+| Expiration  | Date fin validité          |
+| Statut      | Active/Inactive              |
+
+VALIDATION
+- Checkbox obligatoire pour activer bouton
+- Bouton grisé par défaut
+
+BOUTONS FOOTER
+| Bouton     | État         | Action                     |
+|------------|--------------|----------------------------|
+| Cancel    | Toujours     | Close sans désactiver     |
+| Désactiver | Grisé→Rouge  | DELETE ssl                 |
+
+INTERACTIONS
+- Checkbox → Active bouton Désactiver
+- Clic Désactiver → DELETE ssl
+
+API ENDPOINTS
+GET /hosting/web/{sn}/ssl                        → Info SSL actuel
+DELETE /hosting/web/{sn}/ssl                     → Désactiver SSL
+
+================================================================================

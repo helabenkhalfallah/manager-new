@@ -1,0 +1,368 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > DirectAdmin
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/directadmin
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Général/Skins/Tâches (spécifique)
+- Gestion des skins DirectAdmin + changement OS
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ cPanel │ Plesk │ DirectAdmin● │ ...
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │
+    │   │ ○ da-123456       │
+    │   │ ● da-789012    ←  │
+    │   │ ○ da-345678       │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   Header: "Licenses DirectAdmin - Vue d'ensemble"
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI license spécifique sélectionnée:
+            Header: "License DirectAdmin Pro - {serviceName}"
+            NAV4: [Général●] [Skins] [Tâches]
+```
+
+##############################################################################
+# 2. SPÉCIFICITÉ DIRECTADMIN: SKINS
+##############################################################################
+
+### Skins disponibles
+
+| Skin | Description | Prix |
+|------|-------------|------|
+| Evolution (défaut) | Skin moderne inclus | Gratuit |
+| Enhanced | Skin classique amélioré | Gratuit |
+| Power User | Interface avancée | Gratuit |
+| DirectAdmin Pro Skin | Premium design | €2.00/mois |
+| Custom Branding | Logo/couleurs perso | €5.00/mois |
+
+### Tab Skins
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Skins pour da-123456                                                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Skin actif                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ✓ Evolution (défaut)                                                │   │
+│  │   Skin moderne et responsive inclus dans la license                 │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Autres skins disponibles                                                   │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ○ Enhanced              Gratuit          Classique      [Activer]   │   │
+│  │ ○ Power User            Gratuit          Avancé         [Activer]   │   │
+│  │ ○ DirectAdmin Pro Skin  €2.00 HT/mois    Premium        [Activer]   │   │
+│  │ ○ Custom Branding       €5.00 HT/mois    Personnalisé   [Configurer]│   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 3. SPÉCIFICITÉ DIRECTADMIN: CHANGEMENT OS
+##############################################################################
+
+### OS compatibles
+
+| OS | Versions |
+|----|----------|
+| AlmaLinux | 8, 9 |
+| Rocky Linux | 8, 9 |
+| CentOS | 7 |
+| Debian | 10, 11, 12 |
+| Ubuntu | 20.04, 22.04 |
+| CloudLinux | 7, 8 |
+
+### Modal Changer OS
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Changer le système d'exploitation                                       ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  License: da-123456                                                         │
+│  OS actuel: AlmaLinux 8                                                     │
+│                                                                             │
+│  Sélectionnez le nouvel OS                                                  │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Distribution         Version                                        │   │
+│  │ ┌─────────────────┐  ┌─────────────────┐                            │   │
+│  │ │ AlmaLinux     ▼ │  │ 9             ▼ │                            │   │
+│  │ └─────────────────┘  └─────────────────┘                            │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ⚠️ Le changement d'OS nécessite une réinstallation du serveur.            │
+│     Assurez-vous d'avoir sauvegardé vos données.                           │
+│                                                                             │
+│                                    [Annuler]  [Confirmer]                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 4. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses DirectAdmin - Vue d'ensemble                   [+ Commander]       │
+│ 5 licenses • Coût total: €42.95 HT/mois                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Récapitulatif●] [Tâches]
+
+#### Tab Récapitulatif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ ✓ Actives  │ │ ⏰ Expirant│ │ € Coût/mois│ │ 🎨 Skins   │               │
+│  │     5      │ │     0      │ │   €42.95   │ │ Payants: 1 │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ License    │ Serveur   │ Version │ OS         │ Skin    │ Exp. │ ⋮  │   │
+│  ├────────────┼───────────┼─────────┼────────────┼─────────┼──────┼────┤   │
+│  │ da-123456  │ ns385421  │ Pro     │ AlmaLinux 8│Evolution│25/12 │ ⋮  │   │
+│  │ da-789012  │ ns412789  │ Standard│ Debian 11  │Enhanced │ 3/1  │ ⋮  │   │
+│  │ da-345678  │ ns398654  │ Lite    │ Ubuntu 22  │Evolution│15/2  │ ⋮  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-5 sur 5                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. RIGHT PANEL - VUE LICENSE SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ License DirectAdmin Pro - da-123456                         [⋮ Actions]     │
+│ IP: 192.168.1.100 • AlmaLinux 8 • ✓ Actif                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Général●] [Skins] [Tâches]
+
+#### Tab Général
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Informations générales          │  │ Fonctionnalités incluses        │  │
+│  │ ───────────────────────────────│  │ ─────────────────────────────── │  │
+│  │                                 │  │                                 │  │
+│  │ Nom service:   da-123456        │  │ ✓ Domains illimités            │  │
+│  │ Serveur:       ns385421.ip-...  │  │ ✓ Comptes email illimités       │  │
+│  │ IP:            192.168.1.100 📋 │  │ ✓ Bases de données illimitées   │  │
+│  │ Version:       DirectAdmin Pro  │  │ ✓ SSL Let's Encrypt             │  │
+│  │ OS:            AlmaLinux 8      │  │ ✓ Softaculous inclus            │  │
+│  │ Création:      12/01/2024       │  │ ✓ Multi-PHP                     │  │
+│  │ Expiration:    12/01/2025       │  │ ✓ Backup/Restore                │  │
+│  │                                 │  │                                 │  │
+│  │ Renewal auto: ●──○ On    │  │ Skin actif: Evolution           │  │
+│  │                                 │  │                                 │  │
+│  │ Coût license:  €12.99 HT/mois   │  │            [Gérer skins →]      │  │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Actions rapides                                                      │   │
+│  │ [Renouveler] [Changer IP] [Changer OS] [Upgrade] [Résilier]         │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. MODALS SPÉCIFIQUES DIRECTADMIN
+##############################################################################
+
+### Modal Commander
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Commander une license DirectAdmin                                       ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Sélectionnez l'offer                                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ○ DirectAdmin Lite       €2.99 HT/mois    1 domaine                 │   │
+│  │ ● DirectAdmin Standard   €5.99 HT/mois    10 domains               │   │
+│  │ ○ DirectAdmin Pro        €12.99 HT/mois   Illimité                  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Système d'exploitation                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Distribution         Version                                        │   │
+│  │ ┌─────────────────┐  ┌─────────────────┐                            │   │
+│  │ │ AlmaLinux     ▼ │  │ 8             ▼ │                            │   │
+│  │ └─────────────────┘  └─────────────────┘                            │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Adresse IP du serveur                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ 192.168.1.100                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│                                    [Annuler]  [Commander]                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Activer skin payant
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Activer le skin                                                         ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  License: da-123456                                                         │
+│                                                                             │
+│  Skin sélectionné: DirectAdmin Pro Skin                                    │
+│  Prix: €2.00 HT/mois                                                       │
+│                                                                             │
+│  Ce skin premium inclut:                                                   │
+│  • Design moderne et épuré                                                 │
+│  • Mode sombre                                                             │
+│  • Icônes personnalisées                                                   │
+│  • Navigation améliorée                                                    │
+│                                                                             │
+│  Nouveau coût total: €14.99 HT/mois                                        │
+│                                                                             │
+│                                    [Annuler]  [Activer]                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 7. APIS & ENDPOINTS
+##############################################################################
+
+### Liste et détails
+
+```
+GET /license/directadmin
+→ Response: ["da-123456", "da-789012", ...]
+
+GET /license/directadmin/{serviceName}
+→ Response: {
+    serviceName: "da-123456",
+    ip: "192.168.1.100",
+    version: "DIRECTADMIN_PRO",
+    os: "ALMALINUX_8",
+    creation: "2024-01-12",
+    expiration: "2025-01-12",
+    status: "ok"
+  }
+```
+
+### Actions spécifiques
+
+```
+POST /license/directadmin/{serviceName}/changeIp
+Body: { destinationIp: "192.168.1.200" }
+
+POST /license/directadmin/{serviceName}/changeOs
+Body: { os: "ALMALINUX_9" }
+
+PUT /license/directadmin/{serviceName}
+Body: { autoRenew: true }
+
+DELETE /license/directadmin/{serviceName}/terminate
+```
+
+##############################################################################
+# 8. MAPPING VERSIONS
+##############################################################################
+
+| API version | Label affiché | Domains |
+|-------------|---------------|----------|
+| DIRECTADMIN_LITE | DirectAdmin Lite | 1 |
+| DIRECTADMIN_STANDARD | DirectAdmin Standard | 10 |
+| DIRECTADMIN_PRO | DirectAdmin Pro | Illimité |
+
+### Mapping OS
+
+| API OS | Label affiché |
+|--------|---------------|
+| ALMALINUX_8 | AlmaLinux 8 |
+| ALMALINUX_9 | AlmaLinux 9 |
+| ROCKY_8 | Rocky Linux 8 |
+| ROCKY_9 | Rocky Linux 9 |
+| CENTOS_7 | CentOS 7 |
+| DEBIAN_10 | Debian 10 |
+| DEBIAN_11 | Debian 11 |
+| DEBIAN_12 | Debian 12 |
+| UBUNTU_2004 | Ubuntu 20.04 |
+| UBUNTU_2204 | Ubuntu 22.04 |
+| CLOUDLINUX_7 | CloudLinux 7 |
+| CLOUDLINUX_8 | CloudLinux 8 |
+
+##############################################################################
+# 9. INTERACTIONS
+##############################################################################
+
+| Action | Résultat |
+|--------|----------|
+| Clic "Général (All)" | Affiche vue récapitulative |
+| Clic license dans liste | Affiche détails license |
+| Clic tab "Skins" | Affiche gestion skins |
+| Clic "Activer" skin | Ouvre modal confirmation (si payant) ou active (si gratuit) |
+| Clic "Changer OS" | Ouvre modal changement OS |
+| Clic "+ Commander" | Ouvre modal commande avec sélection OS |
+
+##############################################################################
+# 10. COLONNES SPÉCIFIQUES DIRECTADMIN
+##############################################################################
+
+| Colonne | Description |
+|---------|-------------|
+| OS | Système d'exploitation (AlmaLinux, Debian, etc.) |
+| Skin | Skin actif (Evolution, Enhanced, etc.) |
+
+================================================================================
+FIN PROMPT TARGET LICENSE > DIRECTADMIN
+================================================================================

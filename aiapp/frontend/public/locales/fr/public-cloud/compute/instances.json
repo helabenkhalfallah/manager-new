@@ -1,0 +1,53 @@
+{
+  "title": "Instances",
+  "description": "Gérez vos instances compute.",
+  "loading": "Chargement...",
+  "empty": "Aucune instance",
+  "create": "Créer une instance",
+  "columns": {
+    "name": "Nom",
+    "flavor": "Flavor",
+    "image": "Image",
+    "region": "Région",
+    "status": "Statut",
+    "ip": "IP",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "shutoff": "Arrêtée",
+    "build": "Construction",
+    "error": "Erreur",
+    "reboot": "Redémarrage",
+    "resize": "Redimensionnement"
+  },
+  "actions": {
+    "start": "Démarrer",
+    "stop": "Arrêter",
+    "reboot": "Redémarrer",
+    "softReboot": "Redémarrage soft",
+    "hardReboot": "Redémarrage hard",
+    "resize": "Redimensionner",
+    "reinstall": "Réinstaller",
+    "rescue": "Mode rescue",
+    "console": "Console VNC",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer une instance",
+      "name": "Nom de l'instance",
+      "region": "Région",
+      "image": "Image",
+      "flavor": "Flavor",
+      "sshKey": "Clé SSH",
+      "network": "Réseau",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer l'instance",
+      "confirm": "Voulez-vous vraiment supprimer cette instance ?",
+      "warning": "Cette action est irréversible."
+    }
+  }
+}

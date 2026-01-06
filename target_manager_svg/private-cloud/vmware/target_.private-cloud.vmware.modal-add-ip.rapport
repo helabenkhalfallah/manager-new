@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-add-ip.svg
+Type: Component (Modal) - 600x440
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal formulaire avec overlay
+[OK] Dimensions: 600x440
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal: Border-radius rx="8"
+[OK] Header info: #EFF6FF avec texte #1E40AF
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Commander un bloc IP"
+- Header info bleu
+- Formulaire:
+  - Datacenter (dropdown)
+  - Taille du bloc IP (radio cards: /28 selectionne, /27)
+  - Pays de geolocalisation (dropdown)
+- Boutons Annuler / Commander
+
+================================================================================

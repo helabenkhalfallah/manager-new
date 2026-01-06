@@ -1,0 +1,52 @@
+# Cahier des Charges : public-cloud/cold-archive - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Cold Archive - Empty state
+- **Type** : Page onboarding
+- **Objectif** : Présenter Cold Archive aux nouveaux Users
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec Cold Archive actif
+- Breadcrumb
+- Zone hero centrée avec illustration
+- Titre et description
+- Bouton CTA
+- Section Guides avec 3 cartes
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsIcon** : Illustration 📦 (bleu)
+- **OdsText** : Titre (28px, bold)
+- **OdsText** : Description (16px, gris)
+- **OdsButton** : "Créer un conteneur" (primaire, 240x48px)
+- **OdsCard** : 3 cartes guides
+
+## 4. TITRE
+"Cold Archive"
+
+## 5. HERO SECTION
+### Illustration
+- Zone bleue claire (#E0F2FE) avec bordure (#0284C7)
+- Icône: 📦 (48px, bleu)
+
+### Description
+"Classe de Storage d'archives qui offre le Storage sécurisé le plus économique pour les données à longue durée de vie."
+
+## 6. CTA
+- Bouton "Créer un conteneur" (primaire bleu, 240x48px)
+
+## 7. SECTION GUIDES
+### Titre
+"Guides"
+
+### Cartes (3)
+| Titre | Description | Lien |
+|-------|-------------|------|
+| Les caractéristiques de l'offre Cold Archive | Découvrez le service, les concepts et la facturation | En sRefund plus → |
+| Premiers pas avec Cold Archive | Créez des conteneurs, archivez vos données, dégelez... | En sRefund plus → |
+| Téléchargez vos données par CLI | Téléchargez vos données par API, CLI ou SDK S3 | En sRefund plus → |
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/region/{regionId}/coldArchive/container
+  - Vérifier si des conteneurs existent (pour afficher onboarding)

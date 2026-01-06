@@ -1,0 +1,86 @@
+# Cahier des Charges : network/ip - Modal Configurer Firewall
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal large de configuration
+- **Déclencheur** : Action "Configurer le firewall" dans le menu IP
+- **Objectif** : Gérer les rules de firewall d'une IP
+
+## 2. STRUCTURE MODAL
+- Overlay sombre (50% opacité)
+- Modal centrée grande (800x650px)
+- Header avec titre IP et bouton close
+- Toggle état firewall
+- Bouton add rule
+- Datagrid des rules
+- Footer avec boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsToggle** : État du firewall
+- **OdsButton** : "Add une rule" (outline)
+- **OdsDatagrid** : Liste des rules
+- **OdsBadge** : Action (ACCEPT/DROP) + Statut
+- **OdsIcon** : ✏️ Edit, 🗑️ Delete
+
+## 4. HEADER MODAL
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Configurer le firewall - {IP}" |
+| Bouton close | ✕ (coin droit) |
+| Séparateur | Ligne grise |
+
+## 5. TOGGLE FIREWALL
+| Élément | Position | Style |
+|---------|----------|-------|
+| Label | "État du firewall" | Bold |
+| Toggle | ON | Bleu (#0050D7) |
+| Status | "Activé" | Bleu |
+
+## 6. BOUTON AJOUTER
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "+ Add une rule" |
+| Style | Outline bleu |
+| Dimensions | 180x36px |
+
+## 7. COLONNES DATAGRID
+| Colonne | Type | Largeur | Description |
+|---------|------|---------|-------------|
+| # | Number | 40px | Numéro rule |
+| Action | Badge | 80px | ACCEPT/DROP |
+| Protocole | Text | 80px | TCP/UDP/ICMP |
+| Source | Text | 120px | IP ou CIDR |
+| Port | Text | 80px | Port ou — |
+| Statut | Badge | 60px | Active |
+| Actions | Icons | 80px | ✏️ 🗑️ |
+
+## 8. BADGES ACTION
+| Action | Badge | Couleur |
+|--------|-------|---------|
+| ACCEPT | Vert (success) | #DEF7EC / #03543F |
+| DROP | Rouge (error) | #FEE2E2 / #991B1B |
+
+## 9. DONNÉES EXEMPLE
+| # | Action | Proto | Source | Port | Statut |
+|---|--------|-------|--------|------|--------|
+| 1 | ACCEPT | TCP | 0.0.0.0/0 | 22 | Active |
+| 2 | ACCEPT | TCP | 0.0.0.0/0 | 80, 443 | Active |
+| 3 | DROP | ICMP | 0.0.0.0/0 | — | Active |
+
+## 10. NOTE RÈGLE PAR DÉFAUT
+"Rule par défaut : Tout le trafic non autorisé est bloqué (DROP)"
+
+## 11. FOOTER MODAL
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Close | Outline (bordure grise) | Gauche |
+| Appliquer les rules | Primary (bleu) | Droite |
+
+## 12. APIS & ENDPOINTS
+- GET /ip/{ip}/firewall/{ipOnFirewall} - Statut firewall
+- PUT /ip/{ip}/firewall/{ipOnFirewall} - Activer/désactiver
+- GET /ip/{ip}/firewall/{ipOnFirewall}/rule - Liste rules
+- POST /ip/{ip}/firewall/{ipOnFirewall}/rule - Create rule
+- DELETE /ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence} - Delete
+
+

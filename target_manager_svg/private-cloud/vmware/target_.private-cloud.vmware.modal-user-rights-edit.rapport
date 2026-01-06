@@ -1,0 +1,24 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-user-rights-edit.svg
+Type: Component (modal)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Modal component (dimensions variables OK)
+- Couleurs: #0050D7 (primary), #E5E7EB (border) (OK)
+- Typographie: Source Sans Pro (OK)
+- Checkboxes et toggles conformes
+
+STRUCTURE:
+- Modal header
+- Rights matrix with checkboxes
+- Footer avec boutons
+
+REMARQUES:
+- Component modal conforme au design system
+================================================================================

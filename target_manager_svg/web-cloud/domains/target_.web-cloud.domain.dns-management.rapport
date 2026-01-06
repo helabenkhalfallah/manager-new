@@ -1,0 +1,53 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domain.dns-management.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1440 800" (expected: "0 0 1440 900")
+[FAIL] Canvas height: 800px (expected: 900px)
+[FAIL] NAV1 Header: height=60px at y=0 (expected: height=50px)
+[PASS] NAV1 Background: #000E9C (correct)
+[FAIL] NAV2 Sub-header: NOT PRESENT as standard structure
+[FAIL] LEFT PANEL: width=240px at x=0 (expected: width=280px at x=24)
+[FAIL] RIGHT PANEL: Non-standard layout (expected: x=320, width=1096px)
+
+ANALYSIS
+================================================================================
+Type: TABLE PAGE WITH WARNING
+Description: DNS Servers management page with warning banner.
+Layout issues:
+- Canvas height is 800px instead of 900px
+- Header height is 60px instead of 50px
+- Left sidebar at x=0 with width=240px
+- No proper NAV2 structure
+- Main content at transform translate(280, 100)
+
+Content structure:
+- OVHcloud logo header
+- Left sidebar
+- Breadcrumb navigation
+- Title "Serveurs DNS"
+- Warning banner about single DNS server
+- Action buttons (Ajouter, Reinitialiser)
+- DNS servers table:
+  - Columns: SERVEUR DNS, IP ASSOCIEE, STATUT, ACTIONS
+  - 3 server entries (dns1.ovh.net, ns1.ovh.net, ns2.ovh.net)
+  - Action menu dropdown visible
+
+RECOMMENDATION
+================================================================================
+Needs adjustment to match standard layout:
+1. Change viewBox to "0 0 1440 900"
+2. Reduce NAV1 height to 50px
+3. Add NAV2 at y=50 with height=40px
+4. Move LEFT PANEL to x=24 with width=280px
+5. Move RIGHT PANEL to x=320 with width=1096px
+6. Content should start at y=105
+
+STATUS: NON-CONFORMANT
+================================================================================

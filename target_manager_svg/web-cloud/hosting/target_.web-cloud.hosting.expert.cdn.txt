@@ -1,0 +1,78 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.cdn.svg
+Route:   /web-cloud/hebergement/hosting/{serviceName}/cdn
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                        |
+|--------------------------|---------------------------------------------------|
+| Active                    | GET /hosting/web/{sn}/cdn → status                |
+| CDN Basic                | GET /hosting/web/{sn}/cdn → type                  |
+| cluster027.hosting...    | GET /hosting/web/{sn}/cdn → backend               |
+| www.monsiteweb.com       | GET /hosting/web/{sn}/attachedDomain → domain     |
+| 24h, 1h                  | GET .../attachedDomain/{d}/cdn → cacheTTL         |
+| Active/Désactivé (CDN)    | GET .../attachedDomain/{d}/cdn → enabled          |
+| Active/Désactivé (Firewall)| GET .../attachedDomain/{d}/cdn → firewall        |
+| Active/Désactivé (HTTP/2) | GET .../attachedDomain/{d}/cdn → http2            |
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Hosting actif
+3. LEFT PANEL - Liste hostings
+4. RIGHT PANEL
+   - Header: Nom service
+   - NAV3: 16 tabs (CDN actif)
+   - NAV4: État | Paramètres
+   - TITRE + BOUTONS ACTIONS
+   - BLOC STATUT CDN
+   - TABLE CONFIGURATION PAR DOMAINE
+   - PAGINATION
+
+# NAV4 SOUS-TABS
+| Tab        | Description                    |
+|------------|--------------------------------|
+| État       | Vue d'ensemble CDN (actif)     |
+| Paramètres | Configuration detaillée        |
+
+# BOUTONS ACTIONS
+| Bouton         | Style     | Action                    |
+|----------------|-----------|---------------------------|
+| Vider le cache | Outline   | POST .../cdn/flush        |
+| Configurer CDN | Outline   | Navigation vers paramètres|
+| Désactiver     | Secondary | DELETE .../cdn            |
+
+# BLOC STATUT CDN
+| Champ   | Contenu                         |
+|---------|---------------------------------|
+| Type    | CDN Basic / CDN Advance / etc.  |
+| Backend | Adresse du cluster backend      |
+| Status  | Badge Active/Désactivé           |
+
+# COLONNES TABLE
+| Colonne  | Largeur | Contenu                          |
+|----------|---------|----------------------------------|
+| Domain  | 260px   | Nom du domain                   |
+| CDN      | 100px   | Badge Active/Désactivé            |
+| Firewall | 120px   | Badge Active/Désactivé            |
+| Cache    | 120px   | Durée TTL (24h, 1h, etc.)        |
+| HTTP/2   | 120px   | Badge Active/Désactivé            |
+| Actions  | 56px    | Menu ⋮                           |
+
+# INTERACTIONS
+- Clic "Vider le cache" → Modal confirmation vidage
+- Clic "Configurer CDN" → Page paramètres CDN
+- Clic ⋮ → Menu (Configurer, Désactiver)
+
+# API ENDPOINTS
+GET /hosting/web/{sn}/cdn                          - Statut CDN global
+POST /hosting/web/{sn}/cdn/flush                   - Vider cache
+PUT /hosting/web/{sn}/cdn                          - Configurer CDN
+DELETE /hosting/web/{sn}/cdn                       - Désactiver CDN
+GET /hosting/web/{sn}/attachedDomain/{d}/cdn       - Config CDN par domain
+PUT /hosting/web/{sn}/attachedDomain/{d}/cdn       - Edit config domain
+
+================================================================================

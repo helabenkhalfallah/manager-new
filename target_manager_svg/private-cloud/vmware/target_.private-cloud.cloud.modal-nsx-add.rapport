@@ -1,0 +1,32 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-nsx-add.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 550 500"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 550px
+- Height: 500px
+- Modal Content: 500x450 at (25,25)
+- Background: #F9FAFB
+- Header: #F3F4F6 with title "Ajouter un NSX Edge"
+- Close button: Present (x)
+- Shadow filter: Applied
+
+STRUCTURE:
+- Datacenter selector dropdown
+- Size selection (Medium/Large/X-Large) with radio buttons
+- Services checkboxes (NAT, Firewall, VPN IPSec, Load Balancer)
+- Billing selection (Hourly/Monthly)
+- Action buttons: Cancel + Add
+
+CONFORMITY: OK (as modal)
+================================================================================

@@ -1,0 +1,60 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.general.hover-kpi.svg
+Route: /bare-metal/general (hover state on product tile)
+Version: v1 (2026-01-04)
+================================================================================
+
+# INTERACTION STATE: HOVER ON KPI/PRODUCT TILE
+
+This SVG demonstrates the hover state when the user hovers over a product tile
+(Dedicated, VPS, Storage) in the Bare Metal Cloud hub.
+
+## VISUAL CHANGES ON HOVER
+
+| Property        | Normal State       | Hover State            |
+|-----------------|-------------------|------------------------|
+| Background      | #FFFFFF           | #F0F7FF (blue-light)   |
+| Border          | 1px #E5E7EB       | 2px #0050D7            |
+| Shadow          | none              | drop-shadow (8px blur) |
+| Cursor          | default           | pointer                |
+| Title weight    | 600               | 700                    |
+| Counter weight  | 600               | 700                    |
+| Link weight     | 400               | 600                    |
+
+## IMPLEMENTATION (CSS)
+
+```css
+.product-tile {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.product-tile:hover {
+  background: #F0F7FF;
+  border: 2px solid #0050D7;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.product-tile:hover .title,
+.product-tile:hover .counter {
+  font-weight: 700;
+}
+
+.product-tile:hover .link {
+  font-weight: 600;
+}
+```
+
+## CLICK ACTION
+
+| Tile              | Navigation Target                    |
+|-------------------|--------------------------------------|
+| Dedicated Servers | /bare-metal/dedicated                |
+| VPS               | /bare-metal/vps                      |
+| Storage           | /bare-metal/storage                  |
+| Overview          | No action (informational only)       |
+
+================================================================================

@@ -1,0 +1,57 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.modal-rename.svg
+Route:   /web-cloud/access/{type}/{id}/rename (modal)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| Line Bureau Principal   | GET /{type}/{id} → displayName                   |
+
+================================================================================
+
+# STRUCTURE MODAL
+
+Modal générique de renommage de service.
+Dimensions: 450x280px
+
+1. HEADER:
+   - Titre "Renommer"
+   - Bouton close (×)
+
+2. FORMULAIRE:
+   - Champ nouveau nom
+
+3. ACTIONS:
+   - Cancel → Ferme modal
+   - Renommer → PUT displayName
+
+# UTILISATION
+
+Cette modal est utilisée pour renommer:
+- Une line d'access Internet
+- Un OverTheBox
+- Une connexion
+- Un access distant (remote)
+
+# INTERACTIONS
+
+- Cancel → Ferme sans save
+- Renommer → PUT /{type}/{id}/displayName
+
+# API ENDPOINTS
+
+PUT /access/{id}/displayName           - Renommer line
+PUT /overthebox/{id}/displayName       - Renommer OTB
+PUT /connection/{id}/displayName       - Renommer connexion
+PUT /remote/{id}/displayName           - Renommer remote
+
+# VALIDATION
+
+- Nom: obligatoire, 1-100 caractères
+- Caractères autorisés: lettres, chiffres, espaces, tirets
+
+================================================================================

@@ -1,0 +1,20 @@
+{
+  "title": "Bases de données",
+  "loading": "Chargement...",
+  "noService": { "title": "Sélectionnez une base de données" },
+  "error": { "retry": "Réessayer" },
+  "tabs": { "general": "Général", "users": "Utilisateurs", "backups": "Sauvegardes", "metrics": "Métriques" },
+  "general": { "title": "Informations générales", "empty": "Aucune information disponible", "fields": { "engine": "Moteur", "version": "Version", "plan": "Plan", "region": "Région", "nodes": "Nodes", "flavor": "Flavor" }, "actions": { "title": "Actions", "upgrade": "Mettre à jour", "resize": "Redimensionner", "delete": "Supprimer" } },
+  "users": { "title": "Utilisateurs", "add": "Ajouter un utilisateur", "columns": { "username": "Utilisateur", "status": "Statut", "created": "Créé", "actions": "Actions" }, "actions": { "resetPassword": "Reset mot de passe" }, "empty": { "title": "Aucun utilisateur" } },
+  "backups": { "title": "Sauvegardes", "create": "Créer une sauvegarde", "columns": { "date": "Date", "size": "Taille", "status": "Statut", "actions": "Actions" }, "actions": { "restore": "Restaurer" }, "empty": { "title": "Aucune sauvegarde" } },
+  "metrics": { "title": "Métriques", "current": "Métriques actuelles", "fields": { "cpu": "CPU", "memory": "Mémoire", "storage": "Stockage", "connections": "Connexions" }, "graph": { "title": "Historique", "placeholder": "Graphiques bientôt disponibles" } },
+  "kafka": { "title": "Kafka", "create": "Créer un cluster Kafka", "empty": "Aucun cluster Kafka", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer ce cluster Kafka ?" },
+  "mongodb": { "title": "MongoDB", "create": "Créer une instance MongoDB", "empty": "Aucune instance MongoDB", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer cette instance MongoDB ?" },
+  "mysql": { "title": "MySQL", "create": "Créer une instance MySQL", "empty": "Aucune instance MySQL", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer cette instance MySQL ?" },
+  "postgresql": { "title": "PostgreSQL", "create": "Créer une instance PostgreSQL", "empty": "Aucune instance PostgreSQL", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer cette instance PostgreSQL ?" },
+  "redis": { "title": "Redis", "create": "Créer une instance Redis", "empty": "Aucune instance Redis", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer cette instance Redis ?" },
+  "cassandra": { "title": "Cassandra", "create": "Créer un cluster Cassandra", "empty": "Aucun cluster Cassandra", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer ce cluster Cassandra ?" },
+  "opensearch": { "title": "OpenSearch", "create": "Créer un cluster OpenSearch", "empty": "Aucun cluster OpenSearch", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer ce cluster OpenSearch ?" },
+  "grafana": { "title": "Grafana", "create": "Créer une instance Grafana", "empty": "Aucune instance Grafana", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer cette instance Grafana ?" },
+  "m3db": { "title": "M3DB", "create": "Créer un cluster M3DB", "empty": "Aucun cluster M3DB", "details": "Détails", "delete": "Supprimer", "confirmDelete": "Voulez-vous vraiment supprimer ce cluster M3DB ?" }
+}

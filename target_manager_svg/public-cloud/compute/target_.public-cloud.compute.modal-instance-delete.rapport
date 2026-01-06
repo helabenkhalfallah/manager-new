@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.compute.modal-instance-delete.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Modal)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Type: Modal dialog (500x320)
+[2] Structure: Boîte de dialogue de confirmation
+[3] Exemption: Les modals sont exemptés des specs de layout page
+
+--------------------------------------------------------------------------------
+CLASSIFICATION :
+--------------------------------------------------------------------------------
+
+Ce fichier est une boîte de dialogue modale de confirmation.
+Les composants modaux ne sont pas soumis aux spécifications de layout
+de page complète (NAV1, NAV2, LEFT PANEL, RIGHT PANEL).
+
+Dimensions: 500x320 - Format modal compact
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG: target_.public-cloud.compute.modal-instance-delete.svg
+- RAPPORT: (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

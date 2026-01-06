@@ -1,0 +1,38 @@
+# Cahier des Charges : network/vrack-services - Modal Delete endpoint
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Deletion d'un Service Endpoint
+- **Déclencheur** : Action "Delete le Service Endpoint"
+- **Objectif** : Delete un endpoint
+
+## 2. DIMENSIONS
+- Largeur : 600px
+- Hauteur : 250px
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message d'avertissement
+- **OdsButton** : Cancel / Delete
+
+## 4. STRUCTURE MODAL
+| Section | Contenu |
+|---------|---------|
+| Header | "Delete le Service Endpoint" |
+| Body | Message conséquence |
+| Footer | Boutons |
+
+## 5. MESSAGE
+```
+Si vous supprimez ce Service Endpoint, vous perdrez la
+connectivité au service associé.
+```
+
+## 6. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Outline | Close |
+| Delete | Danger | Exécuter |
+
+## 7. APIS & ENDPOINTS
+- DELETE /vrackServices/{id}/endpoints/{endpointId} - Delete
+

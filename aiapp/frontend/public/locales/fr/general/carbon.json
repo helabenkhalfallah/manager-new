@@ -1,0 +1,11 @@
+{
+  "title": "Empreinte Carbone",
+  "subtitle": "Mesurez et suivez l'impact environnemental de vos services OVHcloud.",
+  "loading": "Chargement des données carbone...",
+  "history": {
+    "title": "Historique"
+  },
+  "breakdown": {
+    "title": "Répartition"
+  }
+}

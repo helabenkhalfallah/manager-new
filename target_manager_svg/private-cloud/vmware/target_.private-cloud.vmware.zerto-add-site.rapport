@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.zerto-add-site.svg
+Type: Component (Modal/Wizard) - 900x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant modal autonome
+[OK] Dimensions: 900x550 (viewBox="0 0 900 550")
+[OK] Design system colors: Correct (#1F2937, #6B7280, #0050D7, #E5E7EB)
+[OK] Typography coherente
+[OK] Border radius: rx="8" pour le modal
+[OK] Inputs avec styles corrects
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Ajouter un site Zerto"
+- Summary: Type de PRA, Datacenter principal, Private Cloud principal
+- Formulaire avec champs:
+  - Label du site
+  - Cle pre-partagee
+  - IP publique du point distant
+  - IP ZVM interne
+- Boutons Annuler / Valider
+
+================================================================================

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Network</text>
+  <rect x="105" y="46" width="65" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">IP</text>
+  <text x="80" y="75" class="text-muted" font-size="14">vRack</text>
+  <text x="140" y="75" class="text-primary" font-size="14" font-weight="600">Network Security</text>
+  <rect x="135" y="85" width="115" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <!-- Empty state centered -->
+    <g transform="translate(696, 60)">
+      <!-- Icon -->
+      <rect x="-70" y="0" width="140" height="110" rx="8" fill="#F3F4F6"/>
+      <text x="0" y="70" class="text-muted" font-size="45" text-anchor="middle">🛡️</text>
+
+      <text x="0" y="150" class="text-dark" font-size="24" font-weight="600" text-anchor="middle">Network Security</text>
+      <text x="0" y="185" class="text-muted" font-size="14" text-anchor="middle">Protegez votre infrastructure contre les attaques DDoS</text>
+      <text x="0" y="210" class="text-muted" font-size="14" text-anchor="middle">et gerez vos regles de pare-feu reseau</text>
+
+      <!-- Product cards -->
+      <g transform="translate(-450, 250)">
+        <!-- Anti-DDoS Dashboard -->
+        <rect x="0" y="0" width="280" height="160" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="20" y="20" width="50" height="50" rx="8" fill="#DBEAFE"/>
+        <text x="45" y="52" class="text-primary" font-size="22" text-anchor="middle">📊</text>
+        <text x="85" y="40" class="text-dark" font-size="14" font-weight="600">Anti-DDoS Dashboard</text>
+        <text x="85" y="58" class="text-muted" font-size="11">Surveillance en temps reel</text>
+        <text x="20" y="95" class="text-muted" font-size="11">Visualisez les attaques detectees</text>
+        <text x="20" y="112" class="text-muted" font-size="11">et l'activite des centres de nettoyage</text>
+        <text x="20" y="145" class="text-primary" font-size="11">Acceder au dashboard →</text>
+
+        <!-- Edge Firewall -->
+        <rect x="300" y="0" width="280" height="160" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="320" y="20" width="50" height="50" rx="8" fill="#FEF3C7"/>
+        <text x="345" y="52" fill="#D97706" font-size="22" text-anchor="middle">🔥</text>
+        <text x="385" y="40" class="text-dark" font-size="14" font-weight="600">Edge Firewall</text>
+        <text x="385" y="58" class="text-muted" font-size="11">Filtrage reseau</text>
+        <text x="320" y="95" class="text-muted" font-size="11">Configurez des regles de filtrage</text>
+        <text x="320" y="112" class="text-muted" font-size="11">sur le reseau OVHcloud</text>
+        <text x="320" y="145" class="text-primary" font-size="11">Configurer le firewall →</text>
+
+        <!-- Game DDoS Protection -->
+        <rect x="600" y="0" width="280" height="160" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="620" y="20" width="50" height="50" rx="8" fill="#DEF7EC"/>
+        <text x="645" y="52" fill="#059669" font-size="22" text-anchor="middle">🎮</text>
+        <text x="685" y="40" class="text-dark" font-size="14" font-weight="600">Game DDoS Protection</text>
+        <text x="685" y="58" class="text-muted" font-size="11">Serveurs de jeux</text>
+        <text x="620" y="95" class="text-muted" font-size="11">Protection avancee pour</text>
+        <text x="620" y="112" class="text-muted" font-size="11">serveurs de jeux multijoueurs</text>
+        <text x="620" y="145" class="text-primary" font-size="11">Configurer la protection →</text>
+      </g>
+
+      <!-- Features -->
+      <g transform="translate(-280, 440)">
+        <text x="0" y="0" class="text-dark" font-size="12">✓ Protection Anti-DDoS incluse avec toutes les offres OVHcloud</text>
+        <text x="0" y="28" class="text-dark" font-size="12">✓ Detection automatique et nettoyage du trafic malveillant</text>
+        <text x="0" y="56" class="text-dark" font-size="12">✓ Edge Network Firewall configurable par IP</text>
+        <text x="0" y="84" class="text-dark" font-size="12">✓ Protection Game DDoS pour serveurs de jeux</text>
+        <text x="0" y="112" class="text-dark" font-size="12">✓ Statistiques et graphiques de trafic en temps reel</text>
+      </g>
+
+      <!-- Guide links -->
+      <g transform="translate(-200, 570)">
+        <text x="0" y="0" class="text-primary" font-size="12">→ Comprendre la protection Anti-DDoS</text>
+        <text x="0" y="25" class="text-primary" font-size="12">→ Configurer le Edge Network Firewall</text>
+        <text x="0" y="50" class="text-primary" font-size="12">→ Activer Game DDoS Protection</text>
+      </g>
+
+      <!-- CTA button -->
+      <rect x="-120" y="640" width="240" height="48" rx="4" class="bg-primary"/>
+      <text x="0" y="670" class="text-white" font-size="14" text-anchor="middle">Acceder au dashboard</text>
+    </g>
+  </g>
+</svg>

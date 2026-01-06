@@ -1,0 +1,50 @@
+# Cahier des Charges : network/ip - Modal Terminate
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal confirmation résiliation
+- **Contexte** : Gestion IP
+- **Objectif** : Résilier une adresse IP
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal | 500x280px |
+| Background | Blanc |
+| Overlay | Noir 50% opacité |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsIcon** : Warning (!)
+- **OdsText** : Question et avertissement
+- **OdsButton** : Actions (danger)
+
+## 4. ICÔNE WARNING
+| Propriété | Valeur |
+|-----------|--------|
+| Cercle fond | #FEE2E2 |
+| Icône | ! en #DC2626 |
+| Taille cercle | 60px diamètre |
+| Position | Centré en haut |
+
+## 5. TITRE
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "Résilier ce service ?" |
+| Style | 20px #1F2937 bold |
+| Position | Centré |
+
+## 6. DESCRIPTION
+| Ligne | Texte |
+|-------|-------|
+| 1 | "Êtes-vous sûr de vouloir résilier l'adresse IP" |
+| 2 | "{ip}" (bold) |
+| 3 | "Cette action est irréversible." (#6B7280) |
+
+## 7. BOUTONS FOOTER
+| Bouton | Style |
+|--------|-------|
+| Annuler | Outline, 140px |
+| Résilier | Fond #DC2626, 140px |
+
+## 8. APIS & ENDPOINTS
+- DELETE /ip/{ip}/terminate - Résilier IP

@@ -1,0 +1,8 @@
+DEVIATIONS:
+- Canvas: viewBox="0 0 600 480" (expected: 0 0 1440 900)
+- NAV1: MISSING (expected: y=0, height=50px, fill=#000E9C)
+- NAV2: MISSING (expected: y=50, height=40px)
+- LEFT PANEL: MISSING (expected: x=24, width=280px)
+- RIGHT PANEL: MISSING (expected: x=320, width=1096px)
+- Note: This is a MODAL component - standalone modal without page shell is acceptable
+- Modal design follows correct styling patterns

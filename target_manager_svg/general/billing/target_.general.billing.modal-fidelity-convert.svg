@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #D1FAE5; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #10B981; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="230" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="390" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="490" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="580" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="660" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1350" y="29" class="text-white" font-size="12" text-anchor="middle">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon account</text>
+  <text x="210" y="75" class="text-primary" font-size="14" font-weight="600">Invoicing</text>
+  <rect x="205" y="86" width="70" height="3" fill="#0050D7"/>
+  <text x="300" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- Modal -->
+  <rect x="445" y="230" width="550" height="400" rx="8" class="bg-white"/>
+
+  <!-- Header -->
+  <rect x="445" y="230" width="550" height="50" rx="8" fill="#F9FAFB"/>
+  <text x="475" y="262" class="text-dark" font-size="16" font-weight="600">Convertir mes points fidelite</text>
+  <text x="965" y="262" class="text-muted" font-size="18">x</text>
+
+  <!-- Step indicator -->
+  <g transform="translate(475, 300)">
+    <circle cx="10" cy="10" r="10" fill="#0050D7"/>
+    <text x="7" y="14" class="text-white" font-size="10">1</text>
+    <line x1="25" y1="10" x2="80" y2="10" stroke="#E5E7EB" stroke-width="2"/>
+    <circle cx="95" cy="10" r="10" fill="#E5E7EB"/>
+    <text x="92" y="14" class="text-muted" font-size="10">2</text>
+  </g>
+
+  <!-- Description -->
+  <text x="475" y="355" class="text-dark" font-size="13">Convertissez vos points fidelite en credit sur votre compte prepaye.</text>
+  <text x="475" y="377" class="text-muted" font-size="12">1 point = 0,01 EUR</text>
+
+  <!-- Amount input -->
+  <text x="475" y="415" class="text-dark" font-size="13">Montant a convertir (points)</text>
+  <rect x="475" y="425" width="200" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="495" y="450" class="text-dark" font-size="14">1000</text>
+
+  <!-- Conversion preview -->
+  <rect x="475" y="485" width="500" height="50" rx="4" class="bg-success"/>
+  <text x="495" y="515" class="text-success" font-size="13">Credit qui sera ajoute : </text>
+  <text x="650" y="515" class="text-success" font-size="13" font-weight="600">10,00 EUR</text>
+
+  <!-- Buttons -->
+  <rect x="735" y="555" width="100" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="785" y="579" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+
+  <rect x="845" y="555" width="130" height="36" rx="4" class="bg-primary"/>
+  <text x="910" y="579" class="text-white" font-size="13" text-anchor="middle">Convertir</text>
+</svg>

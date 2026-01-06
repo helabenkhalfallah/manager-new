@@ -1,0 +1,26 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.iam.observability.list.svg
+Date: 2026-01-04
+================================================================================
+
+RESULT: CONFORME
+
+================================================================================
+CRITERIA ANALYSIS:
+================================================================================
+
+[OK] viewBox: "0 0 1440 900" - CORRECT
+[OK] NAV1 height: 50px (rect width="1440" height="50") - CORRECT
+[OK] NAV2 y position: y="50" (rect x="0" y="50") - CORRECT
+[OK] LAYOUT: Full-width content card (x=24, width=1392) - ACCEPTABLE for list page
+     Uses full-width card layout for Logs Data Platform service list
+
+================================================================================
+STRUCTURE VERIFIED:
+- NAV1: Header OVH with full menu items and "IAM / Securite" active
+- NAV2: Sous-header with section items, "Logs Data Platform" active
+- Full-width content card with table listing LDP services
+- Action menu dropdown on row 3
+================================================================================

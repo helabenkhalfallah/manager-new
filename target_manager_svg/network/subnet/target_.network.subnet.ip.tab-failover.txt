@@ -1,0 +1,76 @@
+# Cahier des Charges : network/ip - Onglet IP Failover
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste des IP Failover
+- **URL** : /network/ip?type=failover
+- **Objectif** : Gérer les IP basculables entre serveurs
+
+## 2. STRUCTURE PAGE
+- Sidebar Network
+- Titre "IP"
+- Onglets de navigation
+- Description
+- Datagrid des IP Failover
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Toutes les IP / IP Failover (actif) / Blocs RIPE / BYOIP / Firewall
+- **OdsText** : Description
+- **OdsDatagrid** : Liste des IP
+- **OdsBadge** : Statut (Attachée/Disponible)
+- **OdsActionMenu** : Actions par IP
+
+## 4. ONGLETS
+| Onglet | Actif |
+|--------|-------|
+| Toutes les IP | - |
+| IP Failover | ✓ |
+| Blocs RIPE | - |
+| BYOIP | - |
+| Firewall | - |
+
+## 5. DESCRIPTION
+"Les IP Failover permettent de basculer rapidement une adresse IP entre différents serveurs."
+
+## 6. COLONNES DATAGRID
+| Colonne | Type | Tri | Description |
+|---------|------|-----|-------------|
+| Adresse IP | Link | ✓ | Adresse IP failover |
+| Reverse DNS | Text | ✓ | Nom de Domain ou — |
+| Service actuel | Text | ✓ | Serveur attaché ou "Non attachée" |
+| Pays | Text + flag | ✓ | Localisation |
+| Statut | Badge | ✓ | Attachée/Disponible |
+| Actions | Menu ⋮ | - | Actions contextuelles |
+
+## 7. STATUTS
+| Statut | Badge | Description |
+|--------|-------|-------------|
+| Attachée | Vert (success) | IP liée à un serveur |
+| Disponible | Bleu (info) | IP libre |
+
+## 8. DONNÉES EXEMPLE
+| IP | Reverse DNS | Service | Pays | Statut |
+|----|-------------|---------|------|--------|
+| 123.45.67.89 | server1.example.com | ns1234567.ip-123-45-67.eu | 🇫🇷 France | Attachée |
+| 98.76.54.32 | api.example.com | ns7654321.ip-98-76-54.eu | 🇩🇪 Allemagne | Attachée |
+| 11.22.33.44 | — | Non attachée | 🇫🇷 France | Disponible |
+
+## 9. ACTION MENU (ouvert)
+| Action | Style |
+|--------|-------|
+| Modifier le reverse | Normal |
+| --- | Séparateur |
+| Déplacer l'IP | Normal |
+| --- | Séparateur |
+| Configurer le firewall | Normal |
+| --- | Séparateur |
+| MAC virtuelle | Normal |
+| --- | Séparateur |
+| Gérer la mitigation | Normal |
+
+## 10. APIS & ENDPOINTS
+- GET /ip?type=failover - Liste IP failover
+- GET /ip/{ip} - Détails IP
+- GET /ip/{ip}/reverse - Reverse DNS
+- POST /ip/{ip}/move - Déplacer IP
+
+

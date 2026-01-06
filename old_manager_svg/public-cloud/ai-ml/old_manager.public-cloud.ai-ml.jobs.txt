@@ -1,0 +1,87 @@
+# Cahier des Charges : public-cloud/ai-jobs - Liste Jobs
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste des jobs AI Training
+- **Type** : Datagrid avec ActionMenu
+- **Objectif** : Gérer les jobs d'entraînement
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (AI Training actif)
+- Breadcrumb
+- Titre + bouton action
+- Barre recherche
+- Datagrid
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Titre
+- **OdsButton** : Lancer un job
+- **OdsInput** : Recherche
+- **OdsDatagrid** : Liste des jobs
+- **OdsBadge** : Statut (RUNNING, QUEUED, DONE)
+- **OdsActionMenu** : Menu contextuel
+- **OdsPagination** : Navigation pages
+
+## 4. BREADCRUMB
+"Public Cloud > Mon Project > AI & Machine Learning > AI Training"
+
+## 5. TITRE
+"AI Training"
+
+## 6. BOUTON ACTION
+- **Label** : "+ Lancer un job"
+- **Style** : Primary bleu
+
+## 7. BARRE RECHERCHE
+- Placeholder : "Rechercher..."
+
+## 8. COLONNES DATAGRID
+
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Name | Link + ID | Nom cliquable + ID tronqué |
+| Région | Text | GRA, BHS |
+| Image Docker | Text | Image utilisée |
+| Ressources | Text + icône | ⚡ GPU ou 🖥 CPU |
+| Durée | Time | Durée d'exécution |
+| Date de création | Date | DD/MM/YYYY HH:mm |
+| Statut | Badge | RUNNING/QUEUED/DONE |
+| Actions | ActionMenu | ⋮ |
+
+## 9. STATUTS
+| Statut | Badge | Couleur |
+|--------|-------|---------|
+| RUNNING | success | Vert |
+| QUEUED | info | Bleu |
+| DONE | success | Vert |
+
+## 10. DONNÉES EXEMPLE
+
+| Name | Région | Image | Ressources | Durée | Statut |
+|------|--------|-------|------------|-------|--------|
+| training-bert-v2 | GRA | pytorch/pytorch:2.0 | ⚡ 4 GPU V100 | 2h 34m 12s | RUNNING |
+| finetune-llama | BHS | nvcr.io/nvidia/cuda:12 | ⚡ 8 GPU A100 | 12h 05m 33s | QUEUED |
+| preprocess-data | GRA | python:3.11-slim | 🖥 8 CPU | 0h 45m 22s | DONE |
+
+## 11. ACTION MENU
+| Option | Action |
+|--------|--------|
+| Gérer | Aller au détail |
+| Redémarrer | POST restart |
+| Arrêter | PUT stop |
+| Supprimer | DELETE job |
+
+## 12. PAGINATION
+"Affichage de 1 à 3 sur 3 résultats"
+
+## 13. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/ai/job
+  - Liste des jobs
+- POST /cloud/project/{projectId}/ai/job
+  - Créer un job
+- PUT /cloud/project/{projectId}/ai/job/{jobId}/stop
+  - Arrêter un job
+- DELETE /cloud/project/{projectId}/ai/job/{jobId}
+  - Supprimer un job

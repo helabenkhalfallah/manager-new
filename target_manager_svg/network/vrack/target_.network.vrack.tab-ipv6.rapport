@@ -1,0 +1,30 @@
+VERIFICATION RAPPORT: target_.network.vrack.tab-ipv6.svg
+================================================================================
+
+SPECIFICATION CHECK:
+--------------------------------------------------------------------------------
+
+[FAIL] Canvas: viewBox="0 0 1100 550" (expected 0 0 1440 900)
+       - Width: 1100 (expected 1440)
+       - Height: 550 (expected 900)
+
+[FAIL] NAV1: height=60px (expected 50px), fill=#000E9C (OK)
+       - Y position: 0 (OK)
+
+[FAIL] NAV2: Missing dedicated NAV2 section
+       - No subheader at y=50 with height=40px
+
+[FAIL] Content area: starts at y=90 via breadcrumb (expected y=105)
+
+[FAIL] LEFT PANEL: Missing standard LEFT PANEL structure
+       - No left panel at x=24, width=280px
+
+[FAIL] RIGHT PANEL: Missing standard RIGHT PANEL structure
+       - No right panel at x=320, width=1096px
+
+SUMMARY: FAIL - Multiple deviations from specification
+- Non-compliant canvas size (1100x550 vs 1440x900)
+- Non-standard NAV1 height (60px vs 50px)
+- Missing NAV2 section
+- Missing LEFT/RIGHT panel structure
+- Content structure does not follow standard layout

@@ -1,0 +1,25 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tile-general-info-full.svg
+Type: Component (tile)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Tile component (dimensions variables OK)
+- Couleurs conformes au design system OVH
+- Info cards avec key/value pairs
+- Typographie conforme
+
+STRUCTURE:
+- Tile header
+- General information fields
+- Service details
+- Action links
+
+REMARQUES:
+- Component tile conforme au design system
+================================================================================

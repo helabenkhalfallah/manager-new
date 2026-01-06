@@ -1,0 +1,43 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dynhost-delete.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions libres)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 550 280"
+- width: 550
+- height: 280
+
+CONFORMITE MODAL: CONFORME
+- Structure modal correcte de confirmation suppression
+- Header bleu OVH #000E9C
+- Boutons Annuler/Supprimer
+
+STRUCTURE DETECTEE:
+- Overlay semi-transparent
+- Modal 500x220 avec offset
+- Header bleu "Supprimer un DynHost"
+- Close button X
+- Texte confirmation avec sous-domaine et IP
+- Footer avec boutons
+
+DESIGN SYSTEM:
+- [OK] Header bleu OVH #000E9C
+- [OK] Background blanc
+- [OK] Bordures #D1D5DB
+- [OK] Texte dark #1F2937
+- [OK] Bouton primary #0050D7
+- [OK] Police Source Sans Pro
+
+REMARQUES:
+- Modal compacte bien dimensionnee
+- Header bleu conforme au style OVH
+
+NOTE: SVG modal - dimensions libres acceptees
+================================================================================
+STATUT: CONFORME
+================================================================================

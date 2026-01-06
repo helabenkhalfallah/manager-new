@@ -1,0 +1,42 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-detail.svg
+Route:   /private-cloud/vmware?id={sn}&dc={dc}&tab=dashboard
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Dashboard détaillé d'un datacenter VMware avec informations, options et ressources.
+Vue alternative au datacenter-dashboard avec plus de détails.
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: dc-{location}-{id} - Dashboard
+   - NAV4: Dashboard (actif), Hosts, Datastores, Backup, VMs
+   - 2 colonnes: Infos générales | Options + NSX Edge
+   - Section Ressources avec barres de progression
+
+# TILES
+| Tile | Contenu |
+|------|---------|
+| Informations générales | Description, Gamme, Hosts, Datastores, Lien vScope |
+| Options | Zerto status, Veeam Backup status |
+| NSX Edge | Niveau, Nombre d'edges, Statut |
+| Ressources | CPU, RAM, Stockage (barres), VMs, Quick actions |
+
+# INTERACTIONS
+- Clic ⋮ (Description) → Menu (Modifier, Supprimer datacenter)
+- Clic ⋮ (NSX Edge) → Menu (Activer, Redimensionner, Ajouter edge)
+- Clic "Gérer les options" → Page options
+- Clic "+ Commander" → Modal commande
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc} → infos datacenter
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → config NSX
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/stats → statistiques ressources
+
+================================================================================

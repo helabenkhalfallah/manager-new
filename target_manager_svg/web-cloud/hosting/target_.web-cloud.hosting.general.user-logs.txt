@@ -1,0 +1,67 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.general.user-logs.svg
+Route:   /web-cloud/hosting/{serviceName}/logs/users
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| {nicHandle}                  | Session user                           |
+| monsite.example.com          | GET /hosting/web/{sn}                         |
+| Liste users logs      | GET /hosting/web/{sn}/userLogs                |
+| Identifiant                  | userLogs → login                              |
+| Description                  | userLogs → description                        |
+| URL d'acces                  | GET /hosting/web/{sn} → webClusterLogUrl      |
+| Statut                       | userLogs → state                              |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Hebergement actif
+3. LEFT PANEL (280px)
+   - NAV3 Groupement: [General][Sites][Offre][Expert] - General actif
+   - Recherche + Liste services
+4. RIGHT PANEL (1096px)
+   - Header: Titre + bouton Add user
+   - NAV4: 5 tabs General (Logs actif)
+   - Sous-tabs: Acces logs | Users logs (actif)
+   - Banniere info
+   - Tableau users logs
+   - Blocs acces et aide
+
+COLONNES TABLEAU UTILISATEURS LOGS
+| Colonne     | Contenu                           |
+|-------------|-----------------------------------|
+| Identifiant | Login de l'user            |
+| Description | Description/role de l'user |
+| URL d'acces | URL de connexion aux stats        |
+| Statut      | Badge Active/Inactive               |
+| Actions     | Mot de passe, Editer, Delete   |
+
+SOUS-TABS
+| Sous-tab         | Description                       |
+|------------------|-----------------------------------|
+| Acces logs       | Logs d'acces bruts du serveur     |
+| Users logs| Gestion des comptes users  |
+
+INTERACTIONS
+- Clic Add user → Modal creation compte
+- Clic &#128274; (mot de passe) → Modal changement mot de passe
+- Clic &#9998; (editer) → Modal modification description
+- Clic &#10005; (delete) → Modal confirmation deletion
+- Clic &#128203; (copier) → Copier URL dans presse-papier
+- Clic sous-tab → Changer de vue
+
+API ENDPOINTS
+GET /hosting/web/{serviceName}/userLogs            → Liste users
+GET /hosting/web/{sn}/userLogs/{login}             → Details user
+POST /hosting/web/{serviceName}/userLogs           → Creer user
+PUT /hosting/web/{sn}/userLogs/{login}             → Edit user
+DELETE /hosting/web/{sn}/userLogs/{login}          → Delete user
+POST /hosting/web/{sn}/userLogs/{login}/password   → Changer mot de passe
+
+================================================================================

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 550" width="1400" height="550">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-muted { fill: #F9FAFB; }
+      .bg-header { fill: #F3F4F6; }
+      .text-body { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; }
+      .text-heading { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; font-size: 22px; font-weight: 600; }
+      .text-link { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+  <rect width="1400" height="550" class="bg-muted"/>
+  
+  <!-- Header -->
+  <text x="40" y="50" class="text-heading">VMware on OVHcloud</text>
+  
+  <!-- Buttons -->
+  <rect x="1100" y="25" width="120" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="1120" y="49" class="text-muted" font-size="13">Changelog</text>
+  
+  <rect x="1240" y="25" width="120" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="1270" y="49" class="text-body" font-size="13">📘 Guides</text>
+  
+  <!-- Datagrid -->
+  <rect x="40" y="90" width="1320" height="420" rx="4" class="bg-white"/>
+  <rect x="40" y="90" width="1320" height="420" rx="4" class="border"/>
+  
+  <!-- Header -->
+  <rect x="40" y="90" width="1320" height="40" rx="4" class="bg-header"/>
+  <text x="60" y="116" class="text-body" font-weight="600" font-size="12">Description</text>
+  <text x="280" y="116" class="text-body" font-weight="600" font-size="12">Nom du service</text>
+  <text x="520" y="116" class="text-body" font-weight="600" font-size="12">Solution</text>
+  <text x="720" y="116" class="text-body" font-weight="600" font-size="12">Gamme</text>
+  <text x="920" y="116" class="text-body" font-weight="600" font-size="12">Localisation</text>
+  <text x="1180" y="116" class="text-body" font-weight="600" font-size="12">Actions</text>
+  <line x1="40" y1="130" x2="1360" y2="130" stroke="#E5E7EB" stroke-width="1"/>
+  
+  <!-- Row 1 -->
+  <text x="60" y="170" class="text-link">Production Infrastructure</text>
+  <text x="280" y="170" class="text-body">pcc-123-456-789</text>
+  <text x="520" y="170" class="text-body">VMware vSphere</text>
+  <text x="720" y="170" class="text-body">Premier</text>
+  <text x="920" y="170" class="text-body">🇫🇷 Strasbourg</text>
+  <text x="1180" y="170" class="text-muted">⋮</text>
+  <line x1="40" y1="195" x2="1360" y2="195" stroke="#E5E7EB" stroke-width="1"/>
+  
+  <!-- Row 2 -->
+  <text x="60" y="235" class="text-link">Development Environment</text>
+  <text x="280" y="235" class="text-body">pcc-987-654-321</text>
+  <text x="520" y="235" class="text-body">VMware vSphere</text>
+  <text x="720" y="235" class="text-body">Essentials</text>
+  <text x="920" y="235" class="text-body">🇫🇷 Roubaix</text>
+  <text x="1180" y="235" class="text-muted">⋮</text>
+  <line x1="40" y1="260" x2="1360" y2="260" stroke="#E5E7EB" stroke-width="1"/>
+  
+  <!-- Row 3 with action menu open -->
+  <text x="60" y="300" class="text-link">DR Site</text>
+  <text x="280" y="300" class="text-body">pcc-111-222-333</text>
+  <text x="520" y="300" class="text-body">VMware vSphere</text>
+  <text x="720" y="300" class="text-body">Premier</text>
+  <text x="920" y="300" class="text-body">🇩🇪 Frankfurt</text>
+  
+  <!-- Action menu OPEN -->
+  <rect x="1100" y="275" width="150" height="80" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="1115" y="303" class="text-body" font-size="13">Voir les détails</text>
+  <line x1="1100" y1="315" x2="1250" y2="315" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="1115" y="338" fill="#DC2626" font-size="13">Supprimer</text>
+  <line x1="40" y1="325" x2="1360" y2="325" stroke="#E5E7EB" stroke-width="1"/>
+  
+  <!-- Row 4 -->
+  <text x="60" y="365" class="text-link">Testing Platform</text>
+  <text x="280" y="365" class="text-body">pcc-444-555-666</text>
+  <text x="520" y="365" class="text-body">VMware vSphere</text>
+  <text x="720" y="365" class="text-body">Essentials</text>
+  <text x="920" y="365" class="text-body">🇫🇷 Gravelines</text>
+  <text x="1180" y="365" class="text-muted">⋮</text>
+  
+  <!-- Pagination -->
+  <text x="60" y="490" class="text-muted" font-size="12">1 - 4 sur 4</text>
+</svg>

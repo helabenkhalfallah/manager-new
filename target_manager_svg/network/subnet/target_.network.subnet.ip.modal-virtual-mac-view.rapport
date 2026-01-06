@@ -1,0 +1,35 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.modal-virtual-mac-view.svg
+Check Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: MODAL - ALTERNATIVE LAYOUT
+
+================================================================================
+EXPECTED FULL-PAGE LAYOUT:
+--------------------------------------------------------------------------------
+| Criteria                    | Expected        | Actual          | Status    |
+|-----------------------------|-----------------|-----------------|-----------|
+| viewBox                     | 0 0 1440 900    | 0 0 500 350     | MODAL     |
+| width                       | 1440            | 500             | MODAL     |
+| height                      | 900             | 350             | MODAL     |
+| NAV1 y=0 height=50px        | Yes             | No              | MODAL     |
+| NAV2 y=50 height=40px       | Yes             | No              | MODAL     |
+| Content y=105               | Yes             | No              | MODAL     |
+| LEFT PANEL x=24 w=280       | Yes             | No              | MODAL     |
+| RIGHT PANEL x=320 w=1096    | Yes             | No              | MODAL     |
+================================================================================
+
+NOTES:
+- This is a MODAL component (standalone modal view)
+- Canvas is modal-sized: 500x350px
+- Modal at position (25, 25) with 450x300px dimensions
+- Blue header (#000E9C) with title "Adresse MAC virtuelle"
+- Displays MAC address details: IP, MAC, Type, VM Name
+- Single "Fermer" button
+- Appropriate for information display modal
+
+VERDICT: ACCEPTABLE (Standalone modal component)
+================================================================================

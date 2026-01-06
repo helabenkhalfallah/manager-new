@@ -1,0 +1,25 @@
+/* IAM / KEYS / KMS - VersionsTab Styles */
+.kms-versions-tab { padding: 0; }
+.versions-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.versions-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-rotate { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.versions-timeline { position: relative; }
+.version-item { display: flex; gap: 16px; padding: 16px 0; }
+.version-item.current { background: #f0f7ff; margin: 0 -16px; padding: 16px; border-radius: 8px; }
+.version-marker { display: flex; flex-direction: column; align-items: center; width: 24px; }
+.marker-dot { width: 12px; height: 12px; background: #0050d7; border-radius: 50%; }
+.version-item.current .marker-dot { width: 16px; height: 16px; }
+.marker-line { width: 2px; flex: 1; background: #e0e0e0; margin-top: 4px; }
+.version-content { flex: 1; }
+.version-header { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.version-id { font-weight: 600; font-family: monospace; }
+.current-badge { padding: 2px 8px; background: #0050d7; color: white; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.state-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.state-active { background: #d4edda; color: #155724; }
+.state-warning { background: #fff3cd; color: #856404; }
+.state-error { background: #f8d7da; color: #721c24; }
+.version-date { font-size: 13px; color: #666; }
+.version-actions { display: flex; gap: 8px; align-items: flex-start; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.btn-danger { color: #dc3545; border-color: #dc3545; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

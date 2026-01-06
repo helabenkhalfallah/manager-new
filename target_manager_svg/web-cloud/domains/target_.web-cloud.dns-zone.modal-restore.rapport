@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-restore.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 600 380" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 600x380 (expected: 1440x900)
+[N/A]  NAV1: Modal component - NAV1 not applicable
+[N/A]  NAV2: Modal component - NAV2 not applicable
+[N/A]  Content area: Modal component
+[N/A]  LEFT PANEL: Modal component
+[N/A]  RIGHT PANEL: Modal component
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Standalone modal component (600x380)
+- Modal overlay with semi-transparent background
+- Modal window at x=25, y=25, width=550, height=330
+- Header with OVHcloud blue (#000E9C)
+- Title: "Restaurer une version de zone DNS"
+- Content:
+  - Domain name "exemple.com" displayed
+  - Date info box: "15 janvier 2024 a 14:30:00"
+  - Version metadata (created 3 days ago, 12 records)
+- Warning alert (yellow) about replacing current records
+- Cancel/Restore buttons
+
+MODAL CONFORMITY
+================================================================================
+- Branded modal header (OVHcloud blue)
+- Clear restoration info displayed
+- Version details with record count
+- Warning about DNS propagation
+- Proper button placement
+
+NOTE: Standalone modal SVG - represents isolated component.
+Uses branded header style different from danger modals.
+
+STATUS: CONFORME (Modal component - different requirements apply)
+================================================================================

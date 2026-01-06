@@ -1,0 +1,97 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.ai-ml.notebooks.tab-containers.svg
+Route:   /public-cloud/ai-ml/ai-notebooks/{notebookId}/containers
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| my-notebook              | GET /cloud/project/{serviceName}/ai/notebook/{id} → name |
+| training-data            | GET /cloud/project/{serviceName}/ai/notebook/{id}/volume → [].alias |
+| s3://my-bucket/datasets  | GET /cloud/project/{serviceName}/ai/notebook/{id}/volume → [].container |
+| /workspace/data          | GET /cloud/project/{serviceName}/ai/notebook/{id}/volume → [].mountPath |
+| Lecture Seule            | GET /cloud/project/{serviceName}/ai/notebook/{id}/volume → [].permission |
+| Active                   | GET /cloud/project/{serviceName}/ai/notebook/{id}/volume → [].cacheStatus |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Header OVH (Public Cloud actif)
+2. Sidebar - AI Notebooks selected
+3. Main Content
+   - Breadcrumb with notebook name
+   - Tabs: Dashboard / Containers (active) / Git Public / Backups / Logs
+   - Page title
+   - Info banner
+   - Add button
+   - Containers table
+
+# TABS
+| Tab        | Active |
+|------------|--------|
+| Dashboard  | No     |
+| Containers | Yes    |
+| Git Public | No     |
+| Backups    | No     |
+| Logs       | No     |
+
+# INFO BANNER
+- Background: light blue (#EFF6FF)
+- Border: blue (#3B82F6)
+- Content: Explains data storage attachment options
+- Link: "En savoir plus sur le storage de données"
+
+# ADD BUTTON
+- Label: "+ Add un container"
+- Style: Outline with primary text
+
+# TABLE COLUMNS
+| Column              | Content              |
+|---------------------|----------------------|
+| Alias               | Container alias      |
+| Container de données| S3 bucket path       |
+| Répertoire de montage| Mount path          |
+| Permission          | RO/RW badge          |
+| Cache               | Cache status badge   |
+| Actions             | Menu button (⋮)      |
+
+# PERMISSION BADGES
+| Permission       | Background | Text Color |
+|------------------|------------|------------|
+| Lecture Seule    | #DBEAFE    | #1E40AF    |
+| Lecture & Ecriture| #DEF7EC   | #03543F    |
+
+# CACHE STATUS BADGE
+- Active: green (#DEF7EC, #03543F)
+
+# ACTION MENU
+- Trigger: ⋮ button
+- Dropdown with shadow
+- Actions:
+  - "Synchroniser les données"
+  - "Supprimer" (red)
+
+# SAMPLE DATA
+| Alias         | Container              | Mount Path        | Permission      |
+|---------------|------------------------|-------------------|-----------------|
+| training-data | s3://my-bucket/datasets| /workspace/data   | Lecture Seule   |
+| model-output  | s3://my-bucket/models  | /workspace/output | Lecture & Ecriture|
+
+# INTERACTIONS
+- Click tab → Navigate to tab
+- Click "+ Add un container" → Open add container modal
+- Click ⋮ → Show action menu
+- Click "Synchroniser les données" → Sync container data
+- Click "Supprimer" → Delete container attachment
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}/volume
+POST /cloud/project/{serviceName}/ai/notebook/{notebookId}/volume
+DELETE /cloud/project/{serviceName}/ai/notebook/{notebookId}/volume/{volumeId}
+POST /cloud/project/{serviceName}/ai/notebook/{notebookId}/volume/{volumeId}/sync
+
+================================================================================

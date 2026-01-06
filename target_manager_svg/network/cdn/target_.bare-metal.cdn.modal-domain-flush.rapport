@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-domain-flush.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (domain cache flush - full page overlay)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 1440 900" (1440x900)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: CONFORME - Correct dimensions
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=50px, y=0, fill=#000E9C)
+  [OK] Height: 50px
+  [OK] Position: y=0
+  [OK] Background: #000E9C
+  [OK] Active item: "Bare Metal Cloud" with white indicator
+- NAV2 (Section): Present (height=40px, y=50, fill=#FFFFFF)
+  [OK] Height: 40px
+  [OK] Position: y=50
+  [OK] Border-bottom: y=89
+  [OK] Active item: "CDN" with #0050D7 indicator
+- Modal Overlay: Present (full page rgba(0,0,0,0.5))
+- Modal Container: 600x260 at translate(420, 300)
+
+MODAL SPECIFICATIONS:
+- Width: 600px
+- Height: 260px
+- Position: Centered (x=420, y=300)
+- Header: Warning accent bar (4px #D97706)
+  - Title: "Vider le cache du Domain"
+  - Close button (x)
+- Content:
+  - Confirmation question
+  - Domain name: cdn.example.com (bold)
+  - Warning box (#FEF3C7): Cache reload warning
+- Buttons: Annuler + Confirmer
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] NAV2 background: #FFFFFF
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal background: #FFFFFF
+[OK] Warning accent: #D97706
+[OK] Warning box: #FEF3C7
+[OK] Warning text: #D97706
+[OK] Primary button: #0050D7
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Full page modal)
+- Full page layout with NAV1/NAV2 visible behind overlay
+- Modal centered properly
+- Warning styling correctly applied
+- Design tokens correctly applied
+- CSS classes properly defined in defs
+================================================================================

@@ -1,0 +1,16 @@
+/* PUBLIC-CLOUD / PROJET / QUOTA - Styles */
+.quota-tab { padding: 0; }
+.quota-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.quota-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.btn-request-quota { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.quota-regions { display: flex; flex-direction: column; gap: 16px; }
+.quota-region { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.quota-region-name { font-weight: 600; font-size: 15px; margin-bottom: 12px; }
+.quota-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.quota-item { display: flex; flex-direction: column; gap: 4px; }
+.quota-label { font-size: 12px; color: #666; }
+.quota-bar { height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; }
+.quota-bar-fill { height: 100%; background: #0050d7; transition: width 0.3s; }
+.quota-bar-fill.warning { background: #ffc107; }
+.quota-bar-fill.danger { background: #dc3545; }
+.quota-values { font-size: 12px; color: #333; }

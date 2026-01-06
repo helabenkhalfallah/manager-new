@@ -1,0 +1,28 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-dropdown-guides.svg
+Route:   N/A (Component)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Composant dropdown pour afficher les guides VMware.
+État ouvert avec liste de liens vers la documentation.
+
+# STRUCTURE COMPOSANT
+- Bouton "Guides" avec icône et chevron
+- Dropdown menu avec liens externes
+- Effet hover sur premier item
+
+# LIENS GUIDES
+- Découvrir l'espace client
+- Accès à vSphere
+- Configurer NSX Edge
+- Activer et utiliser Veeam Backup
+
+# INTERACTIONS
+- Clic bouton → Toggle dropdown
+- Clic item → Ouvre guide (nouvel onglet)
+
+================================================================================

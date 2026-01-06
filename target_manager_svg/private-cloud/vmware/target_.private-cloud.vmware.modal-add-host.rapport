@@ -1,0 +1,43 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-add-host.svg
+Type: Modal + Page ajout host
+Dimensions: 1440x900
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (NAV1), #0050D7 (primary), #EFF6FF (selected)
+- Typographie: Source Sans Pro - OK
+- Modal: rx="8", shadow - OK
+
+VERIFICATION PIXEL-PERFECT:
+[OK] NAV1: height=60px (visible en background)
+[OK] Modal centree avec overlay
+
+STRUCTURE:
+- Page background dimmed: OK
+- Overlay sombre: OK
+- Modal large: OK
+- Header modal: OK
+- Formulaire:
+  - Dropdown datacenter: OK
+  - Cards selection host (3 options): OK
+  - Card selectionnee: bordure bleue + checkmark
+  - Details specs: vCPU, RAM, SSD, Network
+  - Prix par card: OK
+  - Quantite selector: OK
+  - Recapitulatif commande: OK
+  - Checkbox CGV: OK
+- Boutons Cancel/Commander: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Cards selection host
+[OK] Resume commande
+[OK] Structure modale complexe
+
+================================================================================

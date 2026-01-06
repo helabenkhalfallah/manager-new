@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-datacenter-add.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de création d'un nouveau datacenter pour un service VMware.
+Permet de sélectionner la gamme commerciale souhaitée.
+
+# STRUCTURE MODAL
+- Header: "Ajouter un datacenter" + description
+- Body: 4 cartes de sélection de gamme
+- Footer: Annuler / Ajouter le datacenter
+
+# GAMMES COMMERCIALES
+| Gamme | Prix min | Description |
+|-------|----------|-------------|
+| Dedicated Cloud | 500 EUR/mois | Premium, ressources dédiées |
+| Software Defined | 350 EUR/mois | Flexible, virtualisation avancée |
+| Premier | 800 EUR/mois | Haute performance, charges critiques |
+| Essential | 200 EUR/mois | Économique, charges non critiques |
+
+# INTERACTIONS
+- Clic carte → Sélection gamme (radio)
+- Clic "Ajouter le datacenter" → POST API + fermeture modal
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/commercialRange → gammes disponibles
+- POST /dedicatedCloud/{sn}/datacenter → créer datacenter
+
+================================================================================

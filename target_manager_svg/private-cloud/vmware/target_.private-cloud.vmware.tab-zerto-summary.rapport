@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-zerto-summary.svg
+Type: Full Page (1440x950)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x950
+[OK] Header OVH: height=60, background=#000E9C
+[OK] Breadcrumb: height=50
+[OK] Design system colors: Correct
+[OK] Form elements corrects
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Resume" configuration Zerto
+- Banniere warning VPN non configure (#FEF3C7)
+- Resume configuration:
+  - Type PRA, Datacenter OVH, Private Cloud OVH
+- Formulaire VPN:
+  - Cle PSK, IP publique, IP privee, Reseau VRA, IP ZVM
+- Section suppression Zerto a droite
+- Bouton Valider
+
+================================================================================

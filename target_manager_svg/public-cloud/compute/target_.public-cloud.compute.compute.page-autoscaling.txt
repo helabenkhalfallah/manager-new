@@ -1,0 +1,87 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.page-autoscaling.svg
+Route:   /public-cloud/compute/autoscaling
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| web-frontend-asg         | GET /cloud/project/{serviceName}/autoscaling → [].name |
+| 4/2-8                    | GET /cloud/project/{serviceName}/autoscaling → [].instanceCount/min-max |
+| b2-15                    | GET /cloud/project/{serviceName}/autoscaling → [].flavor |
+| GRA7                     | GET /cloud/project/{serviceName}/autoscaling → [].region |
+| Active / Scaling / Idle  | GET /cloud/project/{serviceName}/autoscaling → [].status |
+| CPU > 70% → +1           | GET /cloud/project/{serviceName}/autoscaling → [].policy |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page header with title and description
+2. Create button
+3. Autoscaling group cards (2 per row)
+
+# PAGE HEADER
+- Title: "Autoscaling Groups"
+- Description: "Groupes d'instances avec mise à l'échelle automatique."
+
+# CREATE BUTTON
+- Label: "+ Créer groupe"
+- Style: Primary (#0050D7)
+
+# AUTOSCALING GROUP CARDS
+Each card contains:
+- Group name with status badge
+- Instance summary (current/min-max | flavor | region)
+- Scaling policy block
+- Action buttons (Configurer, Instances, Métriques)
+
+# STATUS BADGES
+| Status  | Background | Text Color |
+|---------|------------|------------|
+| Active  | #DCFCE7    | #16A34A    |
+| Scaling | #FEF3C7    | #92400E    |
+| Idle    | #F9FAFB    | #6B7280    |
+
+# SCALING POLICY BLOCK
+- Background: light gray (#F9FAFB)
+- Label: "Politique de scaling"
+- Content: Rule description
+
+# SAMPLE SCALING POLICIES
+| Type      | Rule                                           |
+|-----------|------------------------------------------------|
+| CPU-based | CPU > 70% → +1 instance / CPU < 30% → -1       |
+| Queue     | Queue length > 1000 → +2 / Queue < 100 → -1    |
+| Scheduled | 08:00-20:00 → 10 instances / Otherwise → 1     |
+
+# ACTION BUTTONS
+| Button     | Style              |
+|------------|--------------------|
+| Configurer | Primary outline    |
+| Instances  | Secondary outline  |
+| Métriques  | Secondary outline  |
+
+# SAMPLE GROUPS
+| Name                 | Instances | Flavor | Region | Status  |
+|----------------------|-----------|--------|--------|---------|
+| web-frontend-asg     | 4/2-8     | b2-15  | GRA7   | Active  |
+| api-workers-asg      | 6/3-10    | b2-30  | GRA7   | Scaling |
+| batch-processors-asg | 1/1-20    | c2-60  | SBG5   | Idle    |
+
+# INTERACTIONS
+- Click "+ Créer groupe" → Open create autoscaling wizard
+- Click card name → Navigate to group detail
+- Click "Configurer" → Edit scaling policy
+- Click "Instances" → View group instances
+- Click "Métriques" → View group metrics
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/autoscaling
+POST /cloud/project/{serviceName}/autoscaling
+PUT /cloud/project/{serviceName}/autoscaling/{groupId}
+DELETE /cloud/project/{serviceName}/autoscaling/{groupId}
+
+================================================================================

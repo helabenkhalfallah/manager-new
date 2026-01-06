@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK VRACK GENERAL ENDPOINTSTAB - Tab styles
+   ============================================================ */
+
+.endpoints-tab { padding: 0; }
+.endpoints-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.endpoints-tab .info-text { color: #666; }

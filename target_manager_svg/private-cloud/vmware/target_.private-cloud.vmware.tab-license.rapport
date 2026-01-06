@@ -1,0 +1,30 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-license.svg
+Type: Component (Tab Content) - 1100x350
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant contenu onglet
+[OK] Dimensions: 1100x350
+[OK] Header OVH: height=60, background=#000E9C
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Tab "Licences"
+- Card statut SPLA:
+  - Etat: Active (badge vert)
+  - Bouton "Activer SPLA" desactive
+- Texte explicatif SPLA Microsoft
+
+================================================================================

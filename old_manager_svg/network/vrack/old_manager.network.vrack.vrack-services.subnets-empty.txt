@@ -1,0 +1,33 @@
+# Cahier des Charges : network/vrack-services - Subnets vide
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state sous-Networkx
+- **URL** : /network/vrack-services/{id}/subnets (si aucun)
+- **Objectif** : Guider vers la création de subnet
+
+## 2. STRUCTURE PAGE
+- Onglets (Sous-Networkx actif)
+- Carte onboarding centrée
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation
+- **OdsCard** : Zone onboarding
+- **OdsButton** : "Créer un sous-Network" (primary)
+
+## 4. CONTENU ONBOARDING
+| Élément | Contenu |
+|---------|---------|
+| Illustration | 🌐 📡 |
+| Titre | "Vous n'avez pas encore créé de sous-Network" |
+| Description | "Pour créer un endpoint, vous devez d'abord créer un sous-Network." |
+| CTA | "Créer un sous-Network" |
+
+## 5. DIMENSIONS CARTE
+- Largeur : 1100px
+- Hauteur : 350px
+- Border-radius : 12px
+
+## 6. APIS & ENDPOINTS
+- GET /vrackServices/{id}/subnets - Retourne []
+- POST /vrackServices/{id}/subnets - Créer
+

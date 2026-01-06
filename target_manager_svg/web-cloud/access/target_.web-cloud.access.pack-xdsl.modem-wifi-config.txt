@@ -1,0 +1,44 @@
+# Cahier des Charges : web-cloud/access/pack-xdsl - Modem WiFi Config
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Configuration detaillée d'un réseau WiFi
+- **Objectif** : Edit les paramètres d'un réseau WiFi spécifique
+- **Contexte** : Accessible depuis le menu actions du réseau
+
+## 2. LAYOUT & STRUCTURE
+- 2 colonnes : Formulaire config | Aperçu QR Code
+- Bannière info en haut
+- Boutons action en bas
+
+## 3. COMPOSANTS UI
+- **OdsCard** : 2 cartes (config + QR)
+- **OdsMessage** : Info "modification appliquée dans quelques minutes"
+- **OdsToggle** : WiFi Oui/Non, Visible/Masqué
+- **OdsInput** : SSID, Clé sécurité, Confirmation clé
+- **OdsSelect** : Type sécurité, Canal
+- **OdsButton** : Cancel, Save
+- QR Code : Aperçu connexion
+
+## 4. FORMULAIRE
+| Champ | Type | Description |
+|-------|------|-------------|
+| WiFi | toggle | Oui/Non - Activer/désactiver |
+| Nom du réseau (SSID) | input | Nom réseau (ⓘ tooltip) |
+| Diffusion du SSID | toggle | Visible/Masqué |
+| Type de sécurité | select | WPA2-PSK (AES), WPA3, Open |
+| Clé de sécurité | password | Mot de passe (👁 show/hide) |
+| Confirm la clé | password | Confirmation |
+| Canal | select | Automatique, 1-13 |
+
+## 5. SECTION QR CODE
+- Titre : "QR Code"
+- Image : QR Code généré pour le SSID
+- Texte : "Scannez ce code avec votre smartphone pour vous connecter automatiquement"
+
+## 6. ACTIONS
+- Bouton "Cancel" (secondaire) → Retour liste WiFi
+- Bouton "Save" (primaire) → Save config
+
+## 7. APIS & ENDPOINTS
+- GET /xdsl/{serviceName}/modem/wifi/{ssid} : Config actuelle
+- PUT /xdsl/{serviceName}/modem/wifi/{ssid} : Edit config

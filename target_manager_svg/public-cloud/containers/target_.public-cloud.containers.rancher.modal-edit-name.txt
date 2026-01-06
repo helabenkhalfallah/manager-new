@@ -1,0 +1,57 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-edit-name.svg
+Route:   /public-cloud/containers/rancher/{rancherId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| rancher-prod-01          | GET /cloud/project/{serviceName}/rancher/{id} → name |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 600px, Height: 300px
+- Border radius: 12px
+- Drop shadow
+
+# MODAL HEADER
+- Title: "Edit le nom"
+- Close button (×) top right
+- Separator line below
+
+# FORM FIELDS
+
+## Service Name
+- Label: "Nom du service"
+- Input: text field with current name
+- Helper text explaining naming rules:
+  - 3-63 characters
+  - Start and end with alphanumeric lowercase (a-z, 0-9)
+  - Can contain: _ . -
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Edit   | Primary   | Right    |
+
+# INTERACTIONS
+- Click × → Close modal
+- Type new name → Validate format
+- Click "Cancel" → Close without changes
+- Click "Edit" → Update service name
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/rancher/{rancherId}
+PUT /cloud/project/{serviceName}/rancher/{rancherId}
+
+================================================================================

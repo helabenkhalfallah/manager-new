@@ -1,0 +1,52 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.modal.phonebook-add.svg
+Modal:   Creation d'un nouvel annuaire
+Context: Page Line SIP - Phone - Annuaire
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| (champs vides)        | Formulaire de creation                        |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre + bouton close
+2. CONTENT
+   - Champ Nom de l'annuaire (obligatoire)
+   - Champ Description (optionnel)
+3. FOOTER - Boutons Create / Cancel
+
+# DIMENSIONS
+- Width: 500px
+- Height: 300px
+- Padding: 24px
+
+# VALIDATION
+| Champ | Règle |
+|-------|-------|
+| Nom | Obligatoire, 2-50 caractères, unique |
+| Description | Optionnel, max 200 caractères |
+
+# INTERACTIONS
+- Clic ✕ → Close modal
+- Saisie nom → Validation en temps réel
+- Clic "Create" → POST API + close modal si success
+- Clic "Cancel" → Close modal sans save
+
+# API ENDPOINTS
+POST /telephony/{ba}/phonebook → Create annuaire
+
+# PAYLOAD ATTENDU
+```json
+{
+  "name": "Annuaire commercial",
+  "description": "Contacts clients et prospects"
+}
+```
+
+================================================================================

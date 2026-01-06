@@ -1,0 +1,8 @@
+/* PUBLIC-CLOUD / DATABASES / GENERAL - Styles */
+.databases-general-tab { padding: 0; }
+.databases-general-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.db-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.db-summary-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; text-align: center; }
+.db-engine { font-size: 14px; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; }
+.db-count { font-size: 32px; font-weight: 700; color: #0050d7; }
+.db-meta { font-size: 12px; color: #666; margin-top: 8px; }

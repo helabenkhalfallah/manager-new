@@ -1,0 +1,55 @@
+{
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "columns": {
+    "date": "Date",
+    "description": "Description",
+    "operation": "Opération",
+    "amount": "Montant",
+    "credit": "Crédit",
+    "debit": "Débit",
+    "balance": "Solde"
+  },
+  "fidelity": {
+    "myPoints": "Mes points de fidélité",
+    "points": "points",
+    "info": "Cumulez des points à chaque commande et convertissez-les en réduction sur vos prochains achats.",
+    "usePoints": "Utiliser mes points",
+    "history": "Historique des points",
+    "noHistory": "Aucun historique de points",
+    "notAvailable": {
+      "title": "Programme de fidélité non disponible",
+      "description": "Le programme de fidélité n'est pas activé pour votre compte OVH."
+    }
+  },
+  "actions": {
+    "adding": "Ajout en cours...",
+    "convert": "Convertir",
+    "converting": "Conversion..."
+  },
+  "modal": {
+    "convert": {
+      "currentPoints": "Points actuels",
+      "description": "Convertissez vos points en crédit sur votre compte",
+      "error": "Erreur lors de la conversion",
+      "info": "Le crédit sera ajouté à votre compte prépayé",
+      "invalidPoints": "Nombre de points invalide",
+      "max": "Maximum",
+      "notEnough": "Points insuffisants",
+      "pointsToConvert": "Points à convertir",
+      "rate": "Taux de conversion",
+      "title": "Convertir mes points",
+      "youWillReceive": "Vous recevrez"
+    },
+    "credit": {
+      "codeLabel": "Code fidélité",
+      "codePlaceholder": "Entrez votre code",
+      "description": "Ajoutez un code fidélité à votre compte",
+      "errorEmpty": "Veuillez entrer un code",
+      "errorInvalid": "Code invalide",
+      "hint": "Le code se trouve sur votre bon de fidélité",
+      "title": "Ajouter un code fidélité"
+    }
+  }
+}

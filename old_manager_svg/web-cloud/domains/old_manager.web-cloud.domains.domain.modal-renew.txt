@@ -1,0 +1,41 @@
+# Cahier des Charges : web-cloud/domain - Modal Renouveler Domain
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Renewal d'un nom de Domain
+- **Type** : Modal de confirmation avec info
+- **Objectif** : Générer un bon de Order pour le Renewal
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (✕)
+- Question de confirmation
+- Description du processus
+- Bandeau info
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur (600x380)
+- **OdsMessage** : Bandeau info bleu
+- **OdsButton** : Annuler, Orderr
+
+## 4. TITRE
+"Renouveler le nom de Domain"
+
+## 5. QUESTION
+"Voulez-vous renouveler le nom de Domain **example.com** ?"
+
+## 6. DESCRIPTION
+- "Cette action va générer un bon de Order."
+- "Le Renewal sera effectif après Payment du bon de Order."
+
+## 7. BANDEAU INFO
+Fond bleu (#E8F0FE), bordure bleue :
+- "ℹ️ Le Renewal prend effet à la date d'expiration actuelle du Domain."
+- "La nouvelle date d'expiration sera calculée à partir de cette date."
+
+## 8. BOUTONS FOOTER
+- Annuler (secondaire)
+- Orderr (primaire)
+
+## 9. APIS & ENDPOINTS
+- POST /order/domain/{serviceName}/renew : Générer bon de Order Renewal
+

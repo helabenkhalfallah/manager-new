@@ -1,0 +1,67 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.modal.filter-add.svg
+Modal:   Ajout d'un filtre d'call
+Context: Page Line SIP - Options - Restrictions
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| (champs vides)        | Formulaire de creation                        |
+| Number spécifique     | Dropdown: Number spécifique, Préfixe, Anonyme |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre + bouton close
+2. CONTENT
+   - Dropdown Type de filtre
+   - Champ Number ou pattern (obligatoire)
+   - Radio Action (Rejeter / Transférer email)
+   - Champ Description (optionnel)
+   - Bannière info
+3. FOOTER - Boutons Add / Cancel
+
+# DIMENSIONS
+- Width: 550px
+- Height: 450px
+- Padding: 24px
+
+# TYPES DE FILTRE
+| Type | Description |
+|------|-------------|
+| Number spécifique | Bloque un number exact |
+| Préfixe | Bloque tous les numbers commençant par... |
+| Anonyme | Bloque les calls masqués |
+| Surtaxé | Bloque les numbers surtaxés (08xx) |
+
+# ACTIONS DISPONIBLES
+| Action | Description |
+|--------|-------------|
+| Rejeter | Termine l'call immédiatement |
+| Email | Redirige vers email vocale |
+
+# INTERACTIONS
+- Clic ✕ → Close modal
+- Dropdown type → Sélectionner type de filtre
+- Radio action → Sélectionner action
+- Clic "Add" → POST API + close modal
+- Clic "Cancel" → Close modal sans save
+
+# API ENDPOINTS
+POST /telephony/{ba}/line/{sn}/options/callFilter → Create filtre
+
+# PAYLOAD ATTENDU
+```json
+{
+  "type": "specific",
+  "number": "+33612345678",
+  "action": "reject",
+  "description": "Blocage démarchage"
+}
+```
+
+================================================================================

@@ -1,0 +1,52 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domain.modal-record-AAAA.svg
+Type: MODAL
+Date: 2026-01-05
+================================================================================
+
+CANVAS DIMENSIONS
+--------------------------------------------------------------------------------
+Expected: viewBox="0 0 1440 900" width="1440" height="900"
+Found:    viewBox="0 0 1440 900" width="1440" height="900"
+Status:   PASS
+
+MODAL STRUCTURE (Modal-specific validation)
+--------------------------------------------------------------------------------
+This is a modal dialog overlay, not a full-page layout.
+Standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL rules do NOT apply.
+
+Modal Analysis:
+- Background overlay: PRESENT (rgba(0,0,0,0.5))
+- Modal container: 600x600px at (420, 120)
+- Modal header: 60px height with title "Ajouter un enregistrement AAAA"
+- Modal footer: Present at y=650 with action buttons
+- Close button: Present (X symbol)
+
+DESIGN SYSTEM COMPLIANCE
+--------------------------------------------------------------------------------
+Colors:
+- bg-overlay (rgba 0.5): PASS
+- bg-white (#FFFFFF): PASS
+- bg-info (#E8F0FE): PASS
+- bg-muted (#F9FAFB): PASS
+- btn-primary (#0050D7): PASS
+- input border (#D1D5DB): PASS
+
+Typography:
+- Font family: Source Sans Pro - PASS
+- Modal title: 20px font-weight 600 - PASS
+
+MODAL-SPECIFIC ELEMENTS
+--------------------------------------------------------------------------------
+- Info banner explaining AAAA (IPv6) record: PRESENT
+- Subdomain input field: PRESENT
+- Domain suffix display: PRESENT
+- IPv6 target input: PRESENT
+- TTL selector: PRESENT
+- Record preview: PRESENT
+- Cancel/Add buttons: PRESENT
+
+VERDICT: PASS (Modal - Standard layout rules not applicable)
+================================================================================

@@ -1,0 +1,479 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - Private Cloud > Veeam Enterprise
+================================================================================
+
+| Element                            | Valeur                                                      |
+|------------------------------------|-------------------------------------------------------------|
+| **Prompt**                         | prompt_target.private-cloud.veeam.txt                       |
+| **Destination finale utilisateur** | ~/target_manager_svg/private-cloud/veeam/                   |
+| **Destination Claude (outputs)**   | /mnt/user-data/outputs/target_manager_svg/private-cloud/veeam/|
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+================================================================================
+
+##############################################################################
+# 0. RAPPEL RÈGLES CRITIQUES (voir prompt_target.txt)
+##############################################################################
+
+INTERDIT : Afficher le SVG dans la conversation
+OBLIGATOIRE : tee vers /mnt/user-data/outputs/ + present_files
+FICHIERS PAR PAIRE : target_.{route}.svg + target_.{route}.txt
+
+##############################################################################
+# 1. VUE D'ENSEMBLE
+##############################################################################
+
+### 1.1 Positionnement
+- **NAV1** : Hosted Private Cloud (Header bleu #000E9C, 50px)
+- **NAV2** : Veeam (Sous-header blanc, 40px) - Actif parmi [General, VMware, Nutanix, Managed Bare Metal, SAP, Veeam, Storage]
+- **NAV3** : [Général] (sélecteur dans LEFT PANEL)
+- **NAV4** : [General] (tab unique - dashboard)
+
+### 1.2 Objectif
+Gestion des licenses Veeam Enterprise on OVHcloud : dashboard avec actions rapides,
+configuration, license et abonnement.
+
+### 1.3 URL Pattern
+```
+/private-cloud/veeam                                  → Tous les services dashboard
+/private-cloud/veeam?id={serviceName}                 → Dashboard license
+```
+
+##############################################################################
+# 2. STRUCTURE NAV COMPLÈTE
+##############################################################################
+
+```
+NAV1: Hosted Private Cloud (x=510)
+│
+└── NAV2: Veeam (indicateur sous "Veeam")
+    │
+    ├── LEFT PANEL (280px)
+    │   │
+    │   ├── NAV3: [Général•] (sélecteur)
+    │   │
+    │   ├── 🔍 Rechercher...
+    │   │
+    │   ├── 📊 Tous les services  ← Vue agrégée toutes licenses
+    │   │   ─ ─ ─ ─ ─ ─ ─ ─
+    │   ├── ● veeam-ent-abc123
+    │   └── ● veeam-ent-xyz789
+    │
+    └── RIGHT PANEL (1096px)
+        │
+        ├── Header: Titre license + serviceName + [Guides ▼]
+        │
+        └── NAV4: [General] (tab unique)
+            │
+            └── General → Tiles (Actions, Config, Abonnement, License)
+```
+
+##############################################################################
+# 3. STRUCTURE LEFT PANEL
+##############################################################################
+
+### 3.1 Layout vertical
+
+```
+┌─────────────────────────────┐
+│ NAV3 - Groupement           │  y=105
+│ ┌─────────────────────────┐ │
+│ │ Général            ▼  • │ │  40px height
+│ └─────────────────────────┘ │
+├─────────────────────────────┤  y=160
+│ 🔍 Rechercher...            │  40px height
+├─────────────────────────────┤  y=210
+│ ┌─────────────────────────┐ │
+│ │ 📊 Tous les services        │ │  Card spéciale - vue agrégée
+│ │    Vue d'ensemble       │ │  64px height
+│ └─────────────────────────┘ │
+│ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ │  Séparateur
+│ ┌─────────────────────────┐ │
+│ │ 🔐 Veeam Enterprise     │ │  Card license
+│ │    veeam-ent-abc123     │ │  80px height
+│ │    🟢 Active            │ │
+│ └─────────────────────────┘ │
+│ ┌─────────────────────────┐ │
+│ │ 🔐 Veeam Enterprise     │ │
+│ │    veeam-ent-xyz789     │ │
+│ │    🟢 Active            │ │
+│ └─────────────────────────┘ │
+├─────────────────────────────┤
+│ Affichage 1-2 sur 2         │  Pagination
+└─────────────────────────────┘
+```
+
+### 3.2 Card license - Anatomie
+
+```
+┌─────────────────────────────────────────────────┐
+│ 🔐  Veeam Enterprise                       80px │
+│     veeam-ent-abc123                            │
+│     🟢 Active                                   │
+└─────────────────────────────────────────────────┘
+```
+
+| Élément | Style |
+|---------|-------|
+| Icon | 🔐 Lock icon, 20×20px |
+| Title | 14px, #1F2937, font-weight: 600 |
+| Service Name | 12px, #6B7280, font-family: monospace |
+| Status badge | 10px, pill shape |
+
+##############################################################################
+# 4. STRUCTURE RIGHT PANEL - HEADER
+##############################################################################
+
+### 4.1 Header license sélectionnée
+
+```
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ← Retour à la liste                                           [Guides ▼]  │
+│                                                                            │
+│ Veeam Enterprise                                                           │
+│ veeam-ent-abc123                                                           │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Élément | Style |
+|---------|-------|
+| Back link | 14px, #0050D7, hover underline |
+| Title | 24px, #1F2937, font-weight: 700 |
+| Service name | 14px, #6B7280, monospace |
+| Guides button | Outline, dropdown avec liens documentation |
+
+##############################################################################
+# 5. NAV4 - TABS
+##############################################################################
+
+### 5.1 Configuration tabs
+
+| Tab | ID | Description |
+|-----|----|-------------|
+| General | `tab-general` | Vue dashboard avec tiles d'informations |
+
+Note: Veeam a un seul tab "General" car c'est un produit simple de license.
+
+### 5.2 Style tabs
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  [General•]                                                  │
+└──────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. TAB: GENERAL (DASHBOARD)
+##############################################################################
+
+### 6.1 Layout tiles
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌─────────────────────┐  ┌─────────────────────┐  ┌─────────────────────┐  │
+│  │ Actions rapides     │  │ Configuration       │  │ Abonnement          │  │
+│  │                     │  │                     │  │                     │  │
+│  │ [Activer license]   │  │ Nom du service      │  │ Renewal      │  │
+│  │                     │  │ veeam-ent-abc123    │  │ 15/01/2026          │  │
+│  │ [Mettre à jour]     │  │                     │  │                     │  │
+│  │                     │  │ IP source           │  │ Contact Admin       │  │
+│  │ [Résilier license]  │  │ 192.0.2.50          │  │ admin@example.com   │  │
+│  │     (danger)        │  │                     │  │                     │  │
+│  └─────────────────────┘  │ IP destination      │  │ Contact Invoicing │  │
+│                           │ 192.0.2.100         │  │ billing@example.com │  │
+│  ┌─────────────────────┐  │                     │  │                     │  │
+│  │ License             │  │ Version             │  │ Contact Technique   │  │
+│  │                     │  │ Veeam Enterprise 12 │  │ tech@example.com    │  │
+│  │ Type de license     │  │                     │  │                     │  │
+│  │ Veeam Enterprise+   │  └─────────────────────┘  │ Date de création    │  │
+│  │                     │                           │ 15/01/2024          │  │
+│  │ Statut              │                           │                 [⋮] │  │
+│  │ 🟢 Active           │                           │                     │  │
+│  │                     │                           └─────────────────────┘  │
+│  │ VMs protégées       │                                                    │
+│  │ 50 / 100            │                                                    │
+│  │ ████████░░ 50%      │                                                    │  
+│  └─────────────────────┘                                                    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 6.2 Tile: Actions rapides
+
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Activer une license | Outline #0050D7 | Ouvre modal activation |
+| Mettre à jour les informations | Outline #0050D7 | Ouvre modal mise à jour |
+| Résilier la license | Outline #DC2626 (danger) | Ouvre modal résiliation |
+
+### 6.3 Tile: Configuration
+
+| Champ | Valeur exemple |
+|-------|----------------|
+| Nom du service | veeam-ent-abc123 |
+| IP source | 192.0.2.50 |
+| IP de destination | 192.0.2.100 |
+| Version | Veeam Enterprise 12 |
+
+### 6.4 Tile: Abonnement
+
+| Champ | Valeur exemple |
+|-------|----------------|
+| Renewal automatique | 15/01/2026 |
+| Contact Admin | admin@example.com |
+| Contact Invoicing | billing@example.com |
+| Contact Technique | tech@example.com |
+| Date de création | 15/01/2024 |
+| Menu ⋮ | Options modification contacts |
+
+### 6.5 Tile: License
+
+| Champ | Valeur exemple | Format |
+|-------|----------------|--------|
+| Type de license | Veeam Enterprise Plus | Text |
+| Statut | 🟢 Active | Badge |
+| VMs protégées | 50 / 100 | Progress bar |
+
+### 6.6 Barre progression VMs
+
+```
+┌──────────────────────────────────────┐
+│ ████████████░░░░░░░░░░░░  50/100     │
+└──────────────────────────────────────┘
+```
+
+| Seuil | Couleur fill |
+|-------|--------------|
+| 0-70% | #0050D7 (blue) |
+| 71-90% | #F59E0B (warning) |
+| 91-100% | #DC2626 (danger) |
+
+##############################################################################
+# 7. MODALS
+##############################################################################
+
+### 7.1 Modal: Activer une license
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Activer une license                                         ✕  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ ℹ️ Cette action activera la license Veeam Enterprise pour      │
+│    votre service.                                               │
+│                                                                 │
+│ Clé de license                                                  │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ XXXX-XXXX-XXXX-XXXX-XXXX                                    │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│                                    [Annuler]  [Activer]         │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 7.2 Modal: Résilier la license
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Résilier la license                                         ✕  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ ⚠️ ATTENTION                                                    │
+│                                                                 │
+│ Cette action est irréversible. La résiliation prendra effet    │
+│ à la fin de votre période de invoicing actuelle.             │
+│                                                                 │
+│ Tapez "RESILIER" pour confirmer:                               │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                                                             │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│                                    [Annuler]  [Résilier]        │
+│                                               (danger btn)      │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 7.3 Modal: Mettre à jour les informations
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Mettre à jour les informations                              ✕  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ IP source                                                       │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ 192.0.2.50                                                  │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ IP de destination                                               │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ 192.0.2.100                                                 │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│                                    [Annuler]  [Enregistrer]     │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 8. VUE GÉNÉRALE (ALL)
+##############################################################################
+
+### 8.1 KPIs agrégés
+
+```
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│   LICENSES   │ │  VMs TOTAL   │ │ VMs PROTÉGÉES│ │  UTILISATION │
+│      2       │ │     200      │ │     120      │ │     60%      │
+│  2 actives   │ │   capacité   │ │   protégées  │ │   moyenne    │
+└──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘
+```
+
+### 8.2 Tableau licenses
+
+| License | Type | VMs protégées | Capacité | Utilisation | Statut |
+|---------|------|---------------|----------|-------------|--------|
+| veeam-ent-abc123 | Enterprise Plus | 50 | 100 | 50% | 🟢 Active |
+| veeam-ent-xyz789 | Enterprise | 70 | 100 | 70% | 🟢 Active |
+
+##############################################################################
+# 9. APIS & ENDPOINTS
+##############################################################################
+
+### 9.1 Liste des licenses
+
+```
+GET /veeam/enterprise
+```
+
+Response:
+```json
+[
+  {
+    "serviceName": "veeam-ent-abc123",
+    "licenseType": "enterprise_plus",
+    "vmsProtected": 50,
+    "vmsMax": 100,
+    "status": "active"
+  }
+]
+```
+
+### 9.2 Détails license
+
+```
+GET /veeam/enterprise/{serviceName}
+```
+
+Response:
+```json
+{
+  "serviceName": "veeam-ent-abc123",
+  "licenseType": "enterprise_plus",
+  "sourceIp": "192.0.2.50",
+  "destinationIp": "192.0.2.100",
+  "version": "Veeam Enterprise 12",
+  "vmsProtected": 50,
+  "vmsMax": 100,
+  "status": "active",
+  "renewalDate": "2026-01-15",
+  "creationDate": "2024-01-15",
+  "contacts": {
+    "admin": "admin@example.com",
+    "billing": "billing@example.com",
+    "tech": "tech@example.com"
+  }
+}
+```
+
+### 9.3 Activer license
+
+```
+POST /veeam/enterprise/{serviceName}/activate
+Body: { "licenseKey": "XXXX-XXXX-XXXX-XXXX-XXXX" }
+```
+
+### 9.4 Mettre à jour IPs
+
+```
+PUT /veeam/enterprise/{serviceName}
+Body: { "sourceIp": "...", "destinationIp": "..." }
+```
+
+### 9.5 Résilier license
+
+```
+POST /veeam/enterprise/{serviceName}/terminate
+```
+
+##############################################################################
+# 10. TRADUCTIONS (i18n)
+##############################################################################
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `veeam_nav2_title` | Veeam |
+| `veeam_tab_general` | General |
+| `veeam_back_to_list` | Retour à la liste |
+| `veeam_actions_title` | Actions rapides |
+| `veeam_activate` | Activer une license |
+| `veeam_update` | Mettre à jour les informations |
+| `veeam_terminate` | Résilier la license |
+| `veeam_config_title` | Configuration |
+| `veeam_service_name` | Nom du service |
+| `veeam_source_ip` | IP source |
+| `veeam_dest_ip` | IP de destination |
+| `veeam_version` | Version |
+| `veeam_subscription_title` | Abonnement |
+| `veeam_renewal` | Renewal automatique |
+| `veeam_contact_admin` | Contact Admin |
+| `veeam_contact_billing` | Contact Invoicing |
+| `veeam_contact_tech` | Contact Technique |
+| `veeam_creation_date` | Date de création |
+| `veeam_license_title` | License |
+| `veeam_license_type` | Type de license |
+| `veeam_license_status` | Statut |
+| `veeam_vms_protected` | VMs protégées |
+| `veeam_modal_activate_title` | Activer une license |
+| `veeam_modal_activate_info` | Cette action activera la license Veeam Enterprise |
+| `veeam_modal_license_key` | Clé de license |
+| `veeam_modal_terminate_title` | Résilier la license |
+| `veeam_modal_terminate_warning` | Cette action est irréversible |
+| `veeam_modal_terminate_confirm` | Tapez "RESILIER" pour confirmer |
+| `veeam_modal_update_title` | Mettre à jour les informations |
+| `veeam_btn_cancel` | Annuler |
+| `veeam_btn_activate` | Activer |
+| `veeam_btn_terminate` | Résilier |
+| `veeam_btn_save` | Enregistrer |
+
+##############################################################################
+# 11. ÉCRANS À PRODUIRE
+##############################################################################
+
+| # | Route | Fichier | Description |
+|---|-------|---------|-------------|
+| 1 | `/private-cloud/veeam` | `target_.veeam.all-services.svg` | Vue générale agrégée |
+| 2 | `/private-cloud/veeam?id=veeam-ent-abc123` | `target_.veeam.general.svg` | General license |
+| 3 | Modal activation | `target_.veeam.modal-activate.svg` | Modal activation license |
+| 4 | Modal résiliation | `target_.veeam.modal-terminate.svg` | Modal résiliation |
+
+================================================================================
+FIN DU DOCUMENT
+================================================================================

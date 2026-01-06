@@ -1,0 +1,57 @@
+# Cahier des Charges : bare-metal/cda - Users
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Cloud Disk Array - Users
+- **Type** : Page liste onglet
+- **Objectif** : Gérer les Users du cluster CEPH
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud + sidebar
+- Breadcrumb + titre
+- Onglets (Users actif)
+- Encart info
+- Bouton ajouter
+- Tableau des Users
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Bare Metal Cloud / Cloud Disk Array
+- **OdsTabs** : Users actif
+- **OdsMessage** : Info explicatif (bleu)
+- **OdsButton** : Ajouter un User (primary)
+- **OdsDatagrid** : Tableau des Users
+- **OdsActionMenu** : Menu actions par ligne
+
+## 4. ENCART INFO
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Info (bleu) |
+| Texte | Vos Users peuvent utiliser le cluster avec des permissions spécifiques par pool. |
+
+## 5. COLONNES TABLEAU
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Nom | Text | Nom de l'User |
+| Clé | Text (masked) | Clé d'accès tronquée |
+| Pools | Text | Liste des pools autorisés |
+| Actions | ActionMenu | Menu ⋮ |
+
+## 6. ACTION MENU
+| Option | Style |
+|--------|-------|
+| Voir les permissions | Normal (bleu) |
+| Supprimer | Rouge (danger) |
+
+## 7. BOUTON
+| Bouton | Style |
+|--------|-------|
+| Ajouter un User | Primary |
+
+## 8. APIS & ENDPOINTS
+- GET /dedicated/ceph/{serviceName}/user
+  - Liste des Users
+- POST /dedicated/ceph/{serviceName}/user
+  - Créer un User
+- DELETE /dedicated/ceph/{serviceName}/user/{userName}
+  - Supprimer un User
+- GET /dedicated/ceph/{serviceName}/user/{userName}/pool
+  - Permissions par pool

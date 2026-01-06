@@ -1,0 +1,97 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.advanced-audit.svg
+Route:   /web-cloud/emails/{domain}/advanced-audit
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| 30/12/2025 14:32:15           | GET /email/exchange/{d}/audit → timestamp |
+| admin@example.com             | → user                                 |
+| Connexion                     | → action (login/password/access/...)   |
+| OWA Webmail                   | → target                               |
+| 82.65.123.45                  | → sourceIp                             |
+| Success/Échec                  | → result                               |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Avancé ACTIF)
+   - NAV4: General | Contacts | Audit (actif) | Appareils
+   - Filtres: Période, Type, User
+   - Table logs audit
+   - Pagination
+
+# NAV4 - SOUS-TABS AVANCÉ
+
+| # | Tab       | Route               | Contenu                     |
+|---|-----------|---------------------|-----------------------------|
+| 1 | General   | /advanced           | Dashboard fonctionnalités   |
+| 2 | Contacts  | /advanced-contacts  | Contacts partagés Exchange  |
+| 3 | Audit     | /advanced-audit     | Logs d'activité             |
+| 4 | Appareils | /advanced-devices   | Appareils mobiles connectés |
+
+# FILTRES
+
+| Filtre      | Options                                    |
+|-------------|--------------------------------------------|
+| Période     | 24h, 7 jours, 30 jours, 90 jours, Custom   |
+| Type        | Tous, Connexion, Mot de passe, Access, ...  |
+| User | Tous, [liste users]                 |
+
+# TYPES D'ACTIONS AUDIT
+
+| Type            | Badge      | Description                      |
+|-----------------|------------|----------------------------------|
+| Connexion       | 🔵 Bleu    | Login OWA, Outlook, ActiveSync   |
+| Mot de passe    | 🟡 Jaune   | Changement de mot de passe       |
+| Access mailbox     | ⚪ Gris    | Access délégué à une mailbox        |
+| Redirection     | 🟣 Violet  | Creation/modif de redirection    |
+| Creation        | 🟡 Jaune   | Creation de compte/ressource     |
+| Deletion     | 🔴 Rouge   | Deletion de compte/ressource  |
+| Modification    | 🔵 Bleu    | Modification de paramètres       |
+
+# COLONNES TABLE
+
+| Colonne     | Largeur | Contenu                        |
+|-------------|---------|--------------------------------|
+| Date/Heure  | 140px   | Date + heure sur 2 lines      |
+| User | 180px   | Email de l'user         |
+| Action      | 180px   | Badge type d'action            |
+| Cible       | 200px   | Ressource concernée            |
+| IP Source   | 140px   | Adresse IP                     |
+| Résultat    | 100px   | Badge Success/Échec             |
+
+# INTERACTIONS
+
+- Sélecteur période → Filtre les logs
+- Sélecteur type → Filtre par type d'action
+- Sélecteur user → Filtre par user
+- Clic "↓ Exporter" → Téléloading CSV
+- Clic line → Details de l'événement (modal)
+
+# RESTRICTIONS
+
+⚠️ L'audit Exchange est disponible UNIQUEMENT pour :
+- Exchange (toutes versions)
+
+Rétention des logs : 90 jours
+
+# API ENDPOINTS
+
+GET  /email/exchange/{org}/{domain}/audit              → Liste événements
+GET  /email/exchange/{org}/{domain}/audit/{id}         → Details événement
+GET  /email/exchange/{org}/{domain}/audit/export       → Export CSV
+GET  /email/exchange/{org}/{domain}/audit/types        → Types disponibles
+GET  /email/exchange/{org}/{domain}/audit/users        → Users pour filtre
+
+================================================================================

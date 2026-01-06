@@ -1,0 +1,283 @@
+/* LICENCE / CLOUDLINUX / GENERAL - OrderLicenseModal Styles */
+/* ============================================================
+   Order License Modal - Styles (isolated)
+   Prefix: .order-license-
+   ============================================================ */
+
+.order-license-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.order-license-modal {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-license-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-license-modal-header h2 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.order-license-modal-close {
+  background: none;
+  border: none;
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.order-license-modal-close:hover {
+  color: var(--color-text-primary);
+}
+
+.order-license-modal-body {
+  padding: var(--space-4);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.order-license-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.order-license-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  margin-bottom: var(--space-4);
+}
+
+.order-license-error button {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.order-license-description {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.order-license-form-group {
+  margin-bottom: var(--space-4);
+}
+
+.order-license-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.order-license-form-group label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.order-license-input,
+.order-license-select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.order-license-input:focus,
+.order-license-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-alpha);
+}
+
+.order-license-hint {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.order-license-info-box {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-info-bg);
+  border: 1px solid var(--color-info);
+  border-radius: var(--radius-md);
+}
+
+.order-license-info-box h4 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-info);
+}
+
+.order-license-info-box ul {
+  margin: 0;
+  padding-left: var(--space-6);
+  color: var(--color-info);
+}
+
+.order-license-info-box li {
+  margin-bottom: var(--space-1);
+}
+
+.order-license-info-box li:last-child {
+  margin-bottom: 0;
+}
+
+/* Confirm step */
+.order-license-confirm h3 {
+  margin: 0 0 var(--space-4) 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.order-license-summary {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.order-license-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-license-summary-item:last-child {
+  border-bottom: none;
+}
+
+.order-license-summary-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.order-license-summary-value {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.order-license-summary-value.mono {
+  font-family: var(--font-mono);
+}
+
+.order-license-terms {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Success step */
+.order-license-success {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.order-license-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-radius: 50%;
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-4);
+}
+
+.order-license-success h3 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success);
+}
+
+.order-license-success p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Buttons */
+.order-license-btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.order-license-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.order-license-btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.order-license-btn-outline:hover:not(:disabled) {
+  background: var(--color-bg-tertiary);
+}
+
+.order-license-btn-primary {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: white;
+}
+
+.order-license-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}

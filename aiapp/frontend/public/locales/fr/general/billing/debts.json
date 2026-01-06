@@ -1,0 +1,65 @@
+{
+  "title": "Dettes",
+  "description": "Consultez et réglez vos dettes.",
+  "loading": "Chargement des dettes...",
+  "empty": "Aucune dette",
+  "totalDebt": "Dette totale",
+  "columns": {
+    "id": "ID",
+    "amount": "Montant",
+    "dueDate": "Échéance",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "pending": "En attente",
+    "overdue": "En retard",
+    "paid": "Payé"
+  },
+  "actions": {
+    "pay": "Payer",
+    "details": "Détails",
+    "later": "Payer plus tard",
+    "payNow": "Payer maintenant",
+    "paying": "Paiement en cours..."
+  },
+  "modal": {
+    "pay": {
+      "title": "Payer la dette",
+      "amount": "Montant à payer",
+      "method": "Mode de paiement",
+      "submit": "Payer",
+      "loadError": "Erreur lors du chargement des moyens de paiement",
+      "error": "Erreur de paiement",
+      "urgentWarning": "Cette dette est en retard. Veuillez la régler dès que possible.",
+      "amountDue": "Montant dû",
+      "noMethods": "Aucun moyen de paiement disponible",
+      "selectMethod": "Sélectionnez un moyen de paiement",
+      "default": "(Par défaut)"
+    },
+    "details": {
+      "title": "Détails de la dette",
+      "invoices": "Factures associées",
+      "dueDate": "Date d'échéance",
+      "createdAt": "Date de création"
+    },
+    "before": {
+      "title": "Dette en cours",
+      "description": "Vous avez une dette en cours qui doit être réglée avant cette commande.",
+      "debtId": "ID de la dette",
+      "due": "Échéance",
+      "total": "Montant total",
+      "info": "Veuillez régler cette dette pour continuer."
+    },
+    "warn": {
+      "title": "Rappel de paiement",
+      "message": "Vous avez un paiement en attente.",
+      "dueDate": "Date d'échéance",
+      "consequence": "Le non-paiement peut entraîner la suspension des services."
+    }
+  },
+  "errors": {
+    "loadFailed": "Erreur lors du chargement des dettes",
+    "paymentFailed": "Erreur lors du paiement"
+  }
+}

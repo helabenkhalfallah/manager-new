@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-geolocation.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900" (full page) or modal dimensions
+   Actual:   viewBox="0 0 550 340"
+   Status:   [N/A] Modal component - uses custom dimensions
+
+2. MODAL TYPE
+   This is a MODAL component (geolocation change dialog).
+   Modal dimensions: 550x340px
+   Status:   [MODAL] Layout checks not applicable
+
+3. MODAL STRUCTURE
+   - Overlay: Present (black with 0.5 opacity)
+   - Modal container: Present (450x280 at x=50, y=30)
+   - Header: Present (info style #EFF6FF)
+   - Close button: Present (x mark)
+   - Content area: Present with form
+   - Action buttons: Present (Annuler, Modifier)
+   Status:   [PASS] Modal structure is correct
+
+4. DESIGN TOKENS
+   - Info header: #EFF6FF [PASS]
+   - Info text: #1E40AF [PASS]
+   - Primary button: #0050D7 [PASS]
+   - Body text: #1F2937 [PASS]
+   - Muted text: #6B7280 [PASS]
+   - Border color: #E5E7EB [PASS]
+   - Border radius: rx="8" modal, rx="4" inputs/buttons [PASS]
+   Status:   [PASS] Design tokens are correct
+
+5. CONTENT ELEMENTS
+   - IP address display (read-only)
+   - Current geolocation display
+   - Country selector dropdown with flag
+   - Cancel and Modify action buttons
+   Status:   [PASS] Content properly structured
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog (Form)
+Purpose: Modify IP Geolocation
+
+CONFORMITY: COMPLIANT (Modal Component)
+
+NOTES:
+- This is a modal overlay component for changing IP geolocation
+- Standard page layout checks (NAV1, NAV2, panels) do not apply
+- Modal follows OVH design system for form dialogs
+- Contains country selector with flag emoji
+- Clear display of current vs new geolocation
+================================================================================

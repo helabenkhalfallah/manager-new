@@ -1,0 +1,7 @@
+/* ============================================================
+   WEB-CLOUD DOMAINS DNS DYNHOSTTAB - Tab styles
+   ============================================================ */
+
+.dynhost-tab { padding: 0; }
+.dynhost-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.dynhost-tab .info-text { color: #666; }

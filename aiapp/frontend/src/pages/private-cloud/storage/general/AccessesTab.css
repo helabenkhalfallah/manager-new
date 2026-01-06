@@ -1,0 +1,92 @@
+/* ============================================================
+   PRIVATE-CLOUD / STORAGE / ACCESSES - Tab styles
+   ============================================================ */
+
+.accesses-tab {
+  padding: 0;
+}
+
+.accesses-loading,
+.accesses-empty {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+}
+
+.accesses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.accesses-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.btn-primary {
+  background: #0050d3;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.accesses-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.accesses-table th,
+.accesses-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.accesses-table th {
+  font-weight: 600;
+  color: #666;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.accesses-table code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.badge-readonly {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.badge-readwrite {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid #e0e0e0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-danger {
+  color: #d32f2f;
+  border-color: #d32f2f;
+}

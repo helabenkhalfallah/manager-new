@@ -1,0 +1,62 @@
+# Cahier des Charges : bare-metal/dedicated-cloud - Modal Edit User
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de modification avec formulaire
+- **Contexte** : Gestion des users vSphere
+- **Objectif** : Edit les informations et permissions d'un user
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 500px |
+| Modal hauteur | 590px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsInput** : Champs texte (prénom, nom, email, téléphone)
+- **OdsToggle** : Permissions user
+- **OdsButton** : Cancel, Confirm
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Edit l'user" |
+| Fond | Gris clair (#F9FAFB) |
+| Couleur texte | Gris foncé (#1F2937) |
+| Bouton close | × |
+
+## 5. CONTENU
+
+### Champs de formulaire
+| Champ | Type | Obligatoire | Valeur exemple |
+|-------|------|-------------|----------------|
+| Prénom | OdsInput | Non | Jean |
+| Nom | OdsInput | Non | Dupont |
+| Email | OdsInput | Oui | jean.dupont@example.com |
+| Téléphone | OdsInput | Non | +33 1 23 45 67 89 |
+
+### Permissions (Toggles)
+| Permission | Description | État |
+|------------|-------------|------|
+| Validateur de token | Peut valider les tokens | Off (gris) |
+| Gestion network | Access gestion network | On (bleu #0050D7) |
+| Gestion IP Failover | Gestion des IP failover | Off (gris) |
+| NSX | Access NSX | On (bleu) |
+| Chiffrement | Access au chiffrement | Off (gris) |
+
+### Style des toggles
+| État | Couleur fond | Position cercle |
+|------|--------------|-----------------|
+| Off | Gris (#E5E7EB) | Gauche |
+| On | Bleu (#0050D7) | Droite |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary (bordure grise) | Ferme modal |
+| Confirm | Primary (bleu #0050D7) | Enregistre les modifications |
+
+## 7. APIS & ENDPOINTS
+- GET /dedicatedCloud/{serviceName}/user/{userId} - Details user
+- PUT /dedicatedCloud/{serviceName}/user/{userId} - Edit user
+

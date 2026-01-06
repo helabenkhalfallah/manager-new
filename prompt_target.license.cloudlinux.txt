@@ -1,0 +1,325 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > CloudLinux
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/cloudlinux
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Général/KernelCare/Tâches (spécifique)
+- Gestion KernelCare (patchs kernel live)
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ cPanel │ Plesk │ DirectAdmin │ CloudLinux● │ Windows │ ...
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │
+    │   │ ○ cl-123456       │
+    │   │ ● cl-789012    ←  │
+    │   │ ○ cl-345678       │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI license spécifique:
+            NAV4: [Général●] [KernelCare] [Tâches]
+```
+
+##############################################################################
+# 2. SPÉCIFICITÉ CLOUDLINUX : KERNELCARE
+##############################################################################
+
+CloudLinux inclut KernelCare pour les patchs kernel live sans redémarrage.
+Tab dédié "KernelCare" dans NAV4 pour la license spécifique.
+
+### Fonctionnalités KernelCare
+
+| Fonction | Description |
+|----------|-------------|
+| Live Patching | Patchs kernel sans reboot |
+| CVE Protection | Protection vulnérabilités |
+| Auto Updates | Mises à jour automatiques |
+| Rollback | Retour version précédente |
+| Status Monitoring | État des patchs |
+
+##############################################################################
+# 3. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Tab Récapitulatif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses CloudLinux - Vue d'ensemble                    [+ Commander]       │
+│ 6 licenses • Coût total: €95.94 HT/mois                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV4: [Récapitulatif●] [Tâches]                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ ✓ Actives  │ │ ⏰ Expirant│ │ € Coût/mois│ │ 🛡️ KernelC │               │
+│  │     6      │ │     0      │ │   €95.94   │ │    6/6     │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ License     │ Serveur    │ Version    │ KernelCare │ Exp.   │ ⋮    │   │
+│  ├─────────────┼────────────┼────────────┼────────────┼────────┼──────┤   │
+│  │ cl-123456   │ ns385421   │ Solo       │ ✓ Actif    │ 25/12  │ ⋮    │   │
+│  │ cl-789012   │ ns412789   │ Network    │ ✓ Actif    │ 15/01  │ ⋮    │   │
+│  │ cl-345678   │ ns398654   │ Solo       │ ✓ Actif    │ 28/02  │ ⋮    │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-6 sur 6                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Colonnes tableau
+
+| Colonne | Width | Contenu |
+|---------|-------|---------|
+| License | 120px | serviceName |
+| Serveur | 120px | Nom serveur |
+| Version | 100px | Solo/Network |
+| KernelCare | 100px | Statut actif/inactif |
+| Expiration | 80px | Date |
+| Actions | 50px | Menu ⋮ |
+
+##############################################################################
+# 4. RIGHT PANEL - VUE LICENSE SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ License CloudLinux Solo - cl-123456                         [⋮ Actions]     │
+│ IP: 192.168.1.100 • KernelCare actif • ✓ Actif                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Général●] [KernelCare] [Tâches]
+
+#### Tab Général
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Informations générales          │  │ Fonctionnalités CloudLinux      │  │
+│  │ ───────────────────────────────│  │ ─────────────────────────────── │  │
+│  │                                 │  │                                 │  │
+│  │ Nom service:   cl-123456        │  │ ✓ CageFS (isolation utilisateur)│  │
+│  │ Serveur:       ns385421.ip-...  │  │ ✓ LVE (limites ressources)     │  │
+│  │ IP:            192.168.1.100 📋 │  │ ✓ MySQL Governor               │  │
+│  │ Version:       CloudLinux Solo  │  │ ✓ PHP Selector                 │  │
+│  │ Création:      20/06/2024       │  │ ✓ Python/Ruby Selector         │  │
+│  │ Expiration:    20/06/2025       │  │ ✓ mod_lsapi                    │  │
+│  │                                 │  │ ✓ SecureLinks                  │  │
+│  │ Renewal auto:            │  │ ✓ Hardened PHP                 │  │
+│  │ ○───────────● Activé            │  │                                 │  │
+│  │                                 │  │                                 │  │
+│  │ Coût mensuel:  €15.99 HT        │  │           [Changer d'offer]     │  │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Actions rapides                                                      │   │
+│  │                                                                      │   │
+│  │ [Renouveler]  [Changer IP]  [Upgrade]  [Résilier]                   │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Tab KernelCare
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KernelCare                                               [↻ Rafraîchir]     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ 🛡️ Statut  │ │ 📦 Patchs  │ │ 🔄 Dernier │ │ ⏱️ Uptime  │               │
+│  │   Actif    │ │    23      │ │  03/01 14h │ │  45 jours  │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Configuration KernelCare                                            │   │
+│  │ ───────────────────────────────────────────────────────────────────│   │
+│  │                                                                     │   │
+│  │ Mises à jour automatiques:      ○───────────● Activé               │   │
+│  │ Fréquence de vérification:      [Toutes les 4 heures ▼]            │   │
+│  │ Notifications email:            ○───────────● Activé               │   │
+│  │                                                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Historique des patchs récents                                       │   │
+│  │ ───────────────────────────────────────────────────────────────────│   │
+│  │                                                                     │   │
+│  │ Date         │ Patch              │ CVE          │ Statut          │   │
+│  │ ─────────────┼────────────────────┼──────────────┼─────────────────│   │
+│  │ 03/01 14:23  │ kernel-5.14.0-427  │ CVE-2024-xxx │ ✓ Appliqué      │   │
+│  │ 28/12 10:15  │ kernel-5.14.0-425  │ CVE-2024-yyy │ ✓ Appliqué      │   │
+│  │ 15/12 08:00  │ kernel-5.14.0-420  │ CVE-2024-zzz │ ✓ Appliqué      │   │
+│  │                                                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  [Forcer la vérification]  [Voir tous les patchs]                          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. MODALS SPÉCIFIQUES
+##############################################################################
+
+### Modal Commander CloudLinux
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Commander une license CloudLinux                                        ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Sélectionnez l'offer                                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ● CloudLinux Solo          €15.99 HT/mois                           │   │
+│  │   1 serveur                                                         │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ○ CloudLinux Network       €24.99 HT/mois                           │   │
+│  │   License réseau multi-serveurs                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Adresse IP du serveur                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ 192.168.1.100                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Options incluses:                                                          │
+│  ☑ KernelCare (patchs kernel live)                                         │
+│  ☑ CageFS (isolation)                                                      │
+│  ☑ LVE Manager                                                             │
+│                                                                             │
+│                                        [Annuler]  [Commander]               │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. APIS & ENDPOINTS
+##############################################################################
+
+### Liste et détails
+
+```
+GET /license/cloudLinux
+→ Response: ["cl-123456", "cl-789012", ...]
+
+GET /license/cloudLinux/{serviceName}
+→ Response: {
+    serviceName: "cl-123456",
+    ip: "192.168.1.100",
+    version: "CLOUDLINUX_SOLO",
+    creation: "2024-06-20",
+    expiration: "2025-06-20",
+    status: "ok"
+  }
+```
+
+### Actions
+
+```
+POST /license/cloudLinux/{serviceName}/changeIp
+Body: { destinationIp: "192.168.1.200" }
+
+DELETE /license/cloudLinux/{serviceName}/terminate
+Body: { endRule: "DELETE_AT_EXPIRATION" }
+```
+
+### Tâches
+
+```
+GET /license/cloudLinux/{serviceName}/tasks
+→ Response: [{
+    id: 12345,
+    action: "changeIp",
+    status: "doing",
+    progress: 50
+  }]
+```
+
+##############################################################################
+# 7. MAPPING VERSIONS
+##############################################################################
+
+| API version | Label affiché | Description |
+|-------------|---------------|-------------|
+| CLOUDLINUX_SOLO | CloudLinux Solo | 1 serveur |
+| CLOUDLINUX_NETWORK | CloudLinux Network | Multi-serveurs |
+
+##############################################################################
+# 8. INTERACTIONS
+##############################################################################
+
+| Action | Résultat |
+|--------|----------|
+| Clic tab "KernelCare" | Affiche config et historique patchs |
+| Toggle "Mises à jour auto" | Active/désactive auto-update |
+| Clic "Forcer la vérification" | Lance vérification patchs |
+| Clic "Voir tous les patchs" | Affiche historique complet |
+
+##############################################################################
+# 9. ÉTATS SPÉCIAUX
+##############################################################################
+
+### KernelCare inactif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KernelCare                                                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ⚠️ KernelCare n'est pas activé sur ce serveur                             │
+│                                                                             │
+│  KernelCare permet d'appliquer les patchs de sécurité du kernel            │
+│  sans redémarrage du serveur.                                              │
+│                                                                             │
+│  [Activer KernelCare]                                                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+================================================================================
+FIN PROMPT TARGET LICENSE > CLOUDLINUX
+================================================================================

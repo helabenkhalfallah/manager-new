@@ -1,0 +1,20 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.general.procedures.modal-session-expired.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME (MODAL)
+
+ANALYSE:
+- Type: Modal dialog standalone
+- Dimensions: viewBox="0 0 600 340" width="600" height="340"
+- Pas de NAV1/NAV2 requis pour une modal
+
+NOTES:
+- Modal de session expiree
+- Format modal acceptable
+- Overlay + contenu modal correct
+
+================================================================================

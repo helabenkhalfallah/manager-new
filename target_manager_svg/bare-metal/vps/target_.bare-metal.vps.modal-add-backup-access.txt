@@ -1,0 +1,66 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-add-backup-access.svg
+Route:   /bare-metal/vps/{serviceName}/backup-storage (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| 192.168.1.0/24           | GET /dedicated/server/{sn}/backupFtp/access → ipBlock |
+| 10.0.0.0/8               | Available IP blocks from server IPs           |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+1. Header with blue accent bar
+2. Title: "Add Backup Storage Access"
+3. Close button (×)
+4. Body:
+   - Description text
+   - IP addresses multi-select
+   - Protocol checkboxes
+5. Footer: Cancel + Confirm buttons
+
+# FORM FIELDS
+
+| Field         | Type        | Description                        |
+|---------------|-------------|------------------------------------|
+| IP Addresses  | Multi-select| Select IPs to authorize            |
+| CIFS          | Checkbox    | Windows file sharing protocol      |
+| FTP           | Checkbox    | File Transfer Protocol             |
+| NFS           | Checkbox    | Network File System (Linux)        |
+
+# PROTOCOL OPTIONS
+
+| Protocol | Description                    | Use Case        |
+|----------|--------------------------------|-----------------|
+| CIFS     | Windows-compatible sharing     | Windows clients |
+| FTP      | Standard file transfer         | Cross-platform  |
+| NFS      | Unix/Linux native mounting     | Linux clients   |
+
+# INTERACTIONS
+
+- Click × or Cancel → Close modal without changes
+- Select IP addresses → Multiple selection with Ctrl
+- Check/uncheck protocols → Toggle access methods
+- Click Confirm → Add access and close modal
+
+# API ENDPOINTS
+
+POST /dedicated/server/{serviceName}/backupFtp/access
+  → Add IP access to backup storage
+  Body: {
+    "ipBlock": "192.168.1.0/24",
+    "cifs": true,
+    "ftp": true,
+    "nfs": false
+  }
+
+GET /dedicated/server/{serviceName}/backupFtp/access
+  → List current access rules
+
+================================================================================

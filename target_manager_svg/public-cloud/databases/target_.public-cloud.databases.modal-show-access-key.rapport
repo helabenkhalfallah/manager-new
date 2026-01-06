@@ -1,0 +1,56 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.databases.modal-show-access-key.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Modal)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Type de fichier
+    - Type    : Modal dialog
+    - Canvas  : 600x340
+    - Statut  : ✅ OK - exempt des specs layout page
+
+[2] Structure Modal
+    - Overlay semi-transparent ✅
+    - Container centré avec shadow ✅
+    - Header avec titre ✅
+    - Code block avec key RSA ✅
+    - Download button ✅
+    - Footer avec Close button ✅
+
+[3] Content Elements
+    - Title "Key d'accès" ✅
+    - Code header with download ✅
+    - RSA private key display (truncated) ✅
+    - Close button ✅
+
+[4] Design System Colors
+    - Background: #FFFFFF ✅
+    - Code header: #374151 ✅
+    - Code bg: #1F2937 ✅
+    - Code text: #E5E7EB ✅
+    - Button: #4B5563 ✅
+
+--------------------------------------------------------------------------------
+NOTES :
+--------------------------------------------------------------------------------
+Modal d'affichage de clé d'accès RSA.
+Code block style terminal avec téléchargement.
+Exempt des contraintes de layout page.
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG     : target_.public-cloud.databases.modal-show-access-key.svg
+- TXT     : (présent: NON)
+- RAPPORT : (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

@@ -1,0 +1,18 @@
+/* PUBLIC-CLOUD / CONTAINERS / SERVERLESS - Styles */
+.serverless-tab { padding: 0; }
+.serverless-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.serverless-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.btn-create-function { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.functions-list { display: flex; flex-direction: column; gap: 12px; }
+.function-item { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.function-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.function-name { font-weight: 600; font-size: 15px; }
+.function-status { padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.function-status.running { background: #d4edda; color: #155724; }
+.function-status.stopped { background: #e0e0e0; color: #666; }
+.function-status.error { background: #f8d7da; color: #721c24; }
+.function-info { display: flex; gap: 16px; font-size: 13px; color: #666; margin-bottom: 8px; }
+.function-url { font-size: 12px; font-family: monospace; background: #e9ecef; padding: 6px 8px; border-radius: 4px; margin-bottom: 8px; }
+.function-actions { display: flex; gap: 8px; }
+.btn-fn-action { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.btn-fn-delete { background: #f8d7da; color: #721c24; }

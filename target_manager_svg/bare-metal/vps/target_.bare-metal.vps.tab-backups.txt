@@ -1,0 +1,113 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.tab-backups.svg
+Route: /bare-metal/vps/{serviceName}/backups
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Automated backups tab for VPS showing the list of available backups with
+actions to restore or delete. Part of the Veeam Automated Backup option.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-123456.ovh.net           | GET /vps/{serviceName} → displayName          |
+| VPS Elite 4-8-160            | GET /vps/{serviceName} → model                |
+| 2026-01-03 03:00             | GET /vps/{serviceName}/automatedBackup        |
+|                              | → creationDate                                |
+| Automatic                    | → type (automatic or manual)                  |
+| 12.4 GB                      | → size                                        |
+| Available                    | → state                                       |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Search input
+   - VPS list with selected item (name + model)
+4. RIGHT PANEL (1096px)
+   - Breadcrumb: Bare Metal Cloud / VPS / {serviceName}
+   - Title: {serviceName}
+   - NAV4 tabs: General, Monitoring, IPs, Backups (active)
+   - Section title: "Automated Backups"
+   - Info banner (blue): option status
+   - Create backup button
+   - Backups table
+
+================================================================================
+
+INFO BANNER
+"ℹ The Automated Backup option is enabled. A backup is created automatically
+every day."
+
+================================================================================
+
+BACKUPS TABLE
+| Column   | Description                                         |
+|----------|-----------------------------------------------------|
+| Date     | Backup creation date/time                           |
+| Type     | Automatic (scheduled) or Manual (user-created)      |
+| Size     | Backup size in GB                                   |
+| Status   | Available (green), Creating (yellow), Error (red)   |
+| Actions  | Restore, Delete links                               |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| + Create backup  | Triggers manual backup creation                     |
+| Restore link     | Opens restore confirmation modal                    |
+| Delete link      | Opens delete confirmation modal                     |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/automatedBackup
+- Returns list of available automated backups
+
+POST /vps/{serviceName}/automatedBackup
+- Creates a manual backup
+- Returns: task object with operation status
+
+POST /vps/{serviceName}/automatedBackup/{id}/restore
+- Restores VPS from selected backup
+- Returns: task object
+
+DELETE /vps/{serviceName}/automatedBackup/{id}
+- Deletes specific backup
+
+================================================================================
+
+BACKUP RETENTION
+- Automated backups: 7 restore points (rolling window)
+- Manual backups: count against the same limit
+- Oldest backup removed when new one is created
+
+================================================================================
+
+STATES
+| Status     | Badge Color | Description                              |
+|------------|-------------|------------------------------------------|
+| Available  | Green       | Backup ready for restore                 |
+| Creating   | Yellow      | Backup in progress                       |
+| Restoring  | Yellow      | Restore in progress                      |
+| Error      | Red         | Backup failed                            |
+
+================================================================================
+
+NOTES
+- Automated Backup is a paid option
+- Backups run daily at configured time (UTC)
+- 7-day rolling window of restore points
+- Manual backups can be created anytime
+- Restore replaces all current data
+- VPS unavailable during restore operation
+
+================================================================================

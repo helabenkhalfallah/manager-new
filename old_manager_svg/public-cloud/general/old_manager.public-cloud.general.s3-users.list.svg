@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .action-menu { fill: #FFFFFF; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-primary" font-size="14" font-weight="600">Storage</text>
+  <rect x="115" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+      <rect x="12" y="12" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="34" class="text-muted" font-size="12">Rechercher...</text>
+      <rect x="0" y="85" width="280" height="36" fill="#E8F0FE"/>
+      <text x="12" y="108" class="text-primary" font-size="13">Object Storage</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 20)">
+        <!-- Header -->
+        <text x="0" y="0" class="text-dark" font-size="18" font-weight="600">Object Storage</text>
+        <text x="0" y="25" class="text-muted" font-size="13">Stockez vos objets dans des conteneurs S3 ou Swift</text>
+
+        <!-- Tabs -->
+        <g transform="translate(0, 50)">
+          <text x="0" y="0" class="text-muted" font-size="13">Mes conteneurs</text>
+          <text x="130" y="0" class="text-primary" font-size="13" font-weight="500">Utilisateurs S3</text>
+          <rect x="130" y="8" width="95" height="2" fill="#0050D7"/>
+        </g>
+
+        <!-- Section title -->
+        <text x="0" y="95" class="text-dark" font-size="15" font-weight="600">Gestion des utilisateurs</text>
+        <text x="0" y="120" class="text-muted" font-size="13">Gerez les utilisateurs S3 pour acceder a vos conteneurs Object Storage.</text>
+
+        <!-- Info banner -->
+        <g transform="translate(0, 145)">
+          <rect x="0" y="0" width="800" height="45" rx="6" class="bg-info"/>
+          <text x="20" y="28" class="text-info" font-size="12">Les utilisateurs S3 ne sont pas compatibles avec les conteneurs Local Zone.</text>
+        </g>
+
+        <!-- Toolbar -->
+        <g transform="translate(0, 210)">
+          <rect x="0" y="0" width="170" height="36" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="20" y="23" class="text-primary" font-size="12">+ Ajouter un utilisateur</text>
+          <rect x="1020" y="0" width="36" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="1038" y="24" class="text-muted" font-size="14" text-anchor="middle">↻</text>
+        </g>
+
+        <!-- Datagrid -->
+        <g transform="translate(0, 265)">
+          <rect x="0" y="0" width="1056" height="40" class="table-header"/>
+          <text x="20" y="26" class="text-dark" font-size="11" font-weight="600">Nom d'utilisateur</text>
+          <text x="250" y="26" class="text-dark" font-size="11" font-weight="600">Description</text>
+          <text x="550" y="26" class="text-dark" font-size="11" font-weight="600">Access Key</text>
+          <line x1="0" y1="40" x2="1056" y2="40" class="divider"/>
+
+          <!-- Row 1 -->
+          <rect x="0" y="41" width="1056" height="50" fill="#FFFFFF"/>
+          <text x="20" y="72" class="text-dark" font-size="12">user-admin-123456</text>
+          <text x="250" y="72" class="text-muted" font-size="12">Admin principal</text>
+          <text x="550" y="72" class="text-dark" font-size="12" font-family="monospace">AKIAIOSFODNN7EXAMPLE</text>
+          <text x="1020" y="72" class="text-muted" font-size="16">⋮</text>
+          <line x1="0" y1="91" x2="1056" y2="91" class="divider"/>
+
+          <!-- Row 2 -->
+          <rect x="0" y="92" width="1056" height="50" fill="#F9FAFB"/>
+          <text x="20" y="122" class="text-dark" font-size="12">user-backup-789012</text>
+          <text x="250" y="122" class="text-muted" font-size="12">Service de backup automatique</text>
+          <text x="550" y="122" class="text-dark" font-size="12" font-family="monospace">AKIAI44QH8DHBEXAMPLE</text>
+          <text x="1020" y="122" class="text-muted" font-size="16">⋮</text>
+          <line x1="0" y1="142" x2="1056" y2="142" class="divider"/>
+
+          <!-- Row 3 -->
+          <rect x="0" y="143" width="1056" height="50" fill="#FFFFFF"/>
+          <text x="20" y="173" class="text-dark" font-size="12">user-readonly-345678</text>
+          <text x="250" y="173" class="text-muted" font-size="12">Acces lecture seule</text>
+          <text x="550" y="173" class="text-dark" font-size="12" font-family="monospace">AKIA5EXAMPLE12345678</text>
+          <text x="1020" y="173" class="text-muted" font-size="16">⋮</text>
+        </g>
+
+        <!-- Action Menu OPEN -->
+        <g transform="translate(860, 350)">
+          <rect x="0" y="0" width="180" height="144" rx="6" class="action-menu"/>
+          <rect x="0" y="0" width="180" height="144" rx="6" stroke="#E5E7EB" fill="none"/>
+          <text x="15" y="28" class="text-dark" font-size="12">Importer une politique JSON</text>
+          <line x1="10" y1="40" x2="170" y2="40" class="divider"/>
+          <text x="15" y="60" class="text-dark" font-size="12">Telecharger la politique JSON</text>
+          <line x1="10" y1="72" x2="170" y2="72" class="divider"/>
+          <text x="15" y="92" class="text-dark" font-size="12">Fichier de config rclone</text>
+          <line x1="10" y1="104" x2="170" y2="104" class="divider"/>
+          <text x="15" y="124" class="text-dark" font-size="12">Voir la cle secrete</text>
+          <line x1="10" y1="136" x2="170" y2="136" class="divider"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

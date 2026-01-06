@@ -1,0 +1,65 @@
+{
+  "title": "Dashboard",
+  "loading": "Loading...",
+  "error": "An error occurred",
+  "retry": "Retry",
+  "welcome": "Hello, {{name}}",
+  "welcome_subtitle": "Welcome to your OVHcloud customer area",
+  "kpi": {
+    "products": "Active products",
+    "invoice": "Current invoice",
+    "next_due": "Next due date: {{date}}",
+    "tickets": "Support tickets",
+    "waiting": "{{count}} awaiting response",
+    "orders": "Pending orders",
+    "track": "Track order"
+  },
+  "products": {
+    "title": "My products",
+    "empty": "No products",
+    "manage": "Manage"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "view_all": "View all notifications",
+    "renewal": "Upcoming renewal",
+    "maintenance": "Scheduled maintenance",
+    "delivered": "Order delivered"
+  },
+  "errors": {
+    "servicesLoad": "Error loading services",
+    "billingLoad": "Error loading billing"
+  },
+  "debt": {
+    "message": "You have an unpaid balance of {{amount}}",
+    "payButton": "Pay now"
+  },
+  "services": {
+    "title": "My services",
+    "titleWithCount": "My services ({{count}})",
+    "serviceCount": "{{count}} service(s)",
+    "empty": "You don't have any services yet",
+    "orderButton": "Order"
+  },
+  "quickActions": {
+    "title": "Quick access",
+    "invoices": "My invoices",
+    "account": "My account",
+    "support": "Support",
+    "order": "Order"
+  },
+  "lastBill": {
+    "title": "Last invoice",
+    "downloadPdf": "Download PDF",
+    "viewAll": "View all invoices",
+    "empty": "No invoices"
+  },
+  "lastOrder": {
+    "title": "Last order"
+  },
+  "openTickets": {
+    "title": "Open tickets",
+    "viewAll": "View all tickets"
+  }
+}

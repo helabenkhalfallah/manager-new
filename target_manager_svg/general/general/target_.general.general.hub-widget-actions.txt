@@ -1,0 +1,84 @@
+# Cahier des Charges : general/hub/widget-actions
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.general.hub.widget-actions.svg |
+| **NAV1** | general |
+| **NAV2** | hub |
+| **Type** | Widget dashboard |
+| **Description** | Widget des actions rapides sur le tableau de bord |
+
+---
+
+## 2. DIMENSIONS
+
+| Élément | Valeur |
+|---------|--------|
+| Largeur widget | 450px |
+| Hauteur widget | 280px |
+| Border radius | 8px |
+
+---
+
+## 3. HEADER WIDGET
+
+| Élément | Valeur |
+|---------|--------|
+| Titre | Actions rapides |
+
+---
+
+## 4. GRILLE D'ACTIONS
+
+| Configuration | 2 colonnes × 3 lignes |
+| Dimensions card | 200×60px |
+
+**Actions disponibles :**
+
+| Action | Icône | Couleur | Description |
+|--------|-------|---------|-------------|
+| Orderr | + | #0050D7 (bleu) | Nouveaux services |
+| Tickets support | 📝 | #059669 (vert) | Ouvrir un ticket |
+| Payment | 💳 | #D97706 (orange) | Gérer payments |
+| Paramètres | ⚙ | #7C3AED (violet) | Mon compte |
+| invoices | 📊 | #EC4899 (rose) | Historique |
+| Documentation | 📚 | #0891B2 (cyan) | Guides et tutoriels |
+
+---
+
+## 5. STYLE DES CARDS
+
+| Élément | Valeur |
+|---------|--------|
+| Background | #F9FAFB |
+| Border | #E5E7EB |
+| Border radius | 8px |
+| Icône container | 28×28px, border-radius 6px |
+
+---
+
+## 6. APIS & ENDPOINTS
+
+Aucune API requise (widget statique avec liens de navigation).
+
+---
+
+## 7. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `hub_widget_actions_title` | Actions rapides |
+| `hub_action_order` | Orderr |
+| `hub_action_order_desc` | Nouveaux services |
+| `hub_action_support` | Tickets support |
+| `hub_action_support_desc` | Ouvrir un ticket |
+| `hub_action_payment` | Payment |
+| `hub_action_payment_desc` | Gérer payments |
+| `hub_action_settings` | Paramètres |
+| `hub_action_settings_desc` | Mon compte |
+| `hub_action_invoices` | invoices |
+| `hub_action_invoices_desc` | Historique |
+| `hub_action_docs` | Documentation |
+| `hub_action_docs_desc` | Guides et tutoriels |

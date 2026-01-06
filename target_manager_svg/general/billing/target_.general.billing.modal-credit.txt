@@ -1,0 +1,66 @@
+# Cahier des Charges : home/billing - Modal crediter account prepaid
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de payment
+- **Contexte** : Page account prepaid
+- **Objectif** : Add du credit au account prepaid
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 500px |
+| Modal hauteur | 390px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsCard** : Affichage balance actuel
+- **OdsInput** : Amount à crediter
+- **OdsButtonGroup** : Amounts rapides
+- **OdsSelect** : Mode de payment
+- **OdsButton** : Cancel, Crediter
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Crediter le account prepaid" |
+
+## 5. CARD SOLDE ACTUEL
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Balance actuel" |
+| Amount | En vert, bold |
+
+## 6. CHAMP MONTANT
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Amount à crediter *" |
+| Type | Input numérique |
+| Suffixe | € |
+| Bordure | Bleue (focus) |
+
+## 7. MONTANTS RAPIDES
+| Amount | État |
+|---------|------|
+| 50 € | Normal |
+| 100 € | Sélectionné (bleu) |
+| 200 € | Normal |
+| 500 € | Normal |
+
+## 8. MODE DE PAIEMENT
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select |
+| Placeholder | Carte par défaut |
+| Format | "💳 Visa •••• XXXX (par défaut)" |
+
+## 9. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Ferme modal |
+| Crediter | Primary | Lance le payment |
+
+## 10. APIS & ENDPOINTS
+- GET /me/fidelityAccount - Balance actuel
+- GET /me/paymentMean - Moyens de payment
+- POST /me/fidelityAccount/creditOrder - Créer order credit
+

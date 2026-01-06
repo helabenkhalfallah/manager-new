@@ -1,0 +1,76 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-edit-l7-policy.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/listener/{listenerId}/l7Policy/{policyId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| policy-redirect-https    | GET /cloud/.../l7Policy/{id} → name           |
+| 1                        | → position                                    |
+| REDIRECT_TO_URL          | → action                                      |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 500px, Height: 480px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Editer la L7 policy"
+
+# FORM FIELDS
+
+## Name Field
+- Label: "Nom"
+- Input: text field (full width)
+- Value: current policy name
+
+## Position Field
+- Label: "Position"
+- Input: number field
+- Value: current position in evaluation order
+
+## Action Field
+- Label: "Action"
+- Input: dropdown
+- Value: current action
+- Options: REDIRECT_TO_URL, REDIRECT_TO_POOL, REJECT
+
+## Additional Fields (based on action)
+- For REDIRECT_TO_URL:
+  - URL de redirection
+  - Code de redirection (301, 302, etc.)
+- For REDIRECT_TO_POOL:
+  - Pool selection dropdown
+
+# L7 POLICY ACTIONS
+| Action           | Description                    |
+|------------------|--------------------------------|
+| REDIRECT_TO_URL  | Redirect to external URL       |
+| REDIRECT_TO_POOL | Forward to specific pool       |
+| REJECT           | Return error response          |
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Editer | Primary   | Right    |
+
+# INTERACTIONS
+- Edit name → Update name
+- Edit position → Change evaluation order
+- Change action → Show/hide action-specific fields
+- Click "Cancel" → Close without saving
+- Click "Editer" → Save changes
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}/l7Policy/{policyId}
+PUT /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}/l7Policy/{policyId}
+
+================================================================================

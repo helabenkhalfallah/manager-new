@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="550" viewBox="0 0 1100 550" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Web Cloud - Domain Onboarding</title>
+  <rect width="1100" height="550" fill="#F9FAFB"/>
+  <g transform="translate(30, 30)">
+    <text x="0" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="22" font-weight="600">Noms de Domain</text>
+    <text x="0" y="28" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Enregistrez et gérez vos Domains</text>
+  </g>
+  <!-- Empty state -->
+  <g transform="translate(350, 100)">
+    <rect x="0" y="0" width="400" height="350" rx="8" fill="white" stroke="#E5E7EB"/>
+    <g transform="translate(100, 40)">
+      <rect x="0" y="0" width="200" height="120" rx="8" fill="#EFF6FF"/>
+      <text x="70" y="50" fill="#0050D7" font-family="system-ui, sans-serif" font-size="48">🔗</text>
+      <text x="55" y="90" fill="#0050D7" font-family="system-ui, sans-serif" font-size="14">Nom de Domain</text>
+    </g>
+    <g transform="translate(50, 180)">
+      <text x="115" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Aucun Domain</text>
+      <text x="40" y="30" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Vous n'avez pas encore de nom de Domain.</text>
+      <text x="25" y="50" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Enregistrez votre premier Domain ou transférez</text>
+      <text x="90" y="70" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">un Domain existant.</text>
+    </g>
+    <g transform="translate(50, 270)">
+      <rect x="0" y="0" width="145" height="45" rx="4" fill="#0050D7"/>
+      <text x="30" y="30" fill="white" font-family="system-ui, sans-serif" font-size="13">Enregistrer</text>
+      <rect x="155" y="0" width="145" height="45" rx="4" fill="white" stroke="#E5E7EB"/>
+      <text x="185" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">Transférer</text>
+    </g>
+  </g>
+  <!-- Search bar -->
+  <g transform="translate(200, 470)">
+    <rect x="0" y="0" width="700" height="50" rx="8" fill="white" stroke="#E5E7EB"/>
+    <text x="20" y="32" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="14">🔍 Rechercher un nom de Domain disponible...</text>
+    <rect x="550" y="8" width="140" height="34" rx="4" fill="#0050D7"/>
+    <text x="580" y="32" fill="white" font-family="system-ui, sans-serif" font-size="13">Rechercher</text>
+  </g>
+</svg>

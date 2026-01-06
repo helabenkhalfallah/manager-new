@@ -1,0 +1,9 @@
+{
+  "title": "Containers",
+  "description": "Container services overview.",
+  "loading": "Loading...",
+  "quickLinks": {
+    "kubernetes": "Create a Kubernetes cluster",
+    "registry": "Create a registry"
+  }
+}

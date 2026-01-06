@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .bg-info { fill: #DBEAFE; }
+      .bg-success { fill: #DEF7EC; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (General actif) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="600" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="680" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="675" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="760" y="32" class="text-white" font-size="14" opacity="0.7">IAM</text>
+  <text x="810" y="32" class="text-white" font-size="14" opacity="0.7">Licences</text>
+  <!-- Badge utilisateur -->
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 - General (Carbon actif) -->
+  <rect x="0" y="50" width="1440" height="40" fill="#FFFFFF"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Accueil</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon compte</text>
+  <text x="210" y="75" class="text-muted" font-size="14">Facturation</text>
+  <text x="310" y="75" class="text-muted" font-size="14">Support</text>
+  <text x="390" y="75" class="text-muted" font-size="14">API</text>
+  <text x="440" y="75" class="text-primary" font-size="14" font-weight="600">Carbon</text>
+  <rect x="435" y="85" width="50" height="3" class="bg-primary"/>
+  <text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+
+      <!-- LEFT PANEL (280px x 765px) -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <!-- NAV3 Groupement -->
+      <rect x="0" y="0" width="280" height="44" rx="8" fill="#F9FAFB"/>
+      <rect x="12" y="10" width="256" height="24" rx="4" class="bg-primary"/>
+      <text x="140" y="26" class="text-white" font-size="11" text-anchor="middle">General</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+
+      <!-- Period Selector -->
+      <text x="12" y="70" class="text-dark" font-size="11" font-weight="600">Period</text>
+      <rect x="12" y="80" width="256" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="24" y="101" class="text-dark" font-size="11">2024</text>
+      <text x="252" y="101" class="text-muted" font-size="10">▼</text>
+
+      <!-- Service Filters -->
+      <text x="12" y="140" class="text-dark" font-size="11" font-weight="600">Services</text>
+      <g transform="translate(12, 150)">
+        <rect x="0" y="0" width="14" height="14" rx="2" class="bg-primary"/>
+        <text x="6" y="11" class="text-white" font-size="10">✓</text>
+        <text x="22" y="11" class="text-dark" font-size="11">All</text>
+
+        <rect x="0" y="24" width="14" height="14" rx="2" class="bg-primary"/>
+        <text x="6" y="35" class="text-white" font-size="10">✓</text>
+        <text x="22" y="35" class="text-dark" font-size="11">VPS</text>
+
+        <rect x="0" y="48" width="14" height="14" rx="2" class="bg-primary"/>
+        <text x="6" y="59" class="text-white" font-size="10">✓</text>
+        <text x="22" y="59" class="text-dark" font-size="11">Hosting</text>
+
+        <rect x="0" y="72" width="14" height="14" rx="2" class="bg-primary"/>
+        <text x="6" y="83" class="text-white" font-size="10">✓</text>
+        <text x="22" y="83" class="text-dark" font-size="11">Emails</text>
+
+        <rect x="0" y="96" width="14" height="14" rx="2" class="bg-primary"/>
+        <text x="6" y="107" class="text-white" font-size="10">✓</text>
+        <text x="22" y="107" class="text-dark" font-size="11">Dedicated Servers</text>
+
+        <rect x="0" y="120" width="14" height="14" rx="2" class="bg-primary"/>
+        <text x="6" y="131" class="text-white" font-size="10">✓</text>
+        <text x="22" y="131" class="text-dark" font-size="11">Public Cloud</text>
+      </g>
+
+      <!-- Download Button -->
+      <rect x="12" y="320" width="256" height="36" rx="4" class="bg-primary"/>
+      <text x="140" y="343" class="text-white" font-size="12" text-anchor="middle">Download PDF</text>
+
+    </g>
+
+    <g transform="translate(320, 0)">
+
+      <!-- RIGHT PANEL (1096px x 765px) -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <!-- HEADER PAGE -->
+        <text x="0" y="30" class="text-dark" font-size="18" font-weight="600">My Carbon Footprint</text>
+        <text x="0" y="52" class="text-muted" font-size="12">View and download your infrastructure greenhouse gas emissions analysis</text>
+
+        <!-- Total Emissions Card -->
+        <g transform="translate(0, 80)">
+          <rect x="0" y="0" width="320" height="120" rx="8" fill="#DEF7EC"/>
+          <text x="20" y="30" class="text-dark" font-size="13" font-weight="600">Total Emissions 2024</text>
+          <text x="20" y="70" class="text-dark" font-size="36" font-weight="700">142 kg</text>
+          <text x="145" y="70" class="text-muted" font-size="14">CO2e</text>
+          <rect x="20" y="85" width="60" height="20" rx="10" fill="#059669"/>
+          <text x="50" y="99" class="text-white" font-size="10" text-anchor="middle">-12%</text>
+          <text x="90" y="99" class="text-muted" font-size="10">vs 2023</text>
+        </g>
+
+        <!-- Formula Section -->
+        <g transform="translate(0, 220)">
+          <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">OVHcloud Carbon Footprint Composition</text>
+          <g transform="translate(0, 25)">
+            <circle cx="35" cy="35" r="30" fill="#E8F0FE" stroke="#0050D7" stroke-width="2"/>
+            <text x="28" y="42" font-size="20">🏭</text>
+            <text x="10" y="85" class="text-muted" font-size="10">Manufacturing</text>
+
+            <text x="90" y="42" class="text-dark" font-size="20" font-weight="bold">+</text>
+
+            <circle cx="145" cy="35" r="30" fill="#E8F0FE" stroke="#0050D7" stroke-width="2"/>
+            <text x="138" y="42" font-size="20">⚡</text>
+            <text x="125" y="85" class="text-muted" font-size="10">Electricity</text>
+
+            <text x="200" y="42" class="text-dark" font-size="20" font-weight="bold">+</text>
+
+            <circle cx="255" cy="35" r="30" fill="#E8F0FE" stroke="#0050D7" stroke-width="2"/>
+            <text x="248" y="42" font-size="20">⚙️</text>
+            <text x="235" y="85" class="text-muted" font-size="10">Operations</text>
+
+            <text x="310" y="42" class="text-dark" font-size="20" font-weight="bold">=</text>
+
+            <circle cx="365" cy="35" r="30" fill="#DEF7EC" stroke="#03543F" stroke-width="2"/>
+            <text x="358" y="42" font-size="20">🌍</text>
+            <text x="410" y="30" class="text-dark" font-size="12" font-weight="600">Greenhouse Gas</text>
+            <text x="410" y="45" class="text-dark" font-size="12" font-weight="600">Emissions</text>
+          </g>
+        </g>
+
+        <!-- Equivalences -->
+        <g transform="translate(0, 360)">
+          <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Equivalences</text>
+          <g transform="translate(0, 20)">
+            <rect x="0" y="0" width="180" height="60" rx="6" fill="#F9FAFB"/>
+            <text x="15" y="30" font-size="20">🚗</text>
+            <text x="45" y="25" class="text-dark" font-size="14" font-weight="600">568 km</text>
+            <text x="45" y="42" class="text-muted" font-size="10">by car</text>
+
+            <rect x="200" y="0" width="180" height="60" rx="6" fill="#F9FAFB"/>
+            <text x="215" y="30" font-size="20">💡</text>
+            <text x="245" y="25" class="text-dark" font-size="14" font-weight="600">1420 h</text>
+            <text x="245" y="42" class="text-muted" font-size="10">LED bulb</text>
+
+            <rect x="400" y="0" width="180" height="60" rx="6" fill="#F9FAFB"/>
+            <text x="415" y="30" font-size="20">🌳</text>
+            <text x="445" y="25" class="text-dark" font-size="14" font-weight="600">12 trees</text>
+            <text x="445" y="42" class="text-muted" font-size="10">for 1 year</text>
+          </g>
+        </g>
+
+        <!-- Service Breakdown -->
+        <g transform="translate(0, 460)">
+          <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Breakdown by Service</text>
+
+          <!-- Table Header -->
+          <rect x="0" y="15" width="1056" height="32" rx="4" fill="#F9FAFB"/>
+          <text x="20" y="36" class="text-muted" font-size="11" font-weight="600">Service</text>
+          <text x="400" y="36" class="text-muted" font-size="11" font-weight="600">Emissions (kg CO2e)</text>
+          <text x="600" y="36" class="text-muted" font-size="11" font-weight="600">%</text>
+          <text x="750" y="36" class="text-muted" font-size="11" font-weight="600">Trend</text>
+
+          <!-- Row 1 -->
+          <line x1="0" y1="47" x2="1056" y2="47" class="divider"/>
+          <text x="20" y="70" class="text-dark" font-size="11">Dedicated Servers</text>
+          <text x="400" y="70" class="text-dark" font-size="11">78.5</text>
+          <rect x="600" y="58" width="110" height="16" rx="2" fill="#E5E7EB"/>
+          <rect x="600" y="58" width="60" height="16" rx="2" class="bg-primary"/>
+          <text x="720" y="70" class="text-dark" font-size="11">55%</text>
+          <text x="750" y="70" class="text-success" font-size="11">▼ -8%</text>
+
+          <!-- Row 2 -->
+          <line x1="0" y1="82" x2="1056" y2="82" class="divider"/>
+          <text x="20" y="105" class="text-dark" font-size="11">Public Cloud</text>
+          <text x="400" y="105" class="text-dark" font-size="11">35.2</text>
+          <rect x="600" y="93" width="110" height="16" rx="2" fill="#E5E7EB"/>
+          <rect x="600" y="93" width="27" height="16" rx="2" class="bg-primary"/>
+          <text x="720" y="105" class="text-dark" font-size="11">25%</text>
+          <text x="750" y="105" class="text-success" font-size="11">▼ -15%</text>
+
+          <!-- Row 3 -->
+          <line x1="0" y1="117" x2="1056" y2="117" class="divider"/>
+          <text x="20" y="140" class="text-dark" font-size="11">VPS</text>
+          <text x="400" y="140" class="text-dark" font-size="11">18.3</text>
+          <rect x="600" y="128" width="110" height="16" rx="2" fill="#E5E7EB"/>
+          <rect x="600" y="128" width="14" height="16" rx="2" class="bg-primary"/>
+          <text x="720" y="140" class="text-dark" font-size="11">13%</text>
+          <text x="750" y="140" class="text-muted" font-size="11">= 0%</text>
+
+          <!-- Row 4 -->
+          <line x1="0" y1="152" x2="1056" y2="152" class="divider"/>
+          <text x="20" y="175" class="text-dark" font-size="11">Hosting + Emails</text>
+          <text x="400" y="175" class="text-dark" font-size="11">10.0</text>
+          <rect x="600" y="163" width="110" height="16" rx="2" fill="#E5E7EB"/>
+          <rect x="600" y="163" width="8" height="16" rx="2" class="bg-primary"/>
+          <text x="720" y="175" class="text-dark" font-size="11">7%</text>
+          <text x="750" y="175" class="text-success" font-size="11">▼ -20%</text>
+        </g>
+
+        <!-- Good to know Card -->
+        <g transform="translate(700, 80)">
+          <rect x="0" y="0" width="350" height="160" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <rect x="0" y="0" width="350" height="6" rx="6" fill="#DEF7EC"/>
+          <text x="20" y="35" class="text-dark" font-size="13" font-weight="600">💡 Good to know</text>
+          <text x="20" y="60" class="text-muted" font-size="11">OVHcloud is committed to the environment:</text>
+          <circle cx="30" cy="82" r="3" fill="#03543F"/>
+          <text x="40" y="86" class="text-dark" font-size="11">Watercooling technology</text>
+          <circle cx="30" cy="102" r="3" fill="#03543F"/>
+          <text x="40" y="106" class="text-dark" font-size="11">100% renewable energy in Europe</text>
+          <circle cx="30" cy="122" r="3" fill="#03543F"/>
+          <text x="40" y="126" class="text-dark" font-size="11">Equipment recycling</text>
+          <circle cx="30" cy="142" r="3" fill="#03543F"/>
+          <text x="40" y="146" class="text-dark" font-size="11">Average PUE of 1.2</text>
+        </g>
+
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "title": "Gateways",
+  "description": "Gérez vos gateways réseau.",
+  "loading": "Chargement...",
+  "empty": "Aucune gateway",
+  "create": "Créer une gateway",
+  "columns": {
+    "name": "Nom",
+    "region": "Région",
+    "externalIp": "IP externe",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "En attente"
+  },
+  "actions": {
+    "configure": "Configurer",
+    "delete": "Supprimer"
+  }
+}

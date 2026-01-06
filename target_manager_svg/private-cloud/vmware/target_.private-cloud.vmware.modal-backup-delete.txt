@@ -1,0 +1,26 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-backup-delete.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de confirmation de désactivation du backup pour un datacenter.
+Affiche un avertissement sur la suppression des sauvegardes.
+
+# STRUCTURE MODAL
+- Header warning jaune: "Désactiver le backup"
+- Body: Message de confirmation avec nom datacenter
+- Avertissement en orange
+- Footer: Annuler / Confirmer (bouton warning)
+
+# INTERACTIONS
+- Clic "Confirmer" → DELETE API + fermeture modal
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- DELETE /dedicatedCloud/{sn}/datacenter/{dc}/backup → désactiver backup
+
+================================================================================

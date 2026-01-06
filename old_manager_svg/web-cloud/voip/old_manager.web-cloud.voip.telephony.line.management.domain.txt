@@ -1,0 +1,91 @@
+# Cahier des Charges : telecom/telephony - Domain SIP
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de configuration
+- **URL** : /telephony/{billingAccount}/line/{serviceName}/management/domain
+- **Objectif** : Configurer le Domain SIP de la ligne et du compte client
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 650px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Télécom / Téléphonie / Ligne
+- **OdsLink** : Retour tableau de bord
+- **OdsCard** : Domain ligne + Domains compte
+- **OdsMessage** : Info Domain
+- **OdsSelect** : Choix Domain
+- **OdsButton** : Enregistrer, Annuler
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Lien retour | "← Retour au tableau de bord de la ligne" |
+| Titre | "Domain SIP" |
+
+## 5. CARD DOMAIN SIP DE LA LIGNE
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Domain SIP de la ligne" |
+
+### Message Info
+| Type | Contenu |
+|------|---------|
+| Info (bleu) | "Le Domain SIP définit l'adresse de connexion de votre ligne." |
+
+### Champs
+| Champ | Type | Valeur |
+|-------|------|--------|
+| Domain actuel | Text (readonly) | sip.ovh.fr |
+| Nouveau Domain | Select | sip.ovh.net, sip.ovh.fr, etc. |
+
+### Action Groupée
+| Lien | Action |
+|------|--------|
+| "Appliquer à plusieurs lignes..." | Multi-sélection |
+
+### Boutons
+| Bouton | Style |
+|--------|-------|
+| Enregistrer | Primary |
+| Annuler | Secondary |
+
+## 6. CARD DOMAINS SIP DU COMPTE CLIENT
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Domains SIP du compte client" |
+
+### Message Info
+| Type | Contenu |
+|------|---------|
+| Info (bleu) | "Ces Domains s'appliquent à toutes les lignes de votre compte par pays." |
+
+### Configuration par Pays
+| Pays | Select |
+|------|--------|
+| France | sip.ovh.fr |
+| Belgique | sip.ovh.be |
+
+### Boutons
+| Bouton | Style |
+|--------|-------|
+| Enregistrer | Primary |
+| Annuler | Secondary |
+
+## 7. OPTIONS DOMAINS DISPONIBLES
+| Domain |
+|---------|
+| sip.ovh.fr |
+| sip.ovh.net |
+| sip.ovh.be |
+| sip.ovh.de |
+
+## 8. APIS & ENDPOINTS
+- GET /telephony/{billingAccount}/line/{serviceName} - Infos ligne
+- PUT /telephony/{billingAccount}/line/{serviceName} - Modifier Domain ligne
+- GET /telephony/domains - Liste Domains disponibles
+- PUT /telephony/domains/{country} - Modifier Domain par pays
+

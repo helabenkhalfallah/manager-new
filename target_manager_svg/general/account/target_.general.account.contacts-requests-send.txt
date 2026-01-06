@@ -1,0 +1,39 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.contacts-requests-send.svg
+Route:   /general/account/profile/contacts?tab=sent
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| example.com           | GET /me/task/contactChange → serviceName |
+| Technical             | GET /me/task/contactChange → contactType |
+| xx12345-ovh           | GET /me/task/contactChange → from |
+| yy67890-ovh           | GET /me/task/contactChange → to |
+| 02/01/2026            | GET /me/task/contactChange → date |
+| Pending               | GET /me/task/contactChange → state |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: Contacts selected
+4. RIGHT PANEL
+   - Header: Contacts
+   - NAV4: [My services] [Received requests] [Sent requests*]
+   - Info banner
+   - Table: Service, Contact type, Current, New, Date, Status
+
+INTERACTIONS
+- Row click → View request details
+
+API ENDPOINTS
+- GET /me/task/contactChange - List contact change requests (filter: from=me)
+
+================================================================================

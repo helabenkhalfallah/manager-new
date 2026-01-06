@@ -1,0 +1,133 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.dedicated.page-game-firewall.svg
+Route:   /bare-metal/ip/{ip}/game-firewall
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| UDP                      | GET /ip/{ip}/game/{ipOnGame}/rule → protocol  |
+| 27015                    | → ports.from                                  |
+| 27015                    | → ports.to                                    |
+| OK                       | → state                                       |
+| Toggle state             | GET /ip/{ip}/game/{ipOnGame} → firewallModeEnabled |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (IP active)
+3. Content Area (no left panel - direct page)
+   - Back button + Title + Guides button
+   - Description text (2 lines)
+   - Actions bar (Add Rule + Policy toggle)
+   - Rules table with inline add form
+
+# NAVIGATION
+
+- Back link: "← IP" returns to IP main page
+- Guides button in top right corner
+
+# ACTIONS BAR
+
+| Element              | Description                           |
+|----------------------|---------------------------------------|
+| + Add Rule button    | Opens inline form in table            |
+| Policy toggle        | Enable/disable default firewall policy|
+| Toggle label         | "Apply default policy"                |
+
+# TABLE COLUMNS
+
+| Column      | Width   | Content                     |
+|-------------|---------|------------------------------|
+| Protocol    | ~210px  | UDP or TCP                   |
+| Start Port  | ~250px  | Port range start             |
+| End Port    | ~250px  | Port range end               |
+| Status      | ~300px  | Badge: OK (green)            |
+| Actions     | ~80px   | Delete icon (🗑)             |
+
+# INLINE ADD ROW
+
+When "+ Add Rule" is clicked, shows inline form:
+| Field       | Type     | Placeholder    |
+|-------------|----------|----------------|
+| Protocol    | Select   | UDP ▼          |
+| Start Port  | Input    | "Start port..."|
+| End Port    | Input    | "End port..."  |
+| Actions     | Icons    | ✕ (cancel) ✓ (confirm) |
+
+Background: #F3F4F6 (neutral-100) to distinguish from data rows
+
+# STATUS BADGES
+
+| Status | Background | Text Color | Description    |
+|--------|------------|------------|----------------|
+| OK     | #DEF7EC    | #059669    | Rule active    |
+
+# SAMPLE RULES
+
+| Protocol | Start Port | End Port | Status | Game Type        |
+|----------|------------|----------|--------|------------------|
+| UDP      | 27015      | 27015    | OK     | Source Engine    |
+| TCP      | 27015      | 27020    | OK     | Source Engine    |
+| UDP      | 7777       | 7777     | OK     | Unreal Engine    |
+
+# COMMON GAME PORTS
+
+| Game/Engine      | Protocol | Ports       |
+|------------------|----------|-------------|
+| Minecraft        | TCP      | 25565       |
+| Source Engine    | UDP/TCP  | 27015-27020 |
+| Unreal Engine    | UDP      | 7777        |
+| ARK              | UDP      | 27015, 7777 |
+| Rust             | UDP      | 28015       |
+
+# INTERACTIONS
+
+- Click "+ Add Rule" → Show inline add form
+- Click ✓ in add form → Create rule
+- Click ✕ in add form → Cancel add
+- Click 🗑 on row → Delete rule (confirmation modal)
+- Toggle "Apply default policy" → Enable/disable firewall
+- Click "Guides" → Open documentation
+
+# PAGINATION
+
+Located at bottom right of table:
+- Page numbers: 1, 2, ...
+- Navigation arrows: ← →
+
+# API ENDPOINTS
+
+GET /ip/{ip}/game
+  → List IPs with game firewall
+
+GET /ip/{ip}/game/{ipOnGame}
+  → Get game firewall config
+  Response: { firewallModeEnabled: boolean }
+
+PUT /ip/{ip}/game/{ipOnGame}
+  → Enable/disable game firewall
+  Body: { "firewallModeEnabled": boolean }
+
+GET /ip/{ip}/game/{ipOnGame}/rule
+  → List firewall rules
+
+GET /ip/{ip}/game/{ipOnGame}/rule/{id}
+  → Get rule details
+
+POST /ip/{ip}/game/{ipOnGame}/rule
+  → Create firewall rule
+  Body: {
+    "protocol": "udp" | "tcp",
+    "ports": { "from": number, "to": number }
+  }
+
+DELETE /ip/{ip}/game/{ipOnGame}/rule/{id}
+  → Delete firewall rule
+
+================================================================================

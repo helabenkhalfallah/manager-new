@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-backup-codes-delete.svg
+Route:   /general/account/profile/security/2fa/backup-codes/delete (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| (backup code input)   | User input for validation       |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x390)
+   - Header: Delete backup codes + close button
+   - Wizard step indicator (1/1)
+   - Section: Backup code validation
+   - Form: Backup code input
+   - Warning banner (yellow) - disables 2FA method
+   - Buttons: Cancel / Delete (danger)
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Delete → DELETE /me/accessRestriction/backupCode
+
+API ENDPOINTS
+- DELETE /me/accessRestriction/backupCode - Delete all backup codes
+
+================================================================================

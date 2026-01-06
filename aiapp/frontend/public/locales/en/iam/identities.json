@@ -1,0 +1,78 @@
+{
+  "title": "Identities",
+  "description": "Select the identities you want to associate with this policy",
+  "common": {
+    "delete": "Remove from policy",
+    "urn": "Identity (URN)",
+    "loading": "Loading...",
+    "actions": "Actions",
+    "manage": "Manage",
+    "search": "Search...",
+    "edit": "Edit"
+  },
+  "users": {
+    "title": "Local users",
+    "create": "Create user",
+    "empty": "No local user",
+    "noUsers": "No users",
+    "login": "Login",
+    "email": "Email",
+    "groups": "Groups",
+    "addButton": "Add users",
+    "modalTitle": "Add local users",
+    "modalEmpty": "No local user to add",
+    "searchPlaceholder": "Search by name or email",
+    "columns": {
+      "login": "Name",
+      "group": "Group",
+      "email": "Email",
+      "status": "Status",
+      "description": "Description"
+    },
+    "status": {
+      "OK": "Enabled",
+      "DISABLED": "Disabled",
+      "PASSWORD_CHANGE_REQUIRED": "Password change required"
+    }
+  },
+  "groups": {
+    "title": "User groups",
+    "empty": "No user group",
+    "addButton": "Add groups",
+    "modalTitle": "Add user groups",
+    "modalEmpty": "No user group to add",
+    "searchPlaceholder": "Search by name",
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "role": "Role"
+    }
+  },
+  "serviceAccounts": {
+    "title": "Service accounts",
+    "create": "Create service account",
+    "empty": "No service account",
+    "noAccounts": "No service accounts",
+    "name": "Name",
+    "description": "Description",
+    "policies": "Policies",
+    "lastUsed": "Last used",
+    "columns": {
+      "name": "Name",
+      "clientId": "Client ID",
+      "description": "Description",
+      "flow": "Flow"
+    }
+  },
+  "accounts": {
+    "title": "Other OVHcloud customer accounts",
+    "empty": "No OVHcloud customer account",
+    "addButton": "Add an account",
+    "inputLabel": "Account",
+    "disclaimer": "Only your customer account (NIC) will be able to access support tickets",
+    "formatError": "Please enter a valid format, example {{format}}",
+    "columns": {
+      "nicHandle": "Account ID"
+    }
+  }
+}

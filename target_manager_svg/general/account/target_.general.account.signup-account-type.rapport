@@ -1,0 +1,11 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.signup.account-type.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+Dimensions: viewBox="0 0 1440 900" width="1440" height="900" - OK
+
+Note: Signup flow page with simplified header (OVHcloud logo only).
+This is a standalone signup page, not part of the main manager interface.
+The simplified header without NAV1/NAV2 is acceptable for signup flows.

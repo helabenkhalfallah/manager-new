@@ -1,0 +1,333 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - General > Invoicing
+================================================================================
+
+| Element                            | Valeur                                                     |
+|------------------------------------|------------------------------------------------------------|
+| **NAV1**                           | General                                                    |
+| **NAV2**                           | Invoicing                                                |
+| **Reference specs**                | prompt_target.general.billing.txt                          |
+| **Destination**                    | /mnt/user-data/outputs/target_manager_svg/general/billing/ |
+
+================================================================================
+# 10. FICHIER COMPLEMENTAIRE
+================================================================================
+
+Ce prompt est complété par:
+- **prompt_target.general.billing-addons.txt** : Algorithme de navigation par période (mois/année)
+
+Ce fichier addons définit:
+- Pattern de toolbar avec navigation temporelle (année, mois début/fin)
+- Hook usePeriodNavigation avec windowSize adaptatif
+- Logique de blocs alignés/désalignés
+- Export CSV/PDF
+- Code TypeScript complet pour implémentation
+
+**NAV4 concernés:** invoices, orders, payments, refunds
+(toutes les pages avec tableaux de données datées sous NAV3=Invoicing)
+
+================================================================================
+
+Version: v2.0 (2026-01-03) - Restructuration NAV3 (3 groupes) + NAV4 partagees
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+CHANGELOG v2.0:
+- RESTRUCTURATION MAJEURE: 3 NAV3 au lieu de 1
+- NAV3: [General] [Invoicing] [Renewal]
+- NAV4 partagees: Moyens paiement, Prepaid, Fidelity (master dans Renewal, import dans Invoicing)
+- Suppression: References (parrainage) - move to account
+- LEFT PANEL: NAV3 selector (3 tabs), pas de liste de services
+
+================================================================================
+# 1. ARBORESCENCE NAV COMPLETE
+================================================================================
+
+```
+NAV1: General (header bleu)
+|
++-- NAV2: Invoicing (sous-header blanc)
+    |
+    +-- LEFT PANEL (280px)
+    |   |
+    |   +-- NAV3 Selector: [General] [Invoicing] [Renewal]
+    |   |
+    |   +-- (pas de liste de services)
+    |
+    +-- RIGHT PANEL (flex:1)
+        |
+        +-- Header: "Invoicing" + description + Guide
+        |
+        +-- NAV4 Tabs (selon NAV3 actif)
+        |
+        +-- Contenu
+```
+
+================================================================================
+# 2. STRUCTURE NAV3 + NAV4
+================================================================================
+
+## NAV3: General (default)
+| NAV4 | Label | Description | Route |
+|------|-------|-------------|-------|
+| general | General | Vue d'ensemble invoicing | /general/billing/general/general |
+| vouchers | Vouchers | Codes reduction, vouchers | /general/billing/general/vouchers |
+| contracts | Contracts | CGV acceptes, accords | /general/billing/general/contracts |
+
+**Default:** general
+
+## NAV3: Invoicing
+| NAV4 | Label | Description | Route |
+|------|-------|-------------|-------|
+| invoices | Invoices | Liste invoices emises | /general/billing/invoicing/invoices |
+| orders | Orders | Historique orders | /general/billing/invoicing/orders |
+| payments | Payments | Historique payments | /general/billing/invoicing/payments |
+| refunds | Refunds | Remboursements, credits | /general/billing/invoicing/refunds |
+| dettes | Dettes | Impayes, reglement | /general/billing/invoicing/dettes |
+| moyens-paiement | Moyens paiement | SHARED from Renewal | /general/billing/renewal/moyens-paiement |
+| prepaid | Prepaid | SHARED from Renewal | /general/billing/renewal/prepaid |
+| fidelity | Fidelity | SHARED from Renewal | /general/billing/renewal/fidelity |
+
+**Default:** invoices
+**Note:** Les 3 derniers NAV4 sont affiches mais le contenu vient de Renewal (pas de duplication)
+
+## NAV3: Renewal
+| NAV4 | Label | Description | Route |
+|------|-------|-------------|-------|
+| services | Services | Tous services actifs | /general/billing/renewal/services |
+| expirations | Expirations | Services expirant bientot | /general/billing/renewal/expirations |
+| resiliations | Resiliations | Resiliations programmees | /general/billing/renewal/resiliations |
+| moyens-paiement | Moyens paiement | Cartes, SEPA, PayPal (MASTER) | /general/billing/renewal/moyens-paiement |
+| prepaid | Prepaid | Compte prepaid OVH (MASTER) | /general/billing/renewal/prepaid |
+| fidelity | Fidelity | Points fidelity (MASTER) | /general/billing/renewal/fidelity |
+
+**Default:** services
+**Note:** Moyens paiement, Prepaid, Fidelity sont les pages MASTER (source unique)
+
+================================================================================
+# 3. NAVIGATION PAR DEFAUT
+================================================================================
+
+| Action | NAV3 | NAV4 |
+|--------|------|------|
+| Clic sur "Invoicing" (NAV2) | General | general |
+| Clic sur NAV3=Invoicing | Invoicing | invoices |
+| Clic sur NAV3=Renewal | Renewal | services |
+
+================================================================================
+# 4. NAV4 PARTAGEES (SHARED)
+================================================================================
+
+Les NAV4 "Moyens paiement", "Prepaid", "Fidelity" apparaissent dans:
+- NAV3=Invoicing (tabs affiches, route vers Renewal)
+- NAV3=Renewal (master, code source)
+
+Comportement:
+- Depuis Invoicing: NAV3 reste sur "Invoicing" visuellement
+- Le contenu est identique (meme composant React importe)
+- Route: toujours /general/billing/renewal/{nav4}
+
+================================================================================
+# 5. SPECS LAYOUT
+================================================================================
+
+## Dimensions (TOLERANCE: 0px)
+| Element | Valeur |
+|---------|--------|
+| NAV1 height | 50px |
+| NAV2 height | 40px |
+| Gap NAV2->Content | 15px |
+| LEFT PANEL width | 280px |
+| Gap panels | 16px |
+| Margins | 24px |
+| RIGHT PANEL | flex:1 |
+
+## LEFT PANEL Structure
+```
++----------------------------------+
+|                                  |
+|  +--------+-----------+--------+ |
+|  |[General]|Invoicing|Renouv. | |  <- NAV3 (3 tabs)
+|  +--------+-----------+--------+ |
+|                                  |
+|  (pas de liste de services)      |
+|  (pas de recherche)              |
+|                                  |
++----------------------------------+
+```
+
+## RIGHT PANEL Structure
+```
++------------------------------------------------------------------+
+| Invoicing                                         [Guide]       |
+| Gerez vos invoices, payments et services                        |
++------------------------------------------------------------------+
+| [NAV4-1] [NAV4-2] [NAV4-3] ...                                   |
++------------------------------------------------------------------+
+| Contenu (datagrid, cards, etc.)                                  |
++------------------------------------------------------------------+
+```
+
+================================================================================
+# 6. APIS PRINCIPALES
+================================================================================
+
+## General
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| /me/bill | GET | Invoices recentes (dashboard) |
+| /me/paymentMethod | GET | Moyens de paiement (dashboard) |
+| /me/voucher | GET | Vouchers de reduction |
+| /me/agreements | GET | Contracts acceptes |
+
+## Invoicing
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| /me/bill | GET | Liste invoices |
+| /me/bill/{id} | GET | Detail facture |
+| /me/bill/{id}/download | GET | PDF facture |
+| /me/order | GET | Liste orders |
+| /me/order/{id} | GET | Detail commande |
+| /me/payment | GET | Historique payments |
+| /me/credit | GET | Refunds |
+| /me/debtAccount | GET | Dettes |
+| /me/debtAccount/pay | POST | Payer dette |
+
+## Renewal
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| /services | GET | Liste services |
+| /services/{id} | PUT | Modifier renewal |
+| /services/{id}/renew | POST | Renouveler |
+| /services/{id}/terminate | POST | Resilier |
+| /me/paymentMethod | GET/POST/DELETE | Moyens paiement |
+| /me/ovhAccount | GET | Compte prepaid |
+| /me/ovhAccount/creditOrder | POST | Recharger |
+| /me/fidelityAccount | GET | Points fidelity |
+
+================================================================================
+# 7. MODALES
+================================================================================
+
+| Modal | Declencheur | Description |
+|-------|-------------|-------------|
+| modal-pay-invoice | Bouton "Payer" sur facture impayee | Payer une facture |
+| modal-payment-add | Bouton "+ Ajouter" moyens paiement | Ajouter carte/SEPA/PayPal |
+| modal-payment-delete | Action "Supprimer" sur moyen | Confirmer suppression |
+| modal-prepaid-recharge | Bouton "Recharger" | Recharger compte prepaid |
+| modal-voucher-add | Bouton "Ajouter" vouchers | Saisir code promo |
+| modal-fidelity-convert | Bouton "Echanger" fidelity | Convertir points |
+| modal-renew | Action "Renouveler" sur service | Renouveler un service |
+| modal-terminate | Action "Resilier" sur service | Resilier un service |
+| modal-export-csv | Bouton "Export" | Exporter invoices en CSV |
+
+================================================================================
+# 8. DONNEES MOCK
+================================================================================
+
+## Utilisateur
+```json
+{
+  "nichandle": "ab12345-ovh",
+  "firstname": "Jean",
+  "name": "DUPONT"
+}
+```
+
+## Invoices
+```json
+[
+  { "id": "FR12345678", "date": "01/01/2026", "amountHT": 204.99, "amountTTC": 245.99, "status": "paid" },
+  { "id": "FR12345677", "date": "01/12/2025", "amountHT": 157.92, "amountTTC": 189.50, "status": "paid" },
+  { "id": "FR12345676", "date": "01/11/2025", "amountHT": 175.00, "amountTTC": 210.00, "status": "unpaid" }
+]
+```
+
+## Services
+```json
+[
+  { "name": "ns123.ip-1-2-3.eu", "type": "VPS", "expiry": "15/01/2026", "renew": "auto", "price": 9.99 },
+  { "name": "mon-domaine.com", "type": "Domain", "expiry": "20/01/2026", "renew": "auto", "price": 12.00 },
+  { "name": "web-hosting-pro", "type": "Hosting", "expiry": "01/02/2026", "renew": "manual", "price": 15.99 }
+]
+```
+
+## Moyens de paiement
+```json
+[
+  { "type": "card", "brand": "Visa", "last4": "4242", "expiry": "12/2027", "default": true },
+  { "type": "card", "brand": "Mastercard", "last4": "5555", "expiry": "06/2026", "default": false },
+  { "type": "sepa", "iban": "FR76****8421", "default": false },
+  { "type": "paypal", "email": "jean.dupont@email.com", "default": false }
+]
+```
+
+## Compte prepaid
+```json
+{
+  "balance": 127.45,
+  "currency": "EUR"
+}
+```
+
+## Fidelity
+```json
+{
+  "points": 12450,
+  "level": "SILVER",
+  "nextLevel": "GOLD",
+  "pointsToNext": 550
+}
+```
+
+================================================================================
+# 9. LISTE DES FICHIERS SVG A GENERER
+================================================================================
+
+## NAV3: General (3 fichiers)
+- general.general.svg
+- general.vouchers.svg
+- general.contracts.svg
+
+## NAV3: Invoicing (5 fichiers)
+- invoicing.invoices.svg
+- invoicing.orders.svg
+- invoicing.payments.svg
+- invoicing.refunds.svg
+- invoicing.dettes.svg
+
+## NAV3: Renewal (6 fichiers)
+- renewal.services.svg
+- renewal.expirations.svg
+- renewal.resiliations.svg
+- renewal.moyens-paiement.svg (MASTER)
+- renewal.prepaid.svg (MASTER)
+- renewal.fidelity.svg (MASTER)
+
+## Modales (9 fichiers)
+- modal.pay-invoice.svg
+- modal.payment-add.svg
+- modal.payment-delete.svg
+- modal.prepaid-recharge.svg
+- modal.voucher-add.svg
+- modal.fidelity-convert.svg
+- modal.renew.svg
+- modal.terminate.svg
+- modal.export-csv.svg
+
+**TOTAL: 23 fichiers SVG**
+

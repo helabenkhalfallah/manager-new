@@ -1,0 +1,40 @@
+{
+  "title": "Accesses",
+  "description": "Manage access to your partitions.",
+  "loading": "Loading accesses...",
+  "empty": "No access configured",
+  "add": "Add an access",
+  "columns": {
+    "ip": "IP Address",
+    "partition": "Partition",
+    "type": "Type",
+    "permissions": "Permissions",
+    "actions": "Actions"
+  },
+  "type": {
+    "readonly": "Read only",
+    "readwrite": "Read/Write"
+  },
+  "types": {
+    "readonly": "Read only",
+    "readwrite": "Read/Write"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "revoke": "Revoke access"
+  },
+  "modal": {
+    "add": {
+      "title": "Add an access",
+      "ip": "IP address or CIDR",
+      "partition": "Partition",
+      "permissions": "Permissions",
+      "submit": "Add"
+    },
+    "delete": {
+      "title": "Delete access",
+      "confirm": "Do you really want to delete this access?"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/* GENERAL / ACCOUNT / SECURITY / AUTH / BACKUP CODES - Styles */
+.backup-codes-tab { padding: 0; }
+.backup-codes-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.codes-info { margin-bottom: 16px; padding: 12px; background: #fff3cd; border-radius: 4px; color: #856404; }
+.codes-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 16px 0; }
+.code-item { font-family: monospace; font-size: 14px; padding: 8px 12px; background: #f5f5f5; border-radius: 4px; }
+.remaining { font-weight: 500; color: #666; }
+.btn-primary { background: #0050d3; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-right: 8px; }
+.btn-secondary { background: #6c757d; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }

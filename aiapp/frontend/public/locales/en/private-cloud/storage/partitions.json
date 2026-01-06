@@ -1,0 +1,48 @@
+{
+  "title": "Partitions",
+  "description": "Manage your NAS partitions.",
+  "loading": "Loading partitions...",
+  "empty": "No partitions",
+  "create": "Create a partition",
+  "columns": {
+    "name": "Name",
+    "description": "Description",
+    "size": "Size",
+    "protocol": "Protocol",
+    "usedSpace": "Used",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "protocol": {
+    "nfs": "NFS",
+    "cifs": "CIFS",
+    "nfsCifs": "NFS + CIFS"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "resize": "Resize",
+    "access": "Manage accesses",
+    "create": "Create a partition"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a partition",
+      "name": "Partition name",
+      "size": "Size (GB)",
+      "protocol": "Protocol",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete partition",
+      "confirm": "Do you really want to delete this partition?",
+      "warning": "All data will be lost."
+    },
+    "resize": {
+      "title": "Resize partition",
+      "currentSize": "Current size",
+      "newSize": "New size (GB)",
+      "submit": "Resize"
+    }
+  }
+}

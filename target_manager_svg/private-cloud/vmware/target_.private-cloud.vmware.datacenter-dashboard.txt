@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-dashboard.svg
+Route:   /private-cloud/vmware?id={sn}&dc={dc}&tab=general
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Dashboard général d'un datacenter VMware avec informations, options et ressources.
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: dc-{location}-{id} - General
+   - NAV4: General (actif), Hosts, Datastores, Network, Backup
+   - 4 tiles: Infos générales, Options, NSX Edge, Interfaces gestion
+   - Ressources: CPU, RAM, Stockage, VMs
+
+# TILES
+| Tile | Contenu |
+|------|---------|
+| Informations générales | Nom, Description, Gamme, Hosts, Datastores |
+| Options | Veeam Backup, Zerto status |
+| NSX Edge | Niveau, Quantité |
+| Interfaces de gestion | Links vScope, vSphere, vCenter |
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc} → infos datacenter
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/host → liste hosts
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/filer → liste datastores
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/backup → config backup
+
+================================================================================

@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-secondary-dns-delete.svg
+Route:   /bare-metal/vps/{serviceName}/secondary-dns (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| example.com              | Domain being deleted (from context)           |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+Delete domain from secondary DNS service.
+
+1. Header: "Delete Domain from Secondary DNS"
+2. Close button (×)
+3. Body: Confirmation message with domain name
+4. Footer: Cancel + Confirm (danger) buttons
+
+# MODAL TYPE
+
+Danger confirmation modal:
+- Red Confirm button indicates destructive action
+- Domain name shown in bold
+
+# BUTTON STYLES
+
+| Button  | Style   | Color   |
+|---------|---------|---------|
+| Cancel  | Outline | Primary |
+| Confirm | Solid   | Danger  |
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Click Confirm → Delete domain from secondary DNS
+
+# API ENDPOINTS
+
+DELETE /vps/{serviceName}/secondaryDnsDomains/{domain}
+  → Remove domain from secondary DNS
+
+================================================================================

@@ -1,0 +1,12 @@
+/* GENERAL / ACCOUNT / PROFILE / COMMUNICATIONS / PREFERENCES - Styles */
+.preferences-tab { padding: 0; }
+.preferences-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.pref-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e0e0e0; }
+.pref-label { font-weight: 500; }
+.pref-desc { font-size: 12px; color: #666; }
+.toggle { position: relative; width: 48px; height: 24px; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; cursor: pointer; inset: 0; background: #ccc; border-radius: 24px; transition: 0.3s; }
+.toggle-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.3s; }
+.toggle input:checked + .toggle-slider { background: #0050d3; }
+.toggle input:checked + .toggle-slider:before { transform: translateX(24px); }

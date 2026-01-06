@@ -1,0 +1,109 @@
+# Cahier des Charges : telecom/telephony - Invoices
+
+## 1. RESUME EXECUTIF
+
+### Perimetre
+Historique des Invoices du groupe de facturation.
+
+### Objectif fonctionnel
+- Consulter l'historique des Invoices
+- Telecharger les PDF et CSV
+- Voir le statut de Payment
+
+---
+
+## 2. LAYOUT
+
+### Structure avec tableau pagine
+
+---
+
+## 3. COMPOSANTS UI
+
+### Sidebar facturation
+| Element | Description |
+|---------|-------------|
+| Invoices | Page active |
+| Frais hors forfait | Sous-menu |
+| Seuil de credit | Sous-menu |
+| Summary | Sous-menu |
+| Depot de garantie | Sous-menu |
+
+### Lien retour
+| Element | Description |
+|---------|-------------|
+| Link | Retour a la facturation |
+
+### Titre
+| Element | Description |
+|---------|-------------|
+| Titre | Invoices |
+
+### Carte historique
+| Element | Description |
+|---------|-------------|
+| Titre | Historique des Invoices |
+
+### Tableau Invoices
+| Colonne | Description |
+|---------|-------------|
+| Date | Date de la Invoice |
+| Montant | Montant en euros |
+| Paye | Oui/Non (vert si oui) |
+| Actions | Menu contextuel |
+
+### ActionMenu par Invoice
+| Option | Action |
+|--------|--------|
+| Telecharger PDF | Telecharge releve PDF |
+| CSV appels emis | Telecharge listing sortants |
+| CSV appels recus | Telecharge listing entrants |
+
+### Pagination
+| Element | Description |
+|---------|-------------|
+| Info | Affichage X-Y sur Z |
+| Navigation | < 1 2 > |
+
+---
+
+## 4. APIS & DONNEES
+
+### Endpoints
+```
+GET /telephony/{billingAccount}/bill
+    Response: [{ date, amount, paid }]
+
+GET /telephony/{billingAccount}/bill/{billId}/document
+    Response: PDF blob
+
+GET /telephony/{billingAccount}/bill/{billId}/callsCsv?type=outgoing
+GET /telephony/{billingAccount}/bill/{billId}/callsCsv?type=incoming
+```
+
+---
+
+## 5. TRADUCTIONS (i18n)
+
+```json
+{
+  "telephony_billing_bill_title": "Invoices",
+  "telephony_billing_bill_history": "Historique des Invoices",
+  "telephony_billing_bill_date": "Date",
+  "telephony_billing_bill_amount": "Montant",
+  "telephony_billing_bill_paid": "Paye",
+  "telephony_billing_bill_actions": "Actions",
+  "telephony_billing_bill_pdf": "Telecharger PDF",
+  "telephony_billing_bill_csv_out": "CSV appels emis",
+  "telephony_billing_bill_csv_in": "CSV appels recus"
+}
+```
+
+---
+
+## 6. REGLES METIER
+
+- Invoices ordonnees par date decroissante
+- PDF genere a la demande
+- CSV detaille tous les appels
+- Historique conserve 24 mois

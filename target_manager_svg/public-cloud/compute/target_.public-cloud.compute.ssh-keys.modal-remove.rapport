@@ -1,0 +1,57 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.compute.ssh-keys.modal-remove.svg
+Date: 2026-01-04
+================================================================================
+
+CRITERES DE CONFORMITE
+================================================================================
+
+1. VIEWBOX
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status:  [OK]
+
+2. NAV1 - HEADER OVH
+   Attendu: y=0, height=50px, fill=#000E9C
+   Trouve:  y=0, height=60px, fill=#000E9C (class bg-header)
+   Status:  [ERREUR] Height incorrect (60px au lieu de 50px)
+
+3. NAV2 - SOUS-HEADER
+   Attendu: y=50, height=40px
+   Trouve:  Non visible (modal overlay)
+   Status:  [N/A] Page modale
+
+4. CONTENT AREA
+   Attendu: y=105 (apres NAV1+NAV2+gap)
+   Trouve:  Modal centree translate(420, 300)
+   Status:  [N/A] Page modale
+
+5. LEFT PANEL
+   Attendu: x=24, width=280px
+   Trouve:  Non visible (modal overlay)
+   Status:  [N/A] Page modale
+
+6. RIGHT PANEL
+   Attendu: x=320, width=1096px
+   Trouve:  Non visible (modal overlay)
+   Status:  [N/A] Page modale
+
+================================================================================
+RESUME
+================================================================================
+Type: Modal Remove/Delete SSH Key
+Conformite globale: PARTIELLE
+
+Problemes detectes:
+- NAV1 header avec height=60px au lieu de 50px
+
+Points positifs:
+- viewBox correct (1440x900)
+- Modal correctement centree (600x250px)
+- Overlay semi-transparent correct
+- Structure modale conforme avec indication danger (red accent)
+
+Note: Modal de confirmation de suppression avec barre rouge d'avertissement.
+================================================================================

@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-delete-health-monitor.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/pool/{poolId}/health-monitor (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| health-monitor-http      | GET /cloud/.../healthMonitor → name           |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 450px, Height: 180px
+- Border radius: 8px
+
+# MODAL HEADER
+- Warning icon: yellow circle (#FEF3C7) with ⚠ symbol
+- Title: "Delete le health monitor"
+- Separator line below
+
+# MODAL BODY
+- Confirmation text: "Delete \"health-monitor-http\" du pool ?"
+- Health monitor name in quotes
+
+# BUTTONS
+| Button | Type   | Position | Color   |
+|--------|--------|----------|---------|
+| Cancel | Ghost  | Left     | Gray    |
+| Delete | Danger | Right    | #DC2626 |
+
+# BUTTON STYLES
+- Cancel: transparent background, gray border and text
+- Delete: red background (#DC2626), white text
+
+# INTERACTIONS
+- Click "Cancel" → Close modal without action
+- Click "Delete" → Delete health monitor from pool
+
+# API ENDPOINTS
+DELETE /cloud/project/{serviceName}/loadbalancer/{lbId}/pool/{poolId}/healthMonitor
+
+================================================================================

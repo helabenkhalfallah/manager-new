@@ -1,0 +1,86 @@
+# Cahier des Charges : network/load-balancer - vRack
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page de gestion vRack
+**Fonction:** Configurer la connexion au Network privé vRack
+**Contexte:** Configuration Network privé du Load Balancer
+
+## 2. HEADER
+
+- Titre: "vRack - Network privé" (22px, font-weight: 600)
+- Sous-titre: "Configurez la connexion de votre Load Balancer au Network privé vRack" (13px, #6B7280)
+
+## 3. SECTION STATUT vRACK
+
+### Container
+- Dimensions: 1120x80px
+- Background: white
+- Border: #E5E7EB
+- Border-radius: 8px
+
+### Contenu gauche
+- Label: "Statut vRack" (12px, muted)
+- Badge: "Actif" (vert) + nom vRack (pn-XXXXXX)
+
+### Bouton
+- "Désactiver" (btn-outline, 120x36px)
+- Position: Droite
+
+## 4. BARRE D'ACTIONS
+
+- "+ Ajouter un Network privé" (btn-outline, 200x36px)
+
+## 5. DATAGRID - NETWORKX PRIVÉS
+
+### Colonnes
+| Colonne | Largeur | Description |
+|---------|---------|-------------|
+| Network privé | 220px | Nom du Network |
+| VLAN ID | 150px | Identifiant VLAN |
+| Sous-Network | 200px | CIDR notation |
+| IP NAT | 200px | Adresse IP NAT |
+| Farms associés | 250px | Tags des fermes |
+| ⋮ | 50px | Menu actions |
+
+### Farms associés
+- Affichés en badges/tags
+- Background: #E5E7EB
+- Border-radius: 12px
+
+## 6. MENU ACTIONS
+
+- Modifier
+- Supprimer (rouge)
+
+## 7. PAGINATION
+
+- Format: "Affichage 1-X sur Y Networkx privés"
+
+## 8. APIS & ENDPOINTS
+
+```
+GET /ipLoadbalancing/{serviceName}/vrack/status
+GET /ipLoadbalancing/{serviceName}/vrack/network
+POST /ipLoadbalancing/{serviceName}/vrack/network
+PUT /ipLoadbalancing/{serviceName}/vrack/network/{vrackNetworkId}
+DELETE /ipLoadbalancing/{serviceName}/vrack/network/{vrackNetworkId}
+```
+
+## 9. TRADUCTIONS (i18n)
+
+```json
+{
+  "vrack_title": "vRack - Network privé",
+  "vrack_description": "Configurez la connexion de votre Load Balancer au Network privé vRack",
+  "vrack_status": "Statut vRack",
+  "active": "Actif",
+  "disable": "Désactiver",
+  "add_private_network": "Ajouter un Network privé",
+  "private_network": "Network privé",
+  "vlan_id": "VLAN ID",
+  "subnet": "Sous-Network",
+  "nat_ip": "IP NAT",
+  "associated_farms": "Farms associés"
+}
+```

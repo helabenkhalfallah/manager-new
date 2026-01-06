@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-ip-link-service.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 550 380" (modal standalone)
+- Dimensions: 550x380px
+- Type: Modal de formulaire
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond bleu clair (#EFF6FF)
+[OK] Bouton fermeture (x)
+[OK] Zone contenu avec formulaire
+[OK] Boutons action (Cancel / Lier)
+
+CONTENU FONCTIONNEL:
+- Titre: "Lier l'IP a un service"
+- Champs: Type de service (select), Service (select)
+- Affichage IP readonly
+- Actions: Cancel, Lier
+
+VERDICT: CONFORME (modal standalone)
+================================================================================

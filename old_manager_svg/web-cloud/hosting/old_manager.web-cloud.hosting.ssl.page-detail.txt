@@ -1,0 +1,72 @@
+# Cahier des Charges : web-cloud/ssl - Page Detail
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page détail certificat SSL
+- **Contexte** : Web Cloud SSL Certificates
+- **Objectif** : Afficher les détails d'un certificat SSL
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1100px |
+| Page hauteur | 550px |
+| Background | #F9FAFB |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et labels
+- **OdsLink** : Retour
+- **OdsBadge** : Type (DV) et fournisseur
+- **OdsButton** : Révoquer, Régénérer
+- **OdsCard** : Cartes informations
+- **OdsClipboard** : Copier empreinte
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Retour | "← Retour aux certificats SSL" |
+| Titre | "🔒 {domainName}" |
+| Badge type | "DV" (vert) |
+| Badge fournisseur | "Let's Encrypt" (vert) |
+| Boutons | Révoquer (outline), Régénérer (primary) |
+
+## 5. CARTE INFORMATIONS CERTIFICAT
+| Champ | Description |
+|-------|-------------|
+| Domain principal | Nom du Domain |
+| Type | "Domain Validation (DV)" |
+| Date d'émission | Format "DD MMM YYYY" |
+| Date d'expiration | Format "DD MMM YYYY" |
+| Fournisseur | "Let's Encrypt Authority X3" |
+| Renewal | Badge "Automatique" (vert) |
+
+## 6. CARTE DOMAINS COUVERTS (SAN)
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Domains couverts (SAN)" |
+| Style item | Badge vert avec ✓ |
+| Contenu | Liste des Domains couverts |
+
+## 7. CARTE DÉTAILS TECHNIQUES
+| Champ | Format |
+|-------|--------|
+| Empreinte SHA-256 | Monospace fond dark + bouton Copier |
+| Algorithme | "RSA 2048 bits" |
+| Signature | "SHA-256 with RSA" |
+| Bouton 1 | "Télécharger certificat" (outline bleu) |
+| Bouton 2 | "Télécharger chaîne" (outline gris) |
+
+## 8. COULEURS EMPREINTE
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | #1F2937 |
+| Texte | #F9FAFB |
+| Bouton copier fond | #374151 |
+| Bouton copier texte | white |
+
+## 9. APIS & ENDPOINTS
+- GET /ssl/{serviceName} - Détail certificat
+- GET /ssl/{serviceName}/tasks - Tasks en cours
+- POST /ssl/{serviceName}/regenerate - Régénérer
+- DELETE /ssl/{serviceName} - Révoquer
+
+

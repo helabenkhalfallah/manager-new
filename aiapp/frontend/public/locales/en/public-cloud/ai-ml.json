@@ -1,0 +1,66 @@
+{
+  "title": "AI & Machine Learning",
+  "description": "Artificial intelligence services.",
+  "loading": "Loading...",
+  "tabs": {
+    "general": "Overview",
+    "notebooks": "Notebooks",
+    "training": "Training",
+    "inference": "Inference",
+    "serving": "Serving",
+    "apps": "AI Apps"
+  },
+  "noProject": {
+    "title": "No project selected",
+    "description": "Select a project to view AI & ML services."
+  },
+  "general": {
+    "title": "Overview",
+    "notebooks": "Active notebooks",
+    "training": "Training jobs",
+    "inference": "Deployed models"
+  },
+  "notebooks": {
+    "title": "Notebooks",
+    "description": "Managed Jupyter environments.",
+    "empty": "No notebooks",
+    "create": "Create a notebook",
+    "confirmDelete": "Are you sure you want to delete this notebook?",
+    "start": "Start",
+    "stop": "Stop",
+    "delete": "Delete"
+  },
+  "training": {
+    "title": "Training",
+    "description": "ML model training.",
+    "empty": "No training jobs",
+    "create": "Create a job",
+    "confirmDelete": "Are you sure you want to delete this training job?",
+    "cancel": "Cancel job",
+    "logs": "View logs",
+    "delete": "Delete"
+  },
+  "inference": {
+    "title": "Inference",
+    "description": "Model deployment for inference.",
+    "empty": "No inference endpoints",
+    "create": "Deploy a model",
+    "confirmDelete": "Are you sure you want to delete this deployment?",
+    "deploy": "Deploy",
+    "scale": "Scale",
+    "metrics": "View metrics",
+    "delete": "Delete"
+  },
+  "serving": {
+    "title": "Serving",
+    "description": "Model deployment.",
+    "empty": "No deployments",
+    "create": "Deploy a model"
+  },
+  "status": {
+    "running": "Running",
+    "stopped": "Stopped",
+    "pending": "Pending",
+    "failed": "Failed"
+  }
+}

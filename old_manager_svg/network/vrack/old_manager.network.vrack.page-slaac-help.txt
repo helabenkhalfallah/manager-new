@@ -1,0 +1,209 @@
+# Cahier des Charges : bare-metal/vrack/page-slaac-help
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.bare-metal.vrack.page-slaac-help.svg |
+| **NAV1** | bare-metal (Bare Metal Cloud) |
+| **NAV2** | vrack |
+| **Type** | Page documentation/aide |
+| **Description** | Page d'aide sur la configuration SLAAC IPv6 pour le vRack |
+
+---
+
+## 2. LAYOUT
+
+| Zone | Valeur |
+|------|--------|
+| Type | 2 colonnes (LEFT PANEL + RIGHT PANEL) |
+| LEFT PANEL | 280px |
+| RIGHT PANEL | 1096px |
+| Gap | 16px |
+| Background | #F6F6F9 |
+
+---
+
+## 3. LEFT PANEL
+
+### 3.1 Container
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 280×765px |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+
+### 3.2 Recherche
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 256×34px |
+| Background | #F3F4F6 |
+| Placeholder | Rechercher... |
+
+### 3.3 Service sélectionné
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 256×50px |
+| Background | #E8F0FE (sélectionné) |
+| Border radius | 4px |
+| Titre | pn-123456 |
+| Sous-titre | vRack principal |
+
+---
+
+## 4. RIGHT PANEL
+
+### 4.1 Container
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 1096×765px |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+| Padding | 20px |
+
+### 4.2 Breadcrumb
+
+| Propriété | Valeur |
+|-----------|--------|
+| Format | pn-123456 / IPv6 / Aide SLAAC |
+| Couleur liens | #0050D7 |
+| Couleur page active | #1F2937 |
+| Séparateur | / |
+
+### 4.3 Titre
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Configuration SLAAC IPv6 |
+| Font-size | 18px |
+| Font-weight | 600 |
+
+---
+
+## 5. INFO BOX
+
+### 5.1 Container
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 700×120px |
+| Background | #DBEAFE |
+| Border radius | 8px |
+
+### 5.2 Contenu
+
+| Élément | Valeur |
+|---------|--------|
+| Titre | Qu'est-ce que SLAAC ? |
+| Font-weight titre | 500 |
+| Ligne 1 | SLAAC (Stateless Address Autoconfiguration) permet aux équipements |
+| Ligne 2 | de s'auto-configurer avec une adresse IPv6 sans serveur DHCP. |
+| Ligne 3 | Les sous-Networkx /64 sont requis pour utiliser SLAAC. |
+| Font-size | 12px |
+| Couleur | #1E40AF |
+
+---
+
+## 6. SECTION DOCUMENTATION
+
+### 6.1 Titre
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Documentation |
+| Font-size | 15px |
+| Font-weight | 600 |
+
+### 6.2 Carte guide
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 500×60px |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+| Icône | 📖 |
+| Titre | Guide de configuration SLAAC pour vRack |
+| Sous-titre | Apprenez à configurer l'autoconfiguration IPv6 sur vos services |
+| Lien | ↗ (#0050D7) |
+
+---
+
+## 7. SECTION ÉTAPES
+
+### 7.1 Titre
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Étapes de configuration |
+| Font-size | 15px |
+| Font-weight | 600 |
+
+### 7.2 Liste des étapes
+
+| Étape | Numéro | Texte |
+|-------|--------|-------|
+| 1 | Cercle #0050D7 | Créez un sous-Network IPv6 /64 dans votre vRack |
+| 2 | Cercle #0050D7 | Activez le routage IPv6 sur vos équipements |
+| 3 | Cercle #0050D7 | Configurez l'interface Network pour accepter les Router Advertisements |
+| 4 | Cercle #0050D7 | Vérifiez que l'adresse IPv6 est correctement attribuée |
+
+### 7.3 Style étapes
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions cercle | r=15px |
+| Background cercle | #0050D7 |
+| Couleur numéro | #FFFFFF |
+| Font-size numéro | 12px |
+| Font-size texte | 12px |
+| Espacement vertical | 40px |
+
+---
+
+## 8. COMPORTEMENT
+
+| Action | Résultat |
+|--------|----------|
+| Clic service LEFT PANEL | Sélectionner le vRack |
+| Clic breadcrumb | Navigation vers la page |
+| Clic carte guide | Ouvrir le guide (nouvel onglet) |
+
+---
+
+## 9. APIS & ENDPOINTS
+
+Cette page est informative, pas d'API spécifique.
+
+### 9.1 URL documentation
+
+```
+https://docs.ovhcloud.com/fr/vrack/ipv6-slaac-configuration/
+```
+
+---
+
+## 10. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `vrack_slaac_title` | Configuration SLAAC IPv6 |
+| `vrack_slaac_help` | Aide SLAAC |
+| `vrack_slaac_what` | Qu'est-ce que SLAAC ? |
+| `vrack_slaac_desc_1` | SLAAC (Stateless Address Autoconfiguration) permet aux équipements |
+| `vrack_slaac_desc_2` | de s'auto-configurer avec une adresse IPv6 sans serveur DHCP. |
+| `vrack_slaac_desc_3` | Les sous-Networkx /64 sont requis pour utiliser SLAAC. |
+| `vrack_slaac_doc` | Documentation |
+| `vrack_slaac_guide` | Guide de configuration SLAAC pour vRack |
+| `vrack_slaac_guide_desc` | Apprenez à configurer l'autoconfiguration IPv6 sur vos services |
+| `vrack_slaac_steps` | Étapes de configuration |
+| `vrack_slaac_step_1` | Créez un sous-Network IPv6 /64 dans votre vRack |
+| `vrack_slaac_step_2` | Activez le routage IPv6 sur vos équipements |
+| `vrack_slaac_step_3` | Configurez l'interface Network pour accepter les Router Advertisements |
+| `vrack_slaac_step_4` | Vérifiez que l'adresse IPv6 est correctement attribuée |

@@ -1,0 +1,68 @@
+# Cahier des Charges : network/vrack - Onglet IPv6
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page onglet configuration IPv6
+- **Contexte** : Dashboard vRack
+- **Objectif** : Gérer la configuration IPv6 du vRack
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 600px |
+| Hauteur | 400px |
+
+## 3. COMPOSANTS UI
+- **OdsButton** : Add un sous-network
+- **OdsCard** : Cartes de configuration
+- **OdsToggle** : Activation SLAAC
+- **OdsIcon** : Aide, Delete
+- **OdsList** : Liste des sous-networkx
+
+## 4. HEADER SECTION
+| Élément | Description |
+|---------|-------------|
+| Bouton | "+ Add un sous-network" |
+
+## 5. SECTION BRIDGED SUBRANGES
+
+### Format carte
+| Élément | Description |
+|---------|-------------|
+| Address | Sous-network IPv6 (ex: 2001:db8:0:1::/64) |
+| SLAAC | Toggle pour activer/désactiver |
+| Aide | Icône "?" avec tooltip |
+
+### Toggle SLAAC
+| État | Couleur |
+|------|---------|
+| ON | Bleu (#0050D7) |
+| OFF | Gris (#E5E7EB) |
+
+## 6. SECTION SOUS-RÉSEAUX ROUTÉS
+
+### Header
+| Texte |
+|-------|
+| "SOUS-RÉSEAUX ROUTÉS" |
+
+### Format ligne
+| Élément | Description |
+|---------|-------------|
+| Address | Sous-network IPv6 (ex: 2001:db8:0:10::/64) |
+| Passerelle | "via {address}" (ex: via 2001:db8::1) |
+| Action | Bouton delete (icône poubelle rouge) |
+
+### Bouton delete
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | Rouge clair (#FEE2E2) |
+| Icône | 🗑 rouge |
+| Action | Ouvre modal-ipv6-delete-subnet |
+
+## 7. APIS & ENDPOINTS
+- GET /vrack/{serviceName}/ipv6 - Liste des blocs IPv6
+- GET /vrack/{serviceName}/ipv6/{ipv6}/routedSubrange - Liste sous-networkx routés
+- PUT /vrack/{serviceName}/ipv6/{ipv6} - Edit SLAAC
+- POST /vrack/{serviceName}/ipv6/{ipv6}/routedSubrange - Add sous-network
+- DELETE /vrack/{serviceName}/ipv6/{ipv6}/routedSubrange/{id} - Delete sous-network
+

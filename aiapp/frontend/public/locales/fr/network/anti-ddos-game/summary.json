@@ -1,0 +1,25 @@
+{
+  "title": "Résumé",
+  "description": "Vue d'ensemble de la protection Anti-DDoS Game.",
+  "loading": "Chargement...",
+  "empty": "Aucun service à afficher",
+  "status": {
+    "title": "État de la protection",
+    "protected": "Protégé",
+    "notProtected": "Non protégé",
+    "underAttack": "Sous attaque",
+    "enabled": "Activé",
+    "disabled": "Désactivé"
+  },
+  "quickStats": {
+    "attacks24h": "Attaques (24h)",
+    "trafficFiltered": "Trafic filtré",
+    "profiles": "Profils actifs"
+  },
+  "columns": {
+    "ip": "Adresse IP",
+    "profile": "Profil",
+    "status": "Statut",
+    "lastAttack": "Dernière attaque"
+  }
+}

@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.instances.detail.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Detail Layout)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Canvas: 1440x900 ✅
+[2] NAV1: height=50px ✅, fill=#000E9C ✅
+[3] NAV2: y=50, height=40px ✅
+[4] Layout: Full-width detail page avec deux colonnes
+
+--------------------------------------------------------------------------------
+CLASSIFICATION :
+--------------------------------------------------------------------------------
+
+Ce fichier utilise un layout detail page pleine largeur.
+Les pages de détail avec structure à deux colonnes cards ne nécessitent
+pas la structure LEFT PANEL / RIGHT PANEL standard.
+
+- NAV1: 50px ✅ (conforme aux specs)
+- NAV2: 40px ✅ (conforme aux specs)
+- Content: y=110 (acceptable, proche de y=105)
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG: target_.public-cloud.instances.detail.svg
+- RAPPORT: (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK VRACK GENERAL SUBNETSTAB - Tab styles
+   ============================================================ */
+
+.subnets-tab { padding: 0; }
+.subnets-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.subnets-tab .info-text { color: #666; }

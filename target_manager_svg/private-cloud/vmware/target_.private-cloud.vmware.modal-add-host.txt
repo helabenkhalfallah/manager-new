@@ -1,0 +1,41 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-add-host.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de commande d'un nouveau host VMware.
+Permet de sélectionner le type de host et la quantité.
+
+# STRUCTURE MODAL
+- Header: "Ajouter un host" + bouton fermer
+- Body:
+  - Sélection datacenter (dropdown)
+  - Sélection type host (cards)
+  - Quantité (stepper)
+  - Résumé commande
+  - Checkbox CGV
+- Footer: Boutons Annuler / Commander
+
+# TYPES DE HOST
+| Type | Specs | Prix |
+|------|-------|------|
+| HOST-32c-128g-SSD | 32 vCPU, 128 GB RAM, 2x 960 GB SSD | 599 €/mois |
+| HOST-48c-256g-SSD | 48 vCPU, 256 GB RAM, 2x 1.92 TB SSD | 899 €/mois |
+| HOST-64c-512g-SSD | 64 vCPU, 512 GB RAM, 4x 1.92 TB SSD | 1 299 €/mois |
+
+# INTERACTIONS
+- Clic card host → Sélection
+- Clic +/- → Ajuste quantité
+- Clic checkbox → Toggle CGV
+- Clic "Commander" → POST API + fermeture modal
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/host/types → types disponibles
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/host → commande host
+
+================================================================================

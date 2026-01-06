@@ -1,0 +1,37 @@
+{
+  "title": "Pools",
+  "description": "Manage Ceph storage pools.",
+  "loading": "Loading pools...",
+  "empty": "No pools",
+  "create": "Create a pool",
+  "columns": {
+    "name": "Name",
+    "type": "Type",
+    "replication": "Replication",
+    "minActiveReplicas": "Min active replicas",
+    "pgNumber": "PG count",
+    "actions": "Actions"
+  },
+  "type": {
+    "replicated": "Replicated",
+    "erasure": "Erasure coding"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a pool",
+      "name": "Pool name",
+      "type": "Type",
+      "replication": "Replication factor",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete pool",
+      "confirm": "Do you really want to delete this pool?",
+      "warning": "All pool data will be lost."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Cluster health",
+  "description": "Ceph cluster health status.",
+  "loading": "Loading...",
+  "status": {
+    "healthy": "Healthy",
+    "warning": "Warning",
+    "critical": "Critical"
+  },
+  "checks": {
+    "title": "Checks",
+    "osds": "OSDs",
+    "monitors": "Monitors",
+    "pgs": "Placement Groups",
+    "rados": "RADOS"
+  },
+  "metrics": {
+    "readOps": "Read ops/s",
+    "writeOps": "Write ops/s",
+    "readBandwidth": "Read bandwidth",
+    "writeBandwidth": "Write bandwidth"
+  }
+}

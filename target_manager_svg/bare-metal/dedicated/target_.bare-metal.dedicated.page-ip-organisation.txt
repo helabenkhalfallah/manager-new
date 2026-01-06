@@ -1,0 +1,108 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.dedicated.page-ip-organisation.svg
+Route:   /bare-metal/ip/organisation
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| ORG-EXAMPLE-RIPE         | GET /me/ipOrganisation → organisationId       |
+| RIPE                     | → registry (RIPE, ARIN, APNIC, etc.)          |
+| John Smith               | → firstname + lastname OR companyName         |
+| abuse@example.com        | → abuse_mailbox                               |
+| +33 1 23 45 67 89        | → phone                                       |
+| 123 Peace Street...      | → address + city + zip + country              |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (IP active)
+3. Content Area (no left panel - direct page)
+   - Back button + Title: "Organizations"
+   - Add Organization button
+   - Organizations table with expandable rows
+
+# NAVIGATION
+
+- Back link: "← Back" returns to IP main page
+- NAV2 shows "IP" as active section
+
+# TABLE COLUMNS
+
+| Column       | Width   | Content                        |
+|--------------|---------|--------------------------------|
+| Expand       | ~40px   | ▶ (collapsed) / ▼ (expanded)   |
+| Organization | ~220px  | Organisation ID (ORG-xxx-RIPE) |
+| Type         | ~170px  | Registry (RIPE, ARIN, APNIC)   |
+| Name         | ~250px  | Contact name or company        |
+| Abuse Email  | ~580px  | Abuse contact email            |
+| Actions      | ~60px   | Overflow menu (⋮)              |
+
+# EXPANDED ROW DETAILS
+
+When row is expanded (▼), shows additional fields:
+| Field   | Description                               |
+|---------|-------------------------------------------|
+| Phone   | Contact phone number                      |
+| Address | Full postal address (street, zip, city, country) |
+
+# SAMPLE DATA
+
+| Organization      | Type | Name         | Abuse Email        | Phone             | Address                              |
+|-------------------|------|--------------|--------------------|--------------------|--------------------------------------|
+| ORG-EXAMPLE-RIPE  | RIPE | John Smith   | abuse@example.com  | -                  | -                                    |
+| ORG-COMPANY-RIPE  | RIPE | Company SAS  | abuse@company.fr   | +33 1 23 45 67 89  | 123 Peace Street, 75001 Paris, France |
+| ORG-HOSTING-ARIN  | ARIN | Peter Martin | abuse@hosting.us   | -                  | -                                    |
+
+# INTERACTIONS
+
+- Click "← Back" → Return to IP main page
+- Click "+ Add Organization" → Open creation modal
+- Click ▶ → Expand row to show details (phone, address)
+- Click ▼ → Collapse expanded row
+- Click Actions (⋮) → Context menu (Edit, Delete)
+
+# REGISTRY TYPES
+
+| Registry | Region                    |
+|----------|---------------------------|
+| RIPE     | Europe, Middle East, Asia |
+| ARIN     | North America             |
+| APNIC    | Asia Pacific              |
+| LACNIC   | Latin America             |
+| AFRINIC  | Africa                    |
+
+# API ENDPOINTS
+
+GET /me/ipOrganisation
+  → List all IP organizations
+
+GET /me/ipOrganisation/{organisationId}
+  → Get organization details
+
+POST /me/ipOrganisation
+  → Create new organization
+  Body: {
+    "abuse_mailbox": "string",
+    "address": "string",
+    "city": "string",
+    "country": "string",
+    "firstname": "string",
+    "lastname": "string",
+    "phone": "string",
+    "registry": "RIPE|ARIN|APNIC|LACNIC|AFRINIC",
+    "zip": "string"
+  }
+
+PUT /me/ipOrganisation/{organisationId}
+  → Update organization
+
+DELETE /me/ipOrganisation/{organisationId}
+  → Delete organization
+
+================================================================================

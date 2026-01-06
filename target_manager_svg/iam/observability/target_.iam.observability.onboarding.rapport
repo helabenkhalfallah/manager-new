@@ -1,0 +1,29 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.iam.observability.onboarding.svg
+Date: 2026-01-04
+================================================================================
+
+RESULT: CONFORME
+
+================================================================================
+CRITERIA ANALYSIS:
+================================================================================
+
+[OK] viewBox: "0 0 1440 900" - CORRECT
+[OK] NAV1 height: 50px (rect width="1440" height="50") - CORRECT
+[OK] NAV2 y position: y="50" (rect x="0" y="50") - CORRECT
+[OK] LAYOUT: Full-width onboarding card (x=24, width=1392) - ACCEPTABLE for onboarding
+     Onboarding pages use full-width centered content layout
+
+================================================================================
+STRUCTURE VERIFIED:
+- NAV1: Header OVH with full menu items and "IAM / Securite" active
+- NAV2: Sous-header with "Logs Data Platform" active
+- Full-width onboarding content with:
+  - Centered illustration
+  - Feature cards (3 columns)
+  - CTA button
+  - Secondary links
+================================================================================

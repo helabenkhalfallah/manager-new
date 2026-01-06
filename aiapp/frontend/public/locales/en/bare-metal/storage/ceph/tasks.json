@@ -1,0 +1,25 @@
+{
+  "title": "Tasks",
+  "description": "Operations history.",
+  "loading": "Loading tasks...",
+  "empty": "No tasks",
+  "columns": {
+    "id": "ID",
+    "type": "Type",
+    "status": "Status",
+    "createdAt": "Creation date",
+    "completedAt": "Completion date"
+  },
+  "status": {
+    "pending": "Pending",
+    "running": "Running",
+    "completed": "Completed",
+    "failed": "Failed"
+  },
+  "type": {
+    "createPool": "Pool creation",
+    "deletePool": "Pool deletion",
+    "createUser": "User creation",
+    "deleteUser": "User deletion"
+  }
+}

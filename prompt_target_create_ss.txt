@@ -1,0 +1,288 @@
+# PROMPT: Generation Screenshots (.ss) pour target_manager_svg
+# Version: v2.0 - Multi-instance safe
+
+---
+
+## MULTI-INSTANCE (8 instances paralleles max)
+
+**Ce script supporte l'execution parallele** a condition que chaque instance ait un NAV1 different.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-target/ss.{NAV1}.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Exemple d'execution parallele
+
+```bash
+# Terminal 1           # Terminal 2              # Terminal 3
+NAV1=web-cloud         NAV1=public-cloud         NAV1=bare-metal
+# → ss.web-cloud.lock  # → ss.public-cloud.lock  # → ss.bare-metal.lock
+```
+
+---
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# Version: 1.0
+# Execution: AUTOMATIQUE par lots de 5 fichiers
+
+================================================================================
+                              MODE OPERATOIRE
+================================================================================
+
+Ce prompt s'execute en BOUCLE AUTONOME jusqu'a completion totale.
+Aucune intervention humaine requise sauf validation/correction des lots.
+
+FLUX D'EXECUTION:
+  1. Inventaire SVG vs SS existants
+  2. Identifier les SVG sans SS (manquants)
+  3. Proposer lot de 5 SS manquants
+  4. Attendre validation utilisateur (OK / corrections)
+  5. Generer les 5 SS valides
+  6. Retour etape 2 jusqu'a 0 manquant
+
+================================================================================
+                         PHASE 0 : VERIFICATION ET LOCK
+================================================================================
+
+### 0.1 Verifier qu'aucun process ne traite ce NAV1
+
+```bash
+LOCK_FILE="/home/ubuntu/action-target/ss.${NAV1}.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process traite deja NAV1=${NAV1}"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+```
+
+### 0.2 Creer le fichier lock
+
+```bash
+mkdir -p /home/ubuntu/action-target
+echo "PID=$$ NAV1=${NAV1} START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+```
+
+### 0.3 Trap pour nettoyage
+
+```bash
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+================================================================================
+                         PHASE 0b : INITIALISATION
+================================================================================
+
+FOCUS: Un seul NAV1 a la fois (parametre obligatoire)
+
+LECTURE OBLIGATOIRE avant toute action:
+  - /home/ubuntu/prompt_target.txt                    (design system global)
+  - /home/ubuntu/prompt_target_sidecar_left.txt       (specs LEFT PANEL)
+  - /home/ubuntu/prompt_target_check.txt              (verification conformite)
+  - /home/ubuntu/prompt_target.{NAV1}.{NAV2}.txt      (specs section specifique)
+
+================================================================================
+                         PHASE 1 : INVENTAIRE
+================================================================================
+
+REPERTOIRE CIBLE: /home/ubuntu/target_manager_svg/{NAV1}/{NAV2}/
+
+LISTER tous les fichiers:
+  a) *.svg  →  SVG existants (source)
+  b) *.ss   →  Screenshots existants (deja faits)
+
+CONVENTION NOMMAGE:
+  SVG: target_.{NAV1}.{NAV2}.{NAV4}.svg
+  SS:  target_.{NAV1}.{NAV2}.{NAV4}.ss
+
+EXEMPLE:
+  target_.web-cloud.wordpress.backups.svg  →  source SVG
+  target_.web-cloud.wordpress.backups.ss   →  screenshot attendu
+
+CALCUL:
+  MANQUANTS = SVG sans SS correspondant
+  TOTAL_A_FAIRE = count(MANQUANTS)
+
+Si TOTAL_A_FAIRE == 0 → FIN (tout est fait pour ce NAV1/NAV2)
+
+================================================================================
+                    PHASE 2 : REGLES STRICTES LAYOUT
+================================================================================
+
+### REGLE A : Page NAV2=general (page d'accueil NAV1)
+
+  - PAS de sidecar (LEFT PANEL)
+  - Page principale sur TOUTE LA LARGEUR
+  - Contenu = recap de tous les services du NAV1
+  - Layout: pleine page
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ NAV1 (Header bleu 50px)                                                 │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │ NAV2 (Sous-header blanc 40px)                                           │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │                                                                         │
+  │              CONTENU PRINCIPAL (100% largeur)                           │
+  │              Recap de tous les services NAV1                            │
+  │                                                                         │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+
+### REGLE B : Toutes les autres pages NAV2
+
+  - AVEC sidecar (LEFT PANEL 280px)
+  - Page principale a droite (flex: 1)
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ NAV1 (Header bleu 50px)                                                 │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │ NAV2 (Sous-header blanc 40px)                                           │
+  ├───────────────────────┬─────────────────────────────────────────────────┤
+  │ LEFT PANEL (280px)    │ RIGHT PANEL (flex: 1)                           │
+  │                       │                                                 │
+  │ [Structure sidecar]   │ [Contenu page]                                  │
+  │                       │                                                 │
+  └───────────────────────┴─────────────────────────────────────────────────┘
+
+
+### REGLE C : Structure Sidecar (2 variantes)
+
+VARIANTE TYPE-A (NAV3 simple):
+  ┌─────────────────────┐
+  │ NAV3                │  ← Groupement unique
+  ├─────────────────────┤
+  │ Region (optionnel)  │
+  │ Projet (optionnel)  │
+  ├─────────────────────┤
+  │ [Rechercher...]     │
+  ├─────────────────────┤
+  │ ○ Tous les services │  ← ALL toujours en 1er
+  │ ● service-1         │
+  │ ○ service-2         │
+  │ ○ service-3         │
+  └─────────────────────┘
+
+VARIANTE TYPE-B (NAV3a + NAV3b):
+  ┌─────────────────────┐
+  │ NAV3a               │  ← Groupement principal
+  ├─────────────────────┤
+  │ Region (optionnel)  │
+  │ Projet (optionnel)  │
+  ├─────────────────────┤
+  │ [Rechercher...]     │
+  ├─────────────────────┤
+  │ NAV3b               │  ← Sous-groupement
+  ├─────────────────────┤
+  │ ○ Tous les services │  ← ALL toujours en 1er
+  │ ● service-1         │
+  │ ○ service-2         │
+  └─────────────────────┘
+
+================================================================================
+                    PHASE 3 : GENERATION PAR LOTS DE 5
+================================================================================
+
+BOUCLE PRINCIPALE (repeter jusqu'a completion):
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ LOT N/{TOTAL_LOTS} - Fichiers {X} a {X+4} sur {TOTAL_A_FAIRE}               │
+├─────────────────────────────────────────────────────────────────────────────┤
+
+Pour chaque SVG manquant du lot (max 5):
+
+1. AFFICHER le screenshot ASCII propose
+
+2. AFFICHER sous le screenshot la SIGNATURE:
+
+   TYPE-A:
+   ┌─────────────────────────────────────────────────────────────────────────┐
+   │ NAV1: xxx | NAV2: xxx | NAV3: xxx / [ALL, svc1, svc2...] | NAV4: xxx    │
+   └─────────────────────────────────────────────────────────────────────────┘
+
+   TYPE-B:
+   ┌─────────────────────────────────────────────────────────────────────────┐
+   │ NAV1: xxx | NAV2: xxx | NAV3a: xxx / NAV3b: xxx / [ALL, svc1...] | NAV4 │
+   └─────────────────────────────────────────────────────────────────────────┘
+
+3. ATTENDRE validation utilisateur:
+   - "OK" → Generer le fichier .ss
+   - Corrections → Appliquer et re-proposer
+
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APRES VALIDATION DU LOT:
+  - Ecrire les 5 fichiers .ss
+  - Afficher progression: "LOT N TERMINE - Reste: X fichiers"
+  - Passer au lot suivant automatiquement
+
+================================================================================
+                         PHASE 4 : FORMAT FICHIER .ss
+================================================================================
+
+Le fichier .ss contient le screenshot ASCII + metadonnees:
+
+```
+# Screenshot: target_.{NAV1}.{NAV2}.{NAV4}.ss
+# Source: target_.{NAV1}.{NAV2}.{NAV4}.svg
+# Generated: {DATE}
+
+[ASCII ART DU SCREENSHOT]
+
+---
+SIGNATURE: NAV1: xxx | NAV2: xxx | NAV3: xxx / [services] | NAV4: xxx
+SIDECAR: TYPE-A | TYPE-B | NONE
+LAYOUT: FULL-WIDTH | SPLIT-280
+```
+
+================================================================================
+                              RESUME EXECUTION
+================================================================================
+
+DEMARRAGE:
+  → "Donne-moi NAV1 pour commencer (ex: web-cloud, public-cloud, bare-metal)"
+
+ENSUITE AUTOMATIQUE:
+  1. Inventaire SVG/SS pour chaque NAV2 du NAV1
+  2. Calcul manquants
+  3. Proposition lot de 5
+  4. Validation/correction
+  5. Generation
+  6. Lot suivant...
+  7. NAV2 suivant...
+  8. FIN quand tout NAV1 complete
+
+ESTIMATION:
+  - ~50 SVG par NAV2 moyen
+  - ~10 NAV2 par NAV1
+  - = ~500 fichiers par NAV1
+  - = ~100 lots de 5
+  - Temps estime: 2-4 heures par NAV1 (selon validations)
+
+================================================================================
+                         FIN : SUPPRESSION DU LOCK
+================================================================================
+
+```bash
+rm -f "/home/ubuntu/action-target/ss.${NAV1}.lock"
+echo "[LOCK] Supprime - NAV1=${NAV1} termine"
+```
+
+================================================================================

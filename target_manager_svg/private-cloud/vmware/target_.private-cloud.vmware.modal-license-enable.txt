@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-license-enable.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de commande de licences SPLA avec sélection du type de licence.
+Affiche un tableau des licences disponibles avec leurs tarifs.
+
+# STRUCTURE MODAL
+- Header gris: "Activer les licences SPLA"
+- Tableau de sélection des licences
+- Checkbox CGV
+- Footer: Annuler / Commander
+
+# LICENCES DISPONIBLES
+| Type | Prix/mois | Unité |
+|------|-----------|-------|
+| Windows Server 2022 Standard | 25,00 € HT | par coeur |
+| Windows Server 2022 Datacenter | 85,00 € HT | par coeur |
+| SQL Server 2022 Standard | 150,00 € HT | par coeur |
+| SQL Server 2022 Enterprise | 450,00 € HT | par coeur |
+
+# INTERACTIONS
+- Clic ligne → Sélection licence (radio)
+- Checkbox CGV obligatoire
+- Clic "Commander" → POST API + fermeture modal
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/spla/licenses → licences disponibles
+- POST /dedicatedCloud/{sn}/spla/order → commander licence
+
+================================================================================

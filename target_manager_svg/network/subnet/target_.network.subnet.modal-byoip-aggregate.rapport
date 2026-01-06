@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-byoip-aggregate.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 600 450" (modal standalone)
+- Dimensions: 600x450px
+- Type: Modal de configuration
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond bleu clair (#EFF6FF)
+[OK] Bouton fermeture (x)
+[OK] Zone contenu avec formulaire
+[OK] Boutons action (Cancel / Agreger)
+
+CONTENU FONCTIONNEL:
+- Titre: "Agreger le bloc 192.0.2.0/24"
+- Description selection taille bloc parent
+- Select dropdown taille
+- Preview configuration resultante
+- Liste blocs enfants qui seront agreges
+- Actions: Cancel, Agreger
+
+ELEMENTS UI:
+[OK] Select pour taille bloc parent
+[OK] Zone preview fond gris (#F3F4F6)
+[OK] Liste a puces avec indicateurs bleus
+[OK] Affichage sous-blocs resultants
+
+VERDICT: CONFORME (modal configuration standalone)
+================================================================================

@@ -1,0 +1,38 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-zerto.svg
+Type: Full Page (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] LEFT PANEL: width=280px
+[OK] RIGHT PANEL: width=1096px
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Zerto Disaster Recovery"
+- LEFT PANEL: NAV3 Groupement + recherche + service selectionne
+- RIGHT PANEL:
+  - NAV4 tabs: General, Hosts, Datastores, Zerto (actif), Tasks
+  - Toolbar: Refresh + Search + Bouton "Ajouter un site"
+  - Table sites Zerto: Label, Etat, IP publique, VRA DC, IP ZVM, VPGs
+  - 3 sites: site-primary-sbg, site-dr-rbx, site-test-gra
+  - Badges statut: Enabled (vert), Delivering (orange)
+- Section "Virtual Protection Groups":
+  - Total VPGs, VMs protegees, RPO moyen, Dernier test DR
+  - Lien "Voir tous les VPGs"
+
+================================================================================

@@ -1,0 +1,71 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.index.svg
+Route:   /web-cloud/access
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| Fibre Pro Paris          | GET /access/connections → name                |
+| FTTH · Pack Pro          | GET /access/connections → techType, offerType |
+| Connecté                 | GET /access/connections → status              |
+| ↓ 1 Gbps ↑ 500 Mbps      | GET /access/connections → downSpeed, upSpeed  |
+| 📦 Livebox 6             | GET /access/connections → modem.name          |
+| otb-abc123def            | GET /overTheBox → serviceName                 |
+| 3 connexions             | GET /access/connections → count               |
+| ab12345-ovh              | Session user                           |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif, x=510)
+2. NAV2 - Section (Access actif, x=550)
+3. LEFT PANEL - Liste services
+   - Recherche
+   - Compteur (X connexions · Y OverTheBox)
+   - Items connexions avec:
+     - Icône 🌐
+     - Nom personnalisé
+     - Type techno + Offre
+     - Statut (cercle couleur + label)
+     - Débits sync
+     - Modem (📦 OVH ou 🔧 perso)
+     - Lien OTB si applicable
+   - Divider
+   - Items OverTheBox avec:
+     - Icône 📦
+     - ServiceName
+     - Modèle OTB
+     - Statut + nombre WAN
+     - Débit agrégé
+
+4. RIGHT PANEL
+   - Header: Nom connexion + adresse
+   - Actions: Déménager, Migrer offre
+   - NAV3: 7 tabs (General actif)
+   - Contenu Tab General:
+     - Bloc CONNEXION (statut, type, offre, débit, adresse)
+     - Bloc MODEM + SERVICES INCLUS (2 colonnes)
+     - Bloc OPTIONS ACTIVES (badges + bouton add)
+     - Bloc ABONNEMENT (dates, contacts)
+     - Actions: Renommer, Contacts, Résilier
+
+# INTERACTIONS
+- Clic item left panel → Charge details dans right panel
+- Clic tab → Navigation vers sous-page
+- Clic bouton action → Ouvre modal
+
+# API ENDPOINTS
+GET  /access/connections           - Liste connexions
+GET  /access/connections/{id}      - Details connexion
+GET  /overTheBox                   - Liste OverTheBox
+POST /access/connections/{id}/rename - Renommer
+POST /access/connections/{id}/migrate - Migrer offre
+POST /access/connections/{id}/move    - Déménager
+DELETE /access/connections/{id}       - Résilier
+
+================================================================================

@@ -1,0 +1,47 @@
+{
+  "title": "General Information",
+  "copy": "Copy",
+  "edit": "Edit",
+  "status": {
+    "title": "Status",
+    "uptime": "Uptime",
+    "active": "Active",
+    "degraded": "Degraded",
+    "offline": "Offline",
+    "maintenance": "Maintenance",
+    "unknown": "Unknown"
+  },
+  "ip": {
+    "title": "Public IP"
+  },
+  "bandwidth": {
+    "title": "Bandwidth",
+    "aggregated": "Aggregated throughput"
+  },
+  "firmware": {
+    "title": "Firmware",
+    "upToDate": "Up to date",
+    "updateAvailable": "Update available"
+  },
+  "connections": {
+    "title": "Active Connections",
+    "add": "Add connection",
+    "managePriorities": "Manage priorities"
+  },
+  "service": {
+    "title": "Service Information",
+    "offer": "Offer",
+    "activation": "Activation date",
+    "renewal": "Renewal date",
+    "serviceId": "Service ID",
+    "deviceId": "Device ID",
+    "name": "Display name"
+  },
+  "actions": {
+    "title": "Quick Actions",
+    "reboot": "Reboot",
+    "statistics": "Statistics",
+    "documentation": "Documentation",
+    "cancel": "Cancel subscription"
+  }
+}

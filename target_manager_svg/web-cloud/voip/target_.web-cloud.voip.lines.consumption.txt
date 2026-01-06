@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.consumption.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}/consumption
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033912345678         | Route param {serviceName}                     |
+| 127                   | GET /telephony/{ba}/line/{sn}/statistics → callsCount |
+| 5h 34min              | statistics → totalDuration (seconds → format) |
+| 12,50€                | statistics → totalCost                        |
+| 2,30€                 | statistics → outOfPlanCost                    |
+| 30/12 14:32           | GET /telephony/{ba}/line/{sn}/calls → datetime |
+| +33 6 12 34 56 78     | calls → called                                |
+| Mobile France         | calls → destinationType                       |
+| 5:23                  | calls → duration (seconds → mm:ss)            |
+| 0,00€                 | calls → priceWithoutTax                       |
+| Forfait/Hors forfait  | calls → planType                              |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Consommation
+   - NAV3: General | Phone | Calls | Transferts | Email | [Consommation] | Options
+   - NAV4: [Calls émis] | Calls reçus | Fax émis | Fax reçus
+   - Sélecteur période (mois)
+   - Cards stats: Total calls | Durée totale | Coût total | Hors forfait
+   - Table detail calls
+   - Pagination
+   - Bouton Export CSV
+
+# TYPES TARIFICATION
+| Type         | Badge Color | Description            |
+|--------------|-------------|------------------------|
+| Forfait      | #DEF7EC     | Inclus dans l'offre    |
+| Hors forfait | #FEE2E2     | Facturé en supplément  |
+| Gratuit      | #F3F4F6     | Number vert/gratuit    |
+
+# INTERACTIONS
+- Clic NAV4 sous-tab → Filtrer par type (émis/reçus, calls/fax)
+- Sélecteur période → Changer mois de consultation
+- Pagination → Navigation pages
+- Clic "📄" → Detail call
+- Clic "Exporter CSV" → Téléloading fichier
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}/statistics            → Statistics agrégées
+GET /telephony/{ba}/line/{sn}/calls                 → Liste calls
+GET /telephony/{ba}/line/{sn}/calls?wayType=outgoing → Calls émis
+GET /telephony/{ba}/line/{sn}/calls?wayType=incoming → Calls reçus
+GET /telephony/{ba}/service/{sn}/faxConsumption     → Consommation fax
+
+================================================================================

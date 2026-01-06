@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-error { fill: #FEE2E2; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="230" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="390" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="490" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="580" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="660" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1350" y="29" class="text-white" font-size="12" text-anchor="middle">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon account</text>
+  <text x="210" y="75" class="text-primary" font-size="14" font-weight="600">Invoicing</text>
+  <rect x="205" y="86" width="70" height="3" fill="#0050D7"/>
+  <text x="300" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- Modal Container -->
+  <rect x="420" y="220" width="600" height="340" rx="8" class="bg-white"/>
+
+  <!-- Modal Header -->
+  <rect x="420" y="220" width="600" height="56" rx="8" fill="#FFFFFF"/>
+  <text x="444" y="256" class="text-dark" font-size="16" font-weight="600">Immediately delete my Private SQL hosting</text>
+  <text x="984" y="256" class="text-muted" font-size="18">×</text>
+  <line x1="420" y1="276" x2="1020" y2="276" class="divider"/>
+
+  <!-- Error Banner -->
+  <rect x="444" y="292" width="552" height="50" rx="6" class="bg-error"/>
+  <text x="464" y="312" class="text-error" font-size="12">Deleting a hosting permanently erases all data.</text>
+  <text x="464" y="328" class="text-error" font-size="12">This action does not grant any refund.</text>
+
+  <!-- Description -->
+  <text x="444" y="370" class="text-dark" font-size="13">An email with the closure procedure for your hosting will be sent</text>
+  <text x="444" y="388" class="text-dark" font-size="13">to validate immediate deletion.</text>
+
+  <!-- Service Info -->
+  <rect x="444" y="415" width="552" height="44" rx="4" fill="#F9FAFB"/>
+  <text x="460" y="433" class="text-muted" font-size="11">Service:</text>
+  <text x="520" y="433" class="text-dark" font-size="11">{serviceName}</text>
+  <text x="460" y="449" class="text-muted" font-size="11">Type:</text>
+  <text x="520" y="449" class="text-dark" font-size="11">Private SQL Hosting</text>
+
+  <!-- Buttons -->
+  <rect x="770" y="500" width="100" height="36" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+  <text x="820" y="523" class="text-primary" font-size="13" text-anchor="middle">Cancel</text>
+
+  <rect x="880" y="500" width="116" height="36" rx="4" class="bg-primary"/>
+  <text x="938" y="523" class="text-white" font-size="13" text-anchor="middle">Validate</text>
+</svg>

@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-delete-service.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (Dialog Confirmation avec saisie)
+Note: Modale de confirmation de suppression avec saisie obligatoire
+
+## DIMENSIONS
+- viewBox: "0 0 600 380" (MODAL - dimensions adaptees)
+- width: 600
+- height: 380
+
+## STRUCTURE MODAL
+- Overlay: OK (rgba(0,0,0,0.5))
+- Container: 500x320px avec rx="8"
+- Warning Header: Fond jaune (#FEF3C7)
+- Header: Titre "Delete le service"
+- Content:
+  - Message de confirmation avec nom service (my-postgresql-db)
+  - Champ de saisie obligatoire
+  - Label: "Entrez TERMINATE pour confirmer votre choix"
+  - Input: TERMINATE
+- Footer: Boutons Cancel/Delete
+
+## CONFORMITE MODALE
+[OK] Overlay semi-transparent
+[OK] Container avec border-radius
+[OK] Shadow effect
+[OK] Warning header jaune
+[OK] Message de confirmation
+[OK] Champ de saisie obligatoire (securite)
+[OK] Boutons d'action (Cancel/Delete)
+[OK] Couleurs conformes (#0050D7, #FFFFFF, #FEF3C7)
+[OK] Font-family: Source Sans Pro
+
+## VERDICT: CONFORME (Modal Confirmation)
+================================================================================

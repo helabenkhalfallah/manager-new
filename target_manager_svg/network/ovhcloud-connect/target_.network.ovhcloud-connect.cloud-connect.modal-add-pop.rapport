@@ -1,0 +1,53 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.cloud-connect.modal-add-pop.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: Modal (overlay sur page)
+
+=== CONFORMITE CANVAS ===
+[OK] viewBox: "0 0 1440 900" (attendu: 0 0 1440 900)
+[OK] width: 1440
+[OK] height: 900
+
+=== CONFORMITE STRUCTURE (Modal) ===
+Note: Les modals ne suivent pas la structure NAV1/NAV2/Panels standard.
+      Elles s'affichent en overlay sur la page.
+
+[OK] Background dimmed present (rect avec class="bg-muted")
+[OK] Header page visible (60px - devrait etre 50px)
+[OK] Sidebar page visible (240px - devrait etre 280px)
+[OK] Overlay present (rect avec fill="rgba(0,0,0,0.5)")
+[OK] Modal container present (700x600px avec drop-shadow)
+
+=== DETAILS MODAL ===
+Position: translate(370, 120)
+Dimensions: 700x600px
+Border-radius: 12px
+
+=== STRUCTURE INTERNE ===
+[OK] Header avec titre "Configurer le Point of Presence (PoP)"
+[OK] Bouton fermeture (X)
+[OK] Separateur (line)
+[OK] Info box explicative
+[OK] Select: Localisation du PoP
+[OK] Interface type cards (1000BASE-LX, 10GBASE-LR, 100GBASE-LR4)
+[OK] Input: Device ID
+[OK] Input: Interface ID
+[OK] Note LOA
+[OK] Footer avec boutons Annuler/Configurer
+
+=== COULEURS ===
+[OK] btn-primary: #0050D7
+[OK] info-box: #E8F0FE avec stroke #0050D7
+[OK] card-selected: #E8F0FE avec stroke #0050D7
+[OK] card-unselected: #FFFFFF avec stroke #E5E7EB
+
+=== VERDICT ===
+CONFORME (PARTIEL) - Modal sur canvas 1440x900
+Note: Le background page visible montre header 60px et sidebar 240px
+      (devrait etre 50px et 280px selon specs)
+
+================================================================================

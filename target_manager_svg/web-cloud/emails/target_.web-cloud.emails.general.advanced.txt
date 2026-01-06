@@ -1,0 +1,87 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.advanced.svg
+Route:   /web-cloud/emails/{domain}/advanced
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| 3 Salles                      | GET /email/exchange/{d}/resources → count by type |
+| 12 Dossiers                   | GET /email/exchange/{d}/publicFolders → count |
+| 8 Groupes                     | GET /email/exchange/{d}/groups → count |
+| 15 Délégations actives        | GET /email/exchange/{d}/delegations → count |
+| 67 Go / 250 Go                | GET /email/exchange/{d}/quota         |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Avancé ACTIF)
+   - NAV4: General (actif) | Contacts | Audit | Appareils
+   - Bannière warning (Exchange only)
+   - 6 Cards fonctionnalités avancées
+
+# NAV4 - SOUS-TABS AVANCÉ
+
+| # | Tab       | Route               | Contenu                     |
+|---|-----------|---------------------|-----------------------------|
+| 1 | General   | /advanced           | Dashboard fonctionnalités   |
+| 2 | Contacts  | /advanced-contacts  | Contacts partagés Exchange  |
+| 3 | Audit     | /advanced-audit     | Logs d'activité             |
+| 4 | Appareils | /advanced-devices   | Appareils mobiles connectés |
+
+# CARDS FONCTIONNALITÉS
+
+| Card                  | Métriques                    | Action        |
+|-----------------------|------------------------------|---------------|
+| Ressources partagées  | Salles, Équipements, Véhic.  | Gérer →       |
+| Dossiers publics      | Nombre, Espace utilisé       | Gérer →       |
+| Groupes distribution  | Groupes, Membres total       | Gérer →       |
+| Délégations           | Actives, Full Access         | Gérer →       |
+| Politiques            | Rétention, Archivage, Litig. | Configurer →  |
+| Quotas globaux        | Barre progression stockage   | Details →     |
+
+# RESTRICTIONS
+
+⚠️ Ces fonctionnalités sont disponibles UNIQUEMENT pour :
+- Exchange (toutes versions)
+
+NON disponible pour :
+- Email Pro
+- Zimbra
+- MX Plan
+
+# API ENDPOINTS
+
+## Ressources
+GET    /email/exchange/{org}/{domain}/resources        → Liste ressources
+POST   /email/exchange/{org}/{domain}/resources        → Create ressource
+DELETE /email/exchange/{org}/{d}/resources/{id}        → Delete
+
+## Dossiers publics
+GET    /email/exchange/{org}/{domain}/publicFolders    → Liste dossiers
+POST   /email/exchange/{org}/{domain}/publicFolders    → Create dossier
+PUT    /email/exchange/{org}/{d}/publicFolders/{id}    → Edit
+DELETE /email/exchange/{org}/{d}/publicFolders/{id}    → Delete
+
+## Groupes
+GET    /email/exchange/{org}/{domain}/groups           → Liste groupes
+POST   /email/exchange/{org}/{domain}/groups           → Create groupe
+GET    /email/exchange/{org}/{d}/groups/{id}/members   → Membres groupe
+
+## Délégations
+GET    /email/exchange/{org}/{d}/accounts/{a}/delegations → Délégations compte
+POST   /email/exchange/{org}/{d}/accounts/{a}/delegations → Add délégation
+
+## Quotas
+GET    /email/exchange/{org}/{domain}/quota            → Quotas globaux
+
+================================================================================

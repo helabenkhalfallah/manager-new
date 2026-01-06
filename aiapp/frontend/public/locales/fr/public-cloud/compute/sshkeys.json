@@ -1,0 +1,32 @@
+{
+  "title": "Clés SSH",
+  "description": "Gérez vos clés SSH.",
+  "loading": "Chargement...",
+  "empty": "Aucune clé SSH",
+  "add": "Ajouter une clé SSH",
+  "columns": {
+    "name": "Nom",
+    "fingerprint": "Empreinte",
+    "regions": "Régions",
+    "actions": "Actions"
+  },
+  "actions": {
+    "delete": "Supprimer",
+    "copy": "Copier"
+  },
+  "modal": {
+    "add": {
+      "title": "Ajouter une clé SSH",
+      "name": "Nom de la clé",
+      "publicKey": "Clé publique",
+      "publicKeyHint": "Collez votre clé publique SSH (ssh-rsa ...)",
+      "regions": "Régions",
+      "allRegions": "Toutes les régions",
+      "submit": "Ajouter"
+    },
+    "delete": {
+      "title": "Supprimer la clé SSH",
+      "confirm": "Voulez-vous vraiment supprimer cette clé SSH ?"
+    }
+  }
+}

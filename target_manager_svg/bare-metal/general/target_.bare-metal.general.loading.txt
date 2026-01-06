@@ -1,0 +1,73 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.general.loading.svg
+Route: /bare-metal/general (loading state)
+Version: v1 (2026-01-04)
+================================================================================
+
+# LOADING STATE
+
+This SVG demonstrates the loading/skeleton state while data is being fetched
+from the API for the Bare Metal Cloud hub.
+
+## SKELETON ELEMENTS
+
+All dynamic content is replaced with animated skeleton placeholders:
+
+| Element               | Skeleton Replacement                    |
+|-----------------------|-----------------------------------------|
+| Product tile icons    | 48x48 rounded rect with pulse animation |
+| Product tile titles   | 160x16 rounded rect                     |
+| Product tile desc     | 200x12 rounded rect                     |
+| Counters              | 80x14 rounded rect                      |
+| KPI numbers           | 50x32 rounded rect                      |
+| Table rows            | Multiple rects per column               |
+| Status badges         | 50x22 pill shape                        |
+
+## ANIMATION
+
+Skeleton elements use a CSS/SVG gradient animation:
+- Direction: Left to right
+- Duration: 1.5 seconds
+- Colors: #E5E7EB → #F3F4F6 → #E5E7EB (pulse)
+- Timing: Infinite loop
+
+## IMPLEMENTATION (CSS)
+
+```css
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #E5E7EB 25%,
+    #F3F4F6 50%,
+    #E5E7EB 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+```
+
+## DURATION
+
+| API Call                  | Expected Duration |
+|---------------------------|-------------------|
+| GET /dedicated/server     | ~500ms            |
+| GET /vps                  | ~500ms            |
+| GET storage endpoints     | ~800ms            |
+| Aggregation               | ~200ms            |
+| Total (parallel)          | ~1000ms           |
+
+## TRANSITION
+
+When data loads:
+1. Skeleton elements fade out (opacity 0, 200ms)
+2. Real content fades in (opacity 1, 200ms)
+3. Staggered animation for tiles (50ms delay between each)
+
+================================================================================

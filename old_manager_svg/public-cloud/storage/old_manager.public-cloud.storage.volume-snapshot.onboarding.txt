@@ -1,0 +1,44 @@
+# Cahier des Charges : public-cloud/volume-snapshot - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state Volume Snapshot
+- **Type** : Page onboarding
+- **Objectif** : Inviter à créer le premier snapshot de volume
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Volume Snapshot actif sous Storage)
+- Section hero avec gradient
+- Icône illustrative
+- Section guides
+
+## 3. COMPOSANTS UI
+- **OdsEmptyState** : Hero avec icône et CTA
+- **OdsButton** : Créer un snapshot de volume (primary)
+- **OdsCard** : 3 cartes guides
+
+## 4. HERO SECTION
+- **Fond** : Gradient bleu clair vers gris
+- **Icône** : 📸 dans zone bleue
+- **Titre** : "Volume Snapshot"
+- **Description** : "Capturez l'état de vos volumes Block Storage à un instant T. Idéal pour les tests et les restaurations rapides."
+
+### Features liste
+- Snapshots instantanés de vos volumes
+- Créez de nouveaux volumes depuis un snapshot
+- Storage local pour des performances optimales
+
+- **CTA** : "Créer un snapshot de volume" (primary)
+
+## 5. GUIDES
+Titre : "Guides"
+
+| # | Titre | Description |
+|---|-------|-------------|
+| 1 | Créer un snapshot de volume | Apprenez à capturer l'état de vos volumes instantanément. |
+| 2 | Créer un volume depuis snapshot | Restaurez ou dupliquez vos volumes à partir d'un snapshot. |
+| 3 | Snapshot vs Backup | Comprendre les différences entre snapshot et backup de volume. |
+
+## 6. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/volume/snapshot
+  - Liste vide → affichage onboarding

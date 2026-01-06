@@ -1,0 +1,12 @@
+{
+  "title": "Quotas",
+  "description": "Utilisation des ressources par région",
+  "empty": "Aucun quota",
+  "instances": "Instances",
+  "instanceCount": "Nombre",
+  "cores": "Coeurs",
+  "ram": "RAM (GB)",
+  "volumes": "Volumes",
+  "volumeCount": "Nombre",
+  "storage": "Stockage (GB)"
+}

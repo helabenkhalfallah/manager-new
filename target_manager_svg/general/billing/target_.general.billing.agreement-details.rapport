@@ -1,0 +1,25 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.general.billing.agreement-details.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+CHECKS PASSED:
+- [OK] viewBox: 0 0 1440 900
+- [OK] width/height: 1440x900
+- [OK] NAV1: height=50px, background=#000E9C
+- [OK] NAV2: y=50, height=40px
+- [OK] Content starts at y=115 (translate(24, 115))
+
+DETAILS:
+- Canvas dimensions correct
+- NAV1/NAV2 structure correct
+- Full-width content page (contract details view)
+- No LEFT/RIGHT panels - acceptable for document view page
+
+RECOMMENDATION:
+- None - file is compliant (document detail page layout)
+================================================================================

@@ -1,0 +1,58 @@
+# Cahier des Charges : home/billing - Modal Renewal
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal activation renewal auto
+- **Déclencheur** : Action menu "Edit le renewal"
+- **Objectif** : Configurer le renewal automatique
+
+## 2. STRUCTURE MODAL
+- Header avec titre
+- Service concerné (readonly)
+- Select durée renewal
+- Select moyen de payment
+- Footer actions
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur 600x420px
+- **OdsInput** : Service (readonly)
+- **OdsSelect** : Durée, Moyen de payment
+- **OdsButton** : Cancel, Activer
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Activer le renewal automatique" |
+| Background | #F3F4F6 |
+
+## 5. SERVICE CONCERNÉ
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Service concerné" |
+| Input | Readonly, fond gris |
+| Contenu | Nom service + Type |
+
+## 6. DURÉE RENOUVELLEMENT
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Durée de renewal" |
+| Options | 1 mois, 3 mois, 6 mois, 12 mois |
+| Format | "XX mois - €€,€€ €/mois" |
+
+## 7. MOYEN DE PAIEMENT
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Moyen de payment pour le renewal" |
+| Défaut | Carte par défaut |
+| Options | Liste moyens enregistrés |
+
+## 8. ACTIONS
+| Bouton | Style | Label |
+|--------|-------|-------|
+| Cancel | Secondary | "Cancel" |
+| Activer | Primary bleu | "Activer" |
+
+## 9. APIS & ENDPOINTS
+- PUT /services/{id}/renew/automatic - Activer auto
+- GET /services/{id}/renew/options - Options durée
+
+

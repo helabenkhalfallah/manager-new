@@ -1,0 +1,48 @@
+# Cahier des Charges : network/vrack - Onglet Tasks
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Historique des Tasks vRack
+- **URL** : /network/vrack/{serviceName}/tasks
+- **Objectif** : Suivre les opérations en cours et passées
+
+## 2. STRUCTURE PAGE
+- Header avec titre vRack
+- Onglets de navigation
+- Datagrid des Tasks
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation onglets
+- **OdsDatagrid** : Liste des Tasks
+- **OdsBadge** : Statuts (done/running/error)
+- **OdsSpinner** : Tasks en cours
+
+## 4. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| ID | Text | Identifiant Task |
+| Type | Text | Type d'opération |
+| Service | Link | Service concerné |
+| Statut | Badge | État de la Task |
+| Date début | DateTime | Démarrage |
+| Date fin | DateTime | Terminaison |
+
+## 5. STATUTS TASKS
+| Statut | Badge | Couleur |
+|--------|-------|---------|
+| done | Terminé | Vert |
+| running | En cours | Bleu + spinner |
+| error | Erreur | Rouge |
+| pending | En attente | Gris |
+| cancelled | Annulé | Gris |
+
+## 6. TYPES DE TASKS
+| Type | Description |
+|------|-------------|
+| addService | Ajout d'un service |
+| removeService | Retrait d'un service |
+| moveService | Déplacement vers autre vRack |
+
+## 7. APIS & ENDPOINTS
+- GET /vrack/{serviceName}/task - Liste des Tasks
+- GET /vrack/{serviceName}/task/{taskId} - Détail Task
+

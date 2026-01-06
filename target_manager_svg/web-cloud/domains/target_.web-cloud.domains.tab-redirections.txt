@@ -1,0 +1,57 @@
+# Cahier des Charges : web-cloud/domains - Redirections
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page gestion redirections
+- **URL** : /domain/{domain}/redirection
+- **Objectif** : Gérer redirections domain
+
+## 2. STRUCTURE PAGE
+- Texte introduction
+- Filtres
+- Tableau redirections
+- Sidebar boutons et guides
+
+## 3. FILTRES
+| Filtre | Type |
+|--------|------|
+| Type | Select (Tous les types) |
+| Recherche | Input avec icône 🔍 |
+
+## 4. TABLEAU REDIRECTIONS
+| Colonne | Type | Largeur |
+|---------|------|---------|
+| Visibilité | Icône 👁 | 30px |
+| Domain | Texte | 200px |
+| Type | Texte | 120px |
+| Cible | Texte | 250px |
+| Actions | ActionMenu | 40px |
+
+## 5. TYPES REDIRECTION
+| Type | Description |
+|------|-------------|
+| Visible (301) | Redirection permanente |
+| Visible (302) | Redirection temporaire |
+| Invisible (iFrame) | Masquage URL |
+
+## 6. MENU ACTIONS
+| Option | Couleur | Action |
+|--------|---------|--------|
+| Edit | Standard | Ouvrir modal edit |
+| Delete | Rouge | Ouvrir modal delete |
+
+## 7. SIDEBAR BOUTONS
+| Bouton | Action |
+|--------|--------|
+| Add une redirection | Ouvrir modal add |
+| Exporter CSV | Télécharger export |
+
+## 8. SIDEBAR GUIDES
+| Guide | Lien |
+|-------|------|
+| Configurer une redirection | Documentation |
+
+## 9. APIS & ENDPOINTS
+- GET /domain/{domain}/redirection - Liste redirections
+- POST /domain/{domain}/redirection - Create
+- PUT /domain/{domain}/redirection/{id} - Edit
+- DELETE /domain/{domain}/redirection/{id} - Delete

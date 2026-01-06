@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.general.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| 0033912345678            | Route param {serviceName}                     |
+| Poste Direction          | GET /telephony/{ba}/line/{sn} → description   |
+| Active                    | GET /telephony/{ba}/line/{sn}/serviceInfos    |
+| VoIP Entreprise          | GET /telephony/{ba}/line/{sn} → offerType     |
+| Yealink T46U             | GET /telephony/{ba}/line/{sn}/phone → brand+model |
+| AA:BB:CC:DD:EE:01        | GET /telephony/{ba}/line/{sn}/phone → macAddress |
+| 192.168.1.100            | GET /telephony/{ba}/line/{sn}/phone → ip      |
+| 0033912345678@sip.ovh.fr | GET /telephony/{ba}/line/{sn}/sipAccounts     |
+| 15/01/2020               | GET /telephony/{ba}/line/{sn}/serviceInfos → creation |
+| 15/01/2025               | GET /telephony/{ba}/line/{sn}/serviceInfos → expiration |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines du groupe avec sélection
+4. RIGHT PANEL
+   - Header: Number + description + badge statut + actions (MDP SIP, Résilier)
+   - NAV3: [General] | Phone | Calls | Transferts | Email | Consommation | Options
+   - Card "Line SIP": Number, description, offre, statut, identifiant SIP
+   - Card "Phone associé": Modèle, MAC, IP, Firmware, boutons Reboot/Configurer
+   - Card "Abonnement": Dates creation/expiration, renouvellement, boutons
+   - Card "Actions rapides": MDP SIP, Domain, Softphone, Convertir
+   - Bannière info
+
+# INTERACTIONS
+- Clic line LEFT PANEL → Sélection
+- Clic tab NAV3 → Navigation onglet
+- Clic "MDP SIP" → Modal changement mot de passe
+- Clic "Résilier" → Modal confirmation résiliation
+- Clic "Reboot" → Action redémarrage phone
+- Clic "Configurer" → Page configuration phone
+- Clic action rapide → Modal/page correspondante
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}           → Details line
+GET /telephony/{ba}/line/{sn}/serviceInfos → Infos abonnement
+GET /telephony/{ba}/line/{sn}/phone     → Infos phone
+GET /telephony/{ba}/line/{sn}/sipAccounts → Comptes SIP
+POST /telephony/{ba}/line/{sn}/changePassword → Changer MDP
+POST /telephony/{ba}/line/{sn}/phone/reboot → Redémarrer phone
+DELETE /telephony/{ba}/line/{sn}        → Résilier
+
+================================================================================

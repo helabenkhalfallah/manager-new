@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-host-order-legacy.svg
+Type: Full Page Legacy (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME (legacy)
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[WARN] NAV1: Structure simplifiee, pas d'items standards
+[WARN] NAV2: Structure simplifiee
+[OK] Design system colors: Correct
+[WARN] Pas de LEFT PANEL / RIGHT PANEL structure standard
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page wizard "Commander des hotes"
+- Stepper 2 etapes
+- Tableau selection hosts avec radio:
+  - SDDC-128: 450EUR HT/mois
+  - SDDC-256: 750EUR HT/mois
+  - SDDC-512-SAP: 1200EUR HT/mois
+- Banniere info "jusqu'a 20 hotes a la fois"
+- Selecteur quantite
+- Boutons Annuler / Suivant
+
+================================================================================
+NOTES
+================================================================================
+
+Structure legacy acceptable - wizard full-page.
+
+================================================================================

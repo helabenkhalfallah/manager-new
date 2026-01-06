@@ -1,0 +1,103 @@
+# Cahier des Charges : bare-metal/dedicated - Dashboard Principal
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Dashboard serveur dédié
+- **Type** : Page principale avec informations détaillées
+- **Objectif** : Afficher toutes les informations du serveur
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud avec menu Bare Metal Cloud
+- Sidebar navigation (VPS, Serveurs dédiés, Hosted Private Cloud)
+- Breadcrumb : Bare Metal Cloud > Serveurs dédiés > {serviceName}
+- Titre avec badge état (Démarré)
+- Onglets de navigation
+- 6 cartes d'information
+- Graphique trafic Network
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : Onglets (6)
+- **OdsCard** : Tiles d'information
+- **OdsBadge** : États (Démarré, Actif, Inactif)
+- **OdsButton** : Actions (KVM/IPMI, Redémarrer, Rescue, Réinstaller)
+- **OdsClipboard** : IPs copiables
+- **OdsChart** : Graphique trafic
+
+## 4. ONGLETS
+| Onglet | État |
+|--------|------|
+| Informations générales | ✅ Actif |
+| IPMI | - |
+| Network | - |
+| DNS secondaire | - |
+| Intervention | - |
+| Tasks | - |
+
+## 5. CARTE MATÉRIEL
+| Champ | Valeur |
+|-------|--------|
+| Référence | RISE-1 |
+| Processeur | Intel Xeon E-2386G |
+| Cœurs | 6c/12t @ 3.5 GHz |
+| RAM | 64 GB DDR4 ECC |
+| Storage | 2x 512 GB NVMe SSD |
+| RAID | Software RAID 1 |
+| Bande passante | 1 Gbps illimité |
+
+## 6. CARTE NETWORK
+| Champ | Valeur |
+|-------|--------|
+| IPv4 | 192.168.1.100 (lien) |
+| IPv6 | 2001:41d0:xxx::1/64 (lien) |
+| Gateway IPv4 | 192.168.1.254 |
+| Reverse DNS | ns1234567.ip-... |
+| MAC | 00:11:22:33:44:55 |
+| Datacenter | rbx (Roubaix) |
+| Rack | A1-B2-C3 |
+
+## 7. CARTE SYSTÈME
+| Champ | Valeur | Action |
+|-------|--------|--------|
+| OS | Debian 12 (Bookworm) | - |
+| Boot | Disk dur | - |
+| Mode rescue | Inactif | - |
+| Monitoring | Actif ✅ | - |
+| - | - | Bouton KVM/IPMI |
+| - | - | Bouton Redémarrer |
+| - | - | Bouton Rescue |
+| - | - | Bouton Réinstaller (primary) |
+
+## 8. CARTE CONTRACT
+| Champ | Valeur |
+|-------|--------|
+| Date de création | 15/06/2024 |
+| Prochain Renewal | 15/01/2026 |
+| Engagement | Mensuel |
+| Prix mensuel | 49,99 € HT |
+
+## 9. CARTE OPTIONS ACTIVES
+| Option | Info |
+|--------|------|
+| 🟢 Backup Storage 500 GB | Inclus |
+| 🟢 IP Failover (x2) | 192.168.1.101, 192.168.1.102 |
+| 🟢 vRack | pn-12345 |
+
+- **Lien** : "Gérer les options →"
+
+## 10. GRAPHIQUE TRAFIC NETWORK
+- **Période** : 30 derniers jours
+- **Métriques** :
+  - Trafic entrant : 1.2 TB
+  - Trafic sortant : 3.8 TB
+  - Total : 5.0 TB
+- **Légende** : Entrant (bleu), Sortant (vert)
+
+## 11. APIS & ENDPOINTS
+- GET /dedicated/server/{serviceName}
+  - Informations complètes du serveur
+- GET /dedicated/server/{serviceName}/statistics
+  - Statistiques Network
+- GET /dedicated/server/{serviceName}/serviceInfos
+  - Informations Contract
+- GET /dedicated/server/{serviceName}/option
+  - Options actives

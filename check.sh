@@ -1,0 +1,1 @@
+find old_manager_svg/ | grep \.svg$ | wc -l; find old_manager_svg/ | grep \.txt$ | wc -l; find target_manager_svg/ | grep \.svg$ | wc -l; find target_manager_svg/ | grep \.txt$ | wc -l; find new_manager_svg/ | grep \.svg$ | wc -l

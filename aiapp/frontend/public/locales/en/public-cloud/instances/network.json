@@ -1,0 +1,17 @@
+{
+  "title": "Network Configuration",
+  "columns": {
+    "ip": "IP Address",
+    "version": "Version"
+  },
+  "public": {
+    "title": "Public IPs",
+    "none": "No public IP attached.",
+    "attachFloating": "Attach Floating IP"
+  },
+  "private": {
+    "title": "Private IPs",
+    "none": "No private network attached.",
+    "attachNetwork": "Attach private network"
+  }
+}

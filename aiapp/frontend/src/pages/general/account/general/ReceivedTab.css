@@ -1,0 +1,12 @@
+/* GENERAL / ACCOUNT / PROFILE / CONTACTS / RECEIVED - Styles */
+.received-tab { padding: 0; }
+.received-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.requests-list { border: 1px solid #e0e0e0; border-radius: 8px; }
+.request-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+.request-item:last-child { border-bottom: none; }
+.request-info { flex: 1; }
+.request-from { font-weight: 500; }
+.request-service { color: #666; font-size: 12px; }
+.request-actions button { margin-left: 8px; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+.btn-accept { background: #28a745; color: #fff; border: none; }
+.btn-refuse { background: #dc3545; color: #fff; border: none; }

@@ -1,0 +1,29 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-iam-toggle.svg
+Type: Full page with wizard (1440x600)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Dimensions: 1440x600 (height reduced, OK for wizard)
+- Header: height=60px (should be 50px)
+- Breadcrumb present
+- Warning banner #FEF3C7 (OK)
+- Stepper conforme
+
+STRUCTURE:
+- Header OVH present
+- Breadcrumb navigation
+- Wizard content area
+- IAM activation confirmation
+- Warning message
+- Confirm/Cancel buttons
+
+REMARQUES:
+- Header 60px au lieu de 50px
+- Height reduit acceptable pour wizard
+================================================================================

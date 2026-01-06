@@ -1,0 +1,60 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.public-cloud.notebooks.tab-logs.svg
+Path: /home/ubuntu/target_manager_svg/public-cloud/ai/
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. CANVAS DIMENSIONS
+   - viewBox: "0 0 1440 900" ........................... [OK]
+   - width: 1440 ...................................... [OK]
+   - height: 900 ...................................... [OK]
+
+2. NAV1 - HEADER OVH
+   - Position y=0 ..................................... [OK]
+   - Height: 50px ..................................... [FAIL] height=60px
+   - Background: #000E9C .............................. [OK] (uses .bg-header class)
+
+3. NAV2 - SOUS-HEADER
+   - Position y=50 .................................... [FAIL] No dedicated NAV2
+   - Height: 40px ..................................... [FAIL] Missing NAV2 structure
+   - Background: #FFFFFF .............................. [N/A]
+
+4. CONTENT AREA
+   - Start y=105 ...................................... [FAIL] Content starts at y=60
+   - Gap after NAV2: 15px ............................. [FAIL] No proper gap structure
+
+5. LEFT PANEL
+   - Position x=24 .................................... [FAIL] x=0
+   - Width: 280px ..................................... [FAIL] width=240px
+   - Structure ........................................ [PARTIAL] Has sidebar but wrong dimensions
+
+6. RIGHT PANEL
+   - Position x=320 ................................... [FAIL] x=280 (via transform)
+   - Width: 1096px .................................... [FAIL] Variable, not fixed 1096px
+
+================================================================================
+SUMMARY
+================================================================================
+Conformity Score: 3/12 checks passed
+
+CRITICAL ISSUES:
+- NAV1 height is 60px instead of 50px
+- Missing dedicated NAV2 sub-header
+- LEFT PANEL width is 240px instead of 280px
+- LEFT PANEL x position is 0 instead of 24
+- Content area does not start at y=105
+- Non-standard panel layout structure
+
+RECOMMENDATIONS:
+- Redesign following the standard shell template
+- Add proper NAV2 at y=50 with 40px height
+- Adjust LEFT PANEL to x=24, width=280px
+- Adjust RIGHT PANEL to x=320, width=1096px
+- Move content start to y=105 with proper margins
+
+================================================================================

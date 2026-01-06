@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" font-weight="600">Hosted Private Cloud</text>
+  <rect x="205" y="46" width="130" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">VMware</text>
+  <rect x="105" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- Content -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <!-- NAV3 -->
+      <rect x="0" y="0" width="280" height="44" rx="8" fill="#F9FAFB"/>
+      <rect x="12" y="10" width="80" height="24" rx="4" class="bg-primary"/>
+      <text x="52" y="26" class="text-white" font-size="11" text-anchor="middle">Général</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+
+      <!-- Search -->
+      <rect x="12" y="56" width="256" height="34" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+      <text x="26" y="78" class="text-muted" font-size="12">🔍 Rechercher...</text>
+
+      <!-- Service (light) -->
+      <rect x="12" y="102" width="256" height="50" rx="4" fill="#E8F0FE"/>
+      <text x="26" y="122" class="text-dark" font-size="12" font-weight="500">pcc-light-001</text>
+      <text x="26" y="138" class="text-muted" font-size="10">Roubaix │ </text>
+      <text x="78" y="138" class="text-success" font-size="10">🟢 delivered</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <!-- Info Banner -->
+        <rect x="0" y="20" width="1056" height="40" rx="6" class="bg-info"/>
+        <text x="20" y="45" class="text-info" font-size="12">ℹ️ Version Light - Fonctionnalités de base incluses. Upgrade disponible.</text>
+        <text x="950" y="45" class="text-primary" font-size="12">Voir les options →</text>
+
+        <!-- Header -->
+        <text x="0" y="90" class="text-dark" font-size="18" font-weight="600">pcc-light-001</text>
+        <rect x="130" y="75" width="50" height="22" rx="4" class="bg-info"/>
+        <text x="143" y="90" class="text-info" font-size="11">Light</text>
+
+        <!-- NAV4 (limited) -->
+        <g transform="translate(0, 105)">
+          <rect x="0" y="0" width="65" height="26" rx="4" class="bg-primary"/>
+          <text x="32" y="17" class="text-white" font-size="12" text-anchor="middle">General</text>
+          <rect x="75" y="0" width="55" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="102" y="17" class="text-muted" font-size="12" text-anchor="middle">Hosts</text>
+          <rect x="140" y="0" width="80" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="180" y="17" class="text-muted" font-size="12" text-anchor="middle">Datastores</text>
+          <rect x="230" y="0" width="55" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="257" y="17" class="text-muted" font-size="12" text-anchor="middle">Tasks</text>
+        </g>
+
+        <!-- Dashboard 2 columns -->
+        <g transform="translate(0, 150)">
+          <!-- Tile 1 -->
+          <rect x="0" y="0" width="510" height="250" rx="8" class="bg-white"/>
+          <rect x="0" y="0" width="510" height="250" rx="8" class="border"/>
+          <text x="20" y="30" class="text-dark" font-size="15" font-weight="600">Informations générales</text>
+          <text x="20" y="65" class="text-muted" font-size="11">Nom</text>
+          <text x="20" y="82" class="text-dark" font-size="12">pcc-light-001</text>
+          <text x="20" y="110" class="text-muted" font-size="11">Version</text>
+          <text x="20" y="127" class="text-dark" font-size="12">vSphere 7.0</text>
+          <text x="20" y="155" class="text-muted" font-size="11">Pack</text>
+          <rect x="20" y="165" width="50" height="18" rx="4" class="bg-info"/>
+          <text x="30" y="178" class="text-info" font-size="10">Light</text>
+
+          <!-- Tile 2 -->
+          <rect x="530" y="0" width="510" height="250" rx="8" class="bg-white"/>
+          <rect x="530" y="0" width="510" height="250" rx="8" class="border"/>
+          <text x="550" y="30" class="text-dark" font-size="15" font-weight="600">Upgrade disponible</text>
+          <text x="550" y="65" class="text-muted" font-size="12">Passez à une version supérieure pour débloquer :</text>
+          <text x="550" y="95" class="text-dark" font-size="12">• Options de sécurité avancées</text>
+          <text x="550" y="115" class="text-dark" font-size="12">• Gestion des utilisateurs IAM</text>
+          <text x="550" y="135" class="text-dark" font-size="12">• Backup Veeam intégré</text>
+          <text x="550" y="155" class="text-dark" font-size="12">• NSX-T networking</text>
+
+          <rect x="550" y="190" width="150" height="36" rx="4" class="bg-primary"/>
+          <text x="588" y="214" class="text-white" font-size="12">Voir les offres</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

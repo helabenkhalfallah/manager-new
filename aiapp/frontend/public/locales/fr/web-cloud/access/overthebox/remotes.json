@@ -1,0 +1,32 @@
+{
+  "title": "Accès distants",
+  "description": "Connexions WAN agrégées",
+  "table": {
+    "name": "Interface",
+    "type": "Type",
+    "status": "Statut",
+    "publicIp": "IP publique",
+    "priority": "Priorité"
+  },
+  "types": {
+    "ethernet": "Ethernet",
+    "lte": "4G/LTE",
+    "dsl": "xDSL"
+  },
+  "status": {
+    "up": "Connecté",
+    "down": "Déconnecté",
+    "backup": "Backup"
+  },
+  "actions": {
+    "configure": "Configurer",
+    "remove": "Supprimer"
+  },
+  "add": "Ajouter une connexion",
+  "empty": "Aucune connexion distante configurée",
+  "loading": "Chargement...",
+  "error": "Erreur de chargement",
+  "ip": "Adresse IP",
+  "port": "Port",
+  "lastSeen": "Dernière connexion"
+}

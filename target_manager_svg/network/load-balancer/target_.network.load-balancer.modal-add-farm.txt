@@ -1,0 +1,150 @@
+# Cahier des Charges : network/load-balancer - Modal Add Farm
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de creation
+- **Déclencheur** : Bouton "Add une farm de servers"
+- **Objectif** : Create une nouvelle farm de servers
+
+## 2. STRUCTURE MODAL
+- Overlay sombre (50% opacité)
+- Modal centrée (700x750px)
+- Header avec titre et bouton close
+- Formulaire avec champs
+- Footer avec boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsText** : Titre
+- **OdsInput** : Champs texte
+- **OdsSelect** : Dropdowns
+- **OdsRadio** : Sélection protocole
+- **OdsButton** : Cancel/Add
+- **OdsLink** : Options avancées
+
+## 4. HEADER MODAL
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Add une farm de servers" |
+| Bouton close | ✕ (coin droit) |
+| Séparateur | Ligne grise |
+
+## 5. CHAMPS DU FORMULAIRE
+
+### Nom de la farm *
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input text |
+| Placeholder | farm-api-backend |
+| Largeur | 640px |
+| Obligatoire | Oui |
+
+### Protocole *
+| Option | Sélectionné |
+|--------|-------------|
+| HTTP | ● (actif) |
+| TCP | ○ |
+| UDP | ○ |
+
+Type : Radio buttons
+
+### Port *
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input number |
+| Exemple | 8080 |
+| Largeur | 200px |
+| Obligatoire | Oui |
+
+### Zone *
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select dropdown |
+| Exemple | "GRA - Gravelines" |
+| Largeur | 320px |
+| Obligatoire | Oui |
+
+Options zone :
+- GRA - Gravelines
+- FRA - Francfort
+- RBX - Roubaix
+- LIM - Limbourg
+- SBG - Strasbourg
+
+### Méthode de répartition *
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select dropdown |
+| Exemple | "roundrobin - Distribution équitable" |
+| Largeur | 640px |
+| Obligatoire | Oui |
+
+Options méthode :
+- roundrobin - Distribution équitable
+- leastconn - Moins de connections actives
+- source - Affinité IP source
+- first - Premier disponible
+- uri - Basé sur l'URI
+
+### Persistance de session (stickiness)
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select dropdown |
+| Défaut | "Aucune" |
+| Largeur | 640px |
+| Obligatoire | Non |
+
+Options stickiness :
+- Aucune
+- cookie - Cookie applicatif
+- sourceIp - IP source
+
+### Type de probe (health check)
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select dropdown |
+| Exemple | "HTTP" |
+| Largeur | 310px |
+| Obligatoire | Non |
+
+### Chemin de vérification
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input text |
+| Exemple | /health |
+| Largeur | 310px |
+| Visible si | Probe HTTP sélectionné |
+
+## 6. OPTIONS AVANCÉES
+- **Style** : Lien bleu avec "+"
+- **Texte** : "+ Options avancées (timeout, intervalle...)"
+- **Action** : Affiche champs additionnels
+
+### Champs avancés (masqués par défaut)
+| Champ | Type | Description |
+|-------|------|-------------|
+| Timeout client | Number | Timeout connection client (ms) |
+| Timeout server | Number | Timeout réponse server (ms) |
+| Intervalle probe | Number | Intervalle health check (ms) |
+| Seuil DOWN | Number | Échecs avant DOWN |
+| Seuil UP | Number | Success avant UP |
+
+## 7. FOOTER MODAL
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Cancel | Outline (bordure grise) | Gauche |
+| Add | Primary (bleu) | Droite |
+
+## 8. VALIDATION
+| Champ | Rule |
+|-------|-------|
+| Nom | Requis, alphanumérique + tirets |
+| Port | Requis, 1-65535 |
+| Zone | Requis |
+| Méthode | Requis |
+
+## 9. APIS & ENDPOINTS
+- POST /ipLoadbalancing/{serviceName}/http/farm - Create farm HTTP
+- POST /ipLoadbalancing/{serviceName}/tcp/farm - Create farm TCP
+- POST /ipLoadbalancing/{serviceName}/udp/farm - Create farm UDP
+
+

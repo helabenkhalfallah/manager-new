@@ -1,0 +1,99 @@
+/* ============================================================
+   GENERAL / CARBON / DASHBOARD - Styles
+   ============================================================ */
+
+.carbon-dashboard { padding: 24px; }
+.carbon-dashboard h2 { font-size: 24px; font-weight: 600; margin: 0 0 8px 0; }
+.carbon-dashboard .subtitle { color: #666; margin: 0 0 32px 0; }
+.carbon-dashboard h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.loading { color: #666; }
+
+.carbon-summary {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.total-card {
+  background: linear-gradient(135deg, #0050d3, #00a86b);
+  color: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.total-value { display: block; font-size: 48px; font-weight: 700; }
+.total-unit { display: block; font-size: 18px; opacity: 0.9; }
+.total-period { display: block; font-size: 14px; opacity: 0.7; margin-top: 8px; }
+
+.equivalents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.equivalent-card {
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.eq-icon { display: block; font-size: 32px; margin-bottom: 8px; }
+.eq-value { display: block; font-size: 24px; font-weight: 600; color: #333; }
+.eq-unit { display: block; font-size: 14px; color: #666; }
+
+.carbon-breakdown { margin-bottom: 32px; }
+
+.breakdown-item {
+  display: grid;
+  grid-template-columns: 200px 1fr 150px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.service-name { font-weight: 500; }
+.service-value { text-align: right; color: #666; font-size: 14px; }
+
+.progress-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #00a86b;
+  border-radius: 4px;
+}
+
+.history-chart {
+  display: flex;
+  gap: 8px;
+  height: 150px;
+  align-items: flex-end;
+}
+
+.history-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.history-bar .bar {
+  width: 100%;
+  background: #0050d3;
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+}
+
+.history-bar .month {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}

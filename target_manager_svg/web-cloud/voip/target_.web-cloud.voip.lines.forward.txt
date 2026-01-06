@@ -1,0 +1,63 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.forward.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}/forward
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033912345678         | Route param {serviceName}                     |
+| Poste Direction       | GET /telephony/{ba}/line/{sn} → description   |
+| Toggle ON/OFF         | GET /telephony/{ba}/line/{sn}/options → forward* |
+| +33 6 12 34 56 78     | GET /telephony/{ba}/line/{sn}/options → forwardNoReply |
+| 20 secondes           | GET /telephony/{ba}/line/{sn}/options → forwardNoReplyDelay |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Transferts
+   - NAV3: General | Phone | Calls | [Transferts] | Email | Consommation | Options
+   - NAV4: [Inconditionnel] | Occupation | Non-réponse
+   - Card "Renvoi inconditionnel": Toggle + number + bouton Activer
+   - Bannière info statut
+   - Cards preview: Occupation + Non-réponse (avec liens vers config)
+   - Bannière info modifications
+
+# TYPES DE RENVOI
+| Type           | Description                                   |
+|----------------|-----------------------------------------------|
+| Inconditionnel | Tous les calls renvoyés, phone ne sonne pas |
+| Occupation     | Renvoi si line occupée                       |
+| Non-réponse    | Renvoi après X secondes sans décrocher        |
+
+# INTERACTIONS
+- Clic NAV4 sous-tab → Navigation entre types de renvoi
+- Toggle ON/OFF → Active/désactive le renvoi
+- Input number → Saisie number destination
+- Clic "Activer" → Activation du renvoi
+- Clic "Configurer →" → Navigation vers config detaillée
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}/options              → Options line (forwards)
+PUT /telephony/{ba}/line/{sn}/options              → Edit options
+POST /telephony/{ba}/line/{sn}/options/forward     → Configurer renvoi
+
+# OPTIONS FORWARD (API)
+| Champ              | Type    | Description                    |
+|--------------------|---------|--------------------------------|
+| forwardUnconditional | boolean | Renvoi inconditionnel actif  |
+| forwardUnconditionalNumber | string | Number destination       |
+| forwardBusy        | boolean | Renvoi sur occupation actif    |
+| forwardBusyNumber  | string  | Number destination occupation  |
+| forwardNoReply     | boolean | Renvoi sur non-réponse actif   |
+| forwardNoReplyNumber | string | Number destination non-réponse |
+| forwardNoReplyDelay | integer | Délai avant renvoi (secondes) |
+
+================================================================================

@@ -1,0 +1,36 @@
+# Cahier des Charges : public-cloud/load-balancer - Modal Delete Health Monitor
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete le health monitor
+- **Type** : Modal warning avec confirmation
+- **Objectif** : Delete un health monitor d'un pool
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 450x180px
+- Header avec icône warning + titre
+- Question de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container compact
+- **OdsIcon** : Warning (⚠) orange dans cercle jaune
+- **OdsText** : Question
+- **OdsButton** : Cancel (outline gris), Delete (danger rouge)
+
+## 4. HEADER
+- Icône ⚠ orange dans cercle jaune (#FEF3C7)
+- Titre : "Delete le health monitor"
+
+## 5. QUESTION
+"Delete "health-monitor-http" du pool ?"
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline gris | Gauche | Close modal |
+| Delete | Danger rouge (#DC2626) | Droite | DELETE health monitor |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/region/{regionName}/loadbalancing/healthMonitor/{healthMonitorId}
+  - Delete le health monitor

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Web Cloud</text>
+  <rect x="105" y="46" width="70" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Domaines</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Hebergement</text>
+  <text x="230" y="75" class="text-muted" font-size="14">Emails</text>
+  <text x="290" y="75" class="text-primary" font-size="14" font-weight="600">Base de donnees</text>
+  <rect x="285" y="85" width="110" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(20, 20)">
+      <!-- Header -->
+      <text x="0" y="-5" class="text-muted" font-size="11">Web Cloud Database</text>
+      <text x="0" y="20" class="text-dark" font-size="20" font-weight="600">sqlprive123456.mysql</text>
+      <text x="0" y="42" class="text-muted" font-size="12" font-style="italic">Ma base production</text>
+
+      <!-- Expiration badge -->
+      <g transform="translate(0, 55)">
+        <rect x="0" y="0" width="280" height="28" rx="4" fill="#F3F4F6"/>
+        <text x="12" y="19" class="text-muted" font-size="11">Expire le 15 mars 2026 - Renouvellement automatique</text>
+      </g>
+
+      <!-- Action button -->
+      <g transform="translate(1150, 10)">
+        <rect x="0" y="0" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="90" y="23" class="text-dark" font-size="12" text-anchor="middle">Actions ▼</text>
+      </g>
+
+      <!-- Action menu open -->
+      <g transform="translate(1150, 50)">
+        <rect x="0" y="0" width="180" height="130" rx="4" fill="#FFFFFF" stroke="#E5E7EB" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.1))"/>
+        <text x="15" y="28" class="text-dark" font-size="12">Redemarrer</text>
+        <line x1="0" y1="40" x2="180" y2="40" class="divider"/>
+        <text x="15" y="63" class="text-dark" font-size="12">Changer de proprietaire</text>
+        <line x1="0" y1="75" x2="180" y2="75" class="divider"/>
+        <text x="15" y="98" class="text-dark" font-size="12">Gestion des contacts</text>
+        <line x1="0" y1="110" x2="180" y2="110" class="divider"/>
+        <text x="15" y="123" class="text-danger" font-size="12">Resilier</text>
+      </g>
+
+      <!-- Tabs (NAV4) -->
+      <g transform="translate(0, 95)">
+        <rect x="0" y="0" width="160" height="36" rx="4" fill="#0050D7"/>
+        <text x="80" y="23" class="text-white" font-size="12" text-anchor="middle">Informations generales</text>
+        <text x="200" y="23" class="text-muted" font-size="12">Utilisateurs et droits</text>
+        <text x="340" y="23" class="text-muted" font-size="12">Bases de donnees</text>
+        <text x="480" y="23" class="text-muted" font-size="12">IPs autorisees</text>
+        <text x="600" y="23" class="text-muted" font-size="12">Metriques</text>
+        <text x="700" y="23" class="text-muted" font-size="12">Logs</text>
+        <text x="770" y="23" class="text-muted" font-size="12">Configuration</text>
+        <text x="880" y="23" class="text-muted" font-size="12">Taches</text>
+      </g>
+
+      <!-- Tiles -->
+      <g transform="translate(0, 150)">
+        <!-- Left column -->
+        <g transform="translate(0, 0)">
+          <!-- General info tile -->
+          <rect x="0" y="0" width="640" height="320" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="20" y="30" class="text-dark" font-size="14" font-weight="600">Informations generales</text>
+
+          <text x="20" y="65" class="text-muted" font-size="11">Etat du service</text>
+          <rect x="130" y="50" width="70" height="22" rx="11" class="bg-success"/>
+          <text x="165" y="65" class="text-success" font-size="10" text-anchor="middle">Demarre</text>
+
+          <text x="20" y="100" class="text-muted" font-size="11">Version</text>
+          <text x="130" y="100" class="text-dark" font-size="12">MySQL 8.0</text>
+          <text x="540" y="100" class="text-primary" font-size="11">Modifier</text>
+
+          <text x="20" y="135" class="text-muted" font-size="11">Saturation CPU</text>
+          <rect x="130" y="120" width="55" height="22" rx="11" class="bg-success"/>
+          <text x="157" y="135" class="text-success" font-size="10" text-anchor="middle">0%</text>
+          <text x="540" y="135" class="text-primary" font-size="11">Details</text>
+
+          <text x="20" y="170" class="text-muted" font-size="11">RAM</text>
+          <rect x="130" y="155" width="55" height="22" rx="11" class="bg-success"/>
+          <text x="157" y="170" class="text-success" font-size="10" text-anchor="middle">2 Go</text>
+          <text x="200" y="170" class="text-muted" font-size="10">Aucune erreur OOM</text>
+          <text x="540" y="170" class="text-primary" font-size="11">Modifier</text>
+
+          <text x="20" y="205" class="text-muted" font-size="11">Espace utilise</text>
+          <rect x="130" y="195" width="200" height="8" rx="4" fill="#E5E7EB"/>
+          <rect x="130" y="195" width="70" height="8" rx="4" fill="#059669"/>
+          <text x="345" y="205" class="text-dark" font-size="10">350 Mo / 1 Go</text>
+          <text x="540" y="205" class="text-primary" font-size="11">Actualiser</text>
+
+          <text x="20" y="240" class="text-muted" font-size="11">Datacentre</text>
+          <text x="130" y="240" class="text-dark" font-size="12">eu-west-gra</text>
+
+          <text x="20" y="275" class="text-muted" font-size="11">Host</text>
+          <text x="130" y="275" class="text-dark" font-size="12">sqlprive123456.mysql.db</text>
+
+          <text x="20" y="310" class="text-muted" font-size="11">Renouvellement</text>
+          <text x="130" y="310" class="text-dark" font-size="12">mars 2026</text>
+        </g>
+
+        <!-- Connection info tile -->
+        <g transform="translate(660, 0)">
+          <rect x="0" y="0" width="340" height="320" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="20" y="30" class="text-dark" font-size="14" font-weight="600">Informations de connexion</text>
+
+          <text x="20" y="60" class="text-dark" font-size="12" font-weight="500">SQL</text>
+
+          <text x="20" y="90" class="text-muted" font-size="11">Nom d'hote</text>
+          <text x="120" y="90" class="text-dark" font-size="12">sqlprive123456.mysql.db</text>
+
+          <text x="20" y="120" class="text-muted" font-size="11">Port</text>
+          <text x="120" y="120" class="text-dark" font-size="12">35000</text>
+
+          <text x="20" y="150" class="text-muted" font-size="11">Utilisateurs</text>
+          <text x="120" y="150" class="text-primary" font-size="12">Voir onglet utilisateurs</text>
+
+          <text x="20" y="180" class="text-muted" font-size="11">Certificat</text>
+          <text x="120" y="180" class="text-dark" font-size="12">SSL/TLS</text>
+          <text x="200" y="180" class="text-primary" font-size="11">Voir</text>
+
+          <line x1="20" y1="200" x2="320" y2="200" class="divider"/>
+
+          <text x="20" y="225" class="text-dark" font-size="12" font-weight="500">SFTP</text>
+
+          <text x="20" y="255" class="text-muted" font-size="11">Utilisateur</text>
+          <text x="120" y="255" class="text-dark" font-size="12">admin</text>
+
+          <text x="20" y="285" class="text-muted" font-size="11">Mot de passe</text>
+          <text x="120" y="285" class="text-dark" font-size="12">********</text>
+          <text x="200" y="285" class="text-primary" font-size="11">Modifier</text>
+
+          <text x="20" y="310" class="text-muted" font-size="11">Port SFTP</text>
+          <text x="120" y="310" class="text-dark" font-size="12">22</text>
+        </g>
+      </g>
+
+      <!-- Guides sidebar -->
+      <g transform="translate(1020, 150)">
+        <rect x="0" y="0" width="310" height="200" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="20" y="30" class="text-dark" font-size="14" font-weight="600">Guides</text>
+
+        <g transform="translate(20, 55)">
+          <text x="0" y="0" class="text-primary" font-size="12">→ Premiers pas avec Cloud Databases</text>
+          <text x="0" y="30" class="text-primary" font-size="12">→ Se connecter a la base de donnees</text>
+          <text x="0" y="60" class="text-primary" font-size="12">→ Configurer le firewall</text>
+          <text x="0" y="90" class="text-primary" font-size="12">→ Gerer les utilisateurs et droits</text>
+          <text x="0" y="120" class="text-primary" font-size="12">→ Sauvegarder et restaurer</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+/* PUBLIC-CLOUD / PROJET / GENERAL - Styles */
+.general-tab { padding: 0; }
+.general-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.project-info { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+.project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.project-name { font-size: 20px; font-weight: 600; }
+.project-status { padding: 4px 12px; border-radius: 4px; font-size: 12px; }
+.project-status.ok { background: #d4edda; color: #155724; }
+.project-status.creating { background: #fff3cd; color: #856404; }
+.project-status.suspended { background: #f8d7da; color: #721c24; }
+.project-detail { display: flex; gap: 24px; font-size: 14px; color: #666; }
+.project-actions { display: flex; gap: 12px; margin-top: 16px; }
+.btn-edit { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.btn-delete { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }

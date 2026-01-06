@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.bare-metal.ip.modal-firewall-rule-delete.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 500 220     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 500x220px (compact)
+- Modal container: 400x160px
+- Header: Red/Error style #FEE2E2 (destructive action)
+- Close button: Present (x) in red
+- Content: Simple delete rule confirmation
+- Action buttons: Cancel + Supprimer (red #DC2626)
+
+DESIGN NOTES:
+- Uses system-ui font instead of Source Sans Pro
+- Correctly uses red/error styling for destructive action
+- Compact modal appropriate for simple confirmation
+- Position number shown in confirmation text
+
+VERDICT: CONFORME (Modal type - Destructive action)
+- This is a deletion confirmation modal
+- Proper use of error colors for destructive action
+- Compact and focused design
+- Minor: Should use Source Sans Pro font
+
+================================================================================

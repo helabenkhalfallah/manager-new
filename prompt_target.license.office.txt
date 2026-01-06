@@ -1,0 +1,458 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > Office 365
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/office
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar (liste des tenants/domains)
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Users/Domains/Tâches (spécifique)
+- Gestion des users et domains Office 365
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ cPanel │ Plesk │ DirectAdmin │ CloudLinux │ Windows │ SQL │ Office●
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │  ← Vue récapitulative
+    │   │ ○ acme.com        │  ← Tenants (domains)
+    │   │ ● example.org  ←  │
+    │   │ ○ startup.io      │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI tenant spécifique:
+            NAV4: [Users●] [Domains] [Tâches]
+```
+
+##############################################################################
+# 2. SPÉCIFICITÉ OFFICE 365 : TENANTS & USERS
+##############################################################################
+
+Office 365 fonctionne par tenant (domaine). Chaque tenant peut avoir
+plusieurs users avec différentes licenses.
+
+### Types de licenses users
+
+| License | Description | Prix/utilisateur |
+|---------|-------------|------------------|
+| Business Basic | Email + Web Apps | €5.10/mois |
+| Business Standard | Desktop Apps + Email | €10.50/mois |
+| Business Premium | Standard + Security | €18.60/mois |
+| Apps for Business | Desktop Apps only | €8.80/mois |
+| E3 | Enterprise Standard | €34.40/mois |
+| E5 | Enterprise Premium | €52.80/mois |
+
+##############################################################################
+# 3. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Tab Récapitulatif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses Office 365 - Vue d'ensemble                    [+ Commander]       │
+│ 7 tenants • 42 users • Coût total: €523.80 HT/mois                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV4: [Récapitulatif●] [Tâches]                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ 🏢 Tenants │ │ 👥 Users   │ │ € Coût/mois│ │ ⚠ Alertes  │               │
+│  │     7      │ │    42      │ │  €523.80   │ │     1      │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Tenant          │ Users │ Licenses prédominantes │ Coût │ ⋮  │   │
+│  ├─────────────────┼──────────────┼────────────────────────┼──────┼────┤   │
+│  │ acme.com        │     15       │ Business Standard      │ €157 │ ⋮  │   │
+│  │ example.org     │     12       │ Business Premium       │ €223 │ ⋮  │   │
+│  │ startup.io      │      8       │ Business Basic         │ €41  │ ⋮  │   │
+│  │ enterprise.net  │      5       │ E3                     │ €172 │ ⋮  │   │
+│  │ small.biz       │      2       │ Apps for Business      │ €18  │ ⋮  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-5 sur 7                                 [‹] [1] [2] [›]       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Colonnes tableau récapitulatif
+
+| Colonne | Width | Contenu |
+|---------|-------|---------|
+| Tenant | 150px | Nom de domaine |
+| Users | 100px | Nombre d'users |
+| Licenses prédominantes | 180px | Type license le plus utilisé |
+| Coût | 80px | Coût mensuel |
+| Actions | 50px | Menu ⋮ |
+
+##############################################################################
+# 4. RIGHT PANEL - VUE TENANT SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Office 365 - example.org                                    [⋮ Actions]     │
+│ 12 users • Coût: €223.20 HT/mois • ✓ Actif                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Users●] [Domains] [Tâches]
+
+#### Tab Users (défaut)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Users (12)                                        [+ Ajouter]        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  🔍 Rechercher un utilisateur...                                           │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Utilisateur              │ Email              │ License   │ Statut│ ⋮ │   │
+│  ├──────────────────────────┼────────────────────┼───────────┼───────┼───┤   │
+│  │ Jean Dupont              │ jean@example.org   │ Premium   │ ✓     │ ⋮ │   │
+│  │ Marie Martin             │ marie@example.org  │ Premium   │ ✓     │ ⋮ │   │
+│  │ Pierre Durand            │ pierre@example.org │ Standard  │ ✓     │ ⋮ │   │
+│  │ Sophie Bernard           │ sophie@example.org │ Standard  │ ✓     │ ⋮ │   │
+│  │ Lucas Petit              │ lucas@example.org  │ Basic     │ ✓     │ ⋮ │   │
+│  │ Emma Leroy               │ emma@example.org   │ Premium   │ ⚠     │ ⋮ │   │
+│  │ Hugo Moreau              │ hugo@example.org   │ Standard  │ ✓     │ ⋮ │   │
+│  │ Léa Garcia               │ lea@example.org    │ Standard  │ ✓     │ ⋮ │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-8 sur 12                                [‹] [1] [2] [›]       │
+│                                                                             │
+│  Répartition des licenses:                                                  │
+│  ┌───────────────────────────────────────────────────────────────┐         │
+│  │ Business Premium   ████████████████████ 5 (42%)               │         │
+│  │ Business Standard  ██████████████ 4 (33%)                     │         │
+│  │ Business Basic     ████████ 3 (25%)                           │         │
+│  └───────────────────────────────────────────────────────────────┘         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Tab Domains
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Domains associés (2)                                    [+ Ajouter]        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Domaine         │ Type      │ Statut      │ MX     │ SPF    │ ⋮    │   │
+│  ├─────────────────┼───────────┼─────────────┼────────┼────────┼──────┤   │
+│  │ example.org     │ Principal │ ✓ Vérifié   │ ✓      │ ✓      │ ⋮    │   │
+│  │ example.com     │ Alias     │ ✓ Vérifié   │ ✓      │ ✓      │ ⋮    │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Configuration DNS requise pour example.org                          │   │
+│  │ ───────────────────────────────────────────────────────────────────│   │
+│  │                                                                     │   │
+│  │ Enregistrement MX:                                                  │   │
+│  │ example.org.  MX  0  example-org.mail.protection.outlook.com       │   │
+│  │                                                     [📋 Copier]     │   │
+│  │                                                                     │   │
+│  │ Enregistrement SPF:                                                 │   │
+│  │ example.org.  TXT  "v=spf1 include:spf.protection.outlook.com -all"│   │
+│  │                                                     [📋 Copier]     │   │
+│  │                                                                     │   │
+│  │ Autodiscover:                                                       │   │
+│  │ autodiscover.example.org.  CNAME  autodiscover.outlook.com         │   │
+│  │                                                     [📋 Copier]     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. MODALS SPÉCIFIQUES OFFICE 365
+##############################################################################
+
+### Modal Ajouter utilisateur
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter un utilisateur                                                  ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Tenant: example.org                                                        │
+│                                                                             │
+│  Prénom *                              Nom *                                │
+│  ┌────────────────────────┐            ┌────────────────────────┐          │
+│  │ Jean                   │            │ Dupont                 │          │
+│  └────────────────────────┘            └────────────────────────┘          │
+│                                                                             │
+│  Adresse email *                                                            │
+│  ┌────────────────────────────────────────────────────────────────┐        │
+│  │ jean.dupont            │ @ │ example.org              ▼        │        │
+│  └────────────────────────────────────────────────────────────────┘        │
+│                                                                             │
+│  Type de license *                                                          │
+│  ┌────────────────────────────────────────────────────────────────┐        │
+│  │ ○ Business Basic            €5.10 HT/mois                      │        │
+│  │ ● Business Standard         €10.50 HT/mois                     │        │
+│  │ ○ Business Premium          €18.60 HT/mois                     │        │
+│  │ ○ Apps for Business         €8.80 HT/mois                      │        │
+│  └────────────────────────────────────────────────────────────────┘        │
+│                                                                             │
+│  Mot de passe                                                               │
+│  ○ Générer automatiquement et envoyer par email                            │
+│  ● Définir manuellement                                                    │
+│  ┌────────────────────────────────────────────────────────────────┐        │
+│  │ ••••••••••••                                       👁️          │        │
+│  └────────────────────────────────────────────────────────────────┘        │
+│                                                                             │
+│                                        [Annuler]  [Ajouter]                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Modifier utilisateur
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Modifier l'utilisateur                                                  ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Utilisateur: Jean Dupont (jean@example.org)                                │
+│                                                                             │
+│  License actuelle: Business Standard (€10.50 HT/mois)                       │
+│                                                                             │
+│  Nouvelle license                                                           │
+│  ┌────────────────────────────────────────────────────────────────┐        │
+│  │ ○ Business Basic            €5.10 HT/mois   (économie -€5.40)  │        │
+│  │ ─ Business Standard         €10.50 HT/mois  (actuel)           │        │
+│  │ ● Business Premium          €18.60 HT/mois  (+€8.10)           │        │
+│  │ ○ Apps for Business         €8.80 HT/mois   (économie -€1.70)  │        │
+│  └────────────────────────────────────────────────────────────────┘        │
+│                                                                             │
+│  Actions disponibles:                                                       │
+│  [Réinitialiser le mot de passe]                                           │
+│  [Bloquer la connexion]                                                    │
+│                                                                             │
+│                                        [Annuler]  [Enregistrer]             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Ajouter domaine
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter un domaine                                                      ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Tenant: example.org                                                        │
+│                                                                             │
+│  Nom de domaine *                                                           │
+│  ┌────────────────────────────────────────────────────────────────┐        │
+│  │ example.fr                                                     │        │
+│  └────────────────────────────────────────────────────────────────┘        │
+│                                                                             │
+│  Type                                                                       │
+│  ○ Domaine principal (remplace example.org)                                │
+│  ● Domaine alias (les emails seront redirigés vers le domaine principal)   │
+│                                                                             │
+│  ⚠️ Vous devrez configurer les enregistrements DNS pour valider            │
+│     la propriété du domaine.                                               │
+│                                                                             │
+│                                        [Annuler]  [Ajouter]                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Supprimer utilisateur
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Supprimer l'utilisateur                                                 ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ⚠️ Attention                                                               │
+│                                                                             │
+│  Vous êtes sur le point de supprimer:                                       │
+│  Jean Dupont (jean@example.org)                                             │
+│                                                                             │
+│  Cette action va:                                                           │
+│  • Supprimer la boîte email et son contenu                                 │
+│  • Révoquer l'accès aux applications Office                                │
+│  • Supprimer les données OneDrive                                          │
+│                                                                             │
+│  ☐ Transférer les données vers un autre utilisateur                        │
+│    [Sélectionner un utilisateur ▼]                                         │
+│                                                                             │
+│  ☐ Je comprends que cette action est irréversible                          │
+│                                                                             │
+│                                        [Annuler]  [Supprimer]               │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. APIS & ENDPOINTS
+##############################################################################
+
+### Liste et détails
+
+```
+GET /license/office/domain
+→ Response: ["acme.com", "example.org", "startup.io"]
+
+GET /license/office/domain/{domain}
+→ Response: {
+    domain: "example.org",
+    status: "ok",
+    creationDate: "2024-01-15",
+    quantity: 12,
+    additionalDomains: ["example.com"]
+  }
+
+GET /license/office/domain/{domain}/account
+→ Response: [
+    {
+      id: "user-123",
+      firstName: "Jean",
+      lastName: "Dupont",
+      email: "jean@example.org",
+      licenseType: "BUSINESS_STANDARD",
+      status: "ok"
+    },
+    ...
+  ]
+```
+
+### Actions users
+
+```
+POST /license/office/domain/{domain}/account
+Body: {
+  firstName: "Jean",
+  lastName: "Dupont",
+  email: "jean",
+  licenseType: "BUSINESS_STANDARD",
+  password: "..." 
+}
+
+PUT /license/office/domain/{domain}/account/{id}
+Body: { licenseType: "BUSINESS_PREMIUM" }
+
+DELETE /license/office/domain/{domain}/account/{id}
+
+POST /license/office/domain/{domain}/account/{id}/resetPassword
+```
+
+### Actions domains
+
+```
+POST /license/office/domain/{domain}/additionalDomain
+Body: { domain: "example.fr", type: "ALIAS" }
+
+DELETE /license/office/domain/{domain}/additionalDomain/{additionalDomain}
+```
+
+### Tâches
+
+```
+GET /license/office/domain/{domain}/tasks
+→ Response: [{
+    id: 12345,
+    action: "addUser",
+    status: "done",
+    progress: 100
+  }]
+```
+
+##############################################################################
+# 7. MAPPING LICENSES
+##############################################################################
+
+| API licenseType | Label affiché | Apps Web | Apps Desktop | Email |
+|-----------------|---------------|----------|--------------|-------|
+| BUSINESS_BASIC | Business Basic | ✓ | ✕ | ✓ |
+| BUSINESS_STANDARD | Business Standard | ✓ | ✓ | ✓ |
+| BUSINESS_PREMIUM | Business Premium | ✓ | ✓ | ✓ + Security |
+| APPS_FOR_BUSINESS | Apps for Business | ✓ | ✓ | ✕ |
+| E3 | Enterprise E3 | ✓ | ✓ | ✓ + Advanced |
+| E5 | Enterprise E5 | ✓ | ✓ | ✓ + Premium |
+
+##############################################################################
+# 8. INTERACTIONS
+##############################################################################
+
+| Action | Résultat |
+|--------|----------|
+| Clic "+ Ajouter" (users) | Ouvre modal ajout utilisateur |
+| Clic "+ Ajouter" (domains) | Ouvre modal ajout domaine |
+| Clic ⋮ utilisateur | Menu: Modifier, Réinit. mdp, Supprimer |
+| Clic ⋮ domaine | Menu: Supprimer (si alias) |
+| 📋 Copier DNS | Copie config DNS dans presse-papiers |
+
+##############################################################################
+# 9. ÉTATS SPÉCIAUX
+##############################################################################
+
+### Domaine en attente de vérification
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Domains associés (2)                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Domaine         │ Type      │ Statut           │ MX  │ SPF  │ ⋮    │   │
+│  ├─────────────────┼───────────┼──────────────────┼─────┼──────┼──────┤   │
+│  │ example.org     │ Principal │ ✓ Vérifié        │ ✓   │ ✓    │ ⋮    │   │
+│  │ example.fr      │ Alias     │ ⏳ En attente    │ ✕   │ ✕    │ ⋮    │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ⚠️ example.fr est en attente de vérification DNS                          │
+│     Ajoutez les enregistrements ci-dessous puis cliquez sur "Vérifier"     │
+│                                                                             │
+│     [Vérifier le domaine]                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Utilisateur bloqué
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ │ Emma Leroy      │ emma@example.org │ Premium │ 🔒 Bloqué │ ⋮ │           │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+================================================================================
+FIN PROMPT TARGET LICENSE > OFFICE 365
+================================================================================

@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-dc-kms-add.svg
+Type: Wizard (900x650)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Wizard autonome
+[OK] Dimensions: 900x650
+[OK] Header: #000E9C (60px)
+[OK] Stepper 2 etapes horizontal
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Ajouter un serveur KMS"
+- Etape 1/2: Configuration
+- Formulaire:
+  - Adresse IP (obligatoire)
+  - Description (optionnel)
+  - Empreinte SSL (obligatoire)
+- Checkbox documentation avec lien externe
+- Boutons Annuler / Suivant
+
+================================================================================

@@ -1,0 +1,47 @@
+# Cahier des Charges : web-cloud/web-office - Onglet Licences
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Microsoft 365 - Onglet Licences
+- **Type** : Onglet avec cartes
+- **Objectif** : Visualiser les licences par type
+
+## 2. STRUCTURE PAGE
+- Carte info service
+- Onglets (Licences actif)
+- Cartes par type de licence
+- Summary mensuel
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Users, Licences (actif), Consommation
+- **OdsCard** : Carte par licence
+- **OdsBadge** : Nombre actif
+- **OdsProgress** : Utilisation quota
+- **OdsMessage** : Summary
+
+## 4. CARTES LICENCES
+| Licence | Prix unitaire | Description |
+|---------|---------------|-------------|
+| Business Basic | 5,60 € HT/mois | Standard |
+| Business Standard | 11,70 € HT/mois | Avec apps Office |
+| Business Premium | 20,60 € HT/mois | Sécurité avancée |
+
+## 5. INFORMATIONS PAR CARTE
+| Champ | Type | Description |
+|-------|------|-------------|
+| Nom licence | Text bold | Microsoft 365 Business Basic |
+| Badge actives | Badge vert | 8 actives |
+| Prix unitaire | Text | 5,60 € HT/mois |
+| Total mensuel | Text bold | 44,80 € HT |
+| Barre utilisation | Progress | 8/10 |
+
+## 6. SUMMARY
+| Champ | Valeur |
+|-------|--------|
+| Fond | Bleu clair |
+| Total licences actives | 12 |
+| Coût estimé | 91,60 € HT/mois |
+| Bouton | Orderr plus |
+
+## 7. APIS & ENDPOINTS
+- GET /license/office/{service}/license - Liste licences
+

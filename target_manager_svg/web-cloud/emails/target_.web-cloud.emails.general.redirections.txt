@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.redirections.svg
+Route:   /web-cloud/emails/{domain}/redirections
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG               | Source API                                |
+|---------------------------|-------------------------------------------|
+| contact@example.com       | GET /email/domains/{d}/redirections → from|
+| jean.dupont@gmail.com     | GET /email/domains/{d}/redirections → to  |
+| Oui/Non                   | → keepLocalCopy                           |
+| Active                     | → status                                  |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Redirections ACTIF)
+   - Toolbar: Create redirection, Recherche, Refresh
+   - Bannière info
+   - Table redirections
+   - Pagination
+
+# COLONNES TABLE
+
+| Colonne      | Largeur | Contenu                    |
+|--------------|---------|----------------------------|
+| De           | 300px   | Adresse source             |
+| Vers         | 320px   | Adresse destination        |
+| Copie locale | 140px   | Badge Oui/Non              |
+| Statut       | 120px   | Badge Active/Inactive        |
+| Actions      | 136px   | ✎ Edit, × Delete    |
+
+# INTERACTIONS
+
+- Clic "+ Create redirection" → Modal creation
+- Clic ✎ → Modal edit redirection
+- Clic × → Modal confirm deletion
+
+# API ENDPOINTS
+
+GET    /email/domains/{domain}/redirections     → Liste redirections
+POST   /email/domains/{domain}/redirections     → Create redirection
+PUT    /email/domains/{d}/redirections/{id}     → Edit redirection
+DELETE /email/domains/{d}/redirections/{id}     → Delete redirection
+
+================================================================================

@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-lock-disable.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions libres)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 700 480"
+- width: 700
+- height: 480
+
+CONFORMITE MODAL: CONFORME
+- Structure modal avec overlay et help panel
+- Header bleu OVH #000E9C
+- Info et warning banners
+- Boutons Annuler/Valider
+
+STRUCTURE DETECTEE:
+- Overlay semi-transparent
+- Modal 650x440 avec offset
+- Header bleu "Desactiver la protection du Domain"
+- Texte confirmation avec nom domaine
+- Info alert sur code AUTH/INFO
+- Warning alert DNSSEC
+- Help panel lateral "Protection du Domain"
+- Footer avec boutons
+
+DESIGN SYSTEM:
+- [OK] Header bleu OVH #000E9C
+- [OK] Info alert #DBEAFE avec stroke #3B82F6
+- [OK] Warning alert #FEF3C7 avec stroke #F59E0B
+- [OK] Help panel #F9FAFB
+- [OK] Bouton primary #0050D7
+- [OK] Police Source Sans Pro
+
+REMARQUES:
+- Modal bien structuree avec aide contextuelle
+- Bon pattern pour action critique avec warnings
+
+NOTE: SVG modal - dimensions libres acceptees
+================================================================================
+STATUT: CONFORME
+================================================================================

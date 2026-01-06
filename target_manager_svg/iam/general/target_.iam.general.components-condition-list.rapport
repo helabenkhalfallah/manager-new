@@ -1,0 +1,20 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.iam.components.condition-list.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+CRITERES VERIFIES:
+[X] viewBox="0 0 1440 900" - OK
+[X] NAV1 height=50px - OK (y=0 h=50)
+[X] NAV2 y=50 - OK (y=50 h=40, line y=89)
+[X] LEFT PANEL x=24 w=280 - OK (x=24 w=280 dans CONTENT AREA)
+[X] RIGHT PANEL x=320 w=1096 - OK (x=320 w=1096 dans CONTENT AREA)
+
+DETAILS:
+- Structure NAV1/NAV2 conforme
+- NAV1 header bleu #000E9C height=50px
+- NAV2 y=50 height=40px avec divider y=89
+- LEFT PANEL x=24 width=280 avec recherche
+- RIGHT PANEL x=320 width=1096 avec datagrid
+- Layout pixel-perfect conforme

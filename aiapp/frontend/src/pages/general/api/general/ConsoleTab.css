@@ -1,0 +1,7 @@
+/* ============================================================
+   GENERAL API GENERAL CONSOLETAB - Tab styles
+   ============================================================ */
+
+.console-tab { padding: 0; }
+.console-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.console-tab .info-text { color: #666; }

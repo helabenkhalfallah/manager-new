@@ -1,0 +1,65 @@
+# Cahier des Charges : home/billing - Invoices
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Liste des invoices
+- **URL** : /billing/invoices
+- **Objectif** : Consulter et gérer les invoices
+
+## 2. STRUCTURE PAGE
+- Sidebar avec Mes invoices actif
+- Breadcrumb
+- Titre avec description
+- Tabs de navigation
+- Actions de masse + Recherche
+- Datagrid des invoices
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Invoices | Pay As You Go | Suivi des payments | Mes refunds
+- **OdsSelect** : Actions de masse
+- **OdsInput** : Recherche
+- **OdsCheckbox** : Sélection + Invoices papier
+- **OdsDatagrid** : Liste invoices
+- **OdsBadge** : Statuss (Payée, À régler, Impayée)
+- **OdsActionMenu** : Menu contextuel
+- **OdsPagination** : Navigation
+
+## 4. COLONNES DATAGRID
+| Colonne | Largeur | Format |
+|---------|---------|--------|
+| Checkbox | 35px | Sélection |
+| Référence | 130px | Link (FRxxxxxxxx) |
+| N° order | 120px | Text |
+| Date d'émission | 150px | DD/MM/YYYY |
+| Amount HT | 100px | €€,€€ € |
+| Amount TTC | 100px | €€,€€ € |
+| Balance | 100px | €€,€€ € |
+| Status | 80px | Badge |
+| Actions | 50px | Menu ⋮ |
+
+## 5. STATUTS FACTURES
+| Status | Badge | Couleur |
+|--------|-------|---------|
+| Payée | Vert | #DEF7EC |
+| À régler | Jaune | #FEF3C7 |
+| Impayée | Rouge | #FEE2E2 |
+
+## 6. ACTION MENU
+| Option | Action |
+|--------|--------|
+| Voir la version HTML | Ouvre HTML |
+| Voir la version PDF | Télécharge PDF |
+| Voir les details pour cette debt | (si debt) |
+| Régler mon balance immédiatement | (si à régler) |
+
+## 7. ACTIONS MASSE
+- Download en PDF
+- Exporter en CSV
+
+## 8. APIS & ENDPOINTS
+- GET /me/bill - Liste invoices
+- GET /me/bill/{id} - Detail invoice
+- GET /me/bill/{id}/pdf - PDF invoice
+- POST /me/bill/export - Export CSV
+
+

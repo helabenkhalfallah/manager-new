@@ -1,0 +1,71 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.ssh-keys.modal-remove.svg
+Route:   /public-cloud/compute/ssh-keys (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| server-deploy-key        | GET /cloud/project/{serviceName}/sshkey/{id} → name |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 600px, Height: 250px
+- Border radius: 12px
+- Drop shadow
+- Red accent bar at top (6px)
+
+# MODAL HEADER
+- Title: "Delete la key SSH"
+- Close button (×) top right
+- Separator line below
+
+# CONFIRMATION MESSAGE
+- Text: "Êtes-vous sûr de vouloir delete la key SSH"
+- Key name: bold inline
+- Question mark after name
+
+# INFO TEXT
+- "Cette action est irréversible. Les instances utilisant"
+- "cette key ne seront pas affectées."
+- Color: muted gray
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Delete | Danger    | Right    |
+
+# BUTTON STYLES
+- Cancel: white background, gray border
+- Delete: red background (#DC2626), white text
+
+# ACCENT BAR
+- Position: top of modal
+- Height: 6px
+- Color: danger red (#DC2626)
+- Indicates destructive action
+
+# NOTE
+- This is the full-page modal version
+- Different from modal-delete (compact version)
+
+# INTERACTIONS
+- Click × → Close modal
+- Click "Cancel" → Close modal without action
+- Click "Delete" → Delete the SSH key permanently
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/sshkey/{keyId}
+DELETE /cloud/project/{serviceName}/sshkey/{keyId}
+
+================================================================================

@@ -1,0 +1,23 @@
+/* IAM / SETTINGS / SSO - GeneralTab Styles */
+.sso-general-tab { padding: 0; }
+.tab-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tab-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.providers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.provider-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.provider-card.enabled { border-left: 4px solid #28a745; }
+.provider-card.disabled { border-left: 4px solid #6c757d; opacity: 0.7; }
+.provider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.provider-name { font-weight: 600; }
+.provider-type { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+.provider-type.saml { background: #e3f2fd; color: #1565c0; }
+.provider-type.oidc { background: #f3e5f5; color: #7b1fa2; }
+.provider-info { margin-bottom: 8px; }
+.provider-issuer { font-size: 12px; color: #666; font-family: monospace; }
+.provider-status { margin-bottom: 12px; }
+.status-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; }
+.status-badge.active { background: #d4edda; color: #155724; }
+.status-badge.inactive { background: #e9ecef; color: #6c757d; }
+.provider-actions { display: flex; gap: 8px; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

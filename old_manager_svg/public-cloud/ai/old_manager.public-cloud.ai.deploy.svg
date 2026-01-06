@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Storage</text>
+  <text x="190" y="75" class="text-muted" font-size="14">Network</text>
+  <text x="270" y="75" class="text-primary" font-size="14" font-weight="600">AI & Machine Learning</text>
+  <rect x="265" y="85" width="140" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(20, 20)">
+      <text x="0" y="0" class="text-primary" font-size="12">← AI Dashboard</text>
+      <text x="0" y="35" class="text-dark" font-size="18" font-weight="600">AI Deploy</text>
+      <text x="0" y="55" class="text-muted" font-size="12">Deploiement de modeles en production avec exposition via API REST</text>
+
+      <!-- Toolbar -->
+      <g transform="translate(0, 80)">
+        <rect x="0" y="0" width="250" height="36" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+        <text x="15" y="23" class="text-muted" font-size="12">Rechercher...</text>
+
+        <rect x="270" y="0" width="120" height="36" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+        <text x="285" y="23" class="text-muted" font-size="12">Region ▼</text>
+
+        <rect x="410" y="0" width="120" height="36" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+        <text x="425" y="23" class="text-muted" font-size="12">Statut ▼</text>
+
+        <rect x="1122" y="0" width="230" height="36" rx="4" class="bg-primary"/>
+        <text x="1237" y="23" class="text-white" font-size="12" text-anchor="middle">+ Deployer une app</text>
+      </g>
+
+      <!-- Table -->
+      <g transform="translate(0, 135)">
+        <rect x="0" y="0" width="1352" height="40" class="table-header" rx="4"/>
+        <rect x="0" y="36" width="1352" height="4" class="table-header"/>
+        <text x="20" y="26" class="text-dark" font-size="11" font-weight="600">Nom de l'app</text>
+        <text x="200" y="26" class="text-dark" font-size="11" font-weight="600">Region</text>
+        <text x="300" y="26" class="text-dark" font-size="11" font-weight="600">Image</text>
+        <text x="480" y="26" class="text-dark" font-size="11" font-weight="600">URL API</text>
+        <text x="720" y="26" class="text-dark" font-size="11" font-weight="600">Replicas</text>
+        <text x="820" y="26" class="text-dark" font-size="11" font-weight="600">Ressources</text>
+        <text x="1000" y="26" class="text-dark" font-size="11" font-weight="600">Requetes/h</text>
+        <text x="1120" y="26" class="text-dark" font-size="11" font-weight="600">Statut</text>
+
+        <!-- Row 1 -->
+        <rect x="0" y="41" width="1352" height="50" fill="#FFFFFF"/>
+        <text x="20" y="72" class="text-primary" font-size="12">inference-nlp-prod</text>
+        <text x="200" y="72" class="text-dark" font-size="12">GRA11</text>
+        <text x="300" y="72" class="text-dark" font-size="12">nlp-inference:v2.1</text>
+        <text x="480" y="72" class="text-primary" font-size="11">https://nlp-prod.ai.gra11.cloud.ovh.net</text>
+        <text x="720" y="72" class="text-dark" font-size="12">3/3</text>
+        <text x="820" y="72" class="text-dark" font-size="12">GPU V100 / 8 vCPU</text>
+        <text x="1000" y="72" class="text-dark" font-size="12">15,420</text>
+        <rect x="1120" y="58" width="70" height="22" rx="11" class="bg-success"/>
+        <text x="1155" y="73" class="text-success" font-size="10" text-anchor="middle">Running</text>
+        <text x="1310" y="72" class="text-muted" font-size="16">⋮</text>
+        <line x1="0" y1="91" x2="1352" y2="91" class="divider"/>
+
+        <!-- Row 2 -->
+        <rect x="0" y="92" width="1352" height="50" fill="#F9FAFB"/>
+        <text x="20" y="122" class="text-primary" font-size="12">image-classifier</text>
+        <text x="200" y="122" class="text-dark" font-size="12">SBG5</text>
+        <text x="300" y="122" class="text-dark" font-size="12">resnet-classifier:latest</text>
+        <text x="480" y="122" class="text-primary" font-size="11">https://classifier.ai.sbg5.cloud.ovh.net</text>
+        <text x="720" y="122" class="text-dark" font-size="12">2/2</text>
+        <text x="820" y="122" class="text-dark" font-size="12">GPU T4 / 4 vCPU</text>
+        <text x="1000" y="122" class="text-dark" font-size="12">8,250</text>
+        <rect x="1120" y="108" width="70" height="22" rx="11" class="bg-success"/>
+        <text x="1155" y="123" class="text-success" font-size="10" text-anchor="middle">Running</text>
+        <text x="1310" y="122" class="text-muted" font-size="16">⋮</text>
+        <line x1="0" y1="142" x2="1352" y2="142" class="divider"/>
+
+        <!-- Row 3 -->
+        <rect x="0" y="143" width="1352" height="50" fill="#FFFFFF"/>
+        <text x="20" y="173" class="text-primary" font-size="12">speech-to-text</text>
+        <text x="200" y="173" class="text-dark" font-size="12">BHS5</text>
+        <text x="300" y="173" class="text-dark" font-size="12">whisper-api:v3</text>
+        <text x="480" y="173" class="text-primary" font-size="11">https://stt.ai.bhs5.cloud.ovh.net</text>
+        <text x="720" y="173" class="text-dark" font-size="12">1/2</text>
+        <text x="820" y="173" class="text-dark" font-size="12">GPU V100 / 8 vCPU</text>
+        <text x="1000" y="173" class="text-dark" font-size="12">3,100</text>
+        <rect x="1120" y="159" width="70" height="22" rx="11" class="bg-warning"/>
+        <text x="1155" y="174" class="text-warning" font-size="10" text-anchor="middle">Scaling</text>
+        <text x="1310" y="173" class="text-muted" font-size="16">⋮</text>
+      </g>
+
+      <!-- Action menu expanded -->
+      <g transform="translate(1140, 200)">
+        <rect x="0" y="0" width="180" height="210" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="15" y="30" class="text-dark" font-size="12">Voir les metriques</text>
+        <line x1="0" y1="45" x2="180" y2="45" class="divider"/>
+        <text x="15" y="70" class="text-dark" font-size="12">Tester l'API</text>
+        <line x1="0" y1="85" x2="180" y2="85" class="divider"/>
+        <text x="15" y="110" class="text-dark" font-size="12">Redimensionner</text>
+        <line x1="0" y1="125" x2="180" y2="125" class="divider"/>
+        <text x="15" y="150" class="text-dark" font-size="12">Redemarrer</text>
+        <line x1="0" y1="165" x2="180" y2="165" class="divider"/>
+        <text x="15" y="195" fill="#DC2626" font-size="12" font-family="Source Sans Pro">Supprimer</text>
+      </g>
+
+      <!-- Summary stats -->
+      <g transform="translate(0, 330)">
+        <text x="0" y="0" class="text-muted" font-size="12">3 apps deployees - 2 running, 1 scaling</text>
+      </g>
+
+      <!-- API Documentation tile -->
+      <g transform="translate(0, 370)">
+        <rect x="0" y="0" width="650" height="150" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="20" y="30" class="text-dark" font-size="14" font-weight="600">Documentation API</text>
+        
+        <text x="20" y="60" class="text-muted" font-size="11">Authentification</text>
+        <text x="150" y="60" class="text-dark" font-size="11">Bearer Token (AI API Token)</text>
+        
+        <text x="20" y="85" class="text-muted" font-size="11">Format</text>
+        <text x="150" y="85" class="text-dark" font-size="11">JSON / OpenAPI 3.0</text>
+        
+        <text x="20" y="110" class="text-muted" font-size="11">Rate limit</text>
+        <text x="150" y="110" class="text-dark" font-size="11">1000 req/min par defaut</text>
+        
+        <text x="20" y="135" class="text-primary" font-size="11">Voir la documentation complete →</text>
+
+        <!-- Metrics tile -->
+        <rect x="670" y="0" width="650" height="150" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="690" y="30" class="text-dark" font-size="14" font-weight="600">Metriques globales (24h)</text>
+        
+        <text x="690" y="70" class="text-muted" font-size="11">Total requetes</text>
+        <text x="850" y="70" class="text-dark" font-size="16" font-weight="600">26,770</text>
+        
+        <text x="690" y="100" class="text-muted" font-size="11">Latence moyenne</text>
+        <text x="850" y="100" class="text-dark" font-size="16" font-weight="600">125ms</text>
+        
+        <text x="690" y="130" class="text-muted" font-size="11">Taux de succes</text>
+        <text x="850" y="130" class="text-success" font-size="16" font-weight="600">99.8%</text>
+        
+        <text x="1000" y="70" class="text-muted" font-size="11">Cout estime</text>
+        <text x="1120" y="70" class="text-dark" font-size="16" font-weight="600">185.00 €</text>
+      </g>
+    </g>
+  </g>
+</svg>

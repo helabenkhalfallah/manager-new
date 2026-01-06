@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.agents.svg
+Route:   /web-cloud/voip/{billingAccount}/number/{serviceName}/agents
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| +33 800 123 456       | Route param {serviceName}                     |
+| easyHunting           | GET /telephony/{ba}/number/{sn} → featureType |
+| 4 / 5                 | GET agents → actifs / total                   |
+| Jean Dupont           | agents[].name                                 |
+| +33 9 12 34 56 78     | agents[].number                               |
+| En line / Hors line | agents[].status                               |
+| 45                    | agents[].callCount24h                         |
+| 3min 12s              | agents[].averageDuration                      |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers
+4. RIGHT PANEL
+   - Header: Number + badge type + breadcrumb /Agents
+   - NAV3: General | Configuration | [Agents] | Statistics | Horaires
+   - Toolbar: Refresh, Recherche, + Add agent
+   - Cards stats: Agents actifs, Calls en attente, Temps moyen
+   - Table agents: Priorité, Agent, Number, Type, Statut, Calls, Durée
+
+# COLONNES TABLE
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Priorité | 80px | Number + flèches tri |
+| Agent | 200px | Nom de l'agent |
+| Number | 180px | Number de phone |
+| Type | 100px | Interne / Externe |
+| Statut | 100px | Badge En line / Hors line |
+| Calls (24h) | 120px | Nombre d'calls |
+| Durée moy. | 120px | Durée moyenne call |
+| Actions | 136px | Edit / Delete |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic ↻ → Rafraîchir liste
+- Clic "+ Add agent" → Modal ajout agent
+- Clic ▲/▼ priorité → Réordonner agent
+- Clic ✎ → Modal édition agent
+- Clic ✕ → Delete agent (confirmation)
+
+# API ENDPOINTS
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/agent → Liste agents
+POST /telephony/{ba}/number/{sn}/easyHunting/hunting/agent → Add
+PUT /telephony/{ba}/number/{sn}/easyHunting/hunting/agent/{id} → Edit
+DELETE /telephony/{ba}/number/{sn}/easyHunting/hunting/agent/{id} → Delete
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/agent/{id}/status → Statut
+
+================================================================================

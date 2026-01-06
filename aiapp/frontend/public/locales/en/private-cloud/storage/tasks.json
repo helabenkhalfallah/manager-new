@@ -1,0 +1,27 @@
+{
+  "title": "Tasks",
+  "description": "Operations history.",
+  "loading": "Loading...",
+  "empty": "No tasks",
+  "columns": {
+    "id": "ID",
+    "type": "Type",
+    "operation": "Operation",
+    "status": "Status",
+    "createdAt": "Date",
+    "date": "Date",
+    "completedAt": "Completed"
+  },
+  "status": {
+    "pending": "Pending",
+    "running": "Running",
+    "completed": "Completed",
+    "failed": "Failed"
+  },
+  "type": {
+    "createPartition": "Partition creation",
+    "deletePartition": "Partition deletion",
+    "resize": "Resize",
+    "snapshot": "Snapshot"
+  }
+}

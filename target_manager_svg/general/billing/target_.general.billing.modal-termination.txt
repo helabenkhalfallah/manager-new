@@ -1,0 +1,64 @@
+# Cahier des Charges : home/billing - Modal Termination Échéance
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal termination à échéance
+- **Déclencheur** : Action menu "Terminate à échéance"
+- **Objectif** : Programmer la termination à la fin de la période
+
+## 2. STRUCTURE MODAL
+- Header warning (rouge)
+- Service concerné
+- Box conséquences
+- Select raison (optionnel)
+- Checkbox confirmation
+- Note annulation possible
+- Footer actions
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur 600x520px
+- **OdsInput** : Service (readonly)
+- **OdsMessage** : Conséquences (rouge)
+- **OdsSelect** : Raison
+- **OdsCheckbox** : Confirmation
+- **OdsButton** : Cancel, Confirm (rouge)
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "⚠️ Terminate à échéance" |
+| Background | #FEE2E2 |
+| Couleur texte | #991B1B |
+
+## 5. CONSÉQUENCES
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Error (rouge) |
+| Titre | "Conséquences de la termination" |
+| Points | Date désactivation, Suppression données, Libération domain |
+
+## 6. RAISON RÉSILIATION
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Raison de la termination (facultatif)" |
+| Options | Prix trop élevé, Service non utilisé, Migration concurrent, Autre |
+
+## 7. CHECKBOX CONFIRMATION
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Je comprends que cette action est irréversible" |
+| Requis | Oui pour confirm |
+
+## 8. NOTE
+"Vous pouvez cancel cette demande jusqu'à la date d'échéance."
+
+## 9. ACTIONS
+| Bouton | Style | Label |
+|--------|-------|-------|
+| Cancel | Secondary | "Cancel" |
+| Confirm | Danger rouge | "Confirm" |
+
+## 10. APIS & ENDPOINTS
+- POST /services/{id}/terminate - Terminate à échéance
+- DELETE /services/{id}/terminate - Cancel termination
+
+

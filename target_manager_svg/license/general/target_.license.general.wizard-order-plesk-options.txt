@@ -1,0 +1,46 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-plesk-options.svg
+Route: /license/order/plesk/options
+Version: v1 (2026-01-04)
+================================================================================
+
+# Plesk license additional options configuration page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Licenses active)
+3. Full-width content panel with:
+   - Page title and description
+   - Options form
+   - Summary panel
+
+# OPTIONS FORM
+- Number of domains dropdown (required)
+  - Options: 10, 30, 100, Unlimited
+- Language pack dropdown
+  - Options: None, Unlimited
+- Antivirus dropdown
+  - Options: None, Kaspersky, Dr.Web
+- Power Pack checkbox
+  - Advanced reseller features
+
+# SUMMARY PANEL
+- Gray background panel showing:
+  - Selected version
+  - All selected options
+  - Monthly price
+
+# PLESK EDITIONS
+- Plesk Web Admin
+- Plesk Web Pro
+- Plesk Web Host
+
+# API ENDPOINTS
+GET /license/plesk/options - Get available options
+GET /order/cart/{cartId}/plesk/options - Get pricing with options
+PUT /order/cart/{cartId}/plesk/{itemId} - Update license options
+POST /order/cart/{cartId}/checkout - Proceed to checkout
+
+================================================================================

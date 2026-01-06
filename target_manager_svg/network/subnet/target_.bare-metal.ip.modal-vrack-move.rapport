@@ -1,0 +1,37 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.bare-metal.ip.modal-vrack-move.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 550 360     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 550x360px
+- Modal container: 450x300px
+- Header: Blue #EFF6FF (info style)
+- Close button: Present (x)
+- Content: vRack move form with dropdown
+- Warning banner: Present (yellow #FEF3C7)
+- Action buttons: Cancel + Deplacer (primary)
+
+DESIGN NOTES:
+- Uses system-ui font instead of Source Sans Pro
+- Header uses info blue instead of OVH blue #000E9C
+
+VERDICT: CONFORME (Modal type)
+- This is a modal dialog for vRack IP move
+- Functional modal design
+- Minor: Should use Source Sans Pro font
+- Minor: Header could use OVH blue for consistency
+
+================================================================================

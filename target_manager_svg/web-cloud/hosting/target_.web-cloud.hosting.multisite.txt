@@ -1,0 +1,57 @@
+# Cahier des Charges : web-cloud/hosting - Multisite
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Gestion des sites multiples
+- **Objectif** : Configurer les Domains/sous-Domains
+- **Contexte** : Multisite sur hébergement
+
+## 2. LAYOUT & STRUCTURE
+- Titre : "Multisite"
+- 2 boutons action
+- Champ recherche
+- Tableau des Domains
+
+## 3. COMPOSANTS UI
+- **OdsButton** : "Ajouter un Domain ou sous-Domain" (primaire)
+- **OdsButton** : "Régénérer le certificat SSL" (secondaire)
+- **OdsInput** : Recherche
+- **OdsTable** : Liste Domains
+- **OdsBadge** : SSL, CDN, Firewall, Logs (Activé/Désactivé)
+- **OdsActionMenu** : Menu ⋮ par ligne
+
+## 4. BOUTONS ACTION
+- "Ajouter un Domain ou sous-Domain" (bleu primaire)
+- "Régénérer le certificat SSL" (bordure grise)
+
+## 5. TABLEAU MULTISITE
+| Colonne | Description |
+|---------|-------------|
+| Domain | Nom du Domain (lien) |
+| Dossier racine | Chemin du répertoire |
+| SSL | Badge Activé/Désactivé |
+| CDN | Badge Activé/Désactivé |
+| Firewall | Badge Activé/Désactivé |
+| Logs séparés | Badge Activé/Désactivé |
+| Diagnostic | Cercle vert (OK) |
+| Actions | Menu ⋮ |
+
+## 6. EXEMPLES DONNÉES
+| Domain | Dossier | SSL | CDN | Firewall | Logs |
+|---------|---------|-----|-----|----------|------|
+| mywebsite.com | /www | Activé | Activé | Activé | Désactivé |
+| www.mywebsite.com | /www | Activé | Activé | Activé | Désactivé |
+| blog.mywebsite.com | /blog | Activé | Désactivé | Activé | Activé |
+
+## 7. MENU ACTIONS (⋮)
+- Modifier le Domain
+- Accéder aux logs
+- Purger le CDN
+- Associer Git
+- DéTaskr le Domain (rouge)
+
+## 8. APIS & ENDPOINTS
+- GET /hosting/web/{serviceName}/atTaskdDomain : Liste Domains
+- POST /hosting/web/{serviceName}/atTaskdDomain : Ajouter Domain
+- PUT /hosting/web/{serviceName}/atTaskdDomain/{domain} : Modifier
+- DELETE /hosting/web/{serviceName}/atTaskdDomain/{domain} : Supprimer
+- POST /hosting/web/{serviceName}/ssl/regenerate : Regénérer SSL

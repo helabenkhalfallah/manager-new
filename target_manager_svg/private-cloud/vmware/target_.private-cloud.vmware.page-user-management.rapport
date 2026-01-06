@@ -1,0 +1,27 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-user-management.svg
+Type: Component (page section - 1100x550)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Page section component (dimensions 1100x550 OK)
+- Couleurs conformes au design system OVH
+- Table header #F9FAFB (OK)
+- Role badges avec couleurs semantiques (OK)
+- Toggle switches conformes
+
+STRUCTURE:
+- Section header avec titre
+- Add user button
+- Users table with roles
+- Action menu dropdown
+- Pagination
+
+REMARQUES:
+- Component page section conforme au design system
+================================================================================

@@ -1,0 +1,51 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-create.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (Wizard Full Page)
+Note: Modale wizard multi-etapes pour creation de service
+
+## DIMENSIONS
+- viewBox: "0 0 1440 1000" (MODAL WIZARD - dimensions etendues)
+- width: 1440
+- height: 1000
+
+## STRUCTURE MODAL
+- Background: Page avec header OVH (opacity 0.7) + sidebar
+- Overlay: OK (black opacity 0.5)
+- Container: 840x800px avec rx="12"
+- Header: Titre "Create un service de base de donnees"
+
+## WIZARD STEPS
+1. Selectionnez un moteur (DONE - checkmark)
+   - Cards: PostgreSQL (selected), MySQL, MongoDB, Redis
+2. Selectionnez un plan (DONE - checkmark)
+   - Cards: Essential, Business (selected), Enterprise
+3. Selectionnez une region (ACTIVE - numero 3)
+   - Cards: GRA (selected), SBG, WAW, BHS
+4. Flavor et storage (PENDING)
+   - Dropdown: db1-7 (2 vCores, 7 Go RAM)
+5. Nom du service (PENDING)
+   - Input: prod-postgresql
+
+## FOOTER
+- Estimation: ~89,00 EUR HT/mois
+- Boutons: Cancel/Create
+
+## CONFORMITE MODALE
+[OK] Overlay semi-transparent
+[OK] Container avec border-radius
+[OK] Modal shadow effect
+[OK] Header avec titre et close button
+[OK] Stepper visuel (done/active/pending)
+[OK] Cards selectionnables avec stroke #0050D7
+[OK] Estimation de prix
+[OK] Boutons d'action (Cancel/Create)
+[OK] Couleurs conformes (#0050D7, #10B981, #E5E7EB)
+[OK] Font-family: Source Sans Pro
+
+## VERDICT: CONFORME (Modal Wizard)
+================================================================================

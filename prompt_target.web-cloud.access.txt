@@ -1,0 +1,1825 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - Web Cloud > Accès (Internet)
+================================================================================
+
+| Element                            | Valeur                                                      |
+|------------------------------------|-------------------------------------------------------------|
+| **Prompt**                         | /home/ubuntu/prompt_target.web-cloud.access.txt             |
+| **Destination finale utilisateur** | /home/ubuntu/target_manager_svg/web-cloud/access/           |
+| **Destination Claude (outputs)**   | /mnt/user-data/outputs/target_manager_svg/web-cloud/access/ |
+
+Version: v9 (2026-01-01)
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+CHANGELOG v9:
+- CSS: NAV3 btn font-size corrigé 12px → 11px (aligné prompt_target.txt)
+- CSS: Search padding corrigé 16px → 12px (aligné hosting)
+- CSS: Item selected bg corrigé #E8F0FE → #EFF6FF (aligné hosting)
+- CSS: Item selected border simplifié (supprimé border conflictuel)
+- CSS: Pages internes (.connections-page, .overthebox-page) background supprimé (hérité)
+- CSS: Item hover aligné #F3F4F6 → #F9FAFB (aligné hosting)
+- Aussi: LeftPanel.css partagé corrigé (font-size 11px)
+
+CHANGELOG v8:
+- Section 0a enrichie avec tables NAV4/NAV5 tabs détaillées
+- Ajout clés i18n pour tous les tabs et sous-tabs
+- Ajout ACTIONS HEADER et ACTIONS PAR TAB complètes
+- Ajout structure fichiers i18n (locales)
+- Section 2: Labels OTB corrigés (Accès distants, Configuration, Journaux)
+- Section 2: Modem Perso 4 sous-tabs (ajout Identifiants, VLAN)
+- Section 2: Ajout clés i18n dans arborescence
+- Section 2: HEADER ACTIONS ajoutées pour Connexions et OTB
+
+CHANGELOG v7:
+- Section 2 "ARBORESCENCE NAV" entièrement réécrite
+- Ajout schéma ASCII architecture LEFT/RIGHT PANEL
+- Clarification: NAV3 = selector LEFT PANEL, NAV4 = tabs RIGHT PANEL
+- Renommage NAV4→NAV5 pour sous-tabs (Ligne, Modem, VoIP)
+- Ajout table NAV3 selector avec clés i18n
+- Ajout table LIENS EXTERNES (commander accès, commander OTB)
+- Ajout table DISPONIBILITÉ NAV4 OVERTHEBOX
+- Mise à jour RÉCAPITULATIF NIVEAUX NAV
+
+CHANGELOG v6:
+- LEFT PANEL: NAV3 selector (Général/OTB) AU-DESSUS de la recherche
+- LEFT PANEL: Suppression du bouton "Tout" - choix explicite Général/OTB
+- LEFT PANEL: Libellé "Connexions" → "Général" pour cohérence UX
+- LEFT PANEL: Style NAV3 selector aligné (fond #F9FAFB, boutons pill)
+- RIGHT PANEL: Toujours affiché selon categoryFilter (même sans service)
+- RIGHT PANEL: NAV4 tabs style PILL (prompt_target.txt section 6)
+- CSS: gap 16px, padding 15px 24px 24px 24px, border-radius 8px
+- CSS: .btn-primary:hover avec box-shadow et color: #FFFFFF !important
+
+CHANGELOG v5:
+- Section 10 (APIs) réécrite avec les VRAIS endpoints OVH API
+- Ajout 21 sous-sections API avec 100+ endpoints documentés
+- Ajout section 10b: Mapping services new_manager → endpoints
+- Endpoints alignés avec old_manager (audit complet)
+- Ajout colonne "Service" pour référence code TypeScript
+- Notes techniques: /pack/xdsl vs /xdsl, actions OTB
+
+CHANGELOG v4:
+- Ajout 2 modales manquantes: move (déménager), cancel (résilier)
+- Connections - Modales: 10 → 11 paires (22 fichiers)
+- TOTAL: 45 → 47 paires (94 fichiers)
+- Section 13 renumérotée (47 fichiers)
+
+CHANGELOG v3:
+- Convention de nommage unifiée: target_.{NAV1}.{NAV2}.{NAV3}.{NAV4}.ext
+- Structure fichiers plate (tous dans même répertoire)
+- Section 12 réécrite avec noms réels des fichiers
+- Section 13 mise à jour avec ordre cohérent (45 fichiers numérotés)
+
+CHANGELOG v2:
+- OverTheBox: 3 tabs → 5 tabs (ajout Configure, Logs)
+- Ajout APIs Configure et Logs pour OverTheBox
+- Ajout 5 warning states OverTheBox
+- Mise à jour arborescence fichiers target (45 paires = 90 fichiers)
+
+================================================================================
+
+##############################################################################
+# 0a. IMPLÉMENTATION REACT - STATUT
+##############################################################################
+
+### Fichiers implémentés
+
+```
+src/pages/web-cloud/access/
+├── index.tsx                    # Page principale (LEFT+RIGHT panels)
+├── index.css                    # Styles alignés sur prompt_target_sidecar_left.txt
+├── access.service.ts            # API service
+│
+├── general/                     # CONNEXIONS (NAV3: Général)
+│   ├── ConnectionsPage.tsx      # Container NAV4 tabs (7 onglets)
+│   ├── connections.css          # Styles tabs PILL
+│   ├── connections.types.ts     # Types Connection, Modem, etc.
+│   ├── GeneralTab.tsx           # [1] Général
+│   ├── GeneralTab.service.ts
+│   ├── line/                    # [2] Ligne (4 NAV5 sous-tabs)
+│   │   ├── LineTab.tsx
+│   │   ├── LineStatus.tsx
+│   │   ├── LineDiagnostic.tsx
+│   │   ├── LineStats.tsx
+│   │   └── LineAlerts.tsx
+│   ├── modem/                   # [3] Modem (OVH: 5 / Perso: 4 NAV5 sous-tabs)
+│   │   ├── ModemOvhTab.tsx
+│   │   ├── ModemPersoTab.tsx
+│   │   ├── ModemDashboard.tsx
+│   │   ├── ModemWifi.tsx
+│   │   ├── ModemDhcp.tsx
+│   │   ├── ModemNat.tsx
+│   │   ├── ModemRouter.tsx
+│   │   ├── ModemParams.tsx
+│   │   └── ModemGuides.tsx
+│   ├── ServicesTab.tsx          # [4] Services
+│   ├── voip/                    # [5] VoIP (2 NAV5 sous-tabs)
+│   │   ├── VoipTab.tsx
+│   │   ├── VoipLines.tsx
+│   │   └── VoipEcoFax.tsx
+│   ├── OptionsTab.tsx           # [6] Options
+│   └── TasksTab.tsx             # [7] Tâches
+│
+└── overthebox/                  # OVERTHEBOX (NAV3: OTB)
+    ├── index.tsx                # Container NAV4 tabs (5 onglets)
+    ├── overthebox.css           # Styles tabs PILL
+    ├── overthebox.types.ts      # Types OverTheBoxService
+    ├── GeneralTab.tsx           # [1] Général
+    ├── RemotesTab.tsx           # [2] Accès distants
+    ├── ConfigureTab.tsx         # [3] Configuration
+    ├── LogsTab.tsx              # [4] Journaux
+    ├── TasksTab.tsx             # [5] Tâches
+    └── warnings/                # États warning
+        └── Warnings.css
+```
+
+### NAV4 TABS CONNEXIONS (implémentés)
+
+| # | Tab ID | Label FR | Clé i18n | Visible |
+|---|--------|----------|----------|---------|
+| 1 | `general` | Général | `tabs.general` | TOUJOURS |
+| 2 | `line` | Ligne | `tabs.line` | TOUJOURS |
+| 3 | `modem` | Modem | `tabs.modem` | SI modem déclaré |
+| 4 | `services` | Services | `tabs.services` | SI services > 0 |
+| 5 | `voip` | VoIP | `tabs.voip` | SI service VoIP |
+| 6 | `options` | Options | `tabs.options` | TOUJOURS |
+| 7 | `tasks` | Tâches | `tabs.tasks` | TOUJOURS |
+
+### NAV5 SOUS-TABS CONNEXIONS (implémentés)
+
+**Ligne** (4 sous-tabs):
+| Tab | Label FR | Clé i18n |
+|-----|----------|----------|
+| status | Statut | `line.tabs.status` |
+| diagnostic | Diagnostic | `line.tabs.diagnostic` |
+| stats | Statistiques | `line.tabs.stats` |
+| alerts | Alertes | `line.tabs.alerts` |
+
+**Modem OVH** (5 sous-tabs):
+| Tab | Label FR | Clé i18n |
+|-----|----------|----------|
+| general | Tableau de bord | `modem.tabs.general` |
+| wifi | WiFi | `modem.tabs.wifi` |
+| dhcp | DHCP | `modem.tabs.dhcp` |
+| nat | NAT/Ports | `modem.tabs.nat` |
+| router | Routeur | `modem.tabs.router` |
+
+**Modem Perso** (4 sous-tabs):
+| Tab | Label FR | Clé i18n |
+|-----|----------|----------|
+| infos | Informations | `modemPerso.tabs.infos` |
+| credentials | Identifiants | `modemPerso.tabs.credentials` |
+| vlan | VLAN | `modemPerso.tabs.vlan` |
+| guides | Guides | `modemPerso.tabs.guides` |
+
+**VoIP** (2 sous-tabs):
+| Tab | Label FR | Clé i18n |
+|-----|----------|----------|
+| lines | Lignes | `voip.tabs.lines` |
+| ecofax | EcoFax | `voip.tabs.ecofax` |
+
+### NAV4 TABS OVERTHEBOX (implémentés)
+
+| # | Tab ID | Label FR | Clé i18n |
+|---|--------|----------|----------|
+| 1 | `general` | Général | `tabs.general` |
+| 2 | `remotes` | Accès distants | `tabs.remotes` |
+| 3 | `configure` | Configuration | `tabs.configure` |
+| 4 | `logs` | Journaux | `tabs.logs` |
+| 5 | `tasks` | Tâches | `tabs.tasks` |
+
+### ACTIONS HEADER (implémentées)
+
+**Connexions** (ConnectionsPage.tsx:167-170):
+| Action | Label FR | Clé i18n |
+|--------|----------|----------|
+| move | Déménager | `actions.move` |
+| migrate | Migrer | `actions.migrate` |
+
+**OverTheBox** (overthebox/index.tsx:149-151):
+| Action | Label FR | Clé i18n |
+|--------|----------|----------|
+| reboot | Redémarrer | `actions.reboot` |
+| logs | Journaux | `actions.logs` |
+
+### ACTIONS PAR TAB (principales)
+
+**GeneralTab Connexions**:
+- Renommer (`general.actions.rename`)
+- Contacts (`general.actions.contacts`)
+- Résilier (`general.actions.cancel`)
+
+**LineTab**:
+- Resynchroniser (`line.actions.resync`)
+- Réinitialiser (`line.actions.reset`)
+- Exporter (`line.stats.export`)
+- Ajouter une alerte (`line.alerts.add`)
+
+**ModemOvhTab**:
+- Redémarrer (`modem.actions.reboot`)
+- Réinitialiser (`modem.actions.reset`)
+- Mettre à jour (`modem.actions.update`)
+- Ajouter une règle NAT (`modem.nat.addRule`)
+- Ajouter un bail DHCP (`modem.dhcp.addLease`)
+
+**ModemPersoTab**:
+- Déclarer un modem (`modemPerso.infos.declareModem`)
+- Régénérer le mot de passe (`modemPerso.credentials.regenerate`)
+
+**VoipTab**:
+- Ajouter une ligne (`voip.lines.add`)
+- Configurer (`voip.lines.configure`)
+- Activer EcoFax (`voip.ecofax.enable`)
+- Envoyer un fax (`voip.ecofax.sendFax`)
+
+**TasksTab**:
+- Actualiser (`tasks.refresh`)
+
+### Specs CSS implémentées
+
+| Element | Spec | Status |
+|---------|------|--------|
+| **Page layout** | gap: 16px, padding: 15px 24px 24px 24px | ✅ |
+| **Left panel** | 280px, border-radius: 8px, border: 1px solid | ✅ |
+| **Right panel** | flex: 1, border-radius: 8px, border: 1px solid | ✅ |
+| **NAV3 selector** | AU-DESSUS search, fond #F9FAFB, boutons pill | ✅ |
+| **NAV3 btn active** | bg: #0050D7, color: #FFFFFF | ✅ |
+| **NAV4 tabs** | Style PILL, font-size: 11px, height: 26px, rx: 4px | ✅ |
+| **NAV4 tab active** | bg: #0050D7, color: #FFFFFF | ✅ |
+| **NAV4 tab inactive** | bg: #FFFFFF, border: 1px solid #0050D7, color #0050D7 | ✅ |
+| **Filter row** | justify-content: flex-end, font-size: 11px | ✅ |
+| **Item selected** | bg: #EFF6FF, border-left: 3px solid #0050D7 | ✅ |
+
+### Comportement implémenté
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| NAV3 selector sans "Tout" | ✅ | Choix explicite Général/OTB |
+| Right panel toujours visible | ✅ | Affiche tabs + empty state si pas de service |
+| connectionId optionnel | ✅ | ConnectionsPage gère undefined |
+| serviceName optionnel | ✅ | OverTheBoxPage gère undefined |
+| Reset sélection au changement NAV3 | ✅ | setSelected(null) |
+
+### Fichiers i18n
+
+```
+public/locales/{fr,en}/web-cloud/access/
+├── index.json                   # Page principale + LEFT PANEL
+├── connections.json             # Connexions (tous les tabs)
+├── connections/                 # Sous-fichiers par tab
+│   ├── general.json
+│   ├── line.json
+│   ├── modem.json
+│   ├── modemPerso.json
+│   ├── services.json
+│   ├── voip.json
+│   ├── options.json
+│   └── tasks.json
+├── overthebox/
+│   ├── index.json               # OTB container + tabs
+│   ├── general.json
+│   ├── remotes.json
+│   ├── configure.json
+│   ├── logs.json
+│   ├── tasks.json
+│   ├── modals.json
+│   └── warnings.json
+└── modals.json                  # Modales partagées
+```
+
+================================================================================
+
+##############################################################################
+# 0. VISION PRODUIT - ACCÈS INTERNET UNIFIÉ
+##############################################################################
+
+### Principes fondamentaux
+
+1. **Vision utilisateur** : L'utilisateur voit "Accès Internet", pas la techno sous-jacente
+2. **Tous types de connexion** : xDSL, FTTH, FTTO, FTTE, 4G/5G, Satellite...
+3. **Offers commerciales variées** : Pack (services inclus) OU Accès seul
+4. **Modem flexible** : Modem OVH (géré) OU Modem personnel (déclaré)
+5. **Options à la carte** : IP fixe, IPv6, GTR, backup 4G, QoS...
+6. **OverTheBox** : Agrégation multi-WAN (produit complémentaire)
+
+### Types de connexion (badges techniques discrets)
+
+| Type | Badge | Description |
+|------|-------|-------------|
+| ADSL | `ADSL` | ADSL classique |
+| ADSL2+ | `ADSL2+` | ADSL amélioré |
+| VDSL2 | `VDSL2` | Very-high-bit-rate DSL |
+| FTTH | `FTTH` | Fiber To The Home |
+| FTTO | `FTTO` | Fiber To The Office (dédiée) |
+| FTTE | `FTTE` | Fiber To The Enterprise |
+| 4G/LTE | `4G/LTE` | Mobile 4G |
+| 5G | `5G` | Mobile 5G |
+| Satellite | `SAT` | Connexion satellite |
+
+### Types d'offers commerciales
+
+| Type | Badge | Inclus |
+|------|-------|--------|
+| **Accès seul** | `Accès seul` | Connexion uniquement |
+| **Pack Perso** | `Pack Perso` | + Domaine + Emails basiques |
+| **Pack Pro** | `Pack Pro` | + Domaine + Emails + VoIP |
+| **Pack Business** | `Pack Business` | + Tout Pack Pro + GTR + IP fixe |
+| **Sur mesure** | `Sur mesure` | Options à la carte |
+
+### Types de modem
+
+| Type | Icône | Gestion |
+|------|-------|---------|
+| **Modem OVH** | 📦 | Géré à distance (config, firmware, support) |
+| **Modem personnel** | 🔧 | Déclaré, non géré (paramètres fournis) |
+
+### Modèle de données
+
+```
+COMPTE CLIENT
+│
+├── ACCÈS INTERNET (connexions)
+│   │
+│   ├── Connexion 1: "Fibre Pro Paris"
+│   │   ├── Type: FTTH
+│   │   ├── Offer: Pack Pro (domaine + 5 emails + VoIP inclus)
+│   │   ├── Modem: OVH Livebox 6 (géré)
+│   │   ├── Options actives: IP fixe, IPv6, GTR 4h
+│   │   └── Services inclus: example.com, 5 emails MX Plan, 1 ligne VoIP
+│   │
+│   ├── Connexion 2: "VDSL Bureau Lyon"
+│   │   ├── Type: VDSL2
+│   │   ├── Offer: Accès seul
+│   │   ├── Modem: Netgear R7000 (déclaré, non géré)
+│   │   └── Options actives: IP fixe
+│   │
+│   └── Connexion 3: "Backup 4G"
+│       ├── Type: 4G/LTE
+│       ├── Offer: Accès seul
+│       ├── Modem: Routeur 4G OVH (géré)
+│       └── Lié à: OTB-abc123 (OverTheBox)
+│
+└── OVERTHEBOX (agrégation)
+    └── OTB-abc123: Agrège Connexion 1 + 2 + 3
+```
+
+##############################################################################
+# 1. RAPPEL RÈGLES CRITIQUES (voir prompt_target.txt)
+##############################################################################
+
+❌ INTERDIT : Afficher le SVG dans la conversation
+✅ OBLIGATOIRE : tee vers /mnt/user-data/outputs/ + present_files
+✅ FICHIERS PAR PAIRE : target_.{route}.svg + target_.{route}.txt
+
+##############################################################################
+# 2. ARBORESCENCE NAV COMPLÈTE
+##############################################################################
+
+### ARCHITECTURE PAGE ACCESS
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ NAV1: Web Cloud                                               (Header bleu) │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV2: Accès                                                   (Sous-header) │
+├───────────────────────────┬─────────────────────────────────────────────────┤
+│      LEFT PANEL (280px)   │              RIGHT PANEL (flex: 1)              │
+│                           │                                                 │
+│  ┌─────────────────────┐  │  ┌───────────────────────────────────────────┐  │
+│  │ NAV3 SELECTOR       │  │  │ HEADER: Titre service + Actions          │  │
+│  │ [Général] [OTB]     │  │  └───────────────────────────────────────────┘  │
+│  └─────────────────────┘  │  ┌───────────────────────────────────────────┐  │
+│  ┌─────────────────────┐  │  │ NAV4 TABS (style PILL)                    │  │
+│  │ Recherche...        │  │  │ [Tab1] [Tab2] [Tab3] ...                  │  │
+│  └─────────────────────┘  │  └───────────────────────────────────────────┘  │
+│  ┌─────────────────────┐  │  ┌───────────────────────────────────────────┐  │
+│  │ Compteur résultats  │  │  │                                           │  │
+│  └─────────────────────┘  │  │         CONTENU TAB ACTIF                 │  │
+│  ┌─────────────────────┐  │  │         (NAV5 si sous-tabs)               │  │
+│  │ Liste services      │  │  │                                           │  │
+│  │ • Service 1         │  │  │                                           │  │
+│  │ • Service 2 ←actif  │  │  │                                           │  │
+│  │ • Service 3         │  │  │                                           │  │
+│  └─────────────────────┘  │  └───────────────────────────────────────────┘  │
+└───────────────────────────┴─────────────────────────────────────────────────┘
+```
+
+### NAV3 SELECTOR (LEFT PANEL)
+
+Le NAV3 est un sélecteur de catégorie dans le LEFT PANEL, AU-DESSUS de la recherche.
+Il contrôle quel type de service est affiché et quels NAV4 tabs apparaissent.
+
+| Bouton NAV3 | Clé i18n | Label FR | Label EN | Contrôle |
+|-------------|----------|----------|----------|----------|
+| **Général** | `categories.general` | Général | General | Affiche connexions + NAV4 Connexions |
+| **OTB** | `categories.overthebox` | OTB | OTB | Affiche OverTheBox + NAV4 OTB |
+
+**Comportement:**
+- Pas de bouton "Tout" - choix explicite obligatoire
+- Au changement de NAV3, la sélection de service est réinitialisée
+- Le RIGHT PANEL affiche toujours les NAV4 tabs (même sans service sélectionné)
+- Sans service sélectionné: affiche état vide "Sélectionnez un service..."
+
+### ARBORESCENCE DÉTAILLÉE
+
+```
+NAV1: Web Cloud (x=510)
+│
+└── NAV2: Accès (indicateur sous "Accès")
+    │
+    └── /web-cloud/access (INDEX)
+        │
+        ├── LEFT PANEL
+        │   │
+        │   ├── NAV3 SELECTOR
+        │   │   ├── [Général] ← Affiche connexions xDSL/Fibre
+        │   │   └── [OTB]     ← Affiche services OverTheBox
+        │   │
+        │   ├── RECHERCHE (placeholder: "Rechercher...")
+        │   │
+        │   ├── COMPTEUR RÉSULTATS (ex: "3 service(s)")
+        │   │
+        │   └── LISTE SERVICES
+        │       │   Affiche selon NAV3 sélectionné
+        │       │
+        │       ├── Si Général: Liste connexions
+        │       │   └── Item: Nom | Type | Offer | Status | Vitesse | Modem
+        │       │
+        │       └── Si OTB: Liste OverTheBox
+        │           └── Item: Nom | Modèle | Status | Remotes
+        │
+        └── RIGHT PANEL
+            │
+            ├── HEADER
+            │   └── Titre service sélectionné + boutons actions
+            │
+            ├── NAV4 TABS (style PILL - dépend du NAV3)
+            │
+            └── CONTENU (selon tab actif)
+
+═══════════════════════════════════════════════════════════════════════════════
+NAV3: GÉNÉRAL → RIGHT PANEL = CONNEXIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+HEADER ACTIONS: [Déménager] [Migrer]
+
+NAV4 TABS (7 onglets):
+
+├── [1] Général ← Défaut, TOUJOURS visible
+│   │   (tabs.general)
+│   │
+│   │   Dashboard connexion: offer, type, adresse, statut
+│   │   Infos abonnement, expiration, contacts
+│   │   Badge type techno discret (FTTH, VDSL2, 4G...)
+│   │
+│   └── ACTIONS:
+│       [✎ Renommer] [📋 Contacts] [× Résilier]
+│
+├── [2] Ligne ← TOUJOURS visible
+│   │   (tabs.line)
+│   │
+│   │   Statut connexion, IPs, débits synchronisation
+│   │
+│   └── NAV5 SOUS-TABS: [Statut] | [Diagnostic] | [Statistiques] | [Alertes]
+│       │
+│       ├── Statut (défaut) (line.tabs.status)
+│       │   │   🟢 Connecté / 🔴 Déconnecté
+│       │   │   IPv4, IPv6, débit sync, atténuation, marge bruit
+│       │   │   Adresse installation, NRA, distance
+│       │   └── ACTIONS: [🔄 Resynchroniser] [🔧 Réinitialiser]
+│       │
+│       ├── Diagnostic (line.tabs.diagnostic)
+│       │   │   Tests de ligne, latence, paquets perdus
+│       │   └── ACTIONS: [▶ Lancer diagnostic] [📋 Voir l'historique]
+│       │
+│       ├── Statistiques (line.tabs.stats)
+│       │   │   Graphiques débit, uptime, historique connexions
+│       │   └── ACTIONS: [📤 Exporter] [📅 Période]
+│       │
+│       └── Alertes (line.tabs.alerts)
+│           │   Notifications email/SMS sur événements ligne
+│           └── ACTIONS: [+ Ajouter alerte] [✎ Modifier] [× Supprimer]
+│
+├── [3] Modem ← SI modem déclaré (OVH ou perso)
+│   │   (tabs.modem)
+│   │
+│   │   MODEM OVH: Configuration complète (5 sous-tabs)
+│   │   MODEM PERSO: Infos déclarées + paramètres (4 sous-tabs)
+│   │
+│   ├── NAV5 (modem OVH): [Tableau de bord] | [WiFi] | [DHCP] | [NAT/Ports] | [Routeur]
+│   │   │
+│   │   ├── Tableau de bord (défaut) (modem.tabs.general)
+│   │   │   │   Modèle, firmware, uptime
+│   │   │   └── ACTIONS: [🔄 Redémarrer] [🔧 Réinitialiser] [⬆ Mettre à jour]
+│   │   │
+│   │   ├── WiFi (modem.tabs.wifi)
+│   │   │   │   SSID 2.4GHz + 5GHz, sécurité, canal
+│   │   │   └── ACTIONS: [⚙ Configurer WiFi] [🔑 Changer MDP]
+│   │   │
+│   │   ├── DHCP (modem.tabs.dhcp)
+│   │   │   │   Plage IP, baux actifs, réservations
+│   │   │   └── ACTIONS: [⚙ Configurer DHCP] [+ Ajouter un bail] [📋 Baux]
+│   │   │
+│   │   ├── NAT/Ports (modem.tabs.nat)
+│   │   │   │   Redirections de ports, UPnP
+│   │   │   └── ACTIONS: [+ Ajouter règle] [✎ Modifier] [× Supprimer]
+│   │   │
+│   │   └── Routeur (modem.tabs.router)
+│   │       │   Mode routeur/bridge, DMZ, firewall
+│   │       └── ACTIONS: [⚙ Changer mode] [🔄 Reset config]
+│   │
+│   └── NAV5 (modem perso): [Informations] | [Identifiants] | [VLAN] | [Guides]
+│       │
+│       ├── Informations (défaut) (modemPerso.tabs.infos)
+│       │   │   Marque, modèle, MAC déclarés
+│       │   └── ACTIONS: [✎ Modifier] [× Supprimer] [+ Déclarer un modem]
+│       │
+│       ├── Identifiants (modemPerso.tabs.credentials)
+│       │   │   PPPoE: identifiant, mot de passe
+│       │   │   Serveurs DNS OVHcloud
+│       │   └── ACTIONS: [🔄 Régénérer le mot de passe]
+│       │
+│       ├── VLAN (modemPerso.tabs.vlan)
+│       │   │   Configuration VLAN pour fibre OVHcloud
+│       │   └── ACTIONS: -
+│       │
+│       └── Guides (modemPerso.tabs.guides)
+│           │   Guides configuration par marque/modèle
+│           └── ACTIONS: [📖 Consulter guide]
+│
+├── [4] Services ← SI pack ou services activés
+│   │   (tabs.services)
+│   │
+│   │   Services inclus dans le pack OU activés à la carte
+│   │   Domaine, emails, VoIP, hébergement...
+│   │
+│   └── ACTIONS:
+│       [+ Ajouter un service] [→ Gérer]
+│       [Découvrir les services disponibles]
+│
+├── [5] VoIP ← SI VoIP incluse ou activée
+│   │   (tabs.voip)
+│   │
+│   │   Lignes téléphoniques et fax du pack
+│   │
+│   └── NAV5 SOUS-TABS: [Lignes] | [EcoFax]
+│       │
+│       ├── Lignes (défaut) (voip.tabs.lines)
+│       │   │   Numéros VoIP, statut, config
+│       │   └── ACTIONS: [+ Ajouter une ligne] [⚙ Configurer] [📋 Historique]
+│       │
+│       └── EcoFax (voip.tabs.ecofax)
+│           │   Service fax virtuel (envoi/réception par email)
+│           └── ACTIONS: [✓ Activer EcoFax] [📤 Envoyer un fax] [✎ Modifier]
+│
+├── [6] Options ← TOUJOURS visible
+│   │   (tabs.options)
+│   │
+│   │   Options techniques actives et disponibles
+│   │   IP fixe, IPv6, GTR, backup 4G, QoS, Anti-DDoS...
+│   │
+│   └── ACTIONS:
+│       [+ Ajouter] [× Supprimer]
+│
+└── [7] Tâches ← TOUJOURS visible
+    │   (tabs.tasks)
+    │
+    │   Opérations en cours et historique
+    │   Filtres: Toutes | En cours | Terminées | Erreurs
+    │
+    └── ACTIONS: [↻ Actualiser]
+
+═══════════════════════════════════════════════════════════════════════════════
+NAV3: OTB → RIGHT PANEL = OVERTHEBOX
+═══════════════════════════════════════════════════════════════════════════════
+
+HEADER ACTIONS: [Redémarrer] [Journaux]
+
+NAV4 TABS (5 onglets):
+
+├── [1] Général ← Défaut
+│   │   (tabs.general)
+│   │
+│   │   Dashboard: statut boîtier, débit agrégé total
+│   │   Infos: modèle, firmware, abonnement
+│   │   Liaison appareil physique
+│   │
+│   └── ACTIONS:
+│       [🔄 Redémarrer] [⬆ Mise à jour]
+│       [🔗 Lier appareil] [× Délier]
+│
+├── [2] Accès distants ← Liste WAN agrégés
+│   │   (tabs.remotes)
+│   │
+│   │   WAN agrégés: liste des connexions
+│   │   Statut, débit, priorité par connexion
+│   │   Répartition trafic (graphique)
+│   │   Configuration failover
+│   │
+│   └── ACTIONS:
+│       [+ Ajouter connexion] [× Retirer]
+│       [⚙ Configurer priorités] [🔄 Tester failover]
+│
+├── [3] Configuration ← Configuration avancée
+│   │   (tabs.configure)
+│   │
+│   │   Configuration avancée du boîtier
+│   │   Paramètres réseau, DNS, DHCP
+│   │   Migration vers nouveau hardware
+│   │
+│   └── ACTIONS:
+│       [⚙ Modifier config] [🔄 Appliquer]
+│       [📦 Migrer appareil]
+│
+├── [4] Journaux ← Logs système
+│   │   (tabs.logs)
+│   │
+│   │   Journaux système du boîtier
+│   │   Filtres: Error, Warning, Info
+│   │   Historique événements
+│   │
+│   └── ACTIONS:
+│       [🔍 Filtrer] [📤 Exporter]
+│       [↻ Rafraîchir]
+│
+└── [5] Tâches ← Opérations
+    │   (tabs.tasks)
+    │
+    │   Opérations en cours et historique
+    │
+    └── ACTIONS: [↻ Actualiser]
+```
+
+### RÉCAPITULATIF NIVEAUX NAV
+
+| Niveau | Visuel | Position | Exemples Access |
+|--------|--------|----------|-----------------|
+| **NAV1** | Header bleu 50px | y=0 | Web Cloud (x=510) |
+| **NAV2** | Sous-header blanc 40px | y=50 | Accès (x=550) |
+| **NAV3** | Selector LEFT PANEL | Au-dessus recherche | [Général] [OTB] |
+| **NAV4** | Tabs PILL RIGHT PANEL | Sous header | Général, Ligne, Modem... (Connexions) / Général, Connexions, Configure... (OTB) |
+| **NAV5** | Sous-tabs RIGHT PANEL | Dans contenu tab | Statut, Diagnostic, Stats... (dans Ligne) |
+| **ACTIONS** | Boutons + inline | Variable | +, ✎, 🔄, ×, ↻ |
+
+### LIENS EXTERNES
+
+| Action | URL | Contexte |
+|--------|-----|----------|
+| Commander accès internet | https://www.ovh.com/fr/offer-internet/ | Liste vide Général |
+| Commander OverTheBox | https://www.ovhtelecom.fr/overthebox/ | Liste vide OTB |
+
+### DISPONIBILITÉ NAV4 TABS (CONNEXIONS)
+
+| Tab | Toujours | Pack | Accès seul | Modem OVH | Modem perso | VoIP |
+|-----|:--------:|:----:|:----------:|:---------:|:-----------:|:----:|
+| Général | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Ligne | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Modem | - | - | - | ✅ (complet) | ✅ (limité) | - |
+| Services | - | ✅ | - | - | - | - |
+| VoIP | - | - | - | - | - | ✅ |
+| Options | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Tâches | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+### DISPONIBILITÉ NAV4 TABS (OVERTHEBOX)
+
+| Tab | Toujours | Service lié | Service non lié |
+|-----|:--------:|:-----------:|:---------------:|
+| Général | ✅ | ✅ | ✅ |
+| Connexions | ✅ | ✅ | ⚠️ (vide) |
+| Configure | ✅ | ✅ | ✅ |
+| Logs | ✅ | ✅ | ⚠️ (vide) |
+| Tâches | ✅ | ✅ | ✅ |
+
+##############################################################################
+# 3. NAV1 - HEADER OVH
+##############################################################################
+
+Item actif: "Web Cloud" (x=510)
+
+```svg
+<!-- NAV1 - Web Cloud actif -->
+<rect width="1440" height="50" class="bg-header"/>
+<text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+<text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+<text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+<text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+<text x="510" y="32" class="text-white" font-size="14" font-weight="600">Web Cloud</text>
+<rect x="505" y="46" width="75" height="3" fill="#FFFFFF"/>
+<text x="620" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+```
+
+##############################################################################
+# 4. NAV2 - WEB CLOUD
+##############################################################################
+
+Position: y=50, height=40px, background=#FFFFFF, border-bottom=#E5E7EB
+Item actif: "Accès" (indicateur bleu dessous)
+
+| Item            | X    | État           |
+|-----------------|------|----------------|
+| Accueil         | 40   | muted          |
+| Domains et DNS | 110  | muted          |
+| Hébergement     | 240  | muted          |
+| Wordpress       | 345  | muted          |
+| Emails          | 430  | muted          |
+| VoIP            | 500  | muted          |
+| Accès           | 550  | **active**     |
+| Guides          | 1350 | primary        |
+
+```svg
+<!-- NAV2 WEB CLOUD - Accès actif -->
+<rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+<line x1="0" y1="89" x2="1440" y2="89" stroke="#E5E7EB"/>
+<text x="40" y="75" class="text-muted" font-size="14">Accueil</text>
+<text x="110" y="75" class="text-muted" font-size="14">Domains et DNS</text>
+<text x="240" y="75" class="text-muted" font-size="14">Hébergement</text>
+<text x="345" y="75" class="text-muted" font-size="14">Wordpress</text>
+<text x="430" y="75" class="text-muted" font-size="14">Emails</text>
+<text x="500" y="75" class="text-muted" font-size="14">VoIP</text>
+<text x="550" y="75" class="text-primary" font-size="14" font-weight="600">Accès</text>
+<rect x="545" y="85" width="40" height="3" fill="#0050D7"/>
+<text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+```
+
+##############################################################################
+# 5. NAV3 - TABS CONNEXIONS (7 onglets)
+##############################################################################
+
+Route: /web-cloud/access/connections/{connectionId}/{tab}
+
+| #  | Tab      | X    | W   | Route      | Condition                |
+|----|----------|------|-----|------------|--------------------------|
+| 1  | Général  | 0    | 65  | /general   | Toujours                 |
+| 2  | Ligne    | 69   | 55  | /line      | Toujours                 |
+| 3  | Modem    | 128  | 55  | /modem     | Si modem déclaré         |
+| 4  | Services | 187  | 70  | /services  | Si pack ou services      |
+| 5  | VoIP     | 261  | 45  | /voip      | Si VoIP active           |
+| 6  | Options  | 310  | 60  | /options   | Toujours                 |
+| 7  | Tâches   | 374  | 55  | /tasks     | Toujours                 |
+
+```svg
+<!-- NAV3 CONNEXIONS - Général actif -->
+<g transform="translate(0, 38)">
+  <rect x="0" y="0" width="65" height="26" rx="4" class="bg-primary"/>
+  <text x="32" y="17" class="text-white" font-size="11" text-anchor="middle">Général</text>
+  
+  <rect x="69" y="0" width="55" height="26" rx="4" class="btn-outline"/>
+  <text x="96" y="17" class="text-primary" font-size="11" text-anchor="middle">Ligne</text>
+  
+  <rect x="128" y="0" width="55" height="26" rx="4" class="btn-outline"/>
+  <text x="155" y="17" class="text-primary" font-size="11" text-anchor="middle">Modem</text>
+  
+  <rect x="187" y="0" width="70" height="26" rx="4" class="btn-outline"/>
+  <text x="222" y="17" class="text-primary" font-size="11" text-anchor="middle">Services</text>
+  
+  <rect x="261" y="0" width="45" height="26" rx="4" class="btn-outline"/>
+  <text x="283" y="17" class="text-primary" font-size="11" text-anchor="middle">VoIP</text>
+  
+  <rect x="310" y="0" width="60" height="26" rx="4" class="btn-outline"/>
+  <text x="340" y="17" class="text-primary" font-size="11" text-anchor="middle">Options</text>
+  
+  <rect x="374" y="0" width="55" height="26" rx="4" class="btn-outline"/>
+  <text x="401" y="17" class="text-primary" font-size="11" text-anchor="middle">Tâches</text>
+</g>
+```
+
+##############################################################################
+# 6. NAV4 - SOUS-TABS PAR SECTION
+##############################################################################
+
+### 7.1 Ligne (NAV3=line) - 4 sous-tabs
+
+| # | Tab          | Route           |
+|---|--------------|-----------------|
+| 1 | Statut       | /line           |
+| 2 | Diagnostic   | /line-diagnostic|
+| 3 | Statistiques | /line-stats     |
+| 4 | Alertes      | /line-alerts    |
+
+### 7.2 Modem OVH (NAV3=modem) - 5 sous-tabs
+
+| # | Tab      | Route          |
+|---|----------|----------------|
+| 1 | Dashboard| /modem         |
+| 2 | WiFi     | /modem-wifi    |
+| 3 | DHCP     | /modem-dhcp    |
+| 4 | NAT/Ports| /modem-nat     |
+| 5 | Routeur  | /modem-router  |
+
+### 7.3 Modem Perso (NAV3=modem) - 3 sous-tabs
+
+| # | Tab        | Route          |
+|---|------------|----------------|
+| 1 | Infos      | /modem         |
+| 2 | Paramètres | /modem-params  |
+| 3 | Guides     | /modem-guides  |
+
+### 7.4 VoIP (NAV3=voip) - 2 sous-tabs
+
+| # | Tab     | Route         |
+|---|---------|---------------|
+| 1 | Lignes  | /voip         |
+| 2 | EcoFax  | /voip-ecofax  |
+
+##############################################################################
+# 7. LEFT PANEL - SERVICE ITEMS
+##############################################################################
+
+Position: x=24, y=155, width=280px
+
+### 8.1 Service Item Connexion
+
+```svg
+<!-- Service item connexion sélectionné -->
+<g transform="translate(6, 0)">
+  <rect x="0" y="0" width="268" height="100" rx="6" class="row-selected"/>
+  
+  <!-- Header: Nom + Type -->
+  <text x="12" y="20" font-size="14">🌐</text>
+  <text x="32" y="20" class="text-dark" font-size="13" font-weight="600">{connectionName}</text>
+  
+  <!-- Type techno + Offer -->
+  <text x="12" y="38" class="text-muted" font-size="11">{techType} · {offerType}</text>
+  
+  <!-- Statut -->
+  <circle cx="18" cy="52" r="5" fill="{statusColor}"/>
+  <text x="28" y="56" class="text-dark" font-size="11">{statusLabel}</text>
+  
+  <!-- Débits -->
+  <text x="12" y="72" class="text-muted" font-size="10">↓ {downSpeed}  ↑ {upSpeed}</text>
+  
+  <!-- Modem -->
+  <text x="12" y="88" class="text-muted" font-size="10">{modemIcon} {modemName}</text>
+  
+  <!-- Lien OTB si applicable -->
+  <!-- <text x="180" y="88" class="text-primary" font-size="9">🔗 → {otbId}</text> -->
+</g>
+```
+
+### 8.2 Variantes Service Item
+
+**Connexion avec modem OVH:**
+```
+╔════════════════════════════════╗
+║ 🌐 Fibre Pro Paris             ║
+║ FTTH · Pack Pro                ║
+║ 🟢 Connecté                    ║
+║ ↓ 1 Gbps  ↑ 500 Mbps          ║
+║ 📦 Livebox 6                   ║
+╚════════════════════════════════╝
+```
+
+**Connexion avec modem perso:**
+```
+┌────────────────────────────────┐
+│ 🌐 VDSL Bureau Lyon            │
+│ VDSL2 · Accès seul             │
+│ 🟢 Connecté                    │
+│ ↓ 95 Mbps  ↑ 35 Mbps          │
+│ 🔧 Netgear R7000               │
+└────────────────────────────────┘
+```
+
+**Connexion liée à OverTheBox:**
+```
+┌────────────────────────────────┐
+│ 🌐 Backup 4G                   │
+│ 4G/LTE · Accès seul            │
+│ 🟢 Connecté                    │
+│ ↓ 80 Mbps  ↑ 30 Mbps          │
+│ 📦 Routeur 4G OVH              │
+│ 🔗 → OTB-abc123                │
+└────────────────────────────────┘
+```
+
+**Connexion avec option premium:**
+```
+┌────────────────────────────────┐
+│ 🌐 Fibre Entrepôt              │
+│ FTTO · Pack Business           │
+│ 🟢 Connecté                    │
+│ ↓ 1 Gbps  ↑ 1 Gbps (sym.)     │
+│ 📦 OVH Box Pro                 │
+│ ⚡ GTR 4h                       │
+└────────────────────────────────┘
+```
+
+### 8.3 Service Item OverTheBox
+
+```
+╔════════════════════════════════╗
+║ 📦 otb-abc123def               ║
+║ OverTheBox Plus                ║
+║ 🟢 Actif · 3 WAN              ║
+║ ↓ 150 Mbps agrégé             ║
+╚════════════════════════════════╝
+```
+
+##############################################################################
+# 8. RIGHT PANEL - CONTENU PAR TAB
+##############################################################################
+
+Position: x=320, y=155, width=1096px
+
+### 9.1 Header Right Panel
+
+```
+Connexion:
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Fibre Pro Paris                                      [🔄 Migrer offer] │
+│ FTTH · Pack Pro · 12 rue Example, 75001 Paris        [🚚 Déménager]    │
+└─────────────────────────────────────────────────────────────────────────┘
+
+OverTheBox:
+┌─────────────────────────────────────────────────────────────────────────┐
+│ otb-abc123def                                        [🔄 Redémarrer]   │
+│ OverTheBox Plus · 3 connexions agrégées              [📋 Logs]         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.2 Tab Général (Connexion)
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ CONNEXION                                                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  🟢 CONNECTÉ                                  Depuis 127 jours          │
+│                                                                         │
+│  Type         FTTH (Fibre optique)                                      │
+│  Offer        Pack Pro                                                  │
+│  Débit sync   ↓ 1 Gbps  ↑ 500 Mbps                                     │
+│                                                                         │
+│  Adresse      12 rue de l'Example                                       │
+│               75001 Paris                                               │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────┐  ┌───────────────────────────────────────┐
+│ MODEM                        │  │ SERVICES INCLUS (Pack Pro)            │
+│ ──────────────────────────── │  │ ───────────────────────────────────── │
+│                              │  │                                       │
+│ 📦 Livebox 6 (OVH)           │  │ 🌐 example.com                        │
+│ Géré par OVH                 │  │ 📧 5× MX Plan                         │
+│ [⚙ Configurer →]             │  │ ☎️ 1× Ligne VoIP                       │
+│                              │  │ [→ Gérer services]                    │
+└──────────────────────────────┘  └───────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ OPTIONS ACTIVES                                                         │
+│ ─────────────────────────────────────────────────────────────────────── │
+│ ✓ IP fixe  ✓ IPv6  ✓ GTR 4h                       [+ Ajouter option]   │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.3 Tab Ligne - NAV4 Statut
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ NAV4: [Statut] | Diagnostic | Statistiques | Alertes                    │
+│       ▔▔▔▔▔▔▔▔                                                           │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │                                                                   │  │
+│  │     🟢  CONNECTÉ                              Depuis 127 jours    │  │
+│  │                                                                   │  │
+│  │     Dernière sync: 29/12/2025 à 03:15         [🔄 Resynchroniser] │  │
+│  │                                                                   │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────────┐   │
+│  │ DÉBIT SYNCHRONISATION       │  │ QUALITÉ LIGNE                   │   │
+│  │ ─────────────────────────── │  │ ─────────────────────────────── │   │
+│  │                             │  │                                 │   │
+│  │ ↓ Descendant   1 Gbps      │  │ Atténuation    2.1 dB          │   │
+│  │ ↑ Montant      500 Mbps    │  │ Marge bruit    12.5 dB         │   │
+│  │                             │  │ CRC errors     0               │   │
+│  │ Débit max théorique:        │  │                                 │   │
+│  │ ↓ 1 Gbps  ↑ 500 Mbps       │  │ Qualité: ██████████ Excellente │   │
+│  │                             │  │                                 │   │
+│  └─────────────────────────────┘  └─────────────────────────────────┘   │
+│                                                                         │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────────┐   │
+│  │ ADRESSES IP                 │  │ INSTALLATION                    │   │
+│  │ ─────────────────────────── │  │ ─────────────────────────────── │   │
+│  │                             │  │                                 │   │
+│  │ IPv4    91.121.xxx.xxx     │  │ 12 rue de l'Example             │   │
+│  │ IPv6    2001:41d0:xxx::1   │  │ 75001 Paris                     │   │
+│  │                             │  │ France                          │   │
+│  │ Gateway 91.121.xxx.1       │  │                                 │   │
+│  │ DNS     213.186.33.99      │  │ NRO: PAR75-FTTH-01              │   │
+│  │                             │  │ Distance: N/A (fibre)           │   │
+│  └─────────────────────────────┘  └─────────────────────────────────┘   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.4 Tab Modem OVH - Dashboard
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ NAV4: [General] | WiFi | DHCP | NAT/Ports | Routeur                     │
+│       ▔▔▔▔▔▔▔▔▔▔▔                                                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ 📦 Livebox 6 Pro                               [🔄 Redémarrer]    │  │
+│  │ Modem OVH · Géré à distance                   [⬆ Mise à jour]     │  │
+│  │                                                                   │  │
+│  │ Firmware: 4.12.0  ✓ À jour           Uptime: 127 jours 08:45:12   │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────────┐   │
+│  │ WIFI 2.4 GHz                │  │ WIFI 5 GHz                      │   │
+│  │ ─────────────────────────── │  │ ─────────────────────────────── │   │
+│  │ 🟢 Activé                   │  │ 🟢 Activé                       │   │
+│  │ SSID: MonNetwork             │  │ SSID: MonNetwork_5G              │   │
+│  │ Canal: Auto (6)             │  │ Canal: Auto (36)                │   │
+│  │ Sécurité: WPA3              │  │ Sécurité: WPA3                  │   │
+│  │ Appareils: 12               │  │ Appareils: 8                    │   │
+│  │ [⚙ Configurer]              │  │ [⚙ Configurer]                  │   │
+│  └─────────────────────────────┘  └─────────────────────────────────┘   │
+│                                                                         │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────────┐   │
+│  │ RÉSEAU LOCAL                │  │ MODE                            │   │
+│  │ ─────────────────────────── │  │ ─────────────────────────────── │   │
+│  │ IP LAN: 192.168.1.1         │  │ ● Routeur (NAT activé)          │   │
+│  │ DHCP: 192.168.1.10-254      │  │ ○ Bridge (modem seul)           │   │
+│  │ Baux actifs: 20             │  │                                 │   │
+│  │ [⚙ DHCP]  [📋 Baux]         │  │ DMZ: Désactivé                  │   │
+│  │                             │  │ Firewall: Activé                │   │
+│  └─────────────────────────────┘  └─────────────────────────────────┘   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.5 Tab Modem Perso - Infos
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ NAV4: [Infos modem] | Paramètres | Guides                               │
+│       ▔▔▔▔▔▔▔▔▔▔▔▔▔                                                      │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ 🔧 Netgear Nighthawk R7000                    [✎ Modifier infos]  │  │
+│  │ Modem personnel · Non géré par OVH                                │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ INFORMATIONS DÉCLARÉES                                            │  │
+│  ├───────────────────────────────────────────────────────────────────┤  │
+│  │  Marque         Netgear                                           │  │
+│  │  Modèle         Nighthawk R7000                                   │  │
+│  │  Adresse MAC    AA:BB:CC:DD:EE:FF                                 │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ PARAMÈTRES DE CONNEXION                                           │  │
+│  ├───────────────────────────────────────────────────────────────────┤  │
+│  │  Mode           PPPoE                                             │  │
+│  │  Identifiant    fti/xxxxxxxx                       [👁 Afficher]  │  │
+│  │  Mot de passe   ••••••••••••                       [👁 Afficher]  │  │
+│  │  VLAN           835                                               │  │
+│  │                                                                   │  │
+│  │  [📋 Copier les paramètres]                                        │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ 💡 Besoin d'aide pour configurer votre modem ?                    │  │
+│  │    [📖 Guide Netgear R7000]  [📖 Guides tous modèles]             │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │ 📦 Passer à un modem OVH ?                                        │  │
+│  │    Configuration automatique, support intégré, mises à jour       │  │
+│  │    [Commander un modem OVH →]                                     │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.6 Tab OverTheBox - Connexions
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ otb-abc123def · OverTheBox Plus                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│ [Général] [Connexions] [Tâches]                                         │
+│           ▔▔▔▔▔▔▔▔▔▔▔▔                                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ [+ Ajouter connexion]  [⚙ Configurer priorités]  [🔄 Tester failover]   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ Connexion         │ Type    │ Statut │ Débit        │ Priorité    │   │
+│ ├───────────────────┼─────────┼────────┼──────────────┼─────────────┤   │
+│ │ 🌐 Fibre Pro Paris│ FTTH    │ 🟢 Up  │ ↓1G ↑500M    │ ★★★ (1)     │   │
+│ │    91.121.x.x     │         │        │              │ Principal   │   │
+│ ├───────────────────┼─────────┼────────┼──────────────┼─────────────┤   │
+│ │ 🌐 VDSL Bureau    │ VDSL2   │ 🟢 Up  │ ↓95M ↑35M    │ ★★☆ (2)     │   │
+│ │    82.64.x.x      │         │        │              │ Backup 1    │   │
+│ ├───────────────────┼─────────┼────────┼──────────────┼─────────────┤   │
+│ │ 📱 Backup 4G      │ LTE     │ 🟢 Up  │ ↓80M ↑30M    │ ★☆☆ (3)     │   │
+│ │    SFR 4G         │         │        │              │ Backup 2    │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ RÉPARTITION DU TRAFIC                                             │   │
+│ ├───────────────────────────────────────────────────────────────────┤   │
+│ │  Fibre Pro   [████████████████████████████░░░░░░░░░░]  62%        │   │
+│ │  VDSL Bureau [██████████████░░░░░░░░░░░░░░░░░░░░░░░░]  28%        │   │
+│ │  Backup 4G   [██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]  10%        │   │
+│ │                                                                   │   │
+│ │  Total agrégé: ↓ 1.15 Gbps  ↑ 565 Mbps                           │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ⚙ FAILOVER: Automatique · Délai: 5s · Dernier test: il y a 2h ✓  │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 9. MODALES PRINCIPALES
+##############################################################################
+
+### 10.1 Modal Commander/Déclarer Modem
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Configuration du modem                                           [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ● MODEM OVH (recommandé)                                          │   │
+│ │   Configuration automatique, support intégré, mises à jour OTA   │   │
+│ │                                                                   │   │
+│ │   ○ Livebox 6 Pro       Fibre/xDSL    49,99 € ou 2,99 €/m        │   │
+│ │   ○ OVH Box             Fibre/xDSL    39,99 € ou 1,99 €/m        │   │
+│ │   ○ Routeur 4G OVH      4G/5G         59,99 € ou 3,99 €/m        │   │
+│ │   ○ OVH Box Pro         FTTO/FTTE     99,99 € ou 4,99 €/m        │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ ○ MODEM PERSONNEL                                                 │   │
+│ │   Vous configurez vous-même, nous fournissons les paramètres     │   │
+│ │                                                                   │   │
+│ │   Marque    ┌────────────────────────────────────────────────┐   │   │
+│ │             │ Netgear                                      ▾ │   │   │
+│ │             └────────────────────────────────────────────────┘   │   │
+│ │                                                                   │   │
+│ │   Modèle   ┌────────────────────────────────────────────────┐    │   │
+│ │             │ Nighthawk R7000                                │   │   │
+│ │             └────────────────────────────────────────────────┘   │   │
+│ │                                                                   │   │
+│ │   MAC      ┌────────────────────────────────────────────────┐    │   │
+│ │   (opt.)   │ AA:BB:CC:DD:EE:FF                               │   │   │
+│ │             └────────────────────────────────────────────────┘   │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│                                        [Annuler]  [Confirmer]           │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 10.2 Modal Ajouter Option
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Ajouter une option                                               [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Connexion: Fibre Pro Paris (FTTH)                                       │
+│                                                                         │
+│ ┌───────────────────────────────────────────────────────────────────┐   │
+│ │ Option           │ Description                     │ Prix         │   │
+│ ├───────────────────┼─────────────────────────────────┼──────────────┤   │
+│ │ ○ 📱 Backup 4G   │ Basculement auto si panne       │ 19,99 €/mois │   │
+│ ├───────────────────┼─────────────────────────────────┼──────────────┤   │
+│ │ ○ 🔒 IP Failover │ Adresses IP supplémentaires     │ 2,99 €/IP    │   │
+│ ├───────────────────┼─────────────────────────────────┼──────────────┤   │
+│ │ ○ 🛡 Anti-DDoS   │ Protection renforcée            │ 9,99 €/mois  │   │
+│ ├───────────────────┼─────────────────────────────────┼──────────────┤   │
+│ │ ○ 📊 QoS Avancée │ Priorisation trafic             │ 4,99 €/mois  │   │
+│ ├───────────────────┼─────────────────────────────────┼──────────────┤   │
+│ │ ○ ⚡ GTR 4h      │ Garantie rétablissement 4h      │ 29,99 €/mois │   │
+│ │                  │ (intervention sous 4h ouvrées)  │              │   │
+│ └───────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│                                        [Annuler]  [Ajouter]             │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### 10.3 Modal Configurer WiFi
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Configuration WiFi 5 GHz                                         [×]   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Activer le WiFi 5 GHz                                                   │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ ● Activé    ○ Désactivé                                         │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Nom du réseau (SSID)                                                    │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ MonNetwork_5G                                                    │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Sécurité                                                                │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ WPA3 (recommandé)                                            ▾ │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ Mot de passe                                                            │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ ••••••••••••••••                                         👁    │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│ [🔄 Générer mot de passe sécurisé]                                      │
+│                                                                         │
+│ Canal                                                                   │
+│ ┌─────────────────────────────────────────────────────────────────┐     │
+│ │ Automatique                                                  ▾ │     │
+│ └─────────────────────────────────────────────────────────────────┘     │
+│                                                                         │
+│ ⚠️ Les appareils connectés seront déconnectés temporairement.           │
+│                                                                         │
+│                                        [Annuler]  [Appliquer]           │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 10. APIs OVH RÉELLES - ACCÈS INTERNET
+##############################################################################
+
+Note: Ces endpoints sont les VRAIS endpoints API OVH (api.ovh.com), alignés avec
+old_manager. Les services new_manager utilisent un wrapper ovhApi qui préfixe
+automatiquement avec le base URL.
+
+Variable: {packId} = ID du pack xDSL (ex: "pack-xdsl-abc123")
+Variable: {accessId} = ID de l'accès xDSL (récupéré via /pack/xdsl/{packId}/xdslAccess/services)
+Variable: {serviceName} = ID du service OverTheBox
+
+### 10.1 APIs Pack xDSL - Listing & Général
+
+| Méthode | Endpoint OVH                                    | Description                    | Service                |
+|---------|-------------------------------------------------|--------------------------------|------------------------|
+| GET     | /pack/xdsl                                      | Liste tous les packs           | access.service.ts      |
+| GET     | /pack/xdsl/{packId}                             | Détails du pack                | generalService         |
+| PUT     | /pack/xdsl/{packId}                             | Modifier (description)         | generalService         |
+| GET     | /pack/xdsl/{packId}/xdslAccess/services         | IDs des accès xDSL du pack     | access.service.ts      |
+| GET     | /xdsl/{accessId}                                | Détails de l'accès xDSL        | access.service.ts      |
+
+### 10.2 APIs Résiliation (OvhApiPackXdslResiliation)
+
+| Méthode | Endpoint OVH                                    | Description                    | Service                |
+|---------|-------------------------------------------------|--------------------------------|------------------------|
+| GET     | /pack/xdsl/{packId}/canCancelResiliation        | Peut annuler résiliation?      | connectionsService     |
+| POST    | /pack/xdsl/{packId}/cancelResiliation           | Annuler résiliation            | connectionsService     |
+| GET     | /pack/xdsl/{packId}/resiliationTerms            | Termes de résiliation          | connectionsService     |
+| GET     | /pack/xdsl/{packId}/resiliationFollowUp         | Suivi de résiliation           | connectionsService     |
+| POST    | /pack/xdsl/{packId}/resiliate                   | Résilier le pack               | connectionsService     |
+
+### 10.3 APIs Migration (OvhApiPackXdsl migration)
+
+| Méthode | Endpoint OVH                                    | Description                    | Service                |
+|---------|-------------------------------------------------|--------------------------------|------------------------|
+| POST    | /pack/xdsl/{packId}/migration/offers            | Offers de migration (POST!)    | connectionsService     |
+| POST    | /pack/xdsl/{packId}/migration/servicesToDelete  | Services à supprimer           | connectionsService     |
+| POST    | /pack/xdsl/{packId}/migration/migrate           | Effectuer la migration         | connectionsService     |
+
+### 10.4 APIs Déménagement (OvhApiPackXdslMove)
+
+| Méthode | Endpoint OVH                                    | Description                    | Service                |
+|---------|-------------------------------------------------|--------------------------------|------------------------|
+| POST    | /pack/xdsl/{packId}/addressMove/eligibility     | Vérifier éligibilité           | connectionsService     |
+| POST    | /pack/xdsl/{packId}/addressMove/offers          | Offers de déménagement         | connectionsService     |
+| POST    | /pack/xdsl/{packId}/addressMove/servicesToDelete| Services à supprimer           | connectionsService     |
+| POST    | /pack/xdsl/{packId}/addressMove/moveOffer       | Soumettre offer déménagement   | connectionsService     |
+| POST    | /pack/xdsl/{packId}/addressMove/move            | Exécuter le déménagement       | connectionsService     |
+
+### 10.5 APIs Ligne xDSL (OvhApiXdsl, OvhApiXdslLines)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /xdsl/{accessId}                                       | Infos accès (status, speed) | lineService          |
+| GET     | /xdsl/{accessId}/ips                                   | IPs de l'accès              | lineService          |
+| POST    | /xdsl/{accessId}/requestPPPLoginLogs                   | Resynchroniser ligne        | lineService          |
+| GET     | /xdsl/{accessId}/diagnostic                            | Récupérer diagnostic        | lineService          |
+| POST    | /xdsl/{accessId}/diagnostic                            | Lancer diagnostic           | lineService          |
+| GET     | /xdsl/{accessId}/statistics                            | Statistiques ligne          | lineService          |
+| POST    | /xdsl/{accessId}/resetDslStats                         | Reset stats DSL             | lineService          |
+| GET     | /xdsl/{accessId}/incident                              | Incident en cours           | lineService          |
+| GET     | /xdsl/{accessId}/lines                                 | Liste des lignes            | lineService          |
+| GET     | /xdsl/{accessId}/lines/{lineNum}                       | Infos ligne spécifique      | lineService          |
+| GET     | /xdsl/{accessId}/lines/{lineNum}/statistics            | Stats ligne détaillées      | lineService          |
+| GET     | /xdsl/{accessId}/lines/{lineNum}/dslamPort/availableProfiles | Profils DSLAM dispo   | lineService          |
+| POST    | /xdsl/{accessId}/lines/{lineNum}/dslamPort/changeProfile     | Changer profil DSLAM  | lineService          |
+| POST    | /xdsl/{accessId}/lines/{lineNum}/dslamPort/reset             | Reset port DSLAM      | lineService          |
+| GET     | /xdsl/{accessId}/orderFollowup                         | Suivi commande              | lineService          |
+
+### 10.6 APIs Alertes Ligne (OvhApiXdslNotifications)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /xdsl/{accessId}/monitoringNotifications               | Liste IDs alertes           | lineService          |
+| GET     | /xdsl/{accessId}/monitoringNotifications/{id}          | Détails alerte              | lineService          |
+| POST    | /xdsl/{accessId}/monitoringNotifications               | Ajouter alerte              | connectionsService   |
+| PUT     | /xdsl/{accessId}/monitoringNotifications/{id}          | Modifier alerte             | connectionsService   |
+| DELETE  | /xdsl/{accessId}/monitoringNotifications/{id}          | Supprimer alerte            | connectionsService   |
+
+### 10.7 APIs Modem OVH (OvhApiXdslModem)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /xdsl/{accessId}/modem                                 | Infos modem                 | modemOvhService      |
+| PUT     | /xdsl/{accessId}/modem                                 | Modifier config modem       | modemOvhService      |
+| POST    | /xdsl/{accessId}/modem/reboot                          | Redémarrer modem            | modemOvhService      |
+| POST    | /xdsl/{accessId}/modem/reset                           | Reset usine modem           | modemOvhService      |
+| POST    | /xdsl/{accessId}/modem/reconfigureVoip                 | Reconfigurer VoIP           | connectionsService   |
+| GET     | /xdsl/{accessId}/modem/comfortExchange                 | Infos échange confort       | lineService          |
+| POST    | /xdsl/{accessId}/modem/comfortExchange                 | Commander échange           | lineService          |
+| GET     | /xdsl/{accessId}/modem/connectedDevices                | Appareils connectés         | modemOvhService      |
+
+### 10.8 APIs Modem WiFi (OvhApiXdslModemWifi)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /xdsl/{accessId}/modem/wifi                            | Liste IDs WiFi              | modemOvhService      |
+| GET     | /xdsl/{accessId}/modem/wifi/{wifiId}                   | Config WiFi                 | modemOvhService      |
+| PUT     | /xdsl/{accessId}/modem/wifi/{wifiId}                   | Modifier WiFi               | modemOvhService      |
+
+### 10.9 APIs Modem LAN/DHCP (OvhApiXdslModemLan)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /xdsl/{accessId}/modem/lan                             | Liste IDs LAN               | modemOvhService      |
+| GET     | /xdsl/{accessId}/modem/lan/{lanId}/dhcp                | Liste IDs DHCP              | modemOvhService      |
+| GET     | /xdsl/{accessId}/modem/lan/{lanId}/dhcp/{dhcpId}       | Config DHCP                 | modemOvhService      |
+| PUT     | /xdsl/{accessId}/modem/lan/{lanId}/dhcp/{dhcpId}       | Modifier DHCP               | modemOvhService      |
+
+### 10.10 APIs Modem NAT/Ports (OvhApiXdslModemPortMappings)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /xdsl/{accessId}/modem/portMappings                    | Liste IDs règles NAT        | modemOvhService      |
+| GET     | /xdsl/{accessId}/modem/portMappings/{id}               | Détails règle NAT           | modemOvhService      |
+| POST    | /xdsl/{accessId}/modem/portMappings                    | Ajouter règle NAT           | modemOvhService      |
+| DELETE  | /xdsl/{accessId}/modem/portMappings/{id}               | Supprimer règle NAT         | modemOvhService      |
+
+### 10.11 APIs Services Pack (OvhApiPackXdsl*)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /pack/xdsl/{packId}/services                           | Résumé services (quota)     | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/domain/services                    | Domains du pack            | servicesTabService   |
+| POST    | /pack/xdsl/{packId}/domain/services                    | Créer domaine               | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/domain/options/tlds                | TLDs disponibles            | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/emailPro/services                  | Comptes Email Pro           | servicesTabService   |
+| POST    | /pack/xdsl/{packId}/emailPro/services                  | Créer compte Email Pro      | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/emailPro/options/domains           | Domains pour Email Pro     | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/emailPro/options/isEmailAvailable  | Vérifier email dispo        | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/voipLine/services                  | Lignes VoIP                 | voipService          |
+| POST    | /pack/xdsl/{packId}/voipLine/services                  | Créer ligne VoIP            | voipService          |
+| GET     | /pack/xdsl/{packId}/voipLine/options/hardwares         | Matériels VoIP              | voipService          |
+| GET     | /pack/xdsl/{packId}/voipLine/options/shippingAddresses | Adresses livraison          | voipService          |
+| GET     | /pack/xdsl/{packId}/voipEcofax/services                | Services EcoFax             | voipService          |
+| POST    | /pack/xdsl/{packId}/voipEcofax/services                | Créer EcoFax                | voipService          |
+| GET     | /pack/xdsl/{packId}/hostedEmail/services               | Comptes Hosted Email        | servicesTabService   |
+| POST    | /pack/xdsl/{packId}/hostedEmail/services               | Créer Hosted Email          | servicesTabService   |
+| DELETE  | /pack/xdsl/{packId}/hostedEmail/services/{domain}      | Supprimer Hosted Email      | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/hostedEmail/options/domains        | Domains pour Hosted Email  | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/hostedEmail/services/{domain}/account      | Détails compte      | servicesTabService   |
+| POST    | /pack/xdsl/{packId}/hostedEmail/services/{domain}/changePassword| Changer MDP        | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/hostedEmail/services/{domain}/configuration | Config email       | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/exchangeAccount/services           | Comptes Exchange            | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/exchangeLite/services              | Comptes Exchange Lite       | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/hubic/services                     | Comptes Hubic               | servicesTabService   |
+| GET     | /pack/xdsl/{packId}/siteBuilderStart/services          | Sites SiteBuilder           | servicesTabService   |
+
+### 10.12 APIs Options Pack
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| POST    | /pack/xdsl/{packId}/options                            | Ajouter option              | optionsService       |
+| DELETE  | /pack/xdsl/{packId}/options/{optionId}                 | Supprimer option            | optionsService       |
+
+### 10.13 APIs Tâches Pack
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /pack/xdsl/{packId}/tasks                              | Liste IDs tâches            | tasksService         |
+| GET     | /pack/xdsl/{packId}/tasks/{taskId}                     | Détails tâche               | tasksService         |
+| GET     | /xdsl/{accessId}/tasks                                 | Tâches accès xDSL           | lineService          |
+
+### 10.14 APIs Divers Pack
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /pack/xdsl/{packId}/shippingAddresses?context={ctx}    | Adresses livraison          | connectionsService   |
+| GET     | /pack/xdsl/{packId}/contactOwner                       | Contact propriétaire        | connectionsService   |
+
+### 10.15 APIs OverTheBox - Service (OvhApiOverTheBox.v6)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /overTheBox                                            | Liste tous les OTB          | access.service.ts    |
+| GET     | /overTheBox/{serviceName}                              | Détails service OTB         | generalService (OTB) |
+| PUT     | /overTheBox/{serviceName}                              | Modifier (description, etc) | generalService (OTB) |
+| DELETE  | /overTheBox/{serviceName}                              | Résilier service            | generalService (OTB) |
+| POST    | /overTheBox/{serviceName}/cancelResiliation            | Annuler résiliation         | generalService (OTB) |
+| GET     | /overTheBox/{serviceName}/serviceInfos                 | Infos service (billing)     | generalService (OTB) |
+| PUT     | /overTheBox/{serviceName}/serviceInfos                 | Modifier infos service      | generalService (OTB) |
+| GET     | /overTheBox/availableOffers                            | Offers OTB disponibles      | generalService (OTB) |
+| GET     | /overTheBox/{serviceName}/migration/offers             | Offers migration            | generalService (OTB) |
+| GET     | /overTheBox/{serviceName}/availableReleaseChannels     | Canaux release dispo        | generalService (OTB) |
+
+### 10.16 APIs OverTheBox - Device (OvhApiOverTheBox.v6 device)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /overTheBox/{serviceName}/device                       | Infos device (IP, lastSeen) | generalService (OTB) |
+| DELETE  | /overTheBox/{serviceName}/device                       | Délier device               | generalService (OTB) |
+| GET     | /overTheBox/{serviceName}/device/hardware              | Infos hardware device       | configureService     |
+| GET     | /overTheBox/{serviceName}/device/availableActions      | Actions disponibles         | generalService (OTB) |
+| POST    | /overTheBox/{serviceName}/device/actions               | Lancer action (reboot, etc) | generalService (OTB) |
+| POST    | /overTheBox/{serviceName}/device/logs                  | Récupérer URL logs          | logsService          |
+
+Note: Le reboot se fait via POST /device/actions avec body { "name": "reboot" }
+Note: Les infos de connexions WAN sont dans device.networkInterfaces
+
+### 10.17 APIs OverTheBox - Link Device
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| POST    | /overTheBox/devices                                    | Vérifier devices disponibles| generalService (OTB) |
+| POST    | /overTheBox/{serviceName}/linkDevice                   | Lier un device              | generalService (OTB) |
+
+### 10.18 APIs OverTheBox - Remotes (accès distants)
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /overTheBox/{serviceName}/remoteAccesses               | Liste IDs accès distants    | remotesService       |
+| GET     | /overTheBox/{serviceName}/remoteAccesses/{id}          | Détails accès distant       | remotesService       |
+| POST    | /overTheBox/{serviceName}/remoteAccesses               | Créer accès distant         | remotesService       |
+| DELETE  | /overTheBox/{serviceName}/remoteAccesses/{id}          | Supprimer accès distant     | remotesService       |
+| POST    | /overTheBox/{serviceName}/remoteAccesses/{id}/authorize| Autoriser accès             | remotesService       |
+
+### 10.19 APIs OverTheBox - IPs & IPv6
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /overTheBox/{serviceName}/ips                          | Liste IPs du service        | generalService (OTB) |
+| PUT     | /overTheBox/{serviceName}/ipv6                         | Activer/désactiver IPv6     | generalService (OTB) |
+
+### 10.20 APIs OverTheBox - Statistics
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /overTheBox/{serviceName}/statistics?period=X&metricsType=Y | Statistiques trafic   | generalService (OTB) |
+
+Paramètres: period = hourly|daily|weekly|monthly, metricsType = traffic|bandwidth|device
+
+### 10.21 APIs OverTheBox - Tâches
+
+| Méthode | Endpoint OVH                                           | Description                 | Service              |
+|---------|--------------------------------------------------------|-----------------------------|----------------------|
+| GET     | /overTheBox/{serviceName}/tasks                        | Liste IDs tâches            | tasksService (OTB)   |
+| GET     | /overTheBox/{serviceName}/tasks/{taskId}               | Détails tâche               | tasksService (OTB)   |
+
+##############################################################################
+# 10b. MAPPING SERVICES NEW_MANAGER → ENDPOINTS
+##############################################################################
+
+### Structure des services (aiapp/frontend/src/pages/web-cloud/access/)
+
+```
+access/
+├── access.service.ts           # Listing /pack/xdsl, /overTheBox
+├── general/
+│   ├── GeneralTab.service.ts   # Dashboard connexion
+│   ├── TasksTab.service.ts     # /pack/xdsl/{id}/tasks
+│   ├── OptionsTab.service.ts   # Options pack
+│   ├── ServicesTab.service.ts  # Services pack (domain, email, etc.)
+│   ├── connections.service.ts  # Opérations transversales (résiliation, migration, move)
+│   ├── line/
+│   │   └── LineTab.service.ts  # Ligne, diagnostic, DSLAM, alertes
+│   ├── modem/
+│   │   ├── ModemOvhTab.service.ts   # Modem OVH (wifi, dhcp, nat)
+│   │   └── ModemPersoTab.service.ts # Modem personnel
+│   └── voip/
+│       └── VoipTab.service.ts  # VoIP + EcoFax
+└── overthebox/
+    ├── GeneralTab.service.ts   # Service OTB, device, actions
+    ├── ConfigureTab.service.ts # Config OTB, statistics, IPs
+    ├── RemotesTab.service.ts   # Accès distants
+    ├── LogsTab.service.ts      # Logs device
+    └── TasksTab.service.ts     # Tâches OTB
+```
+
+### Règle importante: /pack/xdsl vs /xdsl
+
+- `/pack/xdsl/{packId}/*` → Opérations au niveau pack (services, résiliation, etc.)
+- `/xdsl/{accessId}/*` → Opérations au niveau accès (modem, ligne, alertes)
+
+Pour obtenir {accessId} depuis {packId}:
+```typescript
+const accessNames = await ovhApi.get<string[]>(`/pack/xdsl/${packId}/xdslAccess/services`);
+const accessId = accessNames[0]; // Premier accès du pack
+```
+
+##############################################################################
+# 11. VARIABLES DYNAMIQUES
+##############################################################################
+
+| Variable           | Source                                        |
+|--------------------|-----------------------------------------------|
+| {connectionId}     | ID connexion                                  |
+| {connectionName}   | Nom personnalisé                              |
+| {techType}         | ADSL, VDSL2, FTTH, FTTO, 4G/LTE, etc.        |
+| {offerType}        | Accès seul, Pack Pro, Pack Business, etc.    |
+| {statusColor}      | #10B981 (vert), #EF4444 (rouge)              |
+| {statusLabel}      | Connecté, Déconnecté, En cours...            |
+| {downSpeed}        | Débit descendant                             |
+| {upSpeed}          | Débit montant                                |
+| {modemIcon}        | 📦 (OVH), 🔧 (perso)                          |
+| {modemName}        | Livebox 6, Netgear R7000, etc.               |
+| {modemManaged}     | true (OVH), false (perso)                    |
+| {ipv4}             | Adresse IPv4                                 |
+| {ipv6}             | Adresse IPv6                                 |
+| {address}          | Adresse installation                         |
+| {otbId}            | ID OverTheBox lié                            |
+| {nicHandle}        | Session utilisateur                          |
+
+##############################################################################
+# 12. ARBORESCENCE FICHIERS TARGET
+##############################################################################
+
+### Convention de nommage
+
+```
+target_.{NAV1}.{NAV2}.{NAV3}.{NAV4}.ext           # Pages/Tabs
+target_.{NAV1}.{NAV2}.{NAV3}.{NAV4}.{NAV5}.ext    # Sous-tabs (ex: modem.ovh.wifi)
+target_.{NAV1}.{NAV2}.{NAV3}.modal.{name}.ext     # Modales
+target_.{NAV1}.{NAV2}.{NAV3}.warning.{name}.ext   # Warnings
+```
+
+**Exemples :**
+- `target_.web-cloud.access.connections.general.svg` → NAV3=connections, NAV4=general
+- `target_.web-cloud.access.connections.modem.ovh.wifi.svg` → NAV4=modem.ovh, NAV5=wifi
+- `target_.web-cloud.access.connections.modal.rename.svg` → Modal rename
+- `target_.web-cloud.access.overthebox.warning.device-link.svg` → Warning
+
+### Structure (répertoire plat)
+
+```
+/home/ubuntu/target_manager_svg/web-cloud/access/
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ CONNECTIONS - Pages principales (10 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.connections.index.svg
+├── target_.web-cloud.access.connections.index.txt
+├── target_.web-cloud.access.connections.onboarding.svg
+├── target_.web-cloud.access.connections.onboarding.txt
+├── target_.web-cloud.access.connections.general.svg
+├── target_.web-cloud.access.connections.general.txt
+├── target_.web-cloud.access.connections.services.svg
+├── target_.web-cloud.access.connections.services.txt
+├── target_.web-cloud.access.connections.options.svg
+├── target_.web-cloud.access.connections.options.txt
+├── target_.web-cloud.access.connections.tasks.svg
+├── target_.web-cloud.access.connections.tasks.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ CONNECTIONS - Line (4 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.connections.line.svg
+├── target_.web-cloud.access.connections.line.txt
+├── target_.web-cloud.access.connections.line.diagnostic.svg
+├── target_.web-cloud.access.connections.line.diagnostic.txt
+├── target_.web-cloud.access.connections.line.stats.svg
+├── target_.web-cloud.access.connections.line.stats.txt
+├── target_.web-cloud.access.connections.line.alerts.svg
+├── target_.web-cloud.access.connections.line.alerts.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ CONNECTIONS - Modem OVH (5 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.connections.modem.ovh.svg
+├── target_.web-cloud.access.connections.modem.ovh.txt
+├── target_.web-cloud.access.connections.modem.ovh.wifi.svg
+├── target_.web-cloud.access.connections.modem.ovh.wifi.txt
+├── target_.web-cloud.access.connections.modem.ovh.dhcp.svg
+├── target_.web-cloud.access.connections.modem.ovh.dhcp.txt
+├── target_.web-cloud.access.connections.modem.ovh.nat.svg
+├── target_.web-cloud.access.connections.modem.ovh.nat.txt
+├── target_.web-cloud.access.connections.modem.ovh.router.svg
+├── target_.web-cloud.access.connections.modem.ovh.router.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ CONNECTIONS - Modem Perso (3 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.connections.modem.perso.svg
+├── target_.web-cloud.access.connections.modem.perso.txt
+├── target_.web-cloud.access.connections.modem.perso.params.svg
+├── target_.web-cloud.access.connections.modem.perso.params.txt
+├── target_.web-cloud.access.connections.modem.perso.guides.svg
+├── target_.web-cloud.access.connections.modem.perso.guides.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ CONNECTIONS - VoIP (2 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.connections.voip.svg
+├── target_.web-cloud.access.connections.voip.txt
+├── target_.web-cloud.access.connections.voip.ecofax.svg
+├── target_.web-cloud.access.connections.voip.ecofax.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ CONNECTIONS - Modales (11 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.connections.modal.rename.svg
+├── target_.web-cloud.access.connections.modal.rename.txt
+├── target_.web-cloud.access.connections.modal.migrate.svg
+├── target_.web-cloud.access.connections.modal.migrate.txt
+├── target_.web-cloud.access.connections.modal.move.svg
+├── target_.web-cloud.access.connections.modal.move.txt
+├── target_.web-cloud.access.connections.modal.cancel.svg
+├── target_.web-cloud.access.connections.modal.cancel.txt
+├── target_.web-cloud.access.connections.modal.alert-add.svg
+├── target_.web-cloud.access.connections.modal.alert-add.txt
+├── target_.web-cloud.access.connections.modal.alert-delete.svg
+├── target_.web-cloud.access.connections.modal.alert-delete.txt
+├── target_.web-cloud.access.connections.modal.wifi-config.svg
+├── target_.web-cloud.access.connections.modal.wifi-config.txt
+├── target_.web-cloud.access.connections.modal.dhcp-config.svg
+├── target_.web-cloud.access.connections.modal.dhcp-config.txt
+├── target_.web-cloud.access.connections.modal.nat-add.svg
+├── target_.web-cloud.access.connections.modal.nat-add.txt
+├── target_.web-cloud.access.connections.modal.modem-declare.svg
+├── target_.web-cloud.access.connections.modal.modem-declare.txt
+├── target_.web-cloud.access.connections.modal.option-add.svg
+├── target_.web-cloud.access.connections.modal.option-add.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ OVERTHEBOX - Pages (8 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.overthebox.list.svg
+├── target_.web-cloud.access.overthebox.list.txt
+├── target_.web-cloud.access.overthebox.details.svg
+├── target_.web-cloud.access.overthebox.details.txt
+├── target_.web-cloud.access.overthebox.general.svg
+├── target_.web-cloud.access.overthebox.general.txt
+├── target_.web-cloud.access.overthebox.remotes.svg
+├── target_.web-cloud.access.overthebox.remotes.txt
+├── target_.web-cloud.access.overthebox.configure.svg
+├── target_.web-cloud.access.overthebox.configure.txt
+├── target_.web-cloud.access.overthebox.logs.svg
+├── target_.web-cloud.access.overthebox.logs.txt
+├── target_.web-cloud.access.overthebox.tasks.svg
+├── target_.web-cloud.access.overthebox.tasks.txt
+├── target_.web-cloud.access.overthebox.migration.svg
+├── target_.web-cloud.access.overthebox.migration.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ OVERTHEBOX - Modales (3 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.overthebox.modal.link.svg
+├── target_.web-cloud.access.overthebox.modal.link.txt
+├── target_.web-cloud.access.overthebox.modal.remote-add.svg
+├── target_.web-cloud.access.overthebox.modal.remote-add.txt
+├── target_.web-cloud.access.overthebox.modal.priorities.svg
+├── target_.web-cloud.access.overthebox.modal.priorities.txt
+│
+│ ══════════════════════════════════════════════════════════════════════════
+│ OVERTHEBOX - Warnings (5 paires)
+│ ══════════════════════════════════════════════════════════════════════════
+├── target_.web-cloud.access.overthebox.warning.device-link.svg
+├── target_.web-cloud.access.overthebox.warning.device-link.txt
+├── target_.web-cloud.access.overthebox.warning.no-payment.svg
+├── target_.web-cloud.access.overthebox.warning.no-payment.txt
+├── target_.web-cloud.access.overthebox.warning.no-subscription.svg
+├── target_.web-cloud.access.overthebox.warning.no-subscription.txt
+├── target_.web-cloud.access.overthebox.warning.not-activated.svg
+├── target_.web-cloud.access.overthebox.warning.not-activated.txt
+├── target_.web-cloud.access.overthebox.warning.not-found.svg
+└── target_.web-cloud.access.overthebox.warning.not-found.txt
+```
+
+### Récapitulatif
+
+| Section | Paires | Total fichiers |
+|---------|--------|----------------|
+| Connections - Pages | 6 | 12 |
+| Connections - Line | 4 | 8 |
+| Connections - Modem OVH | 5 | 10 |
+| Connections - Modem Perso | 3 | 6 |
+| Connections - VoIP | 2 | 4 |
+| Connections - Modales | 11 | 22 |
+| OverTheBox - Pages | 8 | 16 |
+| OverTheBox - Modales | 3 | 6 |
+| OverTheBox - Warnings | 5 | 10 |
+| **TOTAL** | **47** | **94** |
+
+##############################################################################
+# 13. WORKFLOW GÉNÉRATION
+##############################################################################
+
+Pour chaque écran:
+□ Lire prompt_target.txt (design system)
+□ Lire ce fichier (NAV, APIs)
+□ Consulter SVG existants si dispo
+□ Générer SVG avec shell template + NAV appropriées
+□ Générer TXT documentation
+□ Sauvegarder dans /mnt/user-data/outputs/target_manager_svg/web-cloud/access/
+
+### Ordre de génération recommandé
+
+**Phase 1 - Connections: Structure principale (6 fichiers)**
+1. connections.index (liste connexions)
+2. connections.onboarding (premier service)
+3. connections.general (dashboard)
+4. connections.services
+5. connections.options
+6. connections.tasks
+
+**Phase 2 - Connections: Line (4 fichiers)**
+7. connections.line (statut)
+8. connections.line.diagnostic
+9. connections.line.stats
+10. connections.line.alerts
+
+**Phase 3 - Connections: Modem OVH (5 fichiers)**
+11. connections.modem.ovh (dashboard)
+12. connections.modem.ovh.wifi
+13. connections.modem.ovh.dhcp
+14. connections.modem.ovh.nat
+15. connections.modem.ovh.router
+
+**Phase 4 - Connections: Modem Perso (3 fichiers)**
+16. connections.modem.perso
+17. connections.modem.perso.params
+18. connections.modem.perso.guides
+
+**Phase 5 - Connections: VoIP (2 fichiers)**
+19. connections.voip
+20. connections.voip.ecofax
+
+**Phase 6 - Connections: Modales (11 fichiers)**
+21. connections.modal.rename
+22. connections.modal.migrate
+23. connections.modal.move
+24. connections.modal.cancel
+25. connections.modal.alert-add
+26. connections.modal.alert-delete
+27. connections.modal.wifi-config
+28. connections.modal.dhcp-config
+29. connections.modal.nat-add
+30. connections.modal.modem-declare
+31. connections.modal.option-add
+
+**Phase 7 - OverTheBox: Pages (8 fichiers)**
+32. overthebox.list
+33. overthebox.details
+34. overthebox.general
+35. overthebox.remotes
+36. overthebox.configure
+37. overthebox.logs
+38. overthebox.tasks
+39. overthebox.migration
+
+**Phase 8 - OverTheBox: Modales (3 fichiers)**
+40. overthebox.modal.link
+41. overthebox.modal.remote-add
+42. overthebox.modal.priorities
+
+**Phase 9 - OverTheBox: Warnings (5 fichiers)**
+43. overthebox.warning.device-link
+44. overthebox.warning.no-payment
+45. overthebox.warning.no-subscription
+46. overthebox.warning.not-activated
+47. overthebox.warning.not-found
+
+Note: Tous les noms ci-dessus sont préfixés par `target_.web-cloud.access.`
+
+================================================================================
+FIN PROMPT TARGET WEB CLOUD > ACCÈS (v5)
+================================================================================

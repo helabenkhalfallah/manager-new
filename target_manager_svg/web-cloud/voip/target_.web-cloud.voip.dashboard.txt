@@ -1,0 +1,95 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.dashboard.svg
+Route:   /web-cloud/voip
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| {nicHandle}               | Session user                     |
+| OVH-TELECOM-12345         | GET /telephony → item                   |
+| Telephony Bureau Paris   | GET /telephony/{ba} → description       |
+| 4 lines                  | GET /telephony/{ba}/line → count        |
+| 2 numbers                 | GET /telephony/{ba}/number → count      |
+| 1 fax                     | GET /telephony/{ba}/fax → count         |
+| 3 groupes VoIP            | GET /telephony → length                 |
+| Active/Suspendu            | GET /telephony/{ba}/serviceInfos → status |
+| 12,50 € hors forfait      | GET /telephony/{ba}/historyConsumption  |
+| Cisco CP-8845             | GET /telephony/{ba}/line/{sn}/phone     |
+| 45,99 €                   | GET /telephony/{ba}/historyConsumption  |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+   - y=0, height=50px, background=#000E9C
+   - Indicateur blanc sous "Web Cloud"
+
+2. NAV2 - Web Cloud (VoIP actif)
+   - y=50, height=40px, background=#FFFFFF
+   - Indicateur bleu sous "VoIP"
+
+3. LEFT PANEL (280px)
+   - NAV3: [SIP] [SMS] [FAX] [Trunk] (boutons horizontaux)
+   - Recherche: Barre de recherche
+   - Compteur: "3 groupes VoIP"
+   - Liste des groupes VoIP avec badge status
+
+4. RIGHT PANEL (1096px)
+   - Header: Nom du groupe + description + badge status
+   - NAV4: [General] [Groupes] [Lines] [Numbers] [Services]
+   - Contenu Dashboard:
+     * Row 1: Stats (lines, numbers, fax)
+     * Row 2: Actions rapides + Consommation (pie chart)
+     * Row 3: Parc phones (cartes équipements)
+     * Row 4: Dernières factures (table)
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service affiché (SIP/SMS/FAX/Trunk)
+- Clic groupe (left panel) → Charge les details du groupe
+- Clic NAV4 tab → Navigation vers l'onglet correspondant
+- Clic action rapide → Ouvre la fonctionnalité
+- Clic phone → Details de la line
+- Clic facture → Télécharge le PDF
+
+================================================================================
+
+API ENDPOINTS
+
+Groupes VoIP:
+- GET /telephony → Liste billingAccounts
+- GET /telephony/{ba} → Details groupe
+- GET /telephony/{ba}/serviceInfos → Statut facturation
+
+Services du groupe:
+- GET /telephony/{ba}/line → Liste lines
+- GET /telephony/{ba}/number → Liste numbers
+- GET /telephony/{ba}/fax → Liste fax
+
+Consommation:
+- GET /telephony/{ba}/historyConsumption → History
+
+Phones:
+- GET /telephony/{ba}/line/{sn}/phone → Infos phone
+
+================================================================================
+
+DIMENSIONS CONFORMITE (prompt_target_check.txt)
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

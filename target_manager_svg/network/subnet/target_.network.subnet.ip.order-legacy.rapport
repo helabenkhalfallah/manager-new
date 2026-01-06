@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.ip.order-legacy.svg
+Date: 2026-01-04
+================================================================================
+
+ANALYSE STRUCTURE
+-----------------
+
+[MODAL] Ce fichier represente une modale autonome (wizard legacy).
+        Les criteres de page complete ne s'appliquent pas.
+
+CRITERES MODALES:
+| Critere                  | Attendu        | Trouve         | Status |
+|--------------------------|----------------|----------------|--------|
+| viewBox                  | variable       | 0 0 600 650    | OK     |
+| Overlay                  | present        | present        | OK     |
+| Modal container          | present        | present        | OK     |
+| Modal header             | present        | present        | OK     |
+| Breadcrumb steps         | present        | present        | OK     |
+| Form fields              | present        | present        | OK     |
+| Order summary            | present        | present        | OK     |
+| Boutons footer           | present        | present        | OK     |
+
+DETAILS:
+- Type: Modal de commande Additional IP (wizard legacy)
+- Dimensions: 600x650 (modal standalone)
+- Header style: #000E9C (conforme)
+- Font: Source Sans Pro (conforme)
+- Steps: 1. Service > 2. Configuration > 3. Duree > 4. Resume
+- Resume commande avec prix HT/TTC
+- Boutons: Annuler, Precedent, Valider
+
+CONFORMITE MODALE: CONFORME (wizard multi-step)
+
+================================================================================
+VERDICT: CONFORME (Modal wizard legacy)
+================================================================================

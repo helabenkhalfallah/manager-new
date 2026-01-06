@@ -1,0 +1,60 @@
+#!/bin/bash
+# old_manager.telecom.pack.tasks.txt
+# Liste des Tasks pack xDSL
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.tasks.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Tasks
+
+DESCRIPTION:
+Liste des Tasks en cours et historique pour un pack xDSL.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack > {packName} > Tasks                │
+├─────────────────────────────────────────────────────────────────┤
+│ [Dashboard] [Accès xDSL] [Modem] [Tasks*] [Résiliation]        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📋 Tasks du pack                              [Actualiser 🔄] │
+│                                                                 │
+│  Tasks en cours:                                               │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ID       │ Type              │ Status      │ Date    │ ⚙️   ││
+│  ├──────────┼───────────────────┼─────────────┼─────────┼──────┤│
+│  │ 12345678 │ Installation      │ 🔵 RDV Tech │ 28/12   │ [→]  ││
+│  │ 12345679 │ Changement modem  │ 🟡 En cours │ 27/12   │ [→]  ││
+│  └──────────┴───────────────────┴─────────────┴─────────┴──────┘│
+│                                                                 │
+│  Historique des Tasks:                                         │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ID       │ Type              │ Status      │ Date    │ ⚙️   ││
+│  ├──────────┼───────────────────┼─────────────┼─────────┼──────┤│
+│  │ 12345670 │ Migration VDSL    │ ✅ Terminé  │ 15/12   │ [→]  ││
+│  │ 12345665 │ Config modem      │ ✅ Terminé  │ 10/12   │ [→]  ││
+│  │ 12345660 │ Diagnostic ligne  │ ✅ Terminé  │ 01/12   │ [→]  ││
+│  │ 12345655 │ Reset modem       │ ✅ Terminé  │ 25/11   │ [→]  ││
+│  │ 12345650 │ Activation        │ ✅ Terminé  │ 20/11   │ [→]  ││
+│  └──────────┴───────────────────┴─────────────┴─────────┴──────┘│
+│                                                                 │
+│  [< Précédent] Page 1/3 [Suivant >]                             │
+│                                                                 │
+│  Légende:                                                       │
+│  ✅ Terminé  🔵 Action requise  🟡 En cours  🔴 Erreur          │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /pack/xdsl/{packName}/tasks
+GET /pack/xdsl/{packName}/tasks/{taskId}
+
+COMPONENTS:
+- oui-datagrid (listes Tasks)
+- oui-status (indicateurs)
+- oui-button (actualiser, détail)
+- oui-pagination
+
+STATE: pack-tasks
+EOF

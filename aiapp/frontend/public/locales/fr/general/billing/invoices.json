@@ -1,0 +1,117 @@
+{
+  "loading": "Chargement des factures...",
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "months": {
+    "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+    "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+  },
+  "nav": {
+    "previous": "Période précédente",
+    "next": "Période suivante",
+    "reset": "Retour à la période initiale"
+  },
+  "export": {
+    "csv": "Exporter en CSV",
+    "pdf": "Exporter en PDF"
+  },
+  "count": "{{count}} facture(s)",
+  "pagination": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page"
+  },
+  "columns": {
+    "id": "N° Facture",
+    "reference": "Référence",
+    "date": "Date",
+    "amountHT": "Montant HT",
+    "amountTTC": "Montant TTC",
+    "tax": "TVA",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Télécharger PDF",
+    "viewOnline": "Voir en ligne",
+    "export": "Exporter",
+    "processing": "Traitement..."
+  },
+  "empty": {
+    "title": "Aucune facture",
+    "description": "Aucune facture enregistrée sur cette période."
+  },
+  "detail": {
+    "amountHT": "Montant HT",
+    "amountTTC": "Montant TTC",
+    "amounts": "Montants",
+    "back": "Retour à la liste",
+    "date": "Date",
+    "downloadPDF": "Télécharger PDF",
+    "id": "N° Facture",
+    "information": "Informations",
+    "loading": "Chargement...",
+    "notFound": "Facture non trouvée",
+    "orderId": "N° Commande",
+    "paymentStatus": "Statut paiement",
+    "pending": "En attente",
+    "remaining": "Restant dû",
+    "tax": "TVA",
+    "title": "Détail facture",
+    "viewHTML": "Voir en ligne"
+  },
+  "modal": {
+    "export": {
+      "columns": "Colonnes",
+      "comma": "Virgule",
+      "description": "Exportez vos factures au format CSV",
+      "includeHeaders": "Inclure les en-têtes",
+      "semicolon": "Point-virgule",
+      "separator": "Séparateur",
+      "title": "Exporter les factures"
+    },
+    "split": {
+      "description": "Payez votre facture en plusieurs fois",
+      "error": "Erreur lors du paiement échelonné",
+      "info": "Le premier versement sera prélevé immédiatement",
+      "installments": "Nombre d'échéances",
+      "installmentsUnit": "échéance(s)",
+      "invoiceId": "N° Facture",
+      "perInstallment": "Par échéance",
+      "title": "Paiement échelonné",
+      "totalAmount": "Montant total"
+    }
+  },
+  "invoices": {
+    "months": {
+      "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+      "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+    },
+    "nav": {
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "reset": "Retour à la période initiale"
+    },
+    "export": {
+      "csv": "Exporter en CSV",
+      "pdf": "Exporter en PDF"
+    },
+    "countProgress": "{{loaded}}/{{total}} facture(s)",
+    "exportFilename": "factures",
+    "pdfTitle": "Historique des factures",
+    "invoiceUnit": "facture(s)",
+    "ht": "HT",
+    "vat": "TVA",
+    "ttc": "TTC",
+    "totalHT": "Total HT",
+    "totalTTC": "Total TTC",
+    "total": "Total",
+    "currency": "Devise",
+    "generatedOn": "Généré le",
+    "fromManager": "depuis OVHcloud Manager",
+    "empty": {
+      "title": "Aucune facture",
+      "description": "Aucune facture enregistrée sur cette période."
+    }
+  }
+}

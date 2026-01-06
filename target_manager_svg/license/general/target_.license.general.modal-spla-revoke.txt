@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-spla-revoke.svg
+Route: /license (modal: revoke SPLA license)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Destructive action modal to revoke a SPLA license.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Error/danger modal with:
+   - Red header
+   - License details
+   - Warning message
+   - Action buttons (Cancel, Revoke)
+
+# LICENSE DETAILS
+- License type (SPLA Windows, SQL Server, etc.)
+- Server name
+- License ID
+
+# WARNING
+- Service impact warning
+- Billing implications (if any)
+
+# API ENDPOINTS
+DELETE /license/spla/{serviceName}
+
+================================================================================

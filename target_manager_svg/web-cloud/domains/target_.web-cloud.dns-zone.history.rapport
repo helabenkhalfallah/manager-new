@@ -1,0 +1,44 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.history.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1440 750" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 1440x750 (expected: 1440x900 - height short by 150px)
+[PASS] NAV1: Header height=60px at y=0 with #000E9C
+[WARN] NAV1: Height is 60px instead of 50px
+[FAIL] NAV2: Not present in expected format (expected: y=50, height=40px)
+[FAIL] Content area: Left sidebar starts at y=60 (expected: y=105)
+[FAIL] LEFT PANEL: Width=240px at x=0 (expected: x=24, width=280px)
+[FAIL] RIGHT PANEL: Starts at x=280 (expected: x=320, width=1096px)
+
+STRUCTURE ANALYSIS
+================================================================================
+- Partial target layout (1440x750 canvas)
+- Header with OVHcloud branding
+- Left sidebar navigation (240px width)
+- Tab navigation: Informations, Zone DNS, Historique, DNSSEC
+- History table with columns:
+  - Date, Action, Type, Sous-Domain, Old value, New value
+- Action badges: Ajout (green), Modification (blue), Suppression (red)
+
+CONTENT ELEMENTS
+================================================================================
+- Zone DNS history entries
+- Color-coded action badges
+- Monospace font for DNS values
+- Pagination indicator (1-4 sur 15)
+
+NON-CONFORMITIES SUMMARY
+================================================================================
+Total checks: 7
+Passed: 1 (NAV1 color present)
+Failed: 6 (dimensions, layout structure)
+
+STATUS: PARTIELLEMENT CONFORME - Has some target elements but needs adjustment
+================================================================================

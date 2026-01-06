@@ -1,0 +1,705 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+PROMPT TARGET v5 - Génération SVG Manager OVH
+================================================================================
+
+Version: v5 (2026-01-01)
+Changelog:
+- v5: Terminologie officielle NAV1-NAV4 avec positions fixes
+- v4: NAV3 selector en sidebar pour sections complexes (8+ tabs)
+- v3: Standardisation NAV1-NAV4, dimensions unifiées
+- v2: Ajout composants réutilisables
+- v1: Version initiale
+
+##############################################################################
+# 0. RÈGLES CRITIQUES
+##############################################################################
+
+### FICHIERS TOUJOURS PAR PAIRE
+- target_.{route}.svg  → Le visuel
+- target_.{route}.txt  → La documentation
+
+### DONNÉES DYNAMIQUES vs EXEMPLES
+Les SVG contiennent des EXEMPLES. Toujours documenter la source API.
+Notation: {variable} = donnée dynamique
+
+### REGLE NAV2=general → FULL WIDTH
+
+Pour chaque NAV1, la page NAV2=general :
+- **PAS de sidecar** (pas de LEFT PANEL)
+- Page principale sur 100% de la largeur
+- C'est un recap de TOUS les services du NAV1
+
+Exemples :
+- `/general/general` → Dashboard avec tous les services OVH
+- `/iam/general` → Dashboard avec recap IAM
+- `/public-cloud/general` → Dashboard avec recap projects
+
+### PROMPTS COMPLÉMENTAIRES (Web Cloud)
+| Fichier | Section |
+|---------|---------|
+| prompt_target.web-cloud.domain.txt | Domains et DNS |
+| prompt_target.web-cloud.hosting.txt | Hébergement |
+| prompt_target.web-cloud.wordpress.txt | Wordpress |
+| prompt_target.web-cloud.emails.txt | Emails |
+| prompt_target.web-cloud.voip.txt | VoIP |
+| prompt_target.web-cloud.access.txt | Accès Internet |
+
+##############################################################################
+# 1. DESIGN SYSTEM
+##############################################################################
+
+### COULEURS
+| Token           | Hex       | Usage                    |
+|-----------------|-----------|--------------------------|
+| bg-header       | #000E9C   | NAV1 header OVH          |
+| bg-main         | #F6F6F9   | Fond page                |
+| bg-white        | #FFFFFF   | Cards, panels            |
+| bg-primary      | #0050D7   | Boutons actifs, accents  |
+| bg-neutral-100  | #F3F4F6   | Inputs, cellules         |
+| bg-info         | #DBEAFE   | Bannière info            |
+| bg-success      | #DEF7EC   | Badge "Actif"            |
+| bg-error        | #FEE2E2   | Erreurs                  |
+| bg-warning      | #FEF3C7   | Warnings                 |
+| btn-disabled    | #E5E7EB   | Bouton désactivé         |
+| row-selected    | #E8F0FE   | Ligne sélectionnée       |
+| table-header    | #F9FAFB   | Header tableau           |
+| border          | #E5E7EB   | Bordures, dividers       |
+
+### TEXTES
+| Token           | Hex       | Usage                    |
+|-----------------|-----------|--------------------------|
+| text-white      | #FFFFFF   | Sur fond sombre          |
+| text-dark       | #1F2937   | Titres, principal        |
+| text-muted      | #6B7280   | Labels, secondaire       |
+| text-primary    | #0050D7   | Liens, actions           |
+| text-success    | #059669   | Statuts ON               |
+| text-error      | #DC2626   | Delete, erreurs          |
+| text-info       | #1E40AF   | Bannière info            |
+| text-warning    | #D97706   | Warnings                 |
+
+### TYPOGRAPHIE (Source Sans Pro)
+| Element         | Size | Weight |
+|-----------------|------|--------|
+| NAV1 items      | 14px | 400/600|
+| NAV2 items      | 14px | 400/600|
+| NAV3 tabs       | 11px | 400    |
+| NAV4 sous-tabs  | 12px | 400/500|
+| Page title      | 18px | 600    |
+| Bloc title      | 15px | 700    |
+| Section title   | 13px | 600    |
+| Label/Value     | 11px | 400    |
+| Table header    | 11px | 600    |
+| Small           | 9px  | 400    |
+
+### RAYONS & ESPACEMENTS
+| Element    | Value |
+|------------|-------|
+| rx-card    | 8px   |
+| rx-button  | 4px   |
+| rx-badge   | 9px   |
+| rx-pill    | 18px  |
+| row-height | 45px  |
+| gap        | 16px  |
+
+### ICÔNES
+↻ Refresh | ↗ External | 🔑 Password | ✎ Edit | × Delete
+● Status | ▼ Dropdown | ‹› Pagination | 📋 Copy | + Add
+🟢 Actif | 🟡 Warning | 🔴 Erreur | ⚪ Inactif
+
+##############################################################################
+# 2. DIMENSIONS CANVAS & STRUCTURE
+##############################################################################
+
+### Canvas
+```
+Largeur: 1440px
+Hauteur: 900px
+```
+
+### Structure Verticale (Y)
+```
+┌──────────────────────────────────────────────────────────────┐ y=0
+│                        NAV1 (50px)                           │
+│              Header bleu OVH - items univers                 │
+├──────────────────────────────────────────────────────────────┤ y=50
+│                        NAV2 (40px)                           │
+│              Sous-header blanc - items section               │
+├──────────────────────────────────────────────────────────────┤ y=90
+│                      CONTENT AREA                            │
+│   ┌──────────────────────────────────────────────────────┐   │ y=105
+│   │              LEFT PANEL + RIGHT PANEL                │   │
+│   │                                                      │   │
+│   └──────────────────────────────────────────────────────┘   │ y=870
+└──────────────────────────────────────────────────────────────┘ y=900
+```
+
+| Zone | Y Start | Height | Y End | Description |
+|------|---------|--------|-------|-------------|
+| NAV1 | 0 | 50px | 50 | Header bleu OVH |
+| NAV2 | 50 | 40px | 90 | Sous-header blanc |
+| Gap | 90 | 15px | 105 | Marge supérieure |
+| Content | 105 | 765px | 870 | Zone panels |
+| Margin | 870 | 30px | 900 | Marge inférieure |
+
+### Structure Horizontale (X)
+```
+│24px│◄────── 280px ──────►│16px│◄────────── 1096px ──────────►│24px│
+│    │     LEFT PANEL      │    │         RIGHT PANEL          │    │
+x=0 x=24                 x=304 x=320                        x=1416 x=1440
+```
+
+| Zone | X Start | Width | X End |
+|------|---------|-------|-------|
+| Margin L | 0 | 24px | 24 |
+| LEFT PANEL | 24 | 280px | 304 |
+| Gap | 304 | 16px | 320 |
+| RIGHT PANEL | 320 | 1096px | 1416 |
+| Margin R | 1416 | 24px | 1440 |
+
+### Panels Height
+| Left Panel Y | Right Panel Y | Height |
+|--------------|---------------|--------|
+| 105 | 105 | 765px |
+
+##############################################################################
+# 3. TERMINOLOGIE OFFICIELLE & HIÉRARCHIE NAV
+##############################################################################
+
+### Terminologie officielle
+
+┌─────────┬──────────────┬──────────────┬─────────────────────────────────────────┐
+│ Niveau  │ Nom          │ Position     │ Description                             │
+├─────────┼──────────────┼──────────────┼─────────────────────────────────────────┤
+│ NAV1    │ Univers      │ Header       │ Header OVH (Web Cloud, Public Cloud...) │
+│ NAV2    │ Produit      │ Sous-header  │ Section (Domains, Hébergement...)      │
+│ NAV3    │ Groupement   │ LEFT PANEL   │ Toggle TOUJOURS en sidebar,             │
+│         │              │ (au-dessus   │ AU-DESSUS de [Rechercher]               │
+│         │              │ de search)   │ ([Général][Sites][Expert]...)           │
+│ NAV4    │ Fonction     │ RIGHT PANEL  │ Onglets TOUJOURS dans le panel          │
+│         │              │ (tabs)       │ principal (FTP, SSL, BDD...)            │
+└─────────┴──────────────┴──────────────┴─────────────────────────────────────────┘
+
+### Règles de position
+
+  ┌─────────────────────────────────────────────────────────────────────────────┐
+  │ NAV1 - Univers (Header bleu OVH)                                            │
+  ├─────────────────────────────────────────────────────────────────────────────┤
+  │ NAV2 - Produit (Sous-header blanc)                                          │
+  ├───────────────────────┬─────────────────────────────────────────────────────┤
+  │ LEFT PANEL (280px)    │ RIGHT PANEL (flex: 1)                               │
+  │ ┌───────────────────┐ │ ┌─────────────────────────────────────────────────┐ │
+  │ │ NAV3 - Groupement │ │ │ Titre service                                   │ │
+  │ │ [Général][Sites]  │ │ ├─────────────────────────────────────────────────┤ │
+  │ ├───────────────────┤ │ │ NAV4 - Fonction                                 │ │
+  │ │ 🔍 Rechercher...  │ │ │ [FTP] [SSL] [BDD] [CDN] [Cron]                  │ │
+  │ ├───────────────────┤ │ ├─────────────────────────────────────────────────┤ │
+  │ │ Liste services    │ │ │ Contenu de l'onglet sélectionné                 │ │
+  │ └───────────────────┘ │ └─────────────────────────────────────────────────┘ │
+  └───────────────────────┴─────────────────────────────────────────────────────┘
+
+IMPORTANT :
+- NAV3 (Groupement) est TOUJOURS dans le LEFT PANEL, AU-DESSUS de la recherche
+- NAV4 (Fonction) est TOUJOURS dans le RIGHT PANEL (tabs principaux)
+
+### Modèle de navigation
+```
+NAV1 ──► Univers (Header OVH: Web Cloud, Public Cloud, Network, etc.)
+  │
+  └─► NAV2 ──► Produit (Domains, Hébergement, Emails, VoIP, Accès, etc.)
+        │
+        └─► NAV3 ──► Groupement dans LEFT PANEL ([Général][Sites][Expert])
+              │
+              └─► NAV4 ──► Fonction dans RIGHT PANEL (FTP, SSL, BDD...)
+```
+
+### Dimensions
+| Niveau | Position | Height | Exemple |
+|--------|----------|--------|---------|
+| **NAV1** Univers | y=0 | 50px | Web Cloud, Public Cloud, Network |
+| **NAV2** Produit | y=50 | 40px | Domains, Hébergement, Emails |
+| **NAV3** Groupement | LEFT PANEL (top) | ~44px | [Général] [Sites] [Expert] |
+| **NAV4** Fonction | RIGHT PANEL y=38 | ~26px | FTP, SSL, BDD, CDN, Cron |
+| **ACTIONS** | Variable | - | +, ✎, ×, 🔄 |
+
+### Structure LEFT PANEL avec NAV3 Groupement
+
+Le sélecteur NAV3 (Groupement) est TOUJOURS placé **AU-DESSUS** de la barre de
+recherche dans le LEFT PANEL (sidebar) :
+
+```
+┌─────────────────────────────────────┐
+│  [Général]  [Sites]  [Expert]       │  ← NAV3 Groupement (TOUJOURS ici)
+├─────────────────────────────────────┤
+│  🔍 Rechercher...                   │  ← Search
+├─────────────────────────────────────┤
+│  Filtrer ▾              N services  │  ← Filter + count
+├─────────────────────────────────────┤
+│  🌐  service.example.com     [Actif]│  ← Service items
+│      Offer Pro                      │
+├─────────────────────────────────────┤
+│  Page 1/N    ‹  1  2  3  ›          │  ← Pagination
+└─────────────────────────────────────┘
+```
+
+**Comportement :**
+- NAV3 Groupement sélectionné → filtre les NAV4 Fonction affichés dans le RIGHT PANEL
+- [Général] est le groupe par défaut au chargement
+- La liste des services reste la même, seuls les tabs NAV4 changent
+
+**CSS NAV3 Groupement :**
+```css
+.{prefix}-nav3-selector {
+  display: flex;
+  gap: 4px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.{prefix}-nav3-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.{prefix}-nav3-btn.active {
+  background: #0050D7;
+  color: #FFFFFF;
+  border-color: #0050D7;
+}
+```
+
+Voir prompt_target.web-cloud.hosting.txt pour l'implémentation complète.
+Voir prompt_target_sidecar_left.txt pour les specs du LEFT PANEL.
+
+##############################################################################
+# 4. NAV1 - HEADER OVH (commun à tous)
+##############################################################################
+
+Position: y=0, height=50px, background=#000E9C
+
+| Item | X | Note |
+|------|---|------|
+| Accueil | 40 | |
+| Public Cloud | 110 | |
+| Hosted Private Cloud | 210 | |
+| Bare Metal Cloud | 370 | |
+| Web Cloud | 510 | ← Actif pour ce project |
+| Network | 620 | |
+| IAM / Securite | 700 | |
+| Licenses | 810 | |
+| Badge user | 1280 | Droite |
+
+Indicateur actif: rect width=variable height=3px, fill=#FFFFFF, y=46
+
+```svg
+<!-- NAV1 - Header OVH (Web Cloud actif) -->
+<rect width="1440" height="50" fill="#000E9C"/>
+<text x="40" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Accueil</text>
+<text x="110" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Public Cloud</text>
+<text x="210" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+<text x="370" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+<text x="510" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" font-weight="600">Web Cloud</text>
+<rect x="505" y="46" width="75" height="3" fill="#FFFFFF"/>
+<text x="620" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Network</text>
+<text x="700" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">IAM / Securite</text>
+<text x="810" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Licenses</text>
+
+<!-- Badge utilisateur -->
+<rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+<rect x="1285" y="15" width="26" height="20" rx="10" fill="#DEF7EC"/>
+<text x="1292" y="29" fill="#03543F" font-size="10" font-weight="600">OK</text>
+<text x="1320" y="29" fill="#FFFFFF" font-size="12">{nicHandle}</text>
+```
+
+##############################################################################
+# 5. NAV2 - WEB CLOUD (standardisé)
+##############################################################################
+
+Position: y=50, height=40px, background=#FFFFFF, border-bottom=#E5E7EB
+
+| Item | X | Width | Indicateur actif |
+|------|---|-------|------------------|
+| Accueil | 40 | ~55 | x=35, w=55 |
+| Domains et DNS | 110 | ~110 | x=105, w=110 |
+| Hébergement | 240 | ~85 | x=235, w=85 |
+| Wordpress | 345 | ~70 | x=340, w=70 |
+| Emails | 430 | ~50 | x=425, w=50 |
+| VoIP | 500 | ~35 | x=495, w=35 |
+| Accès | 550 | ~40 | x=545, w=40 |
+| Guides | 1350 | ~50 | (toujours primary, pas d'indicateur) |
+
+Indicateur actif: rect height=3px, fill=#0050D7, y=85
+
+```svg
+<!-- NAV2 WEB CLOUD - Template (adapter l'item actif) -->
+<rect x="0" y="50" width="1440" height="40" fill="#FFFFFF"/>
+<line x1="0" y1="89" x2="1440" y2="89" stroke="#E5E7EB"/>
+
+<!-- Items (muted = #6B7280, active = #0050D7 font-weight="600") -->
+<text x="40" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Accueil</text>
+<text x="110" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Domains et DNS</text>
+<text x="240" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Hébergement</text>
+<text x="345" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Wordpress</text>
+<text x="430" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Emails</text>
+<text x="500" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">VoIP</text>
+<text x="550" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Accès</text>
+<text x="1350" y="75" fill="#0050D7" font-family="Source Sans Pro" font-size="13">Guides</text>
+
+<!-- Indicateur actif - ADAPTER x et width selon section -->
+<!-- Exemple pour Hébergement actif: -->
+<rect x="235" y="85" width="85" height="3" fill="#0050D7"/>
+```
+
+##############################################################################
+# 6. NAV4 FONCTION - TABS RIGHT PANEL
+##############################################################################
+
+Position: y=38 dans le right panel (relatif à transform)
+Style: Boutons pill, actif=bg-primary, inactif=btn-outline
+
+NOTE: NAV4 (Fonction) est TOUJOURS dans le RIGHT PANEL.
+      NAV3 (Groupement) est dans le LEFT PANEL et filtre les NAV4 affichés.
+
+```svg
+<!-- NAV4 Fonction - Tabs right panel (dans <g transform="translate(320, 105)">) -->
+<g transform="translate(0, 38)">
+  <!-- Tab actif -->
+  <rect x="0" y="0" width="65" height="26" rx="4" fill="#0050D7"/>
+  <text x="32" y="17" fill="#FFFFFF" font-size="11" text-anchor="middle">FTP</text>
+
+  <!-- Tab inactif -->
+  <rect x="69" y="0" width="70" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+  <text x="104" y="17" fill="#0050D7" font-size="11" text-anchor="middle">SSL</text>
+
+  <!-- Autres tabs NAV4... -->
+</g>
+```
+
+##############################################################################
+# 7. SOUS-TABS (optionnel, sous NAV4)
+##############################################################################
+
+Position: y=70 dans le right panel (sous NAV4)
+Style: Texte souligné, actif=primary+underline, inactif=muted
+
+```svg
+<!-- Sous-tabs (dans le même groupe que NAV4) -->
+<g transform="translate(0, 70)">
+  <!-- Sous-tab actif -->
+  <text x="0" y="14" fill="#0050D7" font-size="12" font-weight="500">Statut</text>
+  <rect x="0" y="18" width="40" height="2" fill="#0050D7"/>
+
+  <!-- Sous-tab inactif -->
+  <text x="60" y="14" fill="#6B7280" font-size="12">Diagnostic</text>
+
+  <!-- Autres sous-tabs... -->
+</g>
+```
+
+##############################################################################
+# 8. SHELL TEMPLATE (structure commune)
+##############################################################################
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .bg-info { fill: #DBEAFE; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-error { fill: #FEE2E2; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .btn-outline { stroke: #0050D7; stroke-width: 1; fill: #FFFFFF; }
+      .btn-primary { fill: #0050D7; }
+      .btn-disabled { fill: #E5E7EB; }
+      .row-selected { fill: #E8F0FE; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 : Section 4 -->
+  
+  <!-- NAV2 : Section 5 -->
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <!-- NAV3 Groupement (TOUJOURS au-dessus de recherche) -->
+      <rect x="0" y="0" width="280" height="44" rx="8" fill="#F9FAFB"/>
+      <rect x="12" y="10" width="80" height="24" rx="4" fill="#0050D7"/>
+      <text x="52" y="26" class="text-white" font-size="11" text-anchor="middle">Général</text>
+      <rect x="96" y="10" width="80" height="24" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="136" y="26" class="text-muted" font-size="11" text-anchor="middle">Sites</text>
+      <rect x="180" y="10" width="80" height="24" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="220" y="26" class="text-muted" font-size="11" text-anchor="middle">Expert</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+
+      <!-- Recherche (y=56, sous NAV3 Groupement) -->
+      <rect x="12" y="56" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="78" class="text-muted" font-size="12">🔍 Rechercher...</text>
+
+      <!-- Compteur (y=112, sous recherche) -->
+      <text x="12" y="112" class="text-muted" font-size="11">{serviceCount} services</text>
+
+      <!-- Service items (y=124, sous compteur) -->
+      
+    </g>
+    
+    <g transform="translate(320, 0)">
+      
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+      
+      <g transform="translate(20, 0)">
+        <!-- HEADER PAGE (y=0 à y=35) -->
+        <text x="0" y="24" class="text-dark" font-size="18" font-weight="600">{serviceName}</text>
+
+        <!-- NAV4 FONCTION - TABS (y=38) -->
+        <!-- Note: NAV3 Groupement est dans le LEFT PANEL -->
+        <g transform="translate(0, 38)">
+          <!-- Tabs NAV4 Fonction -->
+        </g>
+
+        <!-- SOUS-TABS (y=70, si nécessaire) -->
+        <g transform="translate(0, 70)">
+          <!-- Sous-tabs optionnels -->
+        </g>
+
+        <!-- CONTENU (y=100 ou y=90 si pas de sous-tabs) -->
+        <g transform="translate(0, 100)">
+          <!-- Contenu page -->
+        </g>
+      </g>
+      
+    </g>
+  </g>
+</svg>
+```
+
+##############################################################################
+# 9. COMPOSANTS RÉUTILISABLES
+##############################################################################
+
+### TOOLBAR
+```svg
+<g transform="translate(0, 0)">
+  <rect x="0" y="0" width="32" height="32" rx="4" class="btn-outline"/>
+  <text x="16" y="22" class="text-primary" font-size="14" text-anchor="middle">↻</text>
+  
+  <rect x="40" y="0" width="180" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="52" y="21" class="text-muted" font-size="11">{searchPlaceholder}</text>
+  
+  <rect x="228" y="0" width="150" height="32" rx="4" class="btn-primary"/>
+  <text x="303" y="21" class="text-white" font-size="11" text-anchor="middle">+ {addLabel}</text>
+</g>
+```
+
+### PAGINATION
+```svg
+<g>
+  <text x="0" y="16" class="text-muted" font-size="11">Affichage {start}-{end} sur {total}</text>
+  <text x="250" y="16" class="text-muted" font-size="11">Par page:</text>
+  <rect x="300" y="0" width="50" height="26" rx="4" stroke="#E5E7EB" fill="#FFFFFF"/>
+  <text x="318" y="17" class="text-dark" font-size="11">{perPage}</text>
+  <text x="340" y="17" class="text-muted" font-size="10">▼</text>
+  <g transform="translate(880, 0)">
+    <rect x="0" y="0" width="28" height="26" rx="4" class="btn-disabled"/>
+    <text x="14" y="17" class="text-muted" font-size="12" text-anchor="middle">‹</text>
+    <rect x="34" y="0" width="28" height="26" rx="4" class="bg-primary"/>
+    <text x="48" y="17" class="text-white" font-size="11" text-anchor="middle">1</text>
+    <rect x="68" y="0" width="28" height="26" rx="4" class="btn-outline"/>
+    <text x="82" y="17" class="text-primary" font-size="11" text-anchor="middle">2</text>
+    <rect x="102" y="0" width="28" height="26" rx="4" class="btn-outline"/>
+    <text x="116" y="17" class="text-primary" font-size="12" text-anchor="middle">›</text>
+  </g>
+</g>
+```
+
+### BANNIÈRES
+```svg
+<!-- Info -->
+<rect x="0" y="0" width="1056" height="40" rx="6" class="bg-info"/>
+<text x="20" y="25" class="text-info" font-size="12">ℹ️ {message}</text>
+
+<!-- Warning -->
+<rect x="0" y="0" width="1056" height="40" rx="6" class="bg-warning"/>
+<text x="20" y="25" class="text-warning" font-size="12">⚠️ {message}</text>
+
+<!-- Error -->
+<rect x="0" y="0" width="1056" height="40" rx="6" class="bg-error"/>
+<text x="20" y="25" class="text-error" font-size="12">❌ {message}</text>
+```
+
+### BADGES STATUT
+```svg
+<!-- Actif -->
+<rect x="0" y="0" width="46" height="18" rx="9" fill="#DEF7EC"/>
+<text x="23" y="13" fill="#03543F" font-size="10" text-anchor="middle">Actif</text>
+
+<!-- Inactif -->
+<rect x="0" y="0" width="46" height="18" rx="9" fill="#F3F4F6"/>
+<text x="23" y="13" fill="#6B7280" font-size="10" text-anchor="middle">Inactif</text>
+
+<!-- Erreur -->
+<rect x="0" y="0" width="46" height="18" rx="9" fill="#FEE2E2"/>
+<text x="23" y="13" fill="#DC2626" font-size="10" text-anchor="middle">Erreur</text>
+
+<!-- Warning -->
+<rect x="0" y="0" width="60" height="18" rx="9" fill="#FEF3C7"/>
+<text x="30" y="13" fill="#D97706" font-size="10" text-anchor="middle">En cours</text>
+```
+
+### INDICATEUR ON/OFF
+```svg
+<!-- ON -->
+<text class="text-success" font-size="12">●</text>
+<text class="text-success" font-size="10">ON</text>
+
+<!-- OFF -->
+<text class="text-error" font-size="12">●</text>
+<text class="text-error" font-size="10">OFF</text>
+```
+
+### INPUT COPIABLE
+```svg
+<rect x="0" y="0" width="220" height="28" rx="4" class="bg-neutral-100"/>
+<text x="10" y="18" class="text-dark" font-size="10">{value}</text>
+<text x="200" y="18" class="text-primary" font-size="12">📋</text>
+```
+
+##############################################################################
+# 10. TEMPLATE DOCUMENTATION .txt
+##############################################################################
+
+```
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.{route}.svg
+Route:   /{nav1}/{nav2}/{section}/{tab}
+Version: v1 (YYYY-MM-DD)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| {exemple}             | GET /path → field               |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Section (item actif)
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: Titre + actions
+   - NAV3: Tabs principaux
+   - NAV4: Sous-tabs (si applicable)
+   - Contenu: Blocs, tables, formulaires
+
+# INTERACTIONS
+- Clic tab → Navigation
+- Clic bouton → Action/Modal
+- Clic ligne → Sélection
+
+# API ENDPOINTS
+GET/POST/PUT/DELETE /path/{id}
+
+================================================================================
+```
+
+##############################################################################
+# 11. ARBORESCENCE FICHIERS
+##############################################################################
+
+```
+~/target_manager_svg/
+├── prompt_target.txt                          # CE FICHIER (design system)
+├── prompt_target.web-cloud.domain.txt         # NAV spécifique Domains
+├── prompt_target.web-cloud.hosting.txt        # NAV spécifique Hébergement
+├── prompt_target.web-cloud.wordpress.txt      # NAV spécifique Wordpress
+├── prompt_target.web-cloud.emails.txt         # NAV spécifique Emails
+├── prompt_target.web-cloud.voip.txt           # NAV spécifique VoIP
+├── prompt_target.web-cloud.access.txt         # NAV spécifique Accès
+│
+└── web-cloud/
+    ├── domain/
+    │   ├── target_.web-cloud.domain.{route}.svg
+    │   └── target_.web-cloud.domain.{route}.txt
+    ├── hosting/
+    │   └── ...
+    ├── wordpress/
+    │   └── ...
+    ├── emails/
+    │   └── ...
+    ├── voip/
+    │   └── ...
+    └── access/
+        └── ...
+```
+
+##############################################################################
+# 12. WORKFLOW & CHECKLIST
+##############################################################################
+
+Pour chaque écran:
+□ Lire prompt_target.txt (ce fichier)
+□ Lire prompt spécifique section (prompt_target.web-cloud.*.txt)
+□ Shell (NAV1 + NAV2)
+□ Left Panel (liste services)
+□ Right Panel header + NAV3 tabs
+□ NAV4 sous-tabs si nécessaire
+□ Contenu métier (blocs + tables)
+□ Pagination si table
+□ Bannière info/warning/error si besoin
+□ Documentation .txt créée
+□ Données dynamiques documentées
+□ Sauvegarder via tee + present_files
+
+================================================================================
+FIN PROMPT TARGET v5
+================================================================================

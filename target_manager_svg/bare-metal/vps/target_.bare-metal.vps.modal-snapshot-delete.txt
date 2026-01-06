@@ -1,0 +1,27 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-snapshot-delete.svg
+Route:   /bare-metal/vps/{serviceName}/snapshot (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+# MODAL STRUCTURE
+
+Delete VPS snapshot confirmation.
+
+1. Header: "Delete Snapshot"
+2. Close button (×)
+3. Body: Confirmation message with VPS name + warning
+4. Footer: Cancel + Confirm (danger) buttons
+
+# MODAL TYPE
+
+Danger confirmation modal with irreversibility warning.
+
+# API ENDPOINTS
+
+DELETE /vps/{serviceName}/snapshot
+  → Delete existing snapshot
+
+================================================================================

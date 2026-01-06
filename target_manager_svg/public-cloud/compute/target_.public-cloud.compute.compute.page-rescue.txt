@@ -1,0 +1,81 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.page-rescue.svg
+Route:   /public-cloud/compute/rescue
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| web-server-01            | GET /cloud/project/{serviceName}/instance → [].name |
+| 51.210.45.123            | GET /cloud/project/{serviceName}/instance → [].ipAddress |
+| Running                  | GET /cloud/project/{serviceName}/instance → [].status |
+| Rescue                   | GET /cloud/project/{serviceName}/instance → [].status |
+| rescue-ovh               | GET /cloud/project/{serviceName}/image?type=rescue → [].name |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page header with title and description
+2. Warning banner
+3. Instance selection table
+
+# PAGE HEADER
+- Title: "Mode Rescue"
+- Description: "Démarrer une instance en mode de récupération."
+
+# WARNING BANNER
+- Background: warning yellow (#FEF3C7)
+- Border: #F59E0B
+- Icon: Warning triangle
+- Title: "Avertissement"
+- Content:
+  - "Le mode rescue redémarre votre instance avec un système temporaire."
+  - "Vos données restent accessibles via le montage du disk principal."
+  - "Un mot de passe temporaire sera envoyé par email."
+
+# TABLE COLUMNS
+| Column        | Content              |
+|---------------|----------------------|
+| Checkbox      | Selection            |
+| Instance      | Instance name        |
+| IP            | Public IP            |
+| État          | Status indicator     |
+| Image rescue  | Rescue image name    |
+| Action        | Action button        |
+
+# STATUS INDICATORS
+| Status  | Color   | Label    |
+|---------|---------|----------|
+| Running | #16A34A | Running  |
+| Rescue  | #F59E0B | Rescue   |
+| Stopped | #6B7280 | Stopped  |
+
+# ACTION BUTTONS BY STATUS
+| Instance Status | Button Label    | Button Style          |
+|-----------------|-----------------|------------------------|
+| Running         | Activer rescue  | Primary (#0050D7)      |
+| Rescue          | Quitter rescue  | Outline                |
+| Stopped         | Indisponible    | Disabled (#E5E7EB)     |
+
+# SAMPLE INSTANCES
+| Instance       | IP            | Status  | Rescue Image | Action          |
+|----------------|---------------|---------|--------------|-----------------|
+| web-server-01  | 51.210.45.123 | Running | rescue-ovh   | Activer rescue  |
+| db-server-01   | 51.210.45.124 | Rescue  | rescue-ovh   | Quitter rescue  |
+| api-backend-02 | 51.210.45.125 | Stopped | rescue-ovh   | Indisponible    |
+
+# INTERACTIONS
+- Click "Activer rescue" → Enter rescue mode
+- Click "Quitter rescue" → Exit rescue mode
+- Checkbox selection → Batch operations
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/instance
+GET /cloud/project/{serviceName}/image?type=rescue
+POST /cloud/project/{serviceName}/instance/{instanceId}/rescueMode
+POST /cloud/project/{serviceName}/instance/{instanceId}/unrescueMode
+
+================================================================================

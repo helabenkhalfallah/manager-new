@@ -1,0 +1,67 @@
+#!/bin/bash
+# old_manager.telecom.pack.modem-wifi.txt
+# Configuration WiFi du modem
+# Source: OVH Manager Telecom - Pack Modem
+
+OUTPUT_SVG="old_manager.telecom.pack.modem-wifi.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Modem > WiFi
+
+DESCRIPTION:
+Configuration du Network WiFi du modem (SSID, sécurité, canaux).
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack > {packName} > Modem > WiFi          │
+├─────────────────────────────────────────────────────────────────┤
+│ [Général] [DHCP] [WiFi*] [NAT/PAT] [DNS]                        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📶 Configuration WiFi                                          │
+│                                                                 │
+│  WiFi: [Activé ▼]                                               │
+│                                                                 │
+│  Network 2.4 GHz:                                                │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ SSID:         [MonNetwork-2.4G        ]  ☐ Masquer SSID     ││
+│  │ Sécurité:     [WPA2-PSK ▼            ]                      ││
+│  │ Mot de passe: [••••••••••••] [👁️]     [Générer]            ││
+│  │ Canal:        [Auto ▼] (actuellement: 6)                    ││
+│  │ Bande:        [20 MHz ▼]                                    ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Network 5 GHz:                                                  │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ SSID:         [MonNetwork-5G          ]  ☐ Masquer SSID     ││
+│  │ Sécurité:     [WPA2-PSK ▼            ]                      ││
+│  │ Mot de passe: [••••••••••••] [👁️]     [Générer]            ││
+│  │ Canal:        [Auto ▼] (actuellement: 36)                   ││
+│  │ Bande:        [80 MHz ▼]                                    ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Network invité:  [Désactivé ▼]                                  │
+│                                                                 │
+│  Appareils connectés: 5                      [Voir la liste]    │
+│                                                                 │
+│  [Annuler]                                   [Enregistrer]      │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /xdsl/{serviceName}/modem
+PUT /xdsl/{serviceName}/modem
+GET /xdsl/{serviceName}/modem/wifi/{wifiName}
+PUT /xdsl/{serviceName}/modem/wifi/{wifiName}
+GET /xdsl/{serviceName}/modem/connectedDevices
+
+COMPONENTS:
+- oui-switch (activer/désactiver)
+- oui-field (SSID, mot de passe)
+- oui-select (sécurité, canal, bande)
+- oui-checkbox (masquer SSID)
+- oui-password (mot de passe)
+- oui-button (générer, sauvegarder)
+
+STATE: pack-modem-wifi
+EOF

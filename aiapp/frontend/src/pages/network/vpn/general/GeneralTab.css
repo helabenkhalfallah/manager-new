@@ -1,0 +1,45 @@
+/* ============================================================
+   NETWORK / VPN / GENERAL - Tab styles
+   ============================================================ */
+
+.vpn-general-tab {
+  padding: 0;
+}
+
+.info-text {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.tunnel-details h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.config-item {
+  background: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.config-item label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.config-item span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}

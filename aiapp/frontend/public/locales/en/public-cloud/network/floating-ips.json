@@ -1,0 +1,39 @@
+{
+  "title": "Floating IPs",
+  "description": "Manage your floating IPs.",
+  "loading": "Loading...",
+  "empty": "No floating IPs",
+  "allocate": "Allocate an IP",
+  "columns": {
+    "ip": "IP Address",
+    "region": "Region",
+    "associatedTo": "Associated to",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "down": "Inactive"
+  },
+  "actions": {
+    "associate": "Associate",
+    "dissociate": "Dissociate",
+    "release": "Release"
+  },
+  "modal": {
+    "allocate": {
+      "title": "Allocate a floating IP",
+      "region": "Region",
+      "submit": "Allocate"
+    },
+    "associate": {
+      "title": "Associate IP",
+      "instance": "Instance",
+      "submit": "Associate"
+    },
+    "release": {
+      "title": "Release IP",
+      "confirm": "Do you really want to release this IP?"
+    }
+  }
+}

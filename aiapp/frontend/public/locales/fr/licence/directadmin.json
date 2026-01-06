@@ -1,0 +1,75 @@
+{
+  "title": "Licence DirectAdmin",
+  "description": "Gérez votre licence DirectAdmin.",
+  "loading": "Chargement...",
+  "fields": {
+    "version": "Version",
+    "users": "Utilisateurs",
+    "maxUsers": "Utilisateurs max"
+  },
+  "tabs": {
+    "general": "Informations",
+    "skins": "Skins"
+  },
+  "tiers": {
+    "lite": "Lite",
+    "standard": "Standard",
+    "pro": "Pro"
+  },
+  "skins": {
+    "title": "Skins disponibles",
+    "description": "Personnalisez l'apparence de votre panneau DirectAdmin.",
+    "empty": "Aucun skin disponible",
+    "active": "Actif",
+    "activate": "Activer",
+    "noDescription": "Aucune description disponible"
+  },
+  "orderModal": {
+    "title": "Commander une licence DirectAdmin",
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "tier": "Formule"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "submit": "Commander"
+  },
+  "order": {
+    "title": "Commander une licence DirectAdmin",
+    "description": "Obtenez une licence DirectAdmin pour votre serveur.",
+    "versions": {
+      "standard": "Standard",
+      "lite": "Lite",
+      "pro": "Pro"
+    },
+    "durations": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel"
+    },
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide"
+    },
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "duration": "Durée"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "info": "Sélectionnez la version qui correspond le mieux à vos besoins.",
+    "priceLabel": "Prix",
+    "month": "/mois",
+    "submit": "Commander",
+    "confirm": {
+      "title": "Confirmer la commande",
+      "terms": "J'accepte les conditions générales"
+    },
+    "actions": {
+      "confirm": "Confirmer la commande"
+    }
+  }
+}

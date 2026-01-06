@@ -1,0 +1,51 @@
+{
+  "title": "Snapshots",
+  "description": "Gérez les snapshots de vos partitions.",
+  "loading": "Chargement des snapshots...",
+  "empty": "Aucun snapshot",
+  "create": "Créer un snapshot",
+  "columns": {
+    "name": "Nom",
+    "partition": "Partition",
+    "createdAt": "Date de création",
+    "date": "Date",
+    "type": "Type",
+    "actions": "Actions"
+  },
+  "types": {
+    "manual": "Manuel",
+    "automatic": "Automatique"
+  },
+  "actions": {
+    "restore": "Restaurer",
+    "delete": "Supprimer"
+  },
+  "scheduling": {
+    "title": "Planification",
+    "enabled": "Snapshots automatiques",
+    "frequency": "Fréquence",
+    "retention": "Rétention"
+  },
+  "frequency": {
+    "hourly": "Toutes les heures",
+    "daily": "Quotidien",
+    "weekly": "Hebdomadaire"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un snapshot",
+      "name": "Nom du snapshot",
+      "partition": "Partition",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le snapshot",
+      "confirm": "Voulez-vous vraiment supprimer ce snapshot ?"
+    },
+    "restore": {
+      "title": "Restaurer le snapshot",
+      "confirm": "Voulez-vous restaurer ce snapshot ?",
+      "warning": "Les données actuelles seront remplacées."
+    }
+  }
+}

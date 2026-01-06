@@ -1,0 +1,197 @@
+{
+  "title": "Mon compte",
+  "description": "Gérez vos informations personnelles et paramètres.",
+  "loading": "Chargement...",
+  "tabs": {
+    "identity": "Identité",
+    "security": "Sécurité",
+    "emails": "Emails",
+    "preferences": "Préférences"
+  },
+  "identity": {
+    "title": "Informations personnelles",
+    "fields": {
+      "firstname": "Prénom",
+      "lastname": "Nom",
+      "email": "Email",
+      "phone": "Téléphone",
+      "address": "Adresse",
+      "city": "Ville",
+      "zip": "Code postal",
+      "country": "Pays",
+      "language": "Langue"
+    }
+  },
+  "security": {
+    "title": "Sécurité",
+    "password": "Mot de passe",
+    "twoFactor": "Authentification à deux facteurs",
+    "sessions": "Sessions actives"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier"
+  },
+  "errors": {
+    "loadFailed": "Erreur lors du chargement",
+    "saveFailed": "Erreur lors de la sauvegarde"
+  },
+  "accept": "Accepter",
+  "refuse": "Refuser",
+  "sessions": {
+    "active": {
+      "title": "Sessions actives",
+      "empty": "Aucune session active"
+    },
+    "history": {
+      "title": "Historique des sessions",
+      "empty": "Aucun historique"
+    },
+    "current": "Session actuelle",
+    "revoke": "Révoquer",
+    "revokeAll": "Révoquer toutes",
+    "date": "Date",
+    "ip": "Adresse IP",
+    "browser": "Navigateur",
+    "location": "Localisation",
+    "action": "Action",
+    "status": "Statut"
+  },
+  "address": {
+    "title": "Adresse",
+    "street": "Rue",
+    "city": "Ville",
+    "zip": "Code postal",
+    "country": "Pays",
+    "phone": "Téléphone"
+  },
+  "backup": {
+    "title": "Codes de secours",
+    "info": "Ces codes vous permettent de vous connecter si vous perdez l'accès à votre appareil 2FA.",
+    "remaining": "{{count}} codes restants",
+    "regenerate": "Régénérer les codes",
+    "download": "Télécharger"
+  },
+  "account": {
+    "delete": {
+      "title": "Supprimer le compte",
+      "warning": "Cette action est irréversible.",
+      "confirmRequest": "Confirmer la demande",
+      "requestPending": "Demande en cours",
+      "scheduledFor": "Suppression prévue le",
+      "cancelRequest": "Annuler la demande",
+      "blockers": "Blocages",
+      "pendingItems": "Éléments en attente",
+      "pendingServices": "Services actifs",
+      "pendingOrders": "Commandes en cours",
+      "pendingInvoices": "Factures impayées",
+      "requestDeletion": "Demander la suppression"
+    },
+    "iam": {
+      "title": "Gestion des accès (IAM)",
+      "settings": "Paramètres",
+      "identities": "Identités",
+      "identitiesDesc": "Gérez les utilisateurs et groupes",
+      "policies": "Politiques",
+      "policiesDesc": "Gérez les politiques d'accès",
+      "resourceGroups": "Groupes de ressources",
+      "resourceGroupsDesc": "Organisez vos ressources",
+      "goToIam": "Accéder à IAM"
+    }
+  },
+  "comm": {
+    "emails": {
+      "title": "Emails reçus",
+      "empty": "Aucun email"
+    },
+    "prefs": {
+      "title": "Préférences de communication",
+      "commercial": "Offres commerciales",
+      "commercialDesc": "Recevez nos offres et promotions",
+      "newsletter": "Newsletter",
+      "newsletterDesc": "Actualités et conseils OVHcloud",
+      "technical": "Notifications techniques",
+      "technicalDesc": "Alertes et maintenances"
+    }
+  },
+  "gdpr": {
+    "title": "RGPD",
+    "export": {
+      "title": "Export des données",
+      "desc": "Téléchargez une copie de vos données personnelles.",
+      "btn": "Exporter mes données"
+    },
+    "delete": {
+      "title": "Suppression des données",
+      "desc": "Demandez la suppression de vos données personnelles.",
+      "btn": "Demander la suppression"
+    },
+    "history": "Historique des demandes"
+  },
+  "idcard": {
+    "title": "Pièce d'identité",
+    "status": "Statut",
+    "expires": "Expire le",
+    "upload": "Télécharger une pièce d'identité"
+  },
+  "ip": {
+    "title": "Restrictions IP",
+    "desc": "Limitez l'accès à votre compte par adresse IP.",
+    "address": "Adresse IP",
+    "rule": "Règle",
+    "accept": "Autoriser",
+    "deny": "Refuser",
+    "add": "Ajouter une restriction"
+  },
+  "password": {
+    "title": "Mot de passe",
+    "current": "Mot de passe actuel",
+    "new": "Nouveau mot de passe",
+    "confirm": "Confirmer le mot de passe",
+    "rules": "Le mot de passe doit contenir au moins 8 caractères.",
+    "change": "Changer le mot de passe",
+    "mismatch": "Les mots de passe ne correspondent pas",
+    "error": "Erreur lors du changement"
+  },
+  "proofs": {
+    "title": "Justificatifs",
+    "empty": "Aucun justificatif",
+    "upload": "Télécharger un justificatif"
+  },
+  "contacts": {
+    "received": {
+      "title": "Demandes reçues",
+      "empty": "Aucune demande reçue"
+    },
+    "sent": {
+      "title": "Demandes envoyées",
+      "empty": "Aucune demande envoyée"
+    },
+    "services": {
+      "title": "Contacts par service",
+      "empty": "Aucun service"
+    },
+    "service": "Service",
+    "admin": "Administrateur",
+    "tech": "Technique",
+    "billing": "Facturation"
+  },
+  "ssh": {
+    "title": "Clés SSH",
+    "name": "Nom de la clé",
+    "key": "Clé publique",
+    "add": "Ajouter une clé SSH"
+  },
+  "2fa": {
+    "title": "Authentification à deux facteurs",
+    "status": "Statut",
+    "enabled": "Activée",
+    "disabled": "Désactivée",
+    "setup": "Configurer la 2FA",
+    "scan": "Scannez ce QR code avec votre application d'authentification",
+    "code": "Code de vérification",
+    "enable": "Activer la 2FA",
+    "disable": "Désactiver la 2FA"
+  }
+}

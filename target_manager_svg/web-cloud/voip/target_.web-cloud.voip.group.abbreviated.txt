@@ -1,0 +1,79 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.abbreviated.svg
+Route:   /web-cloud/voip/group/{billingAccount}/abbreviated
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| OVH-TELECOM-12345         | GET /telephony → item                   |
+| Telephony Bureau Paris   | GET /telephony/{ba} → description       |
+| 100                       | GET /telephony/{ba}/abbreviatedNumber → item |
+| +33 1 23 45 67 89         | GET /telephony/{ba}/abbreviatedNumber/{abbr} → destinationNumber |
+| Dupont                    | GET /telephony/{ba}/abbreviatedNumber/{abbr} → name |
+| Marie                     | GET /telephony/{ba}/abbreviatedNumber/{abbr} → surname |
+| Active                     | GET /telephony/{ba}/serviceInfos → status |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk]
+   - Recherche
+   - Liste des groupes VoIP
+4. RIGHT PANEL
+   - Header: Nom groupe + description + badge status
+   - NAV4: [General][Groupes][Lines][Numbers][Services]
+   - Sous-tabs: Dashboard, Consommation, Numbers abrégés (actif), Annuaire
+   - Titre + description
+   - Toolbar: Refresh, Recherche, Import CSV, Export CSV, Add
+   - Table: N° abrégé, Destination, Nom, Prénom, Actions
+   - Bannière info (plage 100-7999)
+   - Pagination
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic groupe → Charge les details du groupe
+- Clic NAV4 → Navigation vers l'onglet
+- Clic sous-tab → Navigation vers la section
+- Clic Add → Modal ajout number abrégé
+- Clic Import CSV → Modal import
+- Clic Export CSV → Téléloading CSV
+- Clic ✎ → Modal édition number abrégé
+- Clic × → Modal confirmation deletion
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony → Liste billingAccounts
+GET /telephony/{ba} → Details groupe
+GET /telephony/{ba}/abbreviatedNumber → Liste numbers abrégés
+GET /telephony/{ba}/abbreviatedNumber/{abbr} → Detail number abrégé
+POST /telephony/{ba}/abbreviatedNumber → Create number abrégé
+PUT /telephony/{ba}/abbreviatedNumber/{abbr} → Edit number abrégé
+DELETE /telephony/{ba}/abbreviatedNumber/{abbr} → Delete number abrégé
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

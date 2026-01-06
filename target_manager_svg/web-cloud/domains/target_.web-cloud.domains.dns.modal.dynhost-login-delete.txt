@@ -1,0 +1,30 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dynhost-login-delete.svg
+Route:   /web-cloud/domain/{domainName}/dynhost/logins/delete
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com-admin     | /domain/zone/{z}/dynHost/login → login  |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Delete un identifiant d'access" + bouton close (×)
+2. CONTENT
+   - Question de confirmation avec identifiant
+   - Warning banner: Action irréversible
+3. FOOTER - Boutons Cancel / Delete (rouge danger)
+
+# MODAL TYPE
+- Type: Confirmation de deletion
+- Couleur action: Rouge (#DC2626) pour action destructive
+
+# API ENDPOINTS
+DELETE /domain/zone/{zone}/dynHost/login/{login} - Delete login
+
+================================================================================

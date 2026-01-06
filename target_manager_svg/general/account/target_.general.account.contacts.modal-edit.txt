@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.contacts.modal-edit.svg
+Route:   /general/account/profile/contacts/edit (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| domain.example.com    | Context: serviceName            |
+| ab12345-ovh           | GET /service/{name} → contacts  |
+
+================================================================================
+
+STRUCTURE PAGE
+1. Modal overlay
+2. Modal (700x450)
+   - Header: Edit contacts
+   - Service name
+   - Form: Admin, Technical, Billing contacts
+   - Info banner: Email validation required
+   - Footer: Cancel / Validate
+
+INTERACTIONS
+- Cancel → Close modal
+- Validate → POST contact change request
+
+API ENDPOINTS
+- POST /me/contact/{serviceName}/changeContact - Initiate contact change
+
+================================================================================

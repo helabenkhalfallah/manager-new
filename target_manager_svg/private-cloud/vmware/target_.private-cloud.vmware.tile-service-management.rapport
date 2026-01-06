@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tile-service-management.svg
+Type: Component (Tile) - 380x320
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Tile/Card autonome
+[OK] Dimensions: 380x320
+[OK] Border: #E5E7EB, rx=8
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Tile "Gestion du service"
+- Section Mailing list:
+  - Email inscrit
+  - Menu action ouvert avec option "S'abonner a la ML"
+- Section Expiration du service:
+  - Date expiration
+  - Badge "Renouvellement auto" (vert)
+- Lien "Commander des licences"
+- Bouton "Resilier le service" (outline rouge)
+
+================================================================================

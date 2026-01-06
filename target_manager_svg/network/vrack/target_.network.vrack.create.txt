@@ -1,0 +1,53 @@
+# Cahier des Charges : network/vrack-services - Create/Activer
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Activation d'un vRack Services
+- **URL** : /network/vrack-services/create
+- **Objectif** : Choisir une région et activer
+
+## 2. STRUCTURE PAGE
+- Lien retour "← Activer vRack Services"
+- Titre principal
+- Section sélection région
+- Boutons action
+
+## 3. COMPOSANTS UI
+- **OdsLink** : Retour
+- **OdsText** : Titre et description
+- **OdsTabs** : Régions (Europe/Amérique/Asie)
+- **OdsCard** : Cartes régions sélectionnables
+- **OdsRadio** : Sélection région
+- **OdsButton** : Activer / Cancel
+
+## 4. TEXTE EXPLICATIF
+```
+vRack Services est un service régional. Vous devez donc choisir dans quelle région
+vous comptez l'utiliser. Pour bénéficier du Service Endpoint, vous devez sélectionner
+la région correspondante à votre service managé OVHcloud.
+```
+
+## 5. ONGLETS RÉGIONS
+| Onglet | Active |
+|--------|-------|
+| Europe | ✓ |
+| Amérique du Nord | - |
+| Asie-Pacifique | - |
+
+## 6. CARTES RÉGIONS (Europe)
+| Région | Code | Pays | État |
+|--------|------|------|------|
+| Gravelines | GRA | 🇫🇷 France | Sélectionné ✓ |
+| Limbourg | LIM | 🇩🇪 Allemagne | - |
+| Roubaix | RBX | 🇫🇷 France | - |
+| Varsovie | WAW | 🇵🇱 Pologne | - |
+
+## 7. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Activer vRack Services | Primary | Create service |
+| Cancel | Outline | Retour liste |
+
+## 8. APIS & ENDPOINTS
+- GET /vrackServices/availableRegions - Régions disponibles
+- POST /vrackServices - Create service avec région
+

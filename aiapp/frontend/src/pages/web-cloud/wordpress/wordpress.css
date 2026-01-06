@@ -1,0 +1,687 @@
+/* ============================================================
+   WORDPRESS - Page Layout CSS (index.tsx + Onboarding.tsx ONLY)
+   Préfixe: .wp-* pour la page principale uniquement
+   ============================================================ */
+
+/* ============ PAGE LAYOUT ============ */
+
+.wp-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F6F6F9;
+}
+
+.wp-split {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 15px 24px 24px 24px; /* Gap 15px top, 24px sides+bottom - SPEC CONFORME */
+  gap: 16px; /* Gap entre sidebar et main */
+}
+
+/* ============ LEFT PANEL ============ */
+
+.wp-sidebar {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  flex-shrink: 0; /* SPEC: empêche compression sidebar */
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* NAV3 Selector dans sidebar */
+.wp-nav3-selector {
+  display: flex;
+  gap: 4px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.wp-nav3-btn {
+  flex: 1; /* SPEC: boutons égaux en largeur */
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 11px; /* SPEC: NAV3 tabs = 11px (prompt_target.txt) */
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.wp-nav3-btn:hover {
+  background: #F3F4F6;
+  color: #374151;
+  border-color: #D1D5DB;
+}
+
+.wp-nav3-btn.active {
+  background: #0050D7;
+  color: #FFFFFF;
+  border-color: #0050D7;
+}
+
+.wp-sidebar-search {
+  padding: 16px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.wp-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.wp-search-wrapper .wp-search-icon {
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.wp-search-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+
+.wp-search-wrapper input::placeholder {
+  color: #9CA3AF;
+}
+
+.wp-sidebar-filter {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #6B7280;
+  border-bottom: 1px solid #E5E7EB;
+  background: #F9FAFB;
+}
+
+.wp-service-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.wp-service-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 2px solid transparent;
+}
+
+.wp-service-item:hover {
+  background: #F9FAFB;
+}
+
+.wp-service-item.selected {
+  background: #EFF6FF;
+  border-color: #0050D7;
+}
+
+.wp-service-icon {
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.wp-service-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wp-service-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1F2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wp-service-version {
+  font-size: 11px;
+  color: #6B7280;
+  margin-top: 2px;
+}
+
+.wp-service-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #6B7280;
+  margin-top: 4px;
+}
+
+.wp-state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wp-service-offer {
+  font-size: 10px;
+  color: #9CA3AF;
+  margin-top: 2px;
+}
+
+/* Sidebar empty state */
+.wp-sidebar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  text-align: center;
+  color: #9CA3AF;
+}
+
+.wp-sidebar-empty-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.wp-sidebar-empty-text {
+  font-size: 12px;
+}
+
+.wp-sidebar-actions {
+  padding: 16px;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Bouton page principale ONLY */
+.wp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+
+.wp-btn-primary {
+  background: #0050D7;
+  color: #FFFFFF;
+  border-color: #0050D7;
+}
+
+.wp-btn-primary:hover {
+  background: #0041B3;
+}
+
+.wp-btn-outline {
+  background: #FFFFFF;
+  color: #374151;
+  border-color: #D1D5DB;
+}
+
+.wp-btn-outline:hover {
+  background: #F9FAFB;
+  border-color: #9CA3AF;
+}
+
+.wp-btn-block {
+  width: 100%;
+}
+
+/* ============ RIGHT PANEL ============ */
+
+.wp-main {
+  flex: 1;
+  min-width: 0; /* SPEC: empêche débordement contenu */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.wp-page-loading,
+.wp-page-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: 14px;
+  color: #6B7280;
+}
+
+.wp-page-error {
+  color: #DC2626;
+}
+
+/* ============ DETAIL VIEW ============ */
+
+.wp-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.wp-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.wp-detail-header-info h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.wp-detail-header-meta {
+  font-size: 12px;
+  color: #6B7280;
+  margin-top: 4px;
+  display: block;
+}
+
+.wp-detail-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============ NAV4 TABS (RIGHT PANEL) ============ */
+
+.wp-tabs {
+  display: flex;
+  gap: 4px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 12px 24px;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.wp-tab-btn {
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0050D7;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.wp-tab-btn:hover {
+  background: #F3F4F6;
+  border-color: #D1D5DB;
+}
+
+.wp-tab-btn.active {
+  background: #0050D7;
+  border-color: #0050D7;
+  color: #FFFFFF;
+}
+
+.wp-tab-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #9CA3AF;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+}
+
+.wp-tab-btn:disabled:hover {
+  background: #FFFFFF;
+  border-color: #E5E7EB;
+}
+
+/* ============ TAB CONTENT ============ */
+
+.wp-tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* ============ EMPTY STATE ============ */
+
+.wp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  color: #6B7280;
+}
+
+.wp-empty .wp-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.wp-empty h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ============ ONBOARDING (in main panel) ============ */
+
+.wp-onboarding-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1;
+  padding: 32px 24px;
+  overflow-y: auto;
+  background: #FFFFFF;
+}
+
+.wp-onboarding-content {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.wp-onboarding-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.wp-onboarding-content h1 {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.wp-onboarding-description {
+  margin: 0 0 32px 0;
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+/* Features grid */
+.wp-onboarding-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.wp-feature-item {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.wp-feature-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.wp-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wp-feature-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.wp-feature-text span {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* Offers section */
+.wp-onboarding-offers {
+  margin-bottom: 32px;
+}
+
+.wp-onboarding-offers h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.wp-offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.wp-offer-card {
+  background: #FFFFFF;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wp-offer-card:hover {
+  border-color: #9CA3AF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.wp-offer-card.selected {
+  border-color: #0050D7;
+  box-shadow: 0 0 0 2px #0050D7;
+  background: #F0F7FF;
+}
+
+.wp-offer-card.recommended .wp-offer-badge {
+  background: #F59E0B;
+}
+
+.wp-offer-card.selected .wp-offer-badge {
+  background: #0050D7;
+}
+
+.wp-offer-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0050D7;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.wp-offer-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 8px;
+}
+
+.wp-offer-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0050D7;
+  margin-bottom: 16px;
+}
+
+.wp-offer-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.wp-offer-features li {
+  font-size: 12px;
+  color: #6B7280;
+  padding: 6px 0;
+  border-top: 1px solid #F3F4F6;
+}
+
+.wp-offer-features li:first-child {
+  border-top: none;
+}
+
+/* Actions */
+.wp-onboarding-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.wp-onboarding-help {
+  text-align: center;
+}
+
+.wp-onboarding-help a {
+  font-size: 13px;
+  color: #0050D7;
+  text-decoration: none;
+}
+
+.wp-onboarding-help a:hover {
+  text-decoration: underline;
+}
+
+.wp-btn-lg {
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.wp-btn-secondary {
+  background: #F3F4F6;
+  color: #374151;
+  border-color: #E5E7EB;
+}
+
+.wp-btn-secondary:hover {
+  background: #E5E7EB;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+  .wp-split {
+    flex-direction: column;
+    margin: 8px 12px;
+    gap: 16px; /* Conforme aux specs */
+  }
+
+  .wp-sidebar {
+    width: 100%;
+    min-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+  }
+
+  .wp-main {
+    border-radius: 8px;
+  }
+
+  .wp-service-items {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .wp-service-item {
+    flex-shrink: 0;
+    min-width: 200px;
+    border: 1px solid #E5E7EB;
+  }
+
+  .wp-service-item.selected {
+    border-color: #0050D7;
+  }
+
+  .wp-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wp-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .wp-onboarding-container {
+    padding: 24px 16px;
+  }
+
+  .wp-onboarding-features {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-offers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-onboarding-actions {
+    flex-direction: column;
+  }
+
+  .wp-onboarding-actions .wp-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,74 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.general.dashboard.svg
+Route: /bare-metal/general
+Version: v1 (2026-01-04)
+================================================================================
+
+⚠️ DYNAMIC DATA
+| SVG Example                        | API Source                           |
+|------------------------------------|--------------------------------------|
+| 12 services (Dedicated)            | GET /dedicated/server → count        |
+| 8 services (VPS)                   | GET /vps → count                     |
+| 5 services (Storage)               | GET /dedicated/nasha + /storage/netapp + /dedicated/ceph |
+| 25 Total services                  | Sum of all above                     |
+| 23 Active                          | Filter by status=active              |
+| 2 Alerts                           | GET /me/notification → filter active |
+| Recent services table              | Aggregation of recent API logs       |
+| ns1234567.ip-51-68-42.eu          | GET /dedicated/server → serviceName  |
+| vps-abc123def.vps.ovh.net         | GET /vps → serviceName               |
+| zpool-123456                       | GET /dedicated/nasha → serviceName   |
+| netapp-prod-001                    | GET /storage/netapp → serviceName    |
+| Disk space usage > 85%             | GET /me/notification → description   |
+| Scheduled maintenance              | GET /me/notification → description   |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - Header OVH (Bare Metal Cloud active)
+   - Position: y=0, height=50px
+   - Background: #000E9C
+   - Active indicator: white underline
+
+2. NAV2 - Product tabs
+   - Position: y=50, height=40px
+   - Tabs: [General] [Dedicated Server] [VPS] [Storage]
+   - Active: General (blue underline)
+
+3. CONTENT - FULL WIDTH (no sidecar)
+   - Position: y=114, margins=24px
+   - Layout: Single column, max-width 1392px
+
+4. Product Tiles (4x)
+   - Dedicated Servers: count + link
+   - VPS: count + link
+   - Storage: count + breakdown + link
+   - Overview: KPIs (total, active, alerts, regions)
+
+5. Recent Services Table
+   - Columns: Type, Name, Status, Region, Last Activity
+   - Max 5 rows
+   - Click row → navigate to service
+
+6. Alerts Section
+   - Visible only if alerts > 0
+   - Warning (orange) / Error (red) / Info (blue)
+   - Click → navigate to service
+
+# INTERACTIONS
+
+- Click tile → Navigate to NAV2 section
+- Click service row → Navigate to service detail
+- Click alert → Navigate to concerned service
+- Click "View all" → Navigate to full list
+
+# STATES
+
+- Default: All sections visible with data
+- Loading: Skeleton placeholders
+- Empty: Welcome banner, "Order" links instead of "Access"
+- Error: Warning banner with retry button
+
+================================================================================

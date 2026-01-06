@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-primary" font-size="14" font-weight="600">Storage</text>
+  <rect x="115" y="85" width="55" height="3" fill="#0050D7"/>
+  <text x="195" y="75" class="text-muted" font-size="14">Network</text>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <!-- Empty state centered -->
+    <g transform="translate(696, 60)">
+      <!-- Icon -->
+      <rect x="-70" y="0" width="140" height="110" rx="8" fill="#F3F4F6"/>
+      <text x="0" y="70" class="text-muted" font-size="45" text-anchor="middle">📦</text>
+
+      <text x="0" y="150" class="text-dark" font-size="24" font-weight="600" text-anchor="middle">Object Storage</text>
+      <text x="0" y="185" class="text-muted" font-size="14" text-anchor="middle">Stockage illimite a la demande, accessible par API S3</text>
+
+      <text x="0" y="230" class="text-muted" font-size="13" text-anchor="middle">L'Object Storage vous permet de placer vos donnees dans un espace illimite,</text>
+      <text x="0" y="255" class="text-muted" font-size="13" text-anchor="middle">accessible directement via une API HTTP compatible S3.</text>
+
+      <!-- Product cards -->
+      <g transform="translate(-450, 290)">
+        <!-- S3 Standard -->
+        <rect x="0" y="0" width="280" height="140" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="20" y="20" width="50" height="50" rx="8" fill="#DBEAFE"/>
+        <text x="45" y="52" class="text-primary" font-size="22" text-anchor="middle">📦</text>
+        <text x="85" y="40" class="text-dark" font-size="14" font-weight="600">S3 Standard</text>
+        <text x="85" y="58" class="text-muted" font-size="11">Stockage polyvalent</text>
+        <text x="20" y="95" class="text-muted" font-size="11">Pour applications, backups,</text>
+        <text x="20" y="112" class="text-muted" font-size="11">archives et sites statiques</text>
+        <text x="20" y="130" class="text-primary" font-size="11" font-weight="500">A partir de 0.01€/GB</text>
+
+        <!-- S3 High Performance -->
+        <rect x="300" y="0" width="280" height="140" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="320" y="20" width="50" height="50" rx="8" fill="#FEF3C7"/>
+        <text x="345" y="52" fill="#D97706" font-size="22" text-anchor="middle">⚡</text>
+        <text x="385" y="40" class="text-dark" font-size="14" font-weight="600">S3 High Performance</text>
+        <text x="385" y="58" class="text-muted" font-size="11">Faible latence</text>
+        <text x="320" y="95" class="text-muted" font-size="11">Pour applications necessitant</text>
+        <text x="320" y="112" class="text-muted" font-size="11">un acces rapide aux donnees</text>
+        <text x="320" y="130" class="text-primary" font-size="11" font-weight="500">A partir de 0.03€/GB</text>
+
+        <!-- Cold Archive -->
+        <rect x="600" y="0" width="280" height="140" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="620" y="20" width="50" height="50" rx="8" fill="#DEF7EC"/>
+        <text x="645" y="52" fill="#059669" font-size="22" text-anchor="middle">❄️</text>
+        <text x="685" y="40" class="text-dark" font-size="14" font-weight="600">Cold Archive</text>
+        <text x="685" y="58" class="text-muted" font-size="11">Archivage longue duree</text>
+        <text x="620" y="95" class="text-muted" font-size="11">Pour donnees froides et</text>
+        <text x="620" y="112" class="text-muted" font-size="11">archives de conformite</text>
+        <text x="620" y="130" class="text-primary" font-size="11" font-weight="500">A partir de 0.002€/GB</text>
+      </g>
+
+      <!-- Features -->
+      <g transform="translate(-280, 460)">
+        <text x="0" y="0" class="text-dark" font-size="12">✓ API compatible S3</text>
+        <text x="0" y="28" class="text-dark" font-size="12">✓ Donnees repliquees sur 3 datacenters</text>
+        <text x="0" y="56" class="text-dark" font-size="12">✓ Facturation a l'usage des le premier Go</text>
+        <text x="0" y="84" class="text-dark" font-size="12">✓ Gestion des versions et dates d'expiration</text>
+        <text x="0" y="112" class="text-dark" font-size="12">✓ Chiffrement des donnees au repos</text>
+      </g>
+
+      <!-- Guide links -->
+      <g transform="translate(-200, 590)">
+        <text x="0" y="0" class="text-primary" font-size="12">→ Placer un conteneur derriere un nom de domaine</text>
+        <text x="0" y="25" class="text-primary" font-size="12">→ Configurer la suppression automatique d'objets</text>
+        <text x="0" y="50" class="text-primary" font-size="12">→ Partager un objet avec une URL temporaire</text>
+      </g>
+
+      <!-- CTA button -->
+      <rect x="-140" y="660" width="280" height="48" rx="4" class="bg-primary"/>
+      <text x="0" y="690" class="text-white" font-size="14" text-anchor="middle">Creer un conteneur d'objets</text>
+    </g>
+  </g>
+</svg>

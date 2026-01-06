@@ -1,0 +1,131 @@
+{
+  "title": "Security",
+  "description": "Protect access to your account",
+  "loading": "Loading...",
+  "error": "Error",
+  "common": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "actions": {
+    "resend": "Resend",
+    "validate": "Validate"
+  },
+  "password": {
+    "title": "Password",
+    "description": "Change your password regularly",
+    "changeButton": "Change password",
+    "lastChanged": "Last changed"
+  },
+  "twoFactor": {
+    "title": "Two-factor authentication",
+    "description": "Strengthen your account security",
+    "enabled": "Enabled",
+    "disableButton": "Disable 2FA",
+    "sms": {
+      "title": "SMS",
+      "description": "Receive a code by SMS",
+      "addButton": "Configure SMS"
+    },
+    "totp": {
+      "title": "TOTP Application",
+      "description": "Use an authenticator app",
+      "configureButton": "Configure TOTP"
+    },
+    "u2f": {
+      "title": "U2F Security Key",
+      "description": "Use a physical key",
+      "addButton": "Add U2F key"
+    },
+    "backup": {
+      "title": "Backup codes",
+      "description": "Recovery codes in case of loss",
+      "remaining": "{{count}} codes remaining",
+      "regenerateButton": "Regenerate codes"
+    }
+  },
+  "ipRestrictions": {
+    "title": "IP Restrictions",
+    "description": "Limit access to certain IP addresses",
+    "defaultRule": "Default rule",
+    "allow": "Allow",
+    "deny": "Deny",
+    "alertsEnabled": "Alerts enabled",
+    "addButton": "Add restriction",
+    "columns": {
+      "ip": "IP Address",
+      "alert": "Alert",
+      "rule": "Rule"
+    }
+  },
+  "modals": {
+    "password": {
+      "title": "Change password",
+      "description": "An email will be sent to reset your password",
+      "sendButton": "Send email"
+    },
+    "sms": {
+      "title": "SMS Configuration",
+      "phoneDescription": "Enter your phone number",
+      "phoneLabel": "Phone number",
+      "sendCode": "Send code",
+      "codeDescription": "Enter the code received by SMS",
+      "codeLabel": "Verification code"
+    },
+    "deleteSms": {
+      "title": "Delete SMS",
+      "description": "Do you really want to delete SMS authentication?"
+    },
+    "totp": {
+      "title": "TOTP Configuration",
+      "generateDescription": "Generate a TOTP secret",
+      "generateButton": "Generate",
+      "scanDescription": "Scan this QR code with your app",
+      "manualEntry": "Or enter this code manually",
+      "codeLabel": "Verification code"
+    },
+    "deleteTotp": {
+      "title": "Delete TOTP",
+      "description": "Do you really want to delete TOTP authentication?"
+    },
+    "u2f": {
+      "title": "Add U2F key",
+      "description": "Insert your security key and press the button",
+      "addButton": "Add key"
+    },
+    "deleteU2f": {
+      "title": "Delete U2F key",
+      "description": "Do you really want to delete this security key?"
+    },
+    "backup": {
+      "title": "Backup codes",
+      "generateDescription": "Generate new backup codes",
+      "generateButton": "Generate",
+      "saveWarning": "Save these codes in a safe place",
+      "validateLabel": "I have saved my codes"
+    },
+    "disable2fa": {
+      "title": "Disable 2FA",
+      "warning": "Warning: your account will be less secure",
+      "codeLabel": "Verification code",
+      "codePlaceholder": "Enter a 2FA code",
+      "disableButton": "Disable"
+    },
+    "ip": {
+      "title": "Add IP restriction",
+      "ipLabel": "IP address or CIDR range",
+      "ruleLabel": "Rule",
+      "warningLabel": "Enable alerts"
+    }
+  },
+  "enable2FA": "Enable",
+  "disable2FA": "Disable",
+  "backupCodes": "Backup codes",
+  "generateCodes": "Generate new codes",
+  "activeSessions": "Active sessions",
+  "currentSession": "Current session",
+  "revokeSession": "Revoke",
+  "revokeAll": "Revoke all sessions",
+  "sshKeys": "SSH keys",
+  "addSshKey": "Add SSH key"
+}

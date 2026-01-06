@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .input-bg { fill: #FFFFFF; stroke: #E5E7EB; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="600" y="32" class="text-white" font-size="14" font-weight="600">Espace client</text>
+  <rect x="595" y="46" width="90" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 - Mon compte (40px) -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Mon compte</text>
+  <rect x="35" y="85" width="85" height="3" fill="#0050D7"/>
+
+  <!-- Modal Overlay -->
+  <rect width="1440" height="810" y="90" class="bg-overlay"/>
+
+  <!-- Modal -->
+  <g transform="translate(420, 220)">
+    <rect x="0" y="0" width="600" height="300" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="300" rx="8" class="border"/>
+
+    <!-- Modal Header -->
+    <rect x="0" y="0" width="600" height="56" rx="8" fill="#FFFFFF"/>
+    <text x="24" y="35" class="text-dark" font-size="16" font-weight="600">Edit SMS authentication</text>
+    <text x="564" y="35" class="text-muted" font-size="18" cursor="pointer">×</text>
+    <line x1="0" y1="56" x2="600" y2="56" class="divider"/>
+
+    <!-- Wizard Step -->
+    <g transform="translate(24, 72)">
+      <circle cx="12" cy="12" r="12" class="bg-primary"/>
+      <text x="8" y="17" class="text-white" font-size="11">1</text>
+      <text x="32" y="17" class="text-muted" font-size="12">Step 1 of 1</text>
+    </g>
+
+    <!-- Content -->
+    <g transform="translate(24, 110)">
+      <!-- Section Title -->
+      <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Edit description</text>
+
+      <!-- Form -->
+      <text x="0" y="35" class="text-dark" font-size="13" font-weight="500">Description</text>
+      <rect x="0" y="47" width="552" height="40" rx="4" class="input-bg"/>
+      <text x="12" y="73" class="text-dark" font-size="13">My personal phone</text>
+
+      <!-- Help text -->
+      <text x="0" y="110" class="text-muted" font-size="11">Maximum 100 characters</text>
+    </g>
+
+    <!-- Buttons -->
+    <g transform="translate(24, 235)">
+      <rect x="0" y="0" width="100" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="50" y="26" class="text-dark" font-size="13" text-anchor="middle">Cancel</text>
+
+      <rect x="452" y="0" width="100" height="40" rx="4" class="bg-primary"/>
+      <text x="502" y="26" class="text-white" font-size="13" text-anchor="middle">Save</text>
+    </g>
+  </g>
+</svg>

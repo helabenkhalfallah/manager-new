@@ -1,0 +1,45 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-add-ipv6-reverse.svg
+Route: /bare-metal/ip/{ipBlock}/reverse/add (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| 2001:41d0::/64                 | GET /ip/{ip} → ip (disabled field)            |
+| IPv6 address input             | User input → ipReverse                        |
+| Reverse DNS input              | User input → reverse                          |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "Add IPv6 Reverse" + close button
+- Body:
+  - Info banner: Configuration explanation
+  - IP Block field (disabled, pre-filled)
+  - IPv6 Address field (required)
+  - Reverse DNS field (required)
+  - Required fields helper text
+- Footer: Cancel / Confirm buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Cancel → Close modal
+- Enter IPv6 → Validate format
+- Enter Reverse DNS → Validate domain format
+- Click Confirm → Submit form, close on success
+
+# VALIDATION
+- IPv6 Address: Must be valid IPv6 format within the block
+- Reverse DNS: Must be valid domain name (FQDN)
+
+# API ENDPOINTS
+POST /ip/{ip}/reverse
+  - Create reverse DNS record
+  - Body: { ipReverse: "2001:41d0::1", reverse: "example.com" }
+
+================================================================================

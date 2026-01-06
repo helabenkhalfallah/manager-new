@@ -1,0 +1,44 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.onboarding.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: PAGE ONBOARDING (layout centre, sans LEFT/RIGHT panels)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 1440 900" width="1440" height="900"
+- Attendu: viewBox="0 0 1440 900"
+- Statut: CONFORME
+
+VERIFICATION NAV1:
+- Position Y: 0
+- Hauteur: 50px (rect width="1440" height="50")
+- Background: #000E9C (class="bg-header")
+- Statut: CONFORME
+
+VERIFICATION NAV2:
+- Position Y: 50 (rect x="0" y="50")
+- Hauteur: 40px (height="40")
+- Background: #FFFFFF (class="bg-white")
+- Bordure: line y1="89" y2="89"
+- Statut: CONFORME
+
+STRUCTURE ONBOARDING:
+- Contenu centre: OUI (transform="translate(220, 140)")
+- Card principale: OUI (width=1000, height=620)
+- Titre bienvenue: OUI
+- Illustration: OUI
+- Features cards: OUI (3 cards)
+- Banniere info: OUI
+- Boutons CTA: OUI (Commander + Voir offres)
+
+NOTE: Page onboarding ne suit pas le layout LEFT/RIGHT panels
+car l'utilisateur n'a pas encore de services.
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Layout onboarding adapte - criteres LEFT/RIGHT non applicables
+================================================================================

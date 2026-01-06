@@ -1,0 +1,34 @@
+{
+  "title": "ACL",
+  "description": "Manage access control lists.",
+  "loading": "Loading ACLs...",
+  "empty": "No ACL configured",
+  "add": "Add an ACL",
+  "columns": {
+    "ip": "IP Address",
+    "type": "Type",
+    "permissions": "Permissions",
+    "actions": "Actions"
+  },
+  "permissions": {
+    "read": "Read",
+    "write": "Write",
+    "readWrite": "Read/Write"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "modal": {
+    "add": {
+      "title": "Add an ACL",
+      "ip": "IP address or CIDR",
+      "permissions": "Permissions",
+      "submit": "Add"
+    },
+    "delete": {
+      "title": "Delete ACL",
+      "confirm": "Do you really want to delete this ACL?"
+    }
+  }
+}

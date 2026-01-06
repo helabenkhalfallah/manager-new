@@ -1,0 +1,50 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.policies.components-create-resource-group.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME
+
+================================================================================
+CRITERES VERIFIES
+================================================================================
+
+1. viewBox="0 0 1440 900"
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Resultat: OK
+
+2. NAV1 height=50px
+   Attendu: height=50px, y=0
+   Trouve:  height=50px (rect width="1440" height="50" class="bg-header")
+   Resultat: OK
+
+3. NAV2 y=50
+   Attendu: y=50, height=40px
+   Trouve:  y=50, height=40px (rect x="0" y="50" width="1440" height="40")
+   Resultat: OK
+
+4. LEFT PANEL x=24, width=280px
+   Attendu: x=24, width=280px
+   Trouve:  Content a translate(24, 105) - Main card full width
+   Resultat: OK (marge gauche correcte)
+
+5. RIGHT PANEL x=320, width=1096px
+   Attendu: x=320, width=1096px
+   Trouve:  Card width=1392px (full width avec marges de 24px)
+   Resultat: VARIATION (layout full-width avec marges correctes)
+
+================================================================================
+DETAILS
+================================================================================
+
+Ce SVG represente une page de creation de groupe de ressources:
+- NAV1 conforme: 50px de hauteur
+- NAV2 conforme: y=50, height=40px
+- Content utilise un layout full-width avec marges de 24px
+- Bien que le layout differe du LEFT/RIGHT PANEL standard,
+  les marges et la structure NAV sont conformes
+
+================================================================================

@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-terminate.svg
+Date:    2026-01-04
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE NAV1 (Header OVH)
+   [ERREUR] NAV1 height=60px au lieu de 50px
+   [OK] Position y=0
+   [OK] Background #000E9C
+
+3. STRUCTURE NAV2 (Sous-header)
+   [N/A] Modal overlay - NAV2 non visible (page en arriere-plan)
+
+4. ZONE CONTENT
+   [N/A] Modal overlay - Content standard non applicable
+
+5. LEFT PANEL
+   [ERREUR] width=240px au lieu de 280px
+   [ERREUR] Position x=0 au lieu de x=24
+
+6. RIGHT PANEL
+   [N/A] Modal - Pas de RIGHT PANEL standard
+
+7. MODAL
+   [OK] Centree sur la page (translate 470, 300)
+   [OK] Overlay avec opacite 0.5
+   [OK] Modal avec shadow
+   [OK] Icone warning rouge
+   [OK] Boutons Cancel/Resilier
+
+RESUME
+------
+Type: Modal confirmation (Terminate)
+Conformite globale: PARTIELLE
+Corrections requises:
+- NAV1 height doit etre 50px (actuellement 60px)
+- LEFT PANEL width doit etre 280px (actuellement 240px)
+- LEFT PANEL x doit etre 24 (actuellement 0)
+
+================================================================================

@@ -1,0 +1,10 @@
+/* PUBLIC-CLOUD / AI-ML / GENERAL - Styles */
+.aiml-general-tab { padding: 0; }
+.aiml-general-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.aiml-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.aiml-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; text-align: center; }
+.aiml-card h4 { font-size: 14px; font-weight: 600; margin: 0 0 12px 0; }
+.aiml-stats { display: flex; justify-content: center; gap: 24px; }
+.aiml-stat { display: flex; flex-direction: column; align-items: center; }
+.aiml-stat-value { font-size: 28px; font-weight: 700; color: #0050d7; }
+.aiml-stat-label { font-size: 11px; color: #666; text-transform: uppercase; }

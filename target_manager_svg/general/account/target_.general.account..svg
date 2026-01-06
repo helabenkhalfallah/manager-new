@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="600" y="32" class="text-white" font-size="14" font-weight="600">Espace client</text>
+  <rect x="595" y="46" width="90" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 - Mon compte (40px) -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Mon compte</text>
+  <rect x="35" y="85" width="85" height="3" fill="#0050D7"/>
+  <text x="150" y="75" class="text-muted" font-size="14">Facturation</text>
+  <text x="240" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Content Area (y=105 after 15px gap) -->
+  <g transform="translate(24, 105)">
+
+    <!-- LEFT PANEL (280px) -->
+    <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+    <!-- NAV3a - Profil / Securite -->
+    <rect x="0" y="0" width="280" height="48" rx="8" fill="#F9FAFB"/>
+    <rect x="12" y="10" width="125" height="28" rx="4" fill="#0050D7"/>
+    <text x="74" y="28" class="text-white" font-size="11" text-anchor="middle">Profil</text>
+    <rect x="143" y="10" width="125" height="28" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="205" y="28" class="text-muted" font-size="11" text-anchor="middle">Securite</text>
+    <line x1="0" y1="48" x2="280" y2="48" class="divider"/>
+
+    <!-- NAV3b - Sous-sections (grille 2x3) -->
+    <g transform="translate(12, 60)">
+      <rect x="0" y="0" width="125" height="32" rx="4" fill="#0050D7"/>
+      <text x="62" y="20" class="text-white" font-size="11" text-anchor="middle">Identite</text>
+      <rect x="131" y="0" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="193" y="20" class="text-muted" font-size="11" text-anchor="middle">Documents</text>
+      <rect x="0" y="38" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="62" y="58" class="text-muted" font-size="11" text-anchor="middle">Contacts</text>
+      <rect x="131" y="38" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="193" y="58" class="text-muted" font-size="11" text-anchor="middle">Communications</text>
+      <rect x="0" y="76" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="62" y="96" class="text-muted" font-size="11" text-anchor="middle">Expert</text>
+    </g>
+
+    <!-- RIGHT PANEL (gap 16px, x=296) -->
+    <g transform="translate(296, 0)">
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 20)">
+        <!-- Header -->
+        <text x="0" y="4" class="text-dark" font-size="18" font-weight="600">Identite</text>
+        <text x="0" y="24" class="text-muted" font-size="12">Gerez vos informations personnelles</text>
+
+        <!-- NAV4 Tabs -->
+        <g transform="translate(0, 44)">
+          <rect x="0" y="0" width="100" height="28" rx="4" fill="#0050D7"/>
+          <text x="50" y="18" class="text-white" font-size="11" text-anchor="middle">Informations</text>
+          <rect x="106" y="0" width="80" height="28" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="146" y="18" class="text-primary" font-size="11" text-anchor="middle">Adresse</text>
+          <rect x="192" y="0" width="100" height="28" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="242" y="18" class="text-primary" font-size="11" text-anchor="middle">Mot de passe</text>
+        </g>
+
+        <!-- Content -->
+        <g transform="translate(0, 90)">
+          <!-- Bloc Informations -->
+          <text x="0" y="0" class="text-dark" font-size="15" font-weight="700">Informations personnelles</text>
+
+          <g transform="translate(0, 25)">
+            <text x="0" y="14" class="text-muted" font-size="11">Identifiant client</text>
+            <text x="200" y="14" class="text-dark" font-size="11">ab12345-ovh</text>
+
+            <text x="0" y="40" class="text-muted" font-size="11">Civilite</text>
+            <text x="200" y="40" class="text-dark" font-size="11">M.</text>
+
+            <text x="0" y="66" class="text-muted" font-size="11">Prenom</text>
+            <text x="200" y="66" class="text-dark" font-size="11">Jean</text>
+
+            <text x="0" y="92" class="text-muted" font-size="11">Nom</text>
+            <text x="200" y="92" class="text-dark" font-size="11">DUPONT</text>
+
+            <text x="0" y="118" class="text-muted" font-size="11">Email</text>
+            <text x="200" y="118" class="text-dark" font-size="11">jean.dupont@email.com</text>
+
+            <text x="0" y="144" class="text-muted" font-size="11">Telephone</text>
+            <text x="200" y="144" class="text-dark" font-size="11">+33 6 12 34 56 78</text>
+          </g>
+
+          <!-- Bouton Modifier -->
+          <g transform="translate(0, 200)">
+            <rect x="0" y="0" width="100" height="32" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+            <text x="50" y="21" class="text-primary" font-size="11" text-anchor="middle">Modifier</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

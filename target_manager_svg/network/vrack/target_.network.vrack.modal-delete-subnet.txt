@@ -1,0 +1,43 @@
+# Cahier des Charges : network/vrack-services - Modal Delete sous-network
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Deletion d'un sous-network
+- **Déclencheur** : Action "Delete le sous-network"
+- **Objectif** : Delete un sous-network
+
+## 2. DIMENSIONS
+- Largeur : 600px
+- Hauteur : 250px
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message d'avertissement
+- **OdsButton** : Cancel / Delete
+
+## 4. STRUCTURE MODAL
+| Section | Contenu |
+|---------|---------|
+| Header | "Delete le sous-network" |
+| Body | Message condition |
+| Footer | Boutons |
+
+## 5. MESSAGE
+```
+Pour être supprimé, un sous-network ne doit pas contenir
+de Service Endpoint associé.
+```
+
+## 6. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Outline | Close |
+| Delete | Danger | Exécuter |
+
+## 7. CONDITION
+- Le sous-network ne peut être supprimé que s'il n'a aucun endpoint
+- Si endpoints présents : bouton Delete désactivé
+
+## 8. APIS & ENDPOINTS
+- GET /vrackServices/{id}/subnets/{subnetId}/endpoints - Vérifier endpoints
+- DELETE /vrackServices/{id}/subnets/{subnetId} - Delete
+

@@ -1,0 +1,85 @@
+# Cahier des Charges : public-cloud/ai-tools - Onglet Tokens
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion des tokens AI
+- **Type** : Onglet avec datagrid
+- **Objectif** : Gérer les tokens d'authentification pour les AI Tools
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (AI Dashboard actif)
+- Breadcrumb
+- Titre AI Dashboard
+- Onglets (Tokens actif avec compteur)
+- Card tokens
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : 6 onglets avec compteurs
+- **OdsCard** : Conteneur
+- **OdsInput** : Recherche
+- **OdsButton** : Créer token
+- **OdsDatagrid** : Liste tokens
+- **OdsBadge** : Rôle, Expiration
+- **OdsChip** : Labels
+- **OdsActionMenu** : Menu contextuel
+
+## 4. BREADCRUMB
+"Public Cloud > Mon Project > AI Dashboard"
+
+## 5. ONGLETS
+| Onglet | Compteur | Actif |
+|--------|----------|-------|
+| Tableau de bord | - | - |
+| Users | 3 | - |
+| Tokens | 2 | ✓ |
+| Docker registries | 1 | - |
+| Dépots Git privés | 0 | - |
+| Datastores S3 | 2 | - |
+
+## 6. HEADER CARD
+- **Titre** : "AI Tokens"
+- **Description** : "Tokens d'authentification pour accéder aux services AI via CLI ou API"
+
+## 7. BOUTON CRÉER
+- **Label** : "+ Créer token"
+- **Style** : Primary bleu
+
+## 8. BARRE RECHERCHE
+- Icône 🔍
+- Placeholder : "Rechercher..."
+
+## 9. COLONNES DATAGRID
+
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Nom | Text | Nom du token |
+| Label | Chip gris | Sélecteur de labels |
+| Rôle | Badge bleu | AI Operator, AI Read |
+| Région | Text | GRA, BHS |
+| Expiration | Badge | Date (vert si ok, orange si proche) |
+| Actions | ActionMenu | ⋮ |
+
+## 10. DONNÉES EXEMPLE
+
+| Nom | Label | Rôle | Région | Expiration |
+|-----|-------|------|--------|------------|
+| my-training-token | production | AI Operator | GRA | 31/12/2025 (vert) |
+| dev-notebook-token | dev | AI Read | BHS | 15/01/2025 (orange) |
+
+## 11. ACTION MENU
+| Option | Style |
+|--------|-------|
+| Copier le token | Normal |
+| Renouveler | Normal |
+| Supprimer | Danger rouge |
+
+## 12. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/ai/token
+  - Liste des tokens
+- POST /cloud/project/{projectId}/ai/token
+  - Créer
+- PUT /cloud/project/{projectId}/ai/token/{tokenId}/renew
+  - Renouveler
+- DELETE /cloud/project/{projectId}/ai/token/{tokenId}
+  - Supprimer

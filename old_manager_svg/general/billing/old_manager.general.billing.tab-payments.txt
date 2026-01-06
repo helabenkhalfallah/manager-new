@@ -1,0 +1,166 @@
+# Cahier des Charges : home/billing/tab-payments
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.home.billing.tab-payments.svg |
+| **NAV1** | home (Accueil) |
+| **NAV2** | billing |
+| **NAV4** | payments (via tabs) |
+| **Type** | Tab avec datagrid |
+| **Description** | Onglet payments avec historique des payments effectués |
+
+---
+
+## 2. LAYOUT
+
+### 2.1 Structure
+
+| Zone | Dimensions | Position |
+|------|------------|----------|
+| Header OVH | 1440×50px | y: 0 |
+| Sous-header | 1440×40px | y: 50 |
+| Header page | 1360×50px | x: 40, y: 115 |
+| NAV4 Tabs | 400×32px | x: 40, y: 155 |
+| Datagrid | 1360×500px | x: 40, y: 220 |
+
+---
+
+## 3. HEADER PAGE
+
+### 3.1 Breadcrumb
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Facturation |
+| Couleur | #0050D7 |
+| Font-size | 14px |
+| Font-weight | 600 |
+
+### 3.2 Titre
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | payments |
+| Font-size | 24px |
+| Font-weight | 600 |
+
+---
+
+## 4. NAV4 TABS
+
+| Onglet | Largeur | État | Style |
+|--------|---------|------|-------|
+| invoices | 80px | Inactif | Outline #E5E7EB |
+| payments | 100px | Actif | Primary #0050D7 |
+| Remboursements | 120px | Inactif | Outline #E5E7EB |
+
+---
+
+## 5. DATAGRID payments
+
+### 5.1 Conteneur
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 1360×500px |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+
+### 5.2 Header tableau
+
+| Propriété | Valeur |
+|-----------|--------|
+| Hauteur | 45px |
+| Background | #F9FAFB |
+| Border radius | 8px 8px 0 0 |
+
+### 5.3 Colonnes
+
+| # | Colonne | Position X | Largeur |
+|---|---------|------------|---------|
+| 1 | Date | 20px | 180px |
+| 2 | Référence | 200px | 200px |
+| 3 | Moyen de Payment | 400px | 300px |
+| 4 | Montant | 700px | 200px |
+| 5 | invoices | 900px | 200px |
+| 6 | Statut | 1100px | 200px |
+
+### 5.4 Badges Statut
+
+| État | Background | Couleur | Dimensions |
+|------|------------|---------|------------|
+| Réussi | #DEF7EC | #059669 | 80×22px |
+| Échoué | #FEE2E2 | #DC2626 | 80×22px |
+| En cours | #FEF3C7 | #D97706 | 80×22px |
+
+### 5.5 Données exemple
+
+| Date | Référence | Moyen | Montant | invoices | Statut |
+|------|-----------|-------|---------|----------|--------|
+| 02/01/2026 10:30 | PAY-2026-001234 | 💳 Visa •••• 4242 | 125,50 € | FR2026010001 | Réussi |
+| 01/01/2026 15:45 | PAY-2025-012989 | 🏦 SEPA - FR76 •••• 1234 | 89,99 € | FR2025120023 | Réussi |
+
+### 5.6 Style référence/Invoice
+
+| Propriété | Valeur |
+|-----------|--------|
+| Couleur | #0050D7 |
+| Cursor | pointer |
+
+---
+
+## 6. COMPORTEMENT
+
+| Action | Résultat |
+|--------|----------|
+| Clic onglet invoices | Naviguer vers tab-invoices |
+| Clic onglet Remboursements | Naviguer vers tab-refunds |
+| Clic référence Payment | Ouvrir détail Payment |
+| Clic référence Invoice | Ouvrir détail Invoice |
+
+---
+
+## 7. APIS & ENDPOINTS
+
+### 7.1 Historique des payments
+
+```
+GET /me/payment
+```
+
+Response:
+```json
+[
+  {
+    "paymentId": "PAY-2026-001234",
+    "date": "2026-01-02T10:30:00Z",
+    "paymentMethod": "card",
+    "paymentMethodLabel": "Visa •••• 4242",
+    "amount": 125.50,
+    "invoiceRef": "FR2026010001",
+    "status": "success"
+  }
+]
+```
+
+---
+
+## 8. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `billing_tab_invoices` | invoices |
+| `billing_tab_payments` | payments |
+| `billing_tab_refunds` | Remboursements |
+| `billing_payments_col_date` | Date |
+| `billing_payments_col_ref` | Référence |
+| `billing_payments_col_method` | Moyen de Payment |
+| `billing_payments_col_amount` | Montant |
+| `billing_payments_col_invoices` | invoices |
+| `billing_payments_col_status` | Statut |
+| `billing_payments_status_success` | Réussi |
+| `billing_payments_status_failed` | Échoué |
+| `billing_payments_status_pending` | En cours |

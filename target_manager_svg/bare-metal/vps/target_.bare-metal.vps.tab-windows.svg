@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-header { fill: #000E9C; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-dark { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #1F2937; }
+      .text-muted { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; fill: #6B7280; }
+      .text-white { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #FFFFFF; }
+      .text-primary { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #0050D7; }
+      .text-success { font-family: 'Source Sans Pro', sans-serif; font-size: 12px; fill: #059669; }
+      .text-title { font-family: 'Source Sans Pro', sans-serif; font-size: 18px; font-weight: 600; fill: #1F2937; }
+      .text-section { font-family: 'Source Sans Pro', sans-serif; font-size: 15px; font-weight: 600; fill: #1F2937; }
+      .text-label { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; font-weight: 500; fill: #6B7280; }
+      .btn-secondary { fill: #FFFFFF; stroke: #E5E7EB; }
+      .card { fill: #FFFFFF; stroke: #E5E7EB; }
+      .info-box { fill: #F0F9FF; stroke: #BAE6FD; }
+    </style>
+  </defs>
+
+  <!-- Background page -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- Header NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Home</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="120" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Dedicated Servers</text>
+  <text x="170" y="75" class="text-primary" font-size="14" font-weight="600">VPS</text>
+  <rect x="165" y="85" width="35" height="3" fill="#0050D7"/>
+
+  <!-- LEFT PANEL -->
+  <g transform="translate(24, 105)">
+    <rect width="280" height="765" rx="8" class="bg-white" stroke="#E5E7EB"/>
+
+    <!-- Search -->
+    <rect x="16" y="16" width="248" height="36" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="28" y="40" class="text-muted">Search...</text>
+
+    <!-- Selected VPS -->
+    <rect x="8" y="68" width="264" height="56" rx="4" fill="#E8F0FE"/>
+    <text x="16" y="92" class="text-dark" font-weight="500">vps-abc123def.ovh.net</text>
+    <text x="16" y="112" class="text-muted" font-size="12">VPS Value - 2 vCores</text>
+
+    <!-- Status badge -->
+    <rect x="200" y="82" width="56" height="20" rx="10" class="bg-success"/>
+    <text x="228" y="96" text-anchor="middle" class="text-success">Active</text>
+  </g>
+
+  <!-- RIGHT PANEL -->
+  <g transform="translate(320, 105)">
+    <rect width="1096" height="765" rx="8" class="bg-white" stroke="#E5E7EB"/>
+
+    <!-- VPS title -->
+    <text x="24" y="35" class="text-title">vps-abc123def.ovh.net</text>
+
+    <!-- NAV4 Tabs -->
+    <g transform="translate(24, 55)">
+      <line x1="0" y1="25" x2="1048" y2="25" class="divider"/>
+
+      <text x="0" y="15" class="text-muted" font-size="13">General</text>
+      <text x="70" y="15" class="text-muted" font-size="13">Snapshot</text>
+      <text x="145" y="15" class="text-muted" font-size="13">Automated Backup</text>
+      <text x="280" y="15" class="text-muted" font-size="13">Backup Storage</text>
+
+      <!-- Windows tab - Active -->
+      <text x="400" y="15" class="text-primary" font-size="13" font-weight="500">Windows</text>
+      <rect x="395" y="22" width="60" height="3" fill="#0050D7"/>
+
+      <text x="480" y="15" class="text-muted" font-size="13">Additional Disk</text>
+      <text x="600" y="15" class="text-muted" font-size="13">Secondary DNS</text>
+    </g>
+
+    <!-- Content -->
+    <g transform="translate(24, 100)">
+      <!-- Windows license info -->
+      <rect width="1048" height="190" rx="8" class="card"/>
+
+      <g transform="translate(24, 24)">
+        <text class="text-section">Windows License</text>
+
+        <!-- Status -->
+        <g transform="translate(0, 40)">
+          <text class="text-label">Status:</text>
+          <rect x="60" y="-12" width="70" height="20" rx="10" class="bg-success"/>
+          <text x="95" y="4" text-anchor="middle" class="text-success">Activated</text>
+        </g>
+
+        <!-- License type -->
+        <g transform="translate(0, 70)">
+          <text class="text-label">License type:</text>
+          <text x="100" class="text-dark">Windows Server 2022 Standard</text>
+        </g>
+
+        <!-- Price -->
+        <g transform="translate(0, 100)">
+          <text class="text-label">Monthly price:</text>
+          <text x="100" class="text-dark">€12.00 excl. VAT/month</text>
+        </g>
+
+        <!-- Actions -->
+        <g transform="translate(0, 135)">
+          <rect width="90" height="36" rx="4" class="btn-secondary"/>
+          <text x="45" y="23" text-anchor="middle" class="text-dark" font-size="13">Terminate</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Info section -->
+    <g transform="translate(24, 320)">
+      <rect width="1048" height="100" rx="8" class="info-box"/>
+      <g transform="translate(24, 24)">
+        <text class="text-dark" font-weight="500">Information</text>
+        <text y="25" class="text-muted" font-size="13">The Windows license allows you to install and use Windows Server</text>
+        <text y="45" class="text-muted" font-size="13">on your VPS. It is billed monthly.</text>
+        <text y="70" class="text-primary" font-size="13" text-decoration="underline">View the Windows installation guide →</text>
+      </g>
+    </g>
+  </g>
+</svg>

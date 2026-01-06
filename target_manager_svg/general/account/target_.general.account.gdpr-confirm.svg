@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .bg-warning { fill: #FEF3C7; }
+      .bg-error { fill: #DC2626; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .input-bg { fill: #FFFFFF; stroke: #E5E7EB; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="600" y="32" class="text-white" font-size="14" font-weight="600">Espace client</text>
+  <rect x="595" y="46" width="90" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 - Mon compte (40px) -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Mon compte</text>
+  <rect x="35" y="85" width="85" height="3" fill="#0050D7"/>
+
+  <!-- Content Area -->
+  <g transform="translate(24, 105)">
+    <!-- LEFT PANEL (280px) -->
+    <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+    <!-- NAV3a -->
+    <rect x="0" y="0" width="280" height="48" rx="8" fill="#F9FAFB"/>
+    <rect x="12" y="10" width="125" height="28" rx="4" fill="#0050D7"/>
+    <text x="74" y="28" class="text-white" font-size="11" text-anchor="middle">Profil</text>
+    <rect x="143" y="10" width="125" height="28" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="205" y="28" class="text-muted" font-size="11" text-anchor="middle">Securite</text>
+    <line x1="0" y1="48" x2="280" y2="48" class="divider"/>
+
+    <!-- NAV3b -->
+    <g transform="translate(12, 60)">
+      <rect x="0" y="0" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="62" y="20" class="text-muted" font-size="11" text-anchor="middle">Identite</text>
+      <rect x="131" y="0" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="193" y="20" class="text-muted" font-size="11" text-anchor="middle">Documents</text>
+      <rect x="0" y="38" width="125" height="32" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="62" y="58" class="text-muted" font-size="11" text-anchor="middle">Contacts</text>
+      <rect x="131" y="38" width="125" height="32" rx="4" fill="#0050D7"/>
+      <text x="193" y="58" class="text-white" font-size="11" text-anchor="middle">Communications</text>
+    </g>
+
+    <!-- RIGHT PANEL -->
+    <g transform="translate(296, 0)">
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 20)">
+        <!-- Header -->
+        <text x="0" y="4" class="text-dark" font-size="18" font-weight="600">Deletion request confirmation</text>
+
+        <!-- Warning Banner -->
+        <g transform="translate(0, 40)">
+          <rect x="0" y="0" width="1056" height="70" rx="4" class="bg-info"/>
+          <text x="20" y="25" class="text-info" font-size="13" font-weight="600">Warning</text>
+          <text x="20" y="50" class="text-info" font-size="12">This action is irreversible. All your personal data will be deleted in compliance with GDPR.</text>
+        </g>
+
+        <!-- Confirmation Form -->
+        <g transform="translate(0, 140)">
+          <rect x="0" y="0" width="600" height="280" rx="8" class="bg-white" stroke="#E5E7EB"/>
+
+          <!-- Instructions -->
+          <text x="20" y="30" class="text-dark" font-size="12">A confirmation code has been sent to your email address.</text>
+          <text x="400" y="30" class="text-primary" font-size="11">Resend code</text>
+
+          <!-- Code Input -->
+          <text x="20" y="75" class="text-dark" font-size="12" font-weight="600">Confirmation code</text>
+          <rect x="20" y="90" width="560" height="40" rx="4" class="input-bg"/>
+          <text x="35" y="116" class="text-muted" font-size="12">Enter the code received by email</text>
+
+          <!-- Warning Text -->
+          <rect x="20" y="150" width="560" height="50" rx="4" class="bg-warning"/>
+          <text x="35" y="180" class="text-warning" font-size="11">By confirming, you agree to the permanent deletion of your account and all your data.</text>
+
+          <!-- Actions -->
+          <rect x="20" y="220" width="100" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="70" y="244" class="text-muted" font-size="12" text-anchor="middle">Cancel</text>
+          <rect x="480" y="220" width="100" height="36" rx="4" class="bg-error"/>
+          <text x="530" y="244" class="text-white" font-size="12" text-anchor="middle">Confirm</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

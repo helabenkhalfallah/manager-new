@@ -1,0 +1,81 @@
+# Cahier des Charges : public-cloud/databases - Modal Create service
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Databases - Wizard creation service
+- **Type** : Modal wizard pleine page
+- **Objectif** : Create un nouveau service de base de données
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal 840x800px centrée
+- Header avec titre et bouton close
+- Contenu avec stepper 5 étapes
+- Footer avec estimation et boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container pleine page (840x800px)
+- **OdsStepper** : 5 étapes (cercles + titres)
+- **OdsCard** : Sélection engines (4)
+- **OdsCard** : Sélection plans (3)
+- **OdsChip** : Sélection regions (4)
+- **OdsSelect** : Flavor dropdown
+- **OdsInput** : Nom du service
+- **OdsButton** : Cancel (outline)
+- **OdsButton** : Create (primaire)
+
+## 4. TITRE
+"Create un service de base de données"
+
+## 5. STEPPER - 5 ÉTAPES
+
+### Étape 1 : Sélectionnez un moteur (✓)
+Cartes engines (4) :
+| Engine | Description | État |
+|--------|-------------|------|
+| 🐘 PostgreSQL | Base relationnelle | Sélectionné (bordure bleue) |
+| 🐬 MySQL | Base relationnelle | Non sélectionné |
+| 🍃 MongoDB | Base documents | Non sélectionné |
+| 🔴 Redis | Key-valeur | Non sélectionné |
+
+### Étape 2 : Sélectionnez un plan (✓)
+Cartes plans (3) :
+| Plan | Description | Prix | État |
+|------|-------------|------|------|
+| Essential | 1 nœud, dev/test | À partir de 8€/mois | Non sélectionné |
+| Business | 3 nœuds, haute dispo | À partir de 45€/mois | Sélectionné |
+| Enterprise | Production critique | À partir de 150€/mois | Non sélectionné |
+
+### Étape 3 : Sélectionnez une region (actif)
+Chips regions :
+| Region | État |
+|--------|------|
+| GRA | Sélectionné (bordure bleue) |
+| SBG | Non sélectionné |
+| WAW | Non sélectionné |
+| BHS | Non sélectionné |
+
+### Étape 4 : Flavor et storage (en attente)
+- Select dropdown: "db1-7 (2 vCores, 7 Go RAM)"
+
+### Étape 5 : Nom du service (en attente)
+- Input: "prod-postgresql"
+
+## 6. FOOTER
+- Fond gris (#F3F4F6)
+- Label: "Estimation :"
+- Prix: "~89,00€ HT/mois" (bleu, 20px, bold)
+
+## 7. BOUTONS
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Cancel | Outline | Centre-droite |
+| Create | Primaire bleu | Droite |
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/availability
+  - Engines, plans, regions, flavors disponibles
+- GET /cloud/project/{projectId}/database/capabilities
+  - Capacités par engine
+- POST /cloud/project/{projectId}/database/service
+  - Body: { engine, plan, region, flavor, name }
+  - Creation du service

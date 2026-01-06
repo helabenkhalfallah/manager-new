@@ -1,0 +1,50 @@
+# Cahier des Charges : public-cloud/object-storage - Modal Changer Classe Storage
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Changer la classe de Storage
+- **Type** : Modal formulaire avec sélection radio
+- **Objectif** : Modifier la classe de Storage d'un objet
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal blanche (700x480px)
+- Barre bleue à gauche
+- Icône package
+- Titre + bouton fermer
+- Nom de l'objet
+- Sélection classe de Storage (radio cards)
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsIcon** : 📦 dans cercle bleu
+- **OdsText** : Nom objet en gras
+- **OdsTile** : Cartes radio pour classes
+- **OdsRadio** : Sélection unique
+- **OdsButton** : Annuler (secondary), Changer (primary)
+
+## 4. HEADER
+- **Icône** : 📦 dans cercle bleu
+- **Titre** : "Changer la classe de Storage"
+- **Bouton fermer** : ✕
+
+## 5. CONTEXTE
+- Texte : "Sélectionnez la nouvelle classe de Storage pour l'objet"
+- **Nom objet** : "backup-db-20241227.sql.gz" (gras)
+
+## 6. CLASSES DE STORAGE
+
+| Classe | Sélectionné | Description |
+|--------|-------------|-------------|
+| Standard | - | Storage haute performance pour données fréquemment accédées |
+| Standard - Infrequent Access | ✅ | Coût réduit pour données accédées occasionnellement |
+| Glacier | - | Archivage longue durée à très faible coût (restauration en heures) |
+
+## 7. BOUTONS
+- Annuler (secondary)
+- Changer (primary)
+
+## 8. APIS & ENDPOINTS
+- PUT /cloud/project/{projectId}/storage/{containerId}/object/{objectKey}/storageClass
+  - Body: { storageClass: "STANDARD_IA" | "GLACIER" | "STANDARD" }
+  - Change la classe de Storage de l'objet

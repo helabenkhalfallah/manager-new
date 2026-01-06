@@ -1,0 +1,68 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.security.modal-change-mitigation.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Actual:   viewBox="0 0 1440 900"
+   Status:   [PASS] Correct dimensions
+
+2. MODAL TYPE
+   This is a MODAL OVERLAY on a full page canvas.
+   Modal dimensions: 600x540 at position (420, 180)
+   Background: Dimmed page visible behind
+   Status:   [MODAL] Full page with modal overlay
+
+3. BACKGROUND STRUCTURE
+   - Full background: #F9FAFB [PASS]
+   - Header (dimmed): #000E9C at opacity 0.5 [PASS]
+   - Sidebar (dimmed): #FFFFFF at opacity 0.5 [PASS]
+   - Overlay: #000000 at opacity 0.4 [PASS]
+   Status:   [PASS] Background properly dimmed
+
+4. MODAL STRUCTURE
+   - Container: 600x540 with rx="12"
+   - Header: Title "Modifier la mitigation"
+   - Close button: "x" at right
+   - Radio options: 3 options (Automatique, Permanent, Desactive)
+   - Selected state: Blue border and filled radio
+   - Footer: Annuler + Appliquer buttons
+   Status:   [PASS] Modal structure is correct
+
+5. DESIGN TOKENS
+   - Primary: #0050D7 [PASS]
+   - Selected border: #0050D7 [PASS]
+   - Unselected border: #E5E7EB [PASS]
+   - Selected bg: #E8F0FE [PASS]
+   - Body text: #1F2937 [PASS]
+   - Muted text: #6B7280 [PASS]
+   - Warning text: #991B1B [PASS]
+   Status:   [PASS] Design tokens are correct
+
+6. RADIO BUTTON OPTIONS
+   - Automatique: Selected, recommended
+   - Permanent: Unselected, performance warning
+   - Desactive: Unselected, security warning in red
+   Status:   [PASS] Options properly styled
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog (Radio Selection)
+Purpose: Change Mitigation Mode for IP Block
+
+CONFORMITY: COMPLIANT
+
+NOTES:
+- Full page canvas with modal overlay (correct approach)
+- Background properly dimmed to show context
+- Radio button selection with descriptive text
+- Warning for disabled option displayed appropriately
+- Buttons correctly positioned in footer
+================================================================================

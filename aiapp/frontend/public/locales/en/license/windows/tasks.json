@@ -1,0 +1,18 @@
+{
+  "title": "Tasks",
+  "empty": "No tasks in progress",
+  "columns": {
+    "id": "ID",
+    "action": "Action",
+    "status": "Status",
+    "startDate": "Start Date",
+    "doneDate": "End Date"
+  },
+  "status": {
+    "done": "Done",
+    "doing": "In Progress",
+    "todo": "To Do",
+    "error": "Error",
+    "cancelled": "Cancelled"
+  }
+}

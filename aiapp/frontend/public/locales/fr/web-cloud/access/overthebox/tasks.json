@@ -1,0 +1,21 @@
+{
+  "title": "Tâches",
+  "description": "Historique des opérations OverTheBox",
+  "table": {
+    "id": "ID",
+    "name": "Opération",
+    "status": "Statut",
+    "date": "Date"
+  },
+  "status": {
+    "todo": "À faire",
+    "doing": "En cours",
+    "done": "Terminée",
+    "error": "Erreur",
+    "cancelled": "Annulée"
+  },
+  "empty": "Aucune tâche en cours",
+  "loading": "Chargement des tâches...",
+  "error": "Erreur de chargement",
+  "refresh": "Actualiser"
+}

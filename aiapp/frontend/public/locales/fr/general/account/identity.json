@@ -1,0 +1,35 @@
+{
+  "title": "Mon identité",
+  "description": "Gérez vos informations personnelles et vos préférences de compte.",
+  "sections": {
+    "identity": "Identité",
+    "address": "Adresse",
+    "preferences": "Préférences"
+  },
+  "fields": {
+    "nichandle": "Identifiant client",
+    "email": "Email",
+    "firstname": "Prénom",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "city": "Ville",
+    "zip": "Code postal",
+    "country": "Pays",
+    "language": "Langue"
+  },
+  "hints": {
+    "nichandleDisabled": "L'identifiant client ne peut pas être modifié.",
+    "emailDisabled": "Pour modifier l'email, utilisez la procédure de changement d'email.",
+    "countryDisabled": "Le pays ne peut pas être modifié après la création du compte.",
+    "languageDisabled": "La langue sera appliquée après déconnexion."
+  },
+  "buttons": {
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "reset": "Réinitialiser"
+  },
+  "errors": {
+    "updateFailed": "Échec de la mise à jour"
+  }
+}

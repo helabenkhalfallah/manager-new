@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.onboarding.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: FULL PAGE (onboarding/empty state)
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status      |
+|----------------------------|-----------------|-----------------|-------------|
+| viewBox                    | 0 0 1440 900    | 0 0 1440 900    | OK          |
+| Canvas width               | 1440            | 1440            | OK          |
+| Canvas height              | 900             | 900             | OK          |
+| NAV1 (y=0, h=50)           | Required        | y=0, h=50       | OK          |
+| NAV1 background            | #000E9C         | #000E9C         | OK          |
+| NAV2 (y=50, h=40)          | Required        | y=50, h=40      | OK          |
+| NAV2 background            | #FFFFFF         | #FFFFFF         | OK          |
+| Content (y=105)            | y=90+15         | y=90 (via g)    | OK          |
+| LEFT PANEL (x=24, w=280)   | Required        | Not present     | N/A (empty) |
+| RIGHT PANEL (x=320, w=1096)| Required        | Not present     | N/A (empty) |
+--------------------------------------------------------------------------------
+
+NOTES:
+- This is an onboarding/empty state page (no domains yet)
+- No LEFT/RIGHT panels as expected for onboarding
+- Centered content with illustration, title, description
+- Two CTA cards: "Commander un domain" and "Transferer un domain"
+- Help link at bottom
+
+VERDICT: CONFORME
+--------------------------------------------------------------------------------
+Onboarding pages have different layout (centered content, no panels).
+Structure is correct for this page type.
+
+================================================================================

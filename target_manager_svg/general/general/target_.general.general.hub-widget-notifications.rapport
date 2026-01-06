@@ -1,0 +1,19 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.hub-widget-notifications.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME (WIDGET)
+
+NOTE: Ce fichier est un composant widget (1100x120) et non une page complete.
+Les widgets n'ont pas besoin de suivre les specs de layout standard.
+
+DIMENSIONS:
+- viewBox="0 0 1100 120" - Correct pour un widget
+- width="1100" height="120" - Correct pour un widget
+
+TYPE: Widget de notification carousel
+
+================================================================================

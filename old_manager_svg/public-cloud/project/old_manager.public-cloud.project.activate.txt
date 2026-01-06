@@ -1,0 +1,138 @@
+# Cahier des Charges : public-cloud/project/activate
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.public-cloud.project.activate.svg |
+| **NAV1** | public-cloud |
+| **NAV2** | project |
+| **Type** | Page d'activation |
+| **Description** | Page pour activer un Project Public Cloud en ajoutant un moyen de Payment |
+
+---
+
+## 2. LAYOUT
+
+| Zone | Valeur |
+|------|--------|
+| Type | Deux colonnes sans LEFT PANEL |
+| Colonne gauche | 680px - Formulaire d'activation |
+| Colonne droite | 696px - Promotion crédit |
+| Breadcrumb | Projects / Mon Project / Activer |
+
+---
+
+## 3. COLONNE GAUCHE - FORMULAIRE
+
+### 3.1 Titre
+
+| Texte | Activez votre Project |
+| Font-size | 20px |
+| Font-weight | 600 |
+
+### 3.2 Description
+
+| Paragraphe 1 | Pour bénéficier de l'ensemble des ressources Public Cloud, vous devez activer votre Project en ajoutant un moyen de Payment. |
+| Paragraphe 2 | Votre crédit découverte sera conservé et utilisé en priorité pour vos consommations. |
+
+### 3.3 Section moyen de Payment
+
+| Titre | Moyen de Payment |
+| Font-size | 16px |
+| Font-weight | 600 |
+
+### 3.4 Options de Payment
+
+| Option | État | Détails |
+|--------|------|---------|
+| Carte bancaire | Sélectionné (bordure bleue) | **** **** **** 4532 |
+| PayPal | Non sélectionné | email@example.com |
+
+### 3.5 Lien ajout
+
+| Texte | + Ajouter un moyen de Payment |
+| Style | Primary link |
+
+### 3.6 Bouton CTA
+
+| Texte | Activer le Project |
+| Style | Primary |
+| Dimensions | 200×44px |
+
+---
+
+## 4. COLONNE DROITE - PROMOTION
+
+### 4.1 Crédit offert
+
+| Titre | 200€ de crédit offert |
+| Font-size | 24px |
+| Font-weight | 700 |
+| Description | Grâce à votre crédit, vous pouvez tester l'ensemble de nos services Public Cloud pendant 30 jours. |
+
+### 4.2 Section facturation
+
+| Titre | Facturation à l'usage |
+| Description | Payez uniquement ce que vous consommez. La facturation Public Cloud est calculée à la minute ou au mois selon les ressources. |
+
+### 4.3 Section scalabilité
+
+| Titre | Scalabilité à la demande |
+| Description | Augmentez ou diminuez vos ressources en quelques clics selon vos besoins. |
+
+### 4.4 Illustration
+
+| Dimensions | 400×200px |
+| Background | #DBEAFE |
+| Icône | ☁️ |
+
+---
+
+## 5. APIS & ENDPOINTS
+
+### 5.1 Activer le Project
+
+```
+POST /cloud/project/{projectId}/activate
+```
+
+Body:
+```json
+{
+  "paymentMean": "bankAccount|creditCard|paypal"
+}
+```
+
+### 5.2 Lister les moyens de Payment
+
+```
+GET /me/payment/method
+```
+
+### 5.3 Ajouter un moyen de Payment
+
+```
+POST /me/payment/method
+```
+
+---
+
+## 6. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `pci_project_activate_title` | Activez votre Project |
+| `pci_project_activate_desc_1` | Pour bénéficier de l'ensemble des ressources Public Cloud, vous devez activer votre Project en ajoutant un moyen de Payment. |
+| `pci_project_activate_desc_2` | Votre crédit découverte sera conservé et utilisé en priorité pour vos consommations. |
+| `pci_project_activate_payment_title` | Moyen de Payment |
+| `pci_project_activate_payment_card` | Carte bancaire |
+| `pci_project_activate_payment_paypal` | PayPal |
+| `pci_project_activate_payment_add` | Ajouter un moyen de Payment |
+| `pci_project_activate_cta` | Activer le Project |
+| `pci_project_activate_promo_title` | 200€ de crédit offert |
+| `pci_project_activate_promo_desc` | Grâce à votre crédit, vous pouvez tester l'ensemble de nos services Public Cloud pendant 30 jours. |
+| `pci_project_activate_billing_title` | Facturation à l'usage |
+| `pci_project_activate_billing_desc` | Payez uniquement ce que vous consommez. La facturation Public Cloud est calculée à la minute ou au mois selon les ressources. |
+| `pci_project_activate_scale_title` | Scalabilité à la demande |
+| `pci_project_activate_scale_desc` | Augmentez ou diminuez vos ressources en quelques clics selon vos besoins. |

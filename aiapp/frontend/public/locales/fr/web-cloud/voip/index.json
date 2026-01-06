@@ -1,0 +1,177 @@
+{
+  "title": "Téléphonie VoIP",
+  "description": "Gérez vos lignes téléphoniques, numéros et messageries.",
+  "serviceUnit": "compte(s)",
+  "noResults": "Aucun compte trouvé",
+  "noDescription": "Aucune description",
+  "sip": {
+    "title": "Téléphonie SIP",
+    "noService": "Aucun groupe VoIP sélectionné"
+  },
+  "sms": {
+    "title": "SMS",
+    "noService": "Aucun compte SMS sélectionné"
+  },
+  "fax": {
+    "title": "FAX",
+    "noService": "Aucun service FAX sélectionné"
+  },
+  "carrier": {
+    "title": "Carrier SIP",
+    "noService": "Aucun trunk SIP sélectionné"
+  },
+  "breadcrumb": {
+    "webCloud": "Web Cloud",
+    "telecom": "Télécom",
+    "voip": "VoIP"
+  },
+  "empty": {
+    "title": "Sélectionnez un compte",
+    "description": "Choisissez un compte de facturation VoIP.",
+    "voip": {
+      "title": "Téléphonie VoIP",
+      "description": "Sélectionnez un groupe VoIP dans la liste ou commandez un nouveau service."
+    },
+    "sms": {
+      "title": "SMS",
+      "description": "Sélectionnez un compte SMS dans la liste ou commandez un nouveau service."
+    },
+    "fax": {
+      "title": "Fax",
+      "description": "Sélectionnez un service Fax dans la liste ou commandez un nouveau service."
+    }
+  },
+  "search": {
+    "placeholder": "Rechercher un groupe...",
+    "loading": "Chargement...",
+    "count": "{{count}} groupe(s) VoIP",
+    "noResults": "Aucun résultat"
+  },
+  "status": {
+    "active": "Actif",
+    "expired": "Expiré",
+    "disabled": "Désactivé"
+  },
+  "tabs": {
+    "lines": "Lignes",
+    "numbers": "Numéros",
+    "voicemails": "Messageries",
+    "dashboard": "Dashboard",
+    "services": "Services",
+    "phonebook": "Répertoire",
+    "billing": "Facturation",
+    "admin": "Administration",
+    "voip": {
+      "dashboard": "Dashboard",
+      "lines": "Lignes",
+      "numbers": "Numéros",
+      "phonebook": "Répertoire",
+      "billing": "Facturation",
+      "admin": "Administration"
+    },
+    "sms": {
+      "dashboard": "Dashboard",
+      "send": "Envoyer",
+      "outgoing": "SMS envoyés",
+      "incoming": "SMS reçus",
+      "senders": "Expéditeurs",
+      "settings": "Paramètres"
+    },
+    "fax": {
+      "dashboard": "Dashboard",
+      "send": "Envoyer",
+      "campaigns": "Campagnes",
+      "settings": "Paramètres"
+    }
+  },
+  "actions": {
+    "order": "Commander",
+    "orderNumber": "Commander un numéro",
+    "viewInvoices": "Consulter mes factures",
+    "portability": "Demander une portabilité",
+    "abbreviated": "Gérer les numéros abrégés"
+  },
+  "dashboard": {
+    "quickActions": {
+      "title": "Je veux..."
+    },
+    "info": {
+      "title": "Informations générales",
+      "status": "État",
+      "lines": "Lignes",
+      "numbers": "Numéros",
+      "fax": "Fax",
+      "credit": "Crédit"
+    },
+    "consumption": {
+      "title": "Consommation du mois",
+      "ofPlan": "du forfait",
+      "outplan": "Hors forfait :"
+    },
+    "history": {
+      "title": "Mes 5 derniers relevés",
+      "date": "Date",
+      "amount": "Montant HT",
+      "paid": "Déjà réglé",
+      "actions": "Actions",
+      "yes": "Oui",
+      "no": "Non",
+      "empty": "Aucun relevé disponible"
+    },
+    "phones": {
+      "title": "Mon parc VoIP",
+      "empty": "Aucun téléphone associé"
+    }
+  },
+  "placeholder": {
+    "services": "Liste des lignes, numéros et fax du groupe",
+    "phonebook": "Gérer le répertoire partagé du groupe",
+    "billing": "Consulter la facturation et les consommations",
+    "admin": "Administrer le groupe VoIP"
+  },
+  "onboarding": {
+    "title": "Forfait VoIP",
+    "description1": "La VoIP convertit la voix en signal numérique en s'appuyant sur la puissance d'Internet.",
+    "description2": "Nos offres vous permettent de bénéficier de tarifs attractifs et de l'évolution en temps réel de votre parc téléphonique.",
+    "features": {
+      "lines": "Lignes SIP illimitées",
+      "numbers": "Numéros géographiques et spéciaux",
+      "fax": "Fax virtuels intégrés",
+      "portability": "Portabilité de vos numéros existants"
+    },
+    "cta": "Découvrir les offres",
+    "guides": {
+      "title": "Guides pour démarrer",
+      "faq": {
+        "title": "FAQ VoIP",
+        "description": "Questions fréquentes sur les services"
+      },
+      "plugPhone": {
+        "title": "Gérer un téléphone Plug & Phone",
+        "description": "Configuration et utilisation"
+      },
+      "activate": {
+        "title": "Activer des services",
+        "description": "Activation depuis le téléphone"
+      }
+    }
+  },
+  "error": {
+    "loading": "Erreur lors du chargement"
+  },
+  "categories": {
+    "voip": {
+      "title": "Téléphonie VoIP",
+      "description": "Gérez vos lignes, numéros et messageries"
+    },
+    "sms": {
+      "title": "SMS",
+      "description": "Envoyez des SMS en masse"
+    },
+    "fax": {
+      "title": "Fax",
+      "description": "Gérez vos fax virtuels"
+    }
+  },
+  "services": "service(s)"
+}

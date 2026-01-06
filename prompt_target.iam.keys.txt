@@ -1,0 +1,815 @@
+# ============================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# PROMPT TARGET - IAM / Keys
+# Version: 4.0 (2026-01-04)
+# NAV1: iam | NAV2: keys
+# ============================================================================
+
+## 0. SERVICE MAPPING (traçabilité OVH)
+
+| Élément UI | Service OVH | Chemin SVG source | API prefix |
+|------------|-------------|-------------------|------------|
+| KMS | okms | old_manager_svg/iam/okms/ | /okms/ |
+| HSM | hsm | TBD (à capturer) | /dedicated/hsm/ |
+
+---
+
+## 1. VUE D'ENSEMBLE
+
+| Propriété    | Valeur                                    |
+|--------------|-------------------------------------------|
+| NAV1         | IAM / Sécurité                            |
+| NAV2         | Keys                                      |
+| NAV3         | [KMS] / [HSM]                             |
+| Region       | Dropdown (ALL, GRA, SBG, BHS...)          |
+| NAV4         | Dépend du contexte (voir section 6)       |
+| Description  | Key Management (KMS + HSM)                |
+| URL          | /iam/keys                                 |
+
+---
+
+## 2. RÈGLE STRICTE: SIDECAR TYPE A AVEC NAV3 + REGION
+
+**NAV2=Keys a un sidecar (Type A) avec sélecteur NAV3 et région**
+
+Structure du sidecar (de haut en bas):
+1. **NAV3 dropdown** : [KMS] / [HSM] - sélection du type de service
+2. **Region dropdown** : [🌍 Région: ALL ▼]
+3. **Recherche** : [🔍 Search...]
+4. **Tous (All)** : Premier élément, sélectionné par défaut = vue agrégée
+5. **Liste des instances** : Avec indicateur de région et statut pour chaque instance
+
+---
+
+## 3. LAYOUT SIDECAR
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                              NAV1: IAM / Sécurité (50px)                         │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys •][Observability][Settings] (40px) │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL (gap: 16px)                              │
+│ ┌───────────────────────┐ │                                                      │
+│ │ NAV3: [KMS •][HSM]    │ │  PAGE PRINCIPALE                                     │
+│ └───────────────────────┘ │  - Vue agrégée si "All" sélectionné                  │
+│ ┌───────────────────────┐ │  - Détail instance si sélectionnée                   │
+│ │ 🌍 Région: ALL      ▼ │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│ ┌───────────────────────┐ │                                                      │
+│ │ 🔍 Search...          │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│                           │                                                      │
+│ ● All KMS                 │                                                      │
+│ ──────────────────────    │                                                      │
+│   kms-prod          GRA 🟢│                                                      │
+│   kms-staging       SBG 🟢│                                                      │
+│   kms-dev           BHS 🟢│                                                      │
+│                           │                                                      │
+│ ───────────────────────── │                                                      │
+│ 3 KMS services            │                                                      │
+│ 26 keys, 8 credentials    │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 4. NAV3: Groupements (LEFT PANEL)
+
+| NAV3 | Label | Description | Service OVH |
+|------|-------|-------------|-------------|
+| kms | KMS | Key Management Service (cloud) | okms |
+| hsm | HSM | Hardware Security Module (dédié) | hsm |
+
+**Comportement:** NAV3 sélectionne le type de service. La liste et les pages s'adaptent.
+
+---
+
+## 5. SÉLECTEUR DE RÉGION
+
+| Region | Description |
+|--------|-------------|
+| ALL | Toutes les régions (défaut) |
+| GRA | Gravelines (France) |
+| SBG | Strasbourg (France) |
+| BHS | Beauharnois (Canada) |
+| WAW | Warsaw (Poland) |
+| DE | Frankfurt (Germany) |
+
+---
+
+## 6. NAV4: Fonctions par contexte (RIGHT PANEL)
+
+### NAV3=KMS
+
+#### Contexte: All KMS - Vue agrégée
+Pas de NAV4 tabs, affichage dashboard direct.
+
+#### Contexte: KMS sélectionné
+| NAV4 | Label | Description | Défaut |
+|------|-------|-------------|--------|
+| general | General | Informations et statistiques | ● OUI |
+| keys | Keys | Service keys de l'instance | |
+| credentials | Credentials | Certificats d'accès | |
+| activity | Activity | Historique des opérations | |
+
+---
+
+### NAV3=HSM
+
+#### Contexte: All HSM - Vue agrégée
+Pas de NAV4 tabs, affichage dashboard direct.
+
+#### Contexte: HSM sélectionné
+| NAV4 | Label | Description | Défaut |
+|------|-------|-------------|--------|
+| general | General | Informations du HSM | ● OUI |
+| partitions | Partitions | Partitions logiques | |
+| users | Users | Users HSM | |
+| activity | Activity | Historique des opérations | |
+
+---
+
+## 7. PAGE PAR DÉFAUT: Tous les KMS - Dashboard
+
+### URL
+`/iam/keys` ou `/iam/keys/all`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ┌────────┐                                                                       │
+│ │OVHcloud│ [Bare Metal][Hosted Private][Public Cloud][Web Cloud][Telecom]        │
+│ └────────┘ [IAM / Sécurité •][Network][Licences]               [🔔][❓][xx-ovh▼] │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys •][Observability][Settings]                 │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ 🌍 Région: ALL      ▼ │ │ │ Key Management Service (KMS)          [Order +] │ │
+│ └───────────────────────┘ │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│ ┌───────────────────────┐ │ │ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────┐ │ │
+│ │ 🔍 Search KMS...      │ │ │ │ KMS      │ │ Keys     │ │ Creds    │ │Region │ │ │
+│ └───────────────────────┘ │ │ │     3    │ │    26    │ │     8    │ │   3   │ │ │
+│                           │ │ │ 🟢 3     │ │ Active   │ │ Active   │ │       │ │ │
+│ ● Tous les KMS            │ │ └──────────┘ └──────────┘ └──────────┘ └───────┘ │ │
+│ ──────────────────────    │ │                                                  │ │
+│   kms-prod          GRA 🟢│ │ RECENT ACTIVITY                                  │ │
+│   kms-staging       SBG 🟢│ │ ┌──────────────────────────────────────────────┐ │ │
+│   kms-dev           BHS 🟢│ │ │ 14:15 ENCRYPT key/master-key (api-backend)  │ │ │
+│                           │ │ │ 14:10 DECRYPT key/data-key (ci-cd)          │ │ │
+│                           │ │ │ 13:45 CREATE  key/backup-key (admin)        │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ USAGE TODAY                  QUICK ACTIONS       │ │
+│                           │ │ ┌────────────────────────┐  ┌──────────────────┐ │ │
+│                           │ │ │ Encryptions: 1,245     │  │ [+ Create Key]   │ │ │
+│                           │ │ │ Decryptions:   892     │  │ [+ Add Cred.]    │ │ │
+│ ───────────────────────── │ │ │ Signings:      156     │  │ [Order KMS]      │ │ │
+│ 3 KMS services            │ │ └────────────────────────┘  └──────────────────┘ │ │
+│ 26 keys, 8 credentials    │ │                                                  │ │
+│                           │ │ BY REGION                                        │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ GRA: 1 KMS, 15 keys │ SBG: 1 KMS, 8 keys     │ │ │
+│                           │ │ │ BHS: 1 KMS, 3 keys                           │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### Composants Dashboard
+
+#### KPI Cards (4 cards en ligne)
+| Card | Titre | Valeur | Sous-texte |
+|------|-------|--------|------------|
+| 1 | KMS | 3 | 🟢 3 |
+| 2 | Keys | 26 | Active |
+| 3 | Credentials | 8 | Active |
+| 4 | Regions | 3 | - |
+
+#### Recent Activity
+- Timeline des 3 derniers événements
+- Format: HH:MM ACTION key/name (identity)
+
+#### Usage Today
+- Encryptions count
+- Decryptions count
+- Signings count
+
+#### Quick Actions
+- [+ Create Key]
+- [+ Add Credential]
+- [Order KMS]
+
+#### By Region
+- Distribution des KMS et keys par région
+
+---
+
+## 8. PAGE: KMS Detail - General Tab
+
+### URL
+`/iam/keys/{kms-id}`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ 🌍 Région: ALL      ▼ │ │ │ kms-prod                                   [⋮]  │ │
+│ └───────────────────────┘ │ │ 🟢 Active │ GRA │ 15 keys │ 4 creds             │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│ ┌───────────────────────┐ │ │ [General •][Keys][Credentials][Activity]         │ │
+│ │ 🔍 Search KMS...      │ │ ├──────────────────────────────────────────────────┤ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │ INFORMATIONS                                     │ │
+│   Tous les KMS            │ │ ┌──────────────────────────────────────────────┐ │ │
+│ ──────────────────────    │ │ │ Name           kms-prod                      │ │ │
+│ ▸ kms-prod        ✓ GRA 🟢│ │ │ ID             okms-a1b2c3d4...              │ │ │
+│   kms-staging       SBG 🟢│ │ │ Region         GRA (Gravelines, FR)          │ │ │
+│   kms-dev           BHS 🟢│ │ │ Status         🟢 Active                     │ │ │
+│                           │ │ │ Created        01 nov 2025                    │ │ │
+│                           │ │ │ Keys           15                             │ │ │
+│                           │ │ │ Credentials    4                              │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ USAGE (24h)                                      │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│ ───────────────────────── │ │ │ Encryptions: 845  │ Decryptions: 623         │ │ │
+│ 3 KMS services            │ │ │ Signings: 98      │ Verifications: 156       │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │     [Edit Name]  [Manage Quotas]  [Terminate]    │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 9. PAGE: KMS Detail - Keys Tab
+
+### URL
+`/iam/keys/{kms-id}/keys`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ kms-prod                                   [⋮]  │ │
+│                           │ │ 🟢 Active │ GRA │ 15 keys │ 4 creds             │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [General][Keys •][Credentials][Activity]         │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │                            [+ Create Key]        │ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Name       │ Type    │ Status  │ Created│[⋮]│ │ │
+│                           │ │ ├────────────┼─────────┼─────────┼────────┼───┤ │ │
+│                           │ │ │ master-key │ AES-256 │ 🟢 Act  │ 15 jan │[⋮]│ │ │
+│                           │ │ │ backup-key │ RSA-4096│ 🟢 Act  │ 10 jan │[⋮]│ │ │
+│                           │ │ │ app-encrypt│ AES-256 │ 🟢 Act  │ 05 déc │[⋮]│ │ │
+│                           │ │ │ dev-key    │ AES-128 │ 🟡 Pend │ 01 déc │[⋮]│ │ │
+│                           │ │ │ test-key   │ EC-P256 │ ⚪ Dis  │ 25 nov │[⋮]│ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ Showing 1-5 of 15 keys              ‹ [1] 2 3 ›  │ │
+│                           │ │                                                  │ │
+│                           │ │ KEY TYPES                                        │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ AES-256: 8 │ RSA-4096: 4 │ EC-P256: 3        │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### Statuts des keys
+| Statut | Icône | Description |
+|--------|-------|-------------|
+| Active | 🟢 | Key utilisable |
+| Pending | 🟡 | En cours de génération |
+| Disabled | ⚪ | Désactivée |
+| Destroyed | 🔴 | Détruite |
+
+### Types de keys
+| Type | Description |
+|------|-------------|
+| AES-128 | Symmetric 128-bit |
+| AES-256 | Symmetric 256-bit |
+| RSA-2048 | Asymmetric RSA |
+| RSA-4096 | Asymmetric RSA |
+| EC-P256 | Elliptic Curve |
+| EC-P384 | Elliptic Curve |
+
+---
+
+## 10. PAGE: KMS Detail - Credentials Tab
+
+### URL
+`/iam/keys/{kms-id}/credentials`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ kms-prod                                   [⋮]  │ │
+│                           │ │ 🟢 Active │ GRA │ 15 keys │ 4 creds             │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [General][Keys][Credentials •][Activity]         │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │                       [+ Create Credential]      │ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Name        │ Created     │ Expires    │ [⋮] │ │ │
+│                           │ │ ├─────────────┼─────────────┼────────────┼──────┤ │ │
+│                           │ │ │ admin-cert  │ 15 jan 2024 │ 15 jan 2026│ [⋮] │ │ │
+│                           │ │ │ app-cert    │ 01 déc 2024 │ 01 déc 2025│ [⋮] │ │ │
+│                           │ │ │ backup-cert │ 10 nov 2024 │ 10 nov 2025│ [⋮] │ │ │
+│                           │ │ │ ci-cd-cert  │ 05 oct 2024 │ 05 oct 2025│ [⋮] │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ Actions: [⬇️] Download  [🔄] Rotate  [✕] Revoke  │ │
+│                           │ │                                                  │ │
+│                           │ │ ⚠️ Store credentials securely. They provide      │ │
+│                           │ │    access to your encryption keys.               │ │
+│                           │ │                                                  │ │
+│                           │ │ 4 credentials │ 0 expiring soon                  │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 11. PAGE: Order KMS (Full Page)
+
+### URL
+`/iam/keys/order`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ┌────────┐                                                                       │
+│ │OVHcloud│ [Bare Metal][Hosted Private][Public Cloud][Web Cloud][Telecom]        │
+│ └────────┘ [IAM / Sécurité •][Network][Licences]               [🔔][❓][xx-ovh▼] │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys •][Observability][Settings]                 │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│ ← Back to Keys                                                                   │
+│                                                                                  │
+│ ┌──────────────────────────────────────────────────────────────────────────────┐ │
+│ │ Order KMS                                                                    │ │
+│ ├──────────────────────────────────────────────────────────────────────────────┤ │
+│ │                                                                              │ │
+│ │ KMS Name *                                                                   │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ kms-production                                                           │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ Region *                                                                     │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ GRA - Gravelines (France)                                             ▼ │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ PRICING                                                                      │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ KMS Instance: Free                                                       │ │ │
+│ │ │ Operations: €0.02/1000 encrypt/decrypt                                   │ │ │
+│ │ │ Keys: €1.00/key/month (after 3 free)                                     │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ FEATURES                                                                     │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ ✓ SecNumCloud certified                                                  │ │ │
+│ │ │ ✓ KMIP / PKCS#11 / REST API                                              │ │ │
+│ │ │ ✓ Hardware Security Module backed                                        │ │ │
+│ │ │ ✓ Automatic key rotation support                                         │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │                                      [Cancel]  [Order KMS]                   │ │
+│ │                                                                              │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 12. PAGE: Onboarding (Empty State)
+
+### URL
+`/iam/keys` (quand aucun KMS)
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ 🌍 Région: ALL      ▼ │ │ │                                                  │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │                         🔑                        │ │
+│ ┌───────────────────────┐ │ │                                                  │ │
+│ │ 🔍 Search KMS...      │ │ │           Key Management Service                 │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │    Secure key management for encryption,         │ │
+│   Tous les KMS            │ │    signing, and data protection.                 │ │
+│ ──────────────────────    │ │                                                  │ │
+│                           │ │    ┌──────────────────────────────────────────┐  │ │
+│ No KMS yet                │ │    │          [Order First KMS]               │  │ │
+│                           │ │    └──────────────────────────────────────────┘  │ │
+│                           │ │                                                  │ │
+│                           │ │    Features:                                     │ │
+│                           │ │    • Hardware Security Modules (HSM)             │ │
+│                           │ │    • SecNumCloud certified                       │ │
+│                           │ │    • KMIP / PKCS#11 support                      │ │
+│                           │ │    • Automatic key rotation                      │ │
+│                           │ │                                                  │ │
+│ ───────────────────────── │ │              📚 View Documentation               │ │
+│ 0 KMS services            │ │                                                  │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 13. PAGES HSM
+
+### 13.1 PAGE: All HSM - Dashboard
+
+#### URL
+`/iam/keys/hsm` ou `/iam/keys/hsm/all`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [KMS][HSM •]    │ │ │ Hardware Security Modules              [Order +] │ │
+│ └───────────────────────┘ │ ├──────────────────────────────────────────────────┤ │
+│ ┌───────────────────────┐ │ │                                                  │ │
+│ │ 🌍 Région: ALL      ▼ │ │ │ ┌──────────┐ ┌──────────┐ ┌──────────┐          │ │
+│ └───────────────────────┘ │ │ │ HSM      │ │ Partitions│ │ Users   │          │ │
+│ ┌───────────────────────┐ │ │ │     2    │ │     8     │ │    12   │          │ │
+│ │ 🔍 Search HSM...      │ │ │ │ 🟢 2     │ │  Active   │ │ Active  │          │ │
+│ └───────────────────────┘ │ │ └──────────┘ └──────────┘ └──────────┘          │ │
+│                           │ │                                                  │ │
+│ ● All HSM                 │ │ ALL HSM                                          │ │
+│ ──────────────────────    │ │ ┌──────────────────────────────────────────────┐ │ │
+│   hsm-prod          GRA 🟢│ │ │ Name     │ Region │ Partitions│ Status│ [⋮] │ │ │
+│   hsm-backup        SBG 🟢│ │ ├──────────┼────────┼───────────┼───────┼─────┤ │ │
+│                           │ │ │ hsm-prod │ GRA    │     5     │  🟢   │ [⋮] │ │ │
+│                           │ │ │ hsm-bkp  │ SBG    │     3     │  🟢   │ [⋮] │ │ │
+│ ───────────────────────── │ │ └──────────────────────────────────────────────┘ │ │
+│ 2 HSM services            │ │                                                  │ │
+│ 8 partitions              │ │                                                  │ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 13.2 PAGE: HSM Detail - General Tab
+
+#### URL
+`/iam/keys/hsm/{hsm-id}`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [KMS][HSM •]    │ │ │ hsm-prod                                   [⋮]  │ │
+│ └───────────────────────┘ │ │ 🟢 Active │ GRA │ 5 partitions │ 8 users        │ │
+│ ┌───────────────────────┐ │ ├──────────────────────────────────────────────────┤ │
+│ │ 🌍 Région: ALL      ▼ │ │ │ [General •][Partitions][Users][Activity]        │ │
+│ └───────────────────────┘ │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│ ┌───────────────────────┐ │ │ INFORMATIONS                                     │ │
+│ │ 🔍 Search HSM...      │ │ │ ┌──────────────────────────────────────────────┐ │ │
+│ └───────────────────────┘ │ │ │ Name           hsm-prod                      │ │ │
+│                           │ │ │ ID             hsm-a1b2c3d4...               │ │ │
+│   All HSM                 │ │ │ Region         GRA (Gravelines, FR)          │ │ │
+│ ──────────────────────    │ │ │ Status         🟢 Active                     │ │ │
+│ ▸ hsm-prod        ✓ GRA 🟢│ │ │ Model          Luna Network HSM 7            │ │ │
+│   hsm-backup        SBG 🟢│ │ │ Firmware       7.8.0                         │ │ │
+│                           │ │ │ Partitions     5                             │ │ │
+│                           │ │ │ Users          8                             │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│ ───────────────────────── │ │     [Edit Name]  [Manage Quotas]  [Terminate]    │ │
+│ 2 HSM services            │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 13.3 PAGE: HSM Detail - Partitions Tab
+
+#### URL
+`/iam/keys/hsm/{hsm-id}/partitions`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ hsm-prod                                   [⋮]  │ │
+│                           │ │ 🟢 Active │ GRA │ 5 partitions │ 8 users        │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [General][Partitions •][Users][Activity]        │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │                       [+ Create Partition]       │ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Name       │ Keys  │ Users │ Status  │ [⋮]  │ │ │
+│                           │ │ ├────────────┼───────┼───────┼─────────┼──────┤ │ │
+│                           │ │ │ prod-keys  │   24  │   3   │  🟢 Act │ [⋮]  │ │ │
+│                           │ │ │ signing    │   12  │   2   │  🟢 Act │ [⋮]  │ │ │
+│                           │ │ │ backup     │    8  │   1   │  🟢 Act │ [⋮]  │ │ │
+│                           │ │ │ dev-test   │    5  │   2   │  🟡 Mnt │ [⋮]  │ │ │
+│                           │ │ │ archive    │   15  │   0   │  ⚪ Dis │ [⋮]  │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ 5 partitions │ 64 keys total                     │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 13.4 PAGE: HSM Onboarding (Empty State)
+
+#### URL
+`/iam/keys/hsm` (quand aucun HSM)
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [KMS][HSM •]    │ │ │                                                  │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│ ┌───────────────────────┐ │ │                         🔐                        │ │
+│ │ 🌍 Région: ALL      ▼ │ │ │                                                  │ │
+│ └───────────────────────┘ │ │           Hardware Security Modules              │ │
+│ ┌───────────────────────┐ │ │                                                  │ │
+│ │ 🔍 Search HSM...      │ │ │    Dedicated HSM for highest security            │ │
+│ └───────────────────────┘ │ │    requirements and compliance.                  │ │
+│                           │ │                                                  │ │
+│   All HSM                 │ │    ┌──────────────────────────────────────────┐  │ │
+│ ──────────────────────    │ │    │          [Order First HSM]               │  │ │
+│                           │ │    └──────────────────────────────────────────┘  │ │
+│ No HSM yet                │ │                                                  │ │
+│                           │ │    Features:                                     │ │
+│                           │ │    • FIPS 140-2 Level 3 certified                │ │
+│                           │ │    • Dedicated hardware                          │ │
+│                           │ │    • PKCS#11 / JCE / OpenSSL support             │ │
+│ ───────────────────────── │ │    • Multi-partition architecture                │ │
+│ 0 HSM services            │ │                                                  │ │
+│                           │ │              📚 View Documentation               │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 14. MODALES
+
+### 14.1 Modal: Create Key
+
+```
+┌────────────────────────────────────────────────────┐
+│ Create Key                                   [✕]   │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│ KMS: kms-prod                                      │
+│                                                    │
+│ Key Name *                                         │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ app-encryption-key                             │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ Key Type *                                         │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ AES-256                                     ▼  │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ Usage                                              │
+│ ☑ Encrypt/Decrypt                                  │
+│ ☐ Sign/Verify                                      │
+│ ☐ Wrap/Unwrap                                      │
+│                                                    │
+├────────────────────────────────────────────────────┤
+│                   [Cancel]  [Create Key]           │
+└────────────────────────────────────────────────────┘
+```
+
+### 14.2 Modal: Create Credential
+
+```
+┌────────────────────────────────────────────────────┐
+│ Create Credential                            [✕]   │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│ KMS: kms-prod                                      │
+│                                                    │
+│ Credential Name *                                  │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ app-backend-cert                               │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ Validity Period *                                  │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ 1 year                                      ▼  │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ CSR (optional)                                     │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ Paste CSR or leave empty for auto-generation   │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+├────────────────────────────────────────────────────┤
+│                [Cancel]  [Create Credential]       │
+└────────────────────────────────────────────────────┘
+```
+
+### 14.3 Modal: Deactivate Key
+
+```
+┌────────────────────────────────────────────────────┐
+│ Deactivate Key                               [✕]   │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│ Are you sure you want to deactivate this key?      │
+│                                                    │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ Key: master-key                                │ │
+│ │ KMS: kms-prod                                  │ │
+│ │ Type: AES-256                                  │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ ⚠️ Deactivated keys cannot be used for new         │
+│ operations. Existing encrypted data will remain    │
+│ encrypted.                                         │
+│                                                    │
+│ ☐ I understand this key will be unusable          │
+│                                                    │
+├────────────────────────────────────────────────────┤
+│                   [Cancel]  [Deactivate Key]       │
+└────────────────────────────────────────────────────┘
+```
+
+### 14.4 Modal: Terminate KMS
+
+```
+┌────────────────────────────────────────────────────┐
+│ Terminate KMS                                [✕]   │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│ Are you sure you want to terminate this KMS?       │
+│                                                    │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ KMS: kms-prod                                  │ │
+│ │ Region: GRA                                    │ │
+│ │ Keys: 15                                       │ │
+│ │ Credentials: 4                                 │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ ⚠️ DANGER: This will permanently delete the KMS    │
+│ and ALL its keys. Data encrypted with these keys   │
+│ will be IRRECOVERABLE.                             │
+│                                                    │
+│ Type "kms-prod" to confirm:                        │
+│ ┌────────────────────────────────────────────────┐ │
+│ │                                                │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+├────────────────────────────────────────────────────┤
+│                   [Cancel]  [Terminate KMS]        │
+└────────────────────────────────────────────────────┘
+```
+
+---
+
+## 15. DIMENSIONS (TOLERANCE: 0px)
+
+| Element | Valeur |
+|---------|--------|
+| NAV1 height | 50px |
+| NAV2 height | 40px |
+| Gap NAV2->Content | 15px |
+| Sidebar width | 280px |
+| Gap panels | 16px |
+| Content width | calc(100% - 280px - 16px) |
+| Margins | 24px |
+| Border radius cards | 8px |
+| KPI card width | ~180px |
+| KPI card height | 80px |
+
+---
+
+## 16. APIs PRINCIPALES
+
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| GET /iam/kms | GET | Liste tous les KMS |
+| GET /iam/kms?region={region} | GET | Filtrer par région |
+| GET /iam/kms/{id} | GET | Détail d'un KMS |
+| POST /iam/kms | POST | Commander un KMS |
+| DELETE /iam/kms/{id} | DELETE | Terminer un KMS |
+| PUT /iam/kms/{id} | PUT | Modifier un KMS |
+| GET /iam/kms/{id}/keys | GET | Liste des service keys |
+| POST /iam/kms/{id}/keys | POST | Créer une key |
+| GET /iam/kms/{id}/keys/{key} | GET | Détail d'une key |
+| POST /iam/kms/{id}/keys/{key}/activate | POST | Activer une key |
+| POST /iam/kms/{id}/keys/{key}/deactivate | POST | Désactiver une key |
+| GET /iam/kms/{id}/credentials | GET | Liste des credentials |
+| POST /iam/kms/{id}/credentials | POST | Créer un credential |
+| DELETE /iam/kms/{id}/credentials/{cred} | DELETE | Révoquer un credential |
+| POST /iam/kms/{id}/credentials/{cred}/rotate | POST | Rotate un credential |
+
+---
+
+## 17. ÉTATS POSSIBLES
+
+| État | Description | Visuel |
+|------|-------------|--------|
+| Empty | Aucun KMS | Onboarding page |
+| Loading | Chargement en cours | Skeleton loaders |
+| Normal | Données chargées | Affichage standard |
+| Error | Erreur API | Message d'erreur + retry |
+| Provisioning | KMS en cours de création | Spinner + status |
+
+---
+
+## 18. LIENS ENTRE PAGES
+
+| Depuis | Action | Vers |
+|--------|--------|------|
+| Dashboard IAM | Click KPI Keys | /iam/keys |
+| Sidecar | Click Tous les KMS | Dashboard agrégé |
+| Sidecar | Click KMS | /iam/keys/{id} |
+| Sidecar | Change région | Filtre la liste |
+| Dashboard | Click [Order +] | /iam/keys/order |
+| Dashboard | Click [+ Create Key] | Modal create key |
+| KMS Detail | Tab Keys | /iam/keys/{id}/keys |
+| KMS Detail | Tab Credentials | /iam/keys/{id}/credentials |
+| KMS Detail | Click [Terminate] | Modal terminate |
+| Keys Tab | Click [+ Create Key] | Modal create key |
+| Credentials Tab | Click [+ Create Credential] | Modal create credential |
+
+---
+
+## 19. FICHIERS .ss ASSOCIÉS
+
+| Fichier | Description |
+|---------|-------------|
+| target_.iam.kms.ss | Dashboard Tous |
+| target_.iam.kms.detail.ss | Détail KMS (General) |
+| target_.iam.kms.tab-servicekeys.ss | Tab Keys |
+| target_.iam.kms.tab-credentials.ss | Tab Credentials |
+| target_.iam.kms.onboarding.ss | Empty state |
+
+Localisation: `/home/ubuntu/target_manager_svg/iam/okms/`
+
+---
+
+## 20. VOIR AUSSI
+
+- prompt_target.iam.txt (design system parent)
+- prompt_target.iam.general.txt (dashboard IAM)
+- prompt_target.iam.secrets.txt (utilise les keys pour chiffrement)
+- prompt_target.iam.identities.txt
+- prompt_target.iam.policies.txt
+- prompt_target.iam.observability.txt
+- prompt_target.iam.settings.txt

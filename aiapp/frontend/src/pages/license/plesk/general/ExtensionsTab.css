@@ -1,0 +1,165 @@
+/* LICENCE / PLESK / GENERAL - ExtensionsTab */
+/* ============================================================
+   PLESK EXTENSIONS TAB - Styles STRICTEMENT isoles
+   Prefixe OBLIGATOIRE : .extensions-tab-
+   ============================================================ */
+
+.extensions-tab {
+  padding: var(--space-4);
+}
+
+.extensions-tab-loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.extensions-tab-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.extensions-tab-toolbar h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.extensions-tab-empty-state {
+  text-align: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-secondary);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.extensions-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.extensions-tab-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.extensions-tab-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-tertiary);
+}
+
+.extensions-tab-card-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.extensions-tab-status-badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.extensions-tab-status-enabled {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.extensions-tab-status-disabled {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.extensions-tab-status-pending {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.extensions-tab-card-body {
+  padding: var(--space-4);
+}
+
+.extensions-tab-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.extensions-tab-info-item:last-child {
+  margin-bottom: 0;
+}
+
+.extensions-tab-info-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.extensions-tab-info-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.extensions-tab-card-actions {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.extensions-tab-btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.extensions-tab-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.extensions-tab-btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.extensions-tab-btn-outline:hover:not(:disabled) {
+  background: var(--color-bg-tertiary);
+}
+
+.extensions-tab-btn-primary {
+  background: var(--color-primary-500);
+  color: white;
+}
+
+.extensions-tab-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-600);
+}
+
+.extensions-tab-btn-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.extensions-tab-btn-danger:hover:not(:disabled) {
+  background: var(--color-danger-dark);
+}

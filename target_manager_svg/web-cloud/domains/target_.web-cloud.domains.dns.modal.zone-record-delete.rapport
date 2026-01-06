@@ -1,0 +1,58 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-record-delete.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (delete confirmation dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS record delete confirmation modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(470, 260)
+[OK] Modal dimensions: 500x380px with rx="8" border radius
+[OK] Modal header: OVH Blue (#000E9C) header
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Delete l'enregistrement DNS" with OVH Blue (line 33)
+- Warning banner: "Cette action est irreversible" (bg-warning)
+- Confirmation question
+- Record details box showing:
+  * Type badge (A with DBEAFE background)
+  * Subdomain (www)
+  * TTL (3600)
+  * Target (213.186.33.5)
+  * FQDN (www.exemple.com.)
+- Warning text about DNS propagation
+- Footer: Cancel + Delete (btn-danger) buttons
+
+RECORD DETAILS DISPLAY:
+--------------------------------------------------------------------------------
+[OK] Type badge with colored background (badge-type class)
+[OK] All record fields clearly displayed
+[OK] FQDN for complete reference
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-danger (#DC2626) for delete action
+[OK] Warning banner: bg-warning (#FEF3C7), text-warning (#D97706)
+[OK] Badge: badge-type (#DBEAFE), text-badge (#1E40AF)
+[OK] Text colors: text-dark, text-muted, text-white
+
+VERDICT: CONFORME (Modal/Delete confirmation type)
+================================================================================

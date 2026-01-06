@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.access.pack-xdsl.modal-ip-order.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: NON-CONFORMANT (MODAL)
+
+================================================================================
+ANALYSIS
+================================================================================
+
+This SVG is a MODAL component, not a full-page layout.
+
+| Criteria                    | Expected        | Actual          | Status |
+|-----------------------------|-----------------|-----------------|--------|
+| viewBox                     | 0 0 1440 900    | 0 0 1440 600    | MODAL  |
+| Canvas width                | 1440px          | 1440px          | OK     |
+| Canvas height               | 900px           | 600px           | MODAL  |
+
+================================================================================
+MODAL STRUCTURE ANALYSIS
+================================================================================
+
+Type: Modal dialog (order form)
+Purpose: Order additional IP addresses
+Dimensions: 1440x600px (wider modal overlay)
+
+Elements detected:
+- Overlay background (semi-transparent at 50% opacity)
+- Modal container (600x440px centered at x=420, y=80)
+- Header with close button
+- Title "Commander des IP supplementaires"
+- Order details (operation, service, price)
+- Price info box (5,00 EUR HT/mois)
+- Checkboxes for terms acceptance
+- Action buttons (Commander, Cancel)
+
+================================================================================
+NOTES
+================================================================================
+
+This file follows the MODAL design pattern, not the full-page layout.
+Modal SVGs are exempt from the standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL
+conformity requirements.
+
+Conformity check: PASS (as modal component)
+
+================================================================================

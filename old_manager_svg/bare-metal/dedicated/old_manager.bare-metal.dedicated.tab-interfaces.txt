@@ -1,0 +1,67 @@
+# Cahier des Charges : bare-metal/dedicated - Onglet Interfaces Network
+
+## 1. VUE D'ENSEMBLE
+- **Onglet** : Interfaces Network
+- **Type** : Page avec tiles + tableau
+- **Objectif** : Gérer les interfaces Network du serveur
+
+## 2. STRUCTURE PAGE
+- Breadcrumb + titre
+- Onglets navigation
+- Tile OLA (OVHcloud Link Aggregation)
+- Tile Bande passante
+- Tableau interfaces Network
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation
+- **OdsCard** : Tiles (2)
+- **OdsBadge** : États (Disponible, Actif, Public, Privé)
+- **OdsDatagrid** : Liste interfaces
+- **OdsActionMenu** : Actions par interface
+- **OdsLink** : Actions (Configurer, Orderr)
+
+## 4. TILE OLA
+| Champ | Valeur |
+|-------|--------|
+| Mode | Défaut |
+| OLA | Disponible ✅ |
+
+- **Lien** : "Configurer l'agrégation privée"
+
+## 5. TILE BANDE PASSANTE
+| Champ | Valeur |
+|-------|--------|
+| Publique sortante | 1 Gbps (illimité) |
+| Privée (vRack) | 1 Gbps |
+
+- **Lien** : "Orderr de la bande passante"
+
+## 6. COLONNES TABLEAU INTERFACES
+| Colonne | Largeur |
+|---------|---------|
+| Interface | 150px |
+| Type | 100px |
+| MAC | 200px |
+| Bande passante | 150px |
+| Statut | 100px |
+| Actions | 100px |
+
+## 7. DONNÉES EXEMPLE
+| Interface | Type | MAC | Bande passante | Statut |
+|-----------|------|-----|----------------|--------|
+| eth0 | Public 🔵 | aa:bb:cc:dd:ee:f0 | 1 Gbps | Actif ✅ |
+| eth1 | Privé 🟣 | aa:bb:cc:dd:ee:f1 | 1 Gbps | Actif ✅ |
+
+## 8. MENU ACTIONS
+- Renommer
+- DéTaskr vRack
+
+## 9. APIS & ENDPOINTS
+- GET /dedicated/server/{serviceName}/networkInterfaceController
+  - Liste des interfaces Network
+- GET /dedicated/server/{serviceName}/ola
+  - Configuration OLA
+- GET /dedicated/server/{serviceName}/bandwidth
+  - Informations bande passante
+- POST /dedicated/server/{serviceName}/ola/group
+  - Configure l'agrégation

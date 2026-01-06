@@ -1,0 +1,51 @@
+/* ============================================================
+   PRIVATE-CLOUD / STORAGE / METRICS - Tab styles
+   ============================================================ */
+
+.metrics-tab {
+  padding: 0;
+}
+
+.metrics-tab h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.metrics-info {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.metric-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.metric-card h3 {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 12px 0;
+}
+
+.metric-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0050d3;
+  margin-bottom: 8px;
+}
+
+.metric-card p {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}

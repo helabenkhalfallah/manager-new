@@ -1,0 +1,59 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-backup-storage-delete.svg
+Route:   /bare-metal/vps/{serviceName}/backup-storage (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| 192.168.1.0/24           | IP block being deleted (from context)         |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+1. Header: "Delete Access"
+2. Close button (×)
+3. Body:
+   - Confirmation question with IP block
+4. Footer: Cancel + Confirm (danger) buttons
+
+# MODAL TYPE
+
+Danger confirmation modal:
+- Red "Confirm" button indicates destructive action
+- IP block shown in bold for clarity
+
+# BEHAVIOR
+
+After confirmation:
+1. Access rule is permanently deleted
+2. IP block loses access to backup storage
+3. List refreshes to reflect change
+
+# BUTTON STYLES
+
+| Button  | Style   | Color   |
+|---------|---------|---------|
+| Cancel  | Outline | Primary |
+| Confirm | Solid   | Danger  |
+
+# INTERACTIONS
+
+- Click × or Cancel → Close modal without action
+- Click Confirm → Delete access rule and close modal
+
+# WARNING
+
+This action is irreversible. The IP block will immediately lose
+access to the backup storage via all protocols.
+
+# API ENDPOINTS
+
+DELETE /dedicated/server/{serviceName}/backupFtp/access/{ipBlock}
+  → Remove IP access from backup storage
+
+================================================================================

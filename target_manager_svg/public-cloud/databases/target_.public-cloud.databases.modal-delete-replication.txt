@@ -1,0 +1,54 @@
+# Cahier des Charges : public-cloud/databases - Modal Delete la réplication
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete la réplication
+- **Type** : Modal confirmation danger
+- **Objectif** : Confirm la deletion d'une configuration de réplication
+
+## 2. STRUCTURE MODAL
+- Overlay sombre avec fond page visible
+- Container blanc 600x380px
+- Header avec titre et bouton close
+- Icône warning + message
+- Details de la réplication (card)
+- Warning box rouge
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsIcon** : Warning rouge
+- **OdsText** : Message de confirmation
+- **OdsCard** : Details source/cible
+- **OdsMessage** : Conséquences (danger)
+- **OdsButton** : Cancel, Delete (danger)
+
+## 4. TITRE
+"Delete la réplication"
+
+## 5. MESSAGE
+"Êtes-vous sûr de vouloir delete cette réplication ?"
+
+## 6. DÉTAILS DE LA RÉPLICATION
+- Fond: Gris (#F3F4F6)
+- Colonnes:
+  - Source: mysql-prod-db-abc123
+  - Cible: mysql-replica-xyz789
+  - Info: "Type: Asynchrone • Tables: * (toutes)"
+
+## 7. WARNING BOX
+- Fond: Rouge clair (#FEE2E2)
+- Titre: "⚠️ Conséquences de la deletion"
+- Points:
+  - "La synchronisation des données sera immédiatement arrêtée"
+  - "Les données existantes sur la cible seront conservées"
+  - "Cette action ne peut pas être annulée"
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Delete | Danger rouge | Droite | DELETE replication |
+
+## 9. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/database/service/{serviceId}/replication/{replicationId}
+  - Delete la configuration de réplication

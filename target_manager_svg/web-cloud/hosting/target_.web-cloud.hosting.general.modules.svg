@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .row-selected { fill: #E8F0FE; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" font-weight="600">Web Cloud</text>
+  <rect x="505" y="46" width="75" height="3" fill="#FFFFFF"/>
+  <text x="620" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="700" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Securite</text>
+  <text x="810" y="32" class="text-white" font-size="14" opacity="0.7">Licences</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <rect x="1285" y="15" width="26" height="20" rx="10" fill="#DEF7EC"/>
+  <text x="1292" y="29" fill="#03543F" font-size="10" font-weight="600">OK</text>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" stroke="#E5E7EB"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Accueil</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Domains et DNS</text>
+  <text x="240" y="75" class="text-primary" font-size="14" font-weight="600">Hebergement</text>
+  <rect x="235" y="85" width="85" height="3" fill="#0050D7"/>
+  <text x="345" y="75" class="text-muted" font-size="14">Wordpress</text>
+  <text x="430" y="75" class="text-muted" font-size="14">Emails</text>
+  <text x="500" y="75" class="text-muted" font-size="14">VoIP</text>
+  <text x="550" y="75" class="text-muted" font-size="14">Acces</text>
+  <text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <!-- LEFT PANEL -->
+    <g transform="translate(24, 0)">
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <!-- NAV3 -->
+      <rect x="0" y="0" width="280" height="44" rx="8" fill="#F9FAFB"/>
+      <rect x="8" y="10" width="62" height="24" rx="4" fill="#0050D7"/>
+      <text x="39" y="26" class="text-white" font-size="11" text-anchor="middle">General</text>
+      <rect x="74" y="10" width="62" height="24" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="105" y="26" class="text-muted" font-size="11" text-anchor="middle">Sites</text>
+      <rect x="140" y="10" width="62" height="24" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="171" y="26" class="text-muted" font-size="11" text-anchor="middle">Offre</text>
+      <rect x="206" y="10" width="62" height="24" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="237" y="26" class="text-muted" font-size="11" text-anchor="middle">Expert</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+
+      <rect x="12" y="56" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="78" class="text-muted" font-size="12">Search...</text>
+
+      <text x="12" y="112" class="text-muted" font-size="11">3 services</text>
+
+      <rect x="6" y="124" width="268" height="56" rx="6" class="row-selected"/>
+      <circle cx="28" cy="152" r="14" fill="#0050D7"/>
+      <text x="28" y="156" class="text-white" font-size="12" text-anchor="middle">M</text>
+      <text x="52" y="144" class="text-dark" font-size="13" font-weight="500">monsite.example.com</text>
+      <text x="52" y="160" class="text-muted" font-size="11">Performance 1</text>
+      <rect x="210" y="140" width="46" height="18" rx="9" fill="#DEF7EC"/>
+      <text x="233" y="153" fill="#03543F" font-size="10" text-anchor="middle">Active</text>
+    </g>
+
+    <!-- RIGHT PANEL -->
+    <g transform="translate(320, 0)">
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <text x="0" y="24" class="text-dark" font-size="18" font-weight="600">monsite.example.com</text>
+
+        <!-- NAV4 -->
+        <g transform="translate(0, 38)">
+          <rect x="0" y="0" width="60" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="30" y="17" class="text-primary" font-size="11" text-anchor="middle">General</text>
+          <rect x="64" y="0" width="80" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="104" y="17" class="text-primary" font-size="11" text-anchor="middle">Statistics</text>
+          <rect x="148" y="0" width="50" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="173" y="17" class="text-primary" font-size="11" text-anchor="middle">Logs</text>
+          <rect x="202" y="0" width="65" height="26" rx="4" fill="#0050D7"/>
+          <text x="234" y="17" class="text-white" font-size="11" text-anchor="middle">Modules</text>
+          <rect x="271" y="0" width="45" height="26" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+          <text x="293" y="17" class="text-primary" font-size="11" text-anchor="middle">SEO</text>
+        </g>
+
+        <!-- Contenu Modules -->
+        <g transform="translate(0, 80)">
+          <!-- Toolbar -->
+          <g transform="translate(0, 0)">
+            <rect x="0" y="0" width="32" height="32" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+            <text x="16" y="22" class="text-primary" font-size="14" text-anchor="middle">R</text>
+
+            <rect x="40" y="0" width="200" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+            <text x="52" y="21" class="text-muted" font-size="11">Search un module...</text>
+
+            <rect x="900" y="0" width="140" height="32" rx="4" fill="#0050D7"/>
+            <text x="970" y="21" class="text-white" font-size="11" text-anchor="middle">+ Installer module</text>
+          </g>
+
+          <!-- Banniere info -->
+          <g transform="translate(0, 48)">
+            <rect x="0" y="0" width="1040" height="40" rx="6" fill="#DBEAFE"/>
+            <text x="20" y="25" class="text-primary" font-size="12">i Les modules en 1 clic permettent d'installer facilement WordPress, PrestaShop, Joomla et d'autres CMS.</text>
+          </g>
+
+          <!-- Table modules -->
+          <g transform="translate(0, 104)">
+            <rect x="0" y="0" width="1040" height="36" rx="4" class="table-header"/>
+            <text x="20" y="23" class="text-dark" font-size="11" font-weight="600">Module</text>
+            <text x="250" y="23" class="text-dark" font-size="11" font-weight="600">Chemin</text>
+            <text x="450" y="23" class="text-dark" font-size="11" font-weight="600">Version</text>
+            <text x="560" y="23" class="text-dark" font-size="11" font-weight="600">Admin</text>
+            <text x="750" y="23" class="text-dark" font-size="11" font-weight="600">Date installation</text>
+            <text x="920" y="23" class="text-dark" font-size="11" font-weight="600">Actions</text>
+
+            <!-- Module 1: WordPress -->
+            <rect x="0" y="36" width="1040" height="45" fill="#FFFFFF"/>
+            <line x1="0" y1="81" x2="1040" y2="81" stroke="#E5E7EB"/>
+            <rect x="20" y="46" width="24" height="24" rx="4" fill="#21759B"/>
+            <text x="32" y="62" class="text-white" font-size="10" text-anchor="middle">W</text>
+            <text x="52" y="64" class="text-dark" font-size="11">WordPress</text>
+            <text x="250" y="64" class="text-dark" font-size="11">/blog</text>
+            <text x="450" y="64" class="text-dark" font-size="11">6.4.2</text>
+            <text x="560" y="64" class="text-primary" font-size="11">admin@exemple.com</text>
+            <text x="750" y="64" class="text-muted" font-size="11">15/12/2025</text>
+            <text x="920" y="64" class="text-primary" font-size="11">Acces</text>
+            <text x="960" y="64" class="text-muted" font-size="11">|</text>
+            <text x="975" y="64" class="text-error" font-size="11">Suppr.</text>
+
+            <!-- Module 2: PrestaShop -->
+            <rect x="0" y="81" width="1040" height="45" fill="#FFFFFF"/>
+            <line x1="0" y1="126" x2="1040" y2="126" stroke="#E5E7EB"/>
+            <rect x="20" y="91" width="24" height="24" rx="4" fill="#DF0067"/>
+            <text x="32" y="107" class="text-white" font-size="10" text-anchor="middle">P</text>
+            <text x="52" y="109" class="text-dark" font-size="11">PrestaShop</text>
+            <text x="250" y="109" class="text-dark" font-size="11">/shop</text>
+            <text x="450" y="109" class="text-dark" font-size="11">8.1.1</text>
+            <text x="560" y="109" class="text-primary" font-size="11">shop@exemple.com</text>
+            <text x="750" y="109" class="text-muted" font-size="11">20/11/2025</text>
+            <text x="920" y="109" class="text-primary" font-size="11">Acces</text>
+            <text x="960" y="109" class="text-muted" font-size="11">|</text>
+            <text x="975" y="109" class="text-error" font-size="11">Suppr.</text>
+
+            <!-- Module 3: Joomla -->
+            <rect x="0" y="126" width="1040" height="45" fill="#FFFFFF"/>
+            <line x1="0" y1="171" x2="1040" y2="171" stroke="#E5E7EB"/>
+            <rect x="20" y="136" width="24" height="24" rx="4" fill="#5091CD"/>
+            <text x="32" y="152" class="text-white" font-size="10" text-anchor="middle">J</text>
+            <text x="52" y="154" class="text-dark" font-size="11">Joomla</text>
+            <text x="250" y="154" class="text-dark" font-size="11">/cms</text>
+            <text x="450" y="154" class="text-dark" font-size="11">5.0.1</text>
+            <text x="560" y="154" class="text-primary" font-size="11">admin@exemple.com</text>
+            <text x="750" y="154" class="text-muted" font-size="11">10/10/2025</text>
+            <text x="920" y="154" class="text-primary" font-size="11">Acces</text>
+            <text x="960" y="154" class="text-muted" font-size="11">|</text>
+            <text x="975" y="154" class="text-error" font-size="11">Suppr.</text>
+          </g>
+
+          <!-- Pagination -->
+          <g transform="translate(0, 300)">
+            <text x="0" y="16" class="text-muted" font-size="11">Affichage 1-3 sur 3</text>
+            <text x="200" y="16" class="text-muted" font-size="11">Par page:</text>
+            <rect x="250" y="0" width="50" height="26" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+            <text x="268" y="17" class="text-dark" font-size="11">10</text>
+            <text x="290" y="17" class="text-muted" font-size="10">v</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

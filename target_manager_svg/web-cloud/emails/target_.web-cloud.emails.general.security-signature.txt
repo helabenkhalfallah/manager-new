@@ -1,0 +1,92 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.security-signature.svg
+Route:   /web-cloud/emails/{domain}/security-signature
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| Signature activée: ON/OFF     | GET /email/exchange/{d}/signature → enabled |
+| Position: Après le message    | → position (after/before/reply)        |
+| Contenu HTML                  | → content                              |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Sécurité ACTIF)
+   - NAV4: DNS Config | Antispam | Signature (actif)
+   - Bannière warning (Exchange only)
+   - Card Signature entreprise
+
+# NAV4 - SOUS-TABS SÉCURITÉ
+
+| # | Tab        | Route               | Contenu                    |
+|---|------------|---------------------|----------------------------|
+| 1 | DNS Config | /security           | MX, SPF, DKIM, DMARC, SRV  |
+| 2 | Antispam   | /security-antispam  | Règles, quarantaine        |
+| 3 | Signature  | /security-signature | Disclaimer entreprise      |
+
+# CARD SIGNATURE
+
+| Section            | Description                              |
+|--------------------|------------------------------------------|
+| Toggle activation  | Activer/désactiver signature globale     |
+| Position           | Avant message / Après message / Réponses |
+| Éditeur WYSIWYG    | Formatage riche (gras, italique, liens)  |
+| Variables          | Insertion données user dynamiques |
+
+# VARIABLES DISPONIBLES
+
+| Variable          | Description                  |
+|-------------------|------------------------------|
+| %%DISPLAY_NAME%%  | Nom complet affiché          |
+| %%FIRST_NAME%%    | Prénom user           |
+| %%LAST_NAME%%     | Nom de famille               |
+| %%TITLE%%         | Fonction/Titre               |
+| %%DEPARTMENT%%    | Service/Département          |
+| %%PHONE%%         | Number de phone          |
+| %%MOBILE%%        | Number mobile                |
+| %%EMAIL%%         | Adresse email                |
+
+# POSITIONS SIGNATURE
+
+| Position    | Description                                |
+|-------------|-------------------------------------------|
+| after       | Après le corps du message (défaut)        |
+| before      | Avant le corps du message                 |
+| reply       | Uniquement sur les réponses               |
+
+# INTERACTIONS
+
+- Toggle ON/OFF → Active/désactive signature
+- Sélecteur position → Change emplacement
+- Bouton "Variables" → Insère variable dans éditeur
+- Bouton "Aperçu" → Modal prévisualisation
+- Bouton "Save" → Backup signature
+
+# RESTRICTIONS
+
+⚠️ La signature entreprise est disponible UNIQUEMENT pour :
+- Exchange (toutes versions)
+
+NON disponible pour :
+- Email Pro
+- Zimbra
+- MX Plan
+
+# API ENDPOINTS
+
+GET  /email/exchange/{org}/{domain}/signature → Config signature
+PUT  /email/exchange/{org}/{domain}/signature → Edit signature
+POST /email/exchange/{org}/{domain}/signature/preview → Prévisualisation
+
+================================================================================

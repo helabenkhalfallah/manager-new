@@ -1,0 +1,54 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-ipmi.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/ipmi
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| dedicated-cluster-01           | GET /dedicated/cluster/{clusterId} → name     |
+| node-01                        | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| HTTP ✓                         | GET /dedicated/server/{serviceName}/features/ipmi/test → http |
+| Password ✓                     | → test.password                               |
+| Ping ✓                         | → test.ping                                   |
+| ssh sol@rbx1-123.ovh.net       | GET /dedicated/server/{serviceName}/features/ipmi → solSshUrl |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Breadcrumb: cluster / node / IPMI
+   - Title: IPMI Console
+   - 3 Tiles:
+     - IPMI Tile: Guide link, Restart button, Test button, Test results
+     - KVM Tile: HTML5 KVM button, Java KVM button, Info banner
+     - SOL Tile: Browser SOL button, SSH access section, SSH command
+
+# INTERACTIONS
+- Click IPMI Configuration Guide → External link
+- Click Restart IPMI Interface → POST restart
+- Click Run IPMI Test → POST test, display results
+- Click Open KVM (HTML5) → Launch KVM in new tab
+- Click Download KVM (Java) → Download JNLP file
+- Click Start SOL via Browser → Launch SOL console
+- Click Add SSH Key → Open modal to add SSH key
+- Click copy icon → Copy SSH command to clipboard
+
+# API ENDPOINTS
+GET /dedicated/server/{serviceName}/features/ipmi
+GET /dedicated/server/{serviceName}/features/ipmi/test
+POST /dedicated/server/{serviceName}/features/ipmi/resetInterface
+POST /dedicated/server/{serviceName}/features/ipmi/access (KVM)
+POST /dedicated/server/{serviceName}/features/ipmi/access (SOL)
+GET /dedicated/server/{serviceName}/features/ipmi/access/sshKeys
+POST /dedicated/server/{serviceName}/features/ipmi/access/sshKeys
+
+================================================================================

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-table-header { fill: #F9FAFB; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="210" y="32" class="text-white" font-size="14" font-weight="600">Hosted Private Cloud</text>
+  <rect x="205" y="46" width="130" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">VMware</text>
+  <rect x="105" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- Content -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+      <rect x="0" y="0" width="280" height="44" rx="8" class="bg-table-header"/>
+      <rect x="12" y="10" width="80" height="24" rx="4" class="bg-primary"/>
+      <text x="52" y="26" class="text-white" font-size="11" text-anchor="middle">Général</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+      <rect x="12" y="56" width="256" height="34" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+      <text x="26" y="78" class="text-muted" font-size="12">🔍 Rechercher...</text>
+      <rect x="12" y="102" width="256" height="50" rx="4" fill="#E8F0FE"/>
+      <text x="26" y="122" class="text-dark" font-size="12" font-weight="500">pcc-192-0-2-1</text>
+      <text x="26" y="138" class="text-muted" font-size="10">Roubaix │ 🟢</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <text x="0" y="28" class="text-dark" font-size="18" font-weight="600">dc-rbx-001 - Backup</text>
+
+        <!-- Tiles -->
+        <g transform="translate(0, 50)">
+          <!-- Tile 1: Offre actuelle -->
+          <rect x="0" y="0" width="340" height="200" rx="8" class="bg-white"/>
+          <rect x="0" y="0" width="340" height="200" rx="8" class="border"/>
+          <text x="20" y="30" class="text-dark" font-size="15" font-weight="600">Offre actuelle</text>
+          <text x="20" y="60" class="text-muted" font-size="11">Pack</text>
+          <text x="20" y="80" class="text-dark" font-size="13">Veeam Backup Advanced</text>
+          <text x="20" y="110" class="text-muted" font-size="11">VMs protégées</text>
+          <text x="20" y="130" class="text-dark" font-size="13">12 / 20</text>
+          <text x="20" y="160" class="text-muted" font-size="11">Coût mensuel</text>
+          <text x="20" y="180" class="text-dark" font-size="14" font-weight="600">120,00 € HT</text>
+
+          <!-- Tile 2: Prochaine sauvegarde -->
+          <rect x="360" y="0" width="340" height="200" rx="8" class="bg-white"/>
+          <rect x="360" y="0" width="340" height="200" rx="8" class="border"/>
+          <text x="380" y="30" class="text-dark" font-size="15" font-weight="600">Prochaine sauvegarde</text>
+          <text x="380" y="60" class="text-muted" font-size="11">Planifiée</text>
+          <text x="380" y="80" class="text-dark" font-size="13">04/01/2026 02:00 UTC</text>
+          <text x="380" y="110" class="text-muted" font-size="11">Fenêtre</text>
+          <text x="380" y="130" class="text-dark" font-size="13">02:00 - 06:00 UTC</text>
+          <text x="380" y="170" class="text-primary" font-size="12">Modifier la planification →</text>
+
+          <!-- Tile 3: Dernière exécution -->
+          <rect x="720" y="0" width="340" height="200" rx="8" class="bg-white"/>
+          <rect x="720" y="0" width="340" height="200" rx="8" class="border"/>
+          <text x="740" y="30" class="text-dark" font-size="15" font-weight="600">Dernière exécution</text>
+          <text x="740" y="60" class="text-muted" font-size="11">Date</text>
+          <text x="740" y="80" class="text-dark" font-size="13">03/01/2026 02:15 UTC</text>
+          <text x="740" y="110" class="text-muted" font-size="11">Durée</text>
+          <text x="740" y="130" class="text-dark" font-size="13">1h 45min</text>
+          <text x="740" y="160" class="text-muted" font-size="11">Statut</text>
+          <rect x="740" y="165" width="60" height="20" rx="4" class="bg-success"/>
+          <text x="752" y="180" class="text-success" font-size="10">Succès</text>
+        </g>
+
+        <!-- Table VMs -->
+        <g transform="translate(0, 280)">
+          <text x="0" y="0" class="text-dark" font-size="15" font-weight="600">VMs sauvegardées</text>
+
+          <rect x="0" y="20" width="1056" height="400" rx="4" class="bg-white"/>
+          <rect x="0" y="20" width="1056" height="400" rx="4" class="border"/>
+
+          <rect x="0" y="20" width="1056" height="40" rx="4" class="bg-table-header"/>
+          <text x="20" y="46" class="text-dark" font-size="11" font-weight="600">VM</text>
+          <text x="250" y="46" class="text-dark" font-size="11" font-weight="600">Dernière backup</text>
+          <text x="450" y="46" class="text-dark" font-size="11" font-weight="600">Taille</text>
+          <text x="600" y="46" class="text-dark" font-size="11" font-weight="600">Points de restauration</text>
+          <text x="800" y="46" class="text-dark" font-size="11" font-weight="600">État</text>
+          <text x="950" y="46" class="text-dark" font-size="11" font-weight="600">Actions</text>
+
+          <text x="20" y="86" class="text-primary" font-size="12">vm-web-01</text>
+          <text x="250" y="86" class="text-muted" font-size="11">03/01/2026 02:20</text>
+          <text x="450" y="86" class="text-muted" font-size="11">45 GB</text>
+          <text x="600" y="86" class="text-muted" font-size="11">14</text>
+          <rect x="800" y="72" width="50" height="20" rx="4" class="bg-success"/>
+          <text x="812" y="86" class="text-success" font-size="10">OK</text>
+          <text x="950" y="86" class="text-muted" font-size="14">⋮</text>
+          <line x1="0" y1="100" x2="1056" y2="100" class="divider"/>
+
+          <text x="20" y="126" class="text-primary" font-size="12">vm-db-01</text>
+          <text x="250" y="126" class="text-muted" font-size="11">03/01/2026 02:45</text>
+          <text x="450" y="126" class="text-muted" font-size="11">120 GB</text>
+          <text x="600" y="126" class="text-muted" font-size="11">14</text>
+          <rect x="800" y="112" width="50" height="20" rx="4" class="bg-success"/>
+          <text x="812" y="126" class="text-success" font-size="10">OK</text>
+          <text x="950" y="126" class="text-muted" font-size="14">⋮</text>
+          <line x1="0" y1="140" x2="1056" y2="140" class="divider"/>
+
+          <text x="20" y="166" class="text-primary" font-size="12">vm-app-01</text>
+          <text x="250" y="166" class="text-muted" font-size="11">03/01/2026 03:10</text>
+          <text x="450" y="166" class="text-muted" font-size="11">80 GB</text>
+          <text x="600" y="166" class="text-muted" font-size="11">14</text>
+          <rect x="800" y="152" width="50" height="20" rx="4" class="bg-success"/>
+          <text x="812" y="166" class="text-success" font-size="10">OK</text>
+          <text x="950" y="166" class="text-muted" font-size="14">⋮</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

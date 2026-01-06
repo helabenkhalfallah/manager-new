@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-ssl-generate.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITY CHECK
+
+| Criteria                  | Expected        | Actual          | Status |
+|---------------------------|-----------------|-----------------|--------|
+| viewBox                   | 0 0 1440 900    | 0 0 600 400     | FAIL   |
+| Canvas width              | 1440            | 600             | FAIL   |
+| Canvas height             | 900             | 400             | FAIL   |
+| NAV1 height               | 50px            | N/A             | FAIL   |
+| NAV1 y position           | 0               | N/A             | FAIL   |
+| NAV2 y position           | 50              | N/A             | FAIL   |
+| NAV2 height               | 40px            | N/A             | FAIL   |
+| Content y position        | 105             | N/A             | FAIL   |
+| LEFT PANEL x              | 24              | N/A             | FAIL   |
+| LEFT PANEL width          | 280px           | N/A             | FAIL   |
+| RIGHT PANEL x             | 320             | N/A             | FAIL   |
+| RIGHT PANEL width         | 1096px          | N/A             | FAIL   |
+| Modal overlay             | Yes             | Yes             | OK     |
+| Modal centered            | Yes             | Yes             | OK     |
+
+## ISSUES FOUND
+
+1. CRITICAL: Canvas is 600x400 instead of 1440x900
+2. CRITICAL: Missing NAV1/NAV2 structure behind modal
+3. CRITICAL: Modal is standalone without page context
+4. OK: Modal structure itself is correct with warning, form field, buttons
+
+## STRUCTURE ANALYSIS
+
+Current structure:
+- Black overlay background
+- Modal (450x300) with Let's Encrypt generation form
+- Warning about existing certificate replacement
+- Certificate name field
+
+Expected structure (for modal):
+- Full 1440x900 canvas
+- NAV1/NAV2 visible but dimmed
+- LEFT/RIGHT panels dimmed
+- Modal overlay centered on page
+
+## RECOMMENDATION
+
+REDESIGN REQUIRED - Embed modal in full page structure.

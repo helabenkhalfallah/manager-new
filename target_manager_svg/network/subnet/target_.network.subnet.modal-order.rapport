@@ -1,0 +1,53 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-order.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (avec background page)
+
+CONFORMITE LAYOUT:
+- viewBox: "0 0 1440 900" [OK]
+- width/height: 1440x900 [OK]
+
+STRUCTURE BACKGROUND:
+[OK] Background page dimmed visible
+[OK] Header OVH simule (60px)
+[OK] Sidebar simule (240px)
+[OK] Overlay sombre (rgba 0,0,0,0.5)
+
+STRUCTURE MODAL:
+[OK] Position centree (translate 320,80)
+[OK] Dimensions modal: 800x700px (grande modal)
+[OK] Coins arrondis (rx=12)
+[OK] Shadow effect
+[OK] Header avec titre
+[OK] Bouton fermeture
+[OK] Separateur horizontal
+[OK] Zone contenu riche
+
+CONTENU FONCTIONNEL:
+- Titre: "Commander des addresss IP"
+- Cards selection type IP (Failover, Bloc RIPE, BYOIP)
+- Radio buttons dans cards
+- Select service destination
+- Select pays geolocalisation
+- Select quantite
+- Resume prix avec total
+- Mention champs obligatoires
+- Actions: Cancel, Commander
+
+ELEMENTS UI:
+[OK] Cards selectables avec indicateur radio
+[OK] Card selectionnee avec bordure bleue et fond bleu clair
+[OK] Selects avec fleche dropdown
+[OK] Zone recapitulatif avec fond gris
+[OK] Calcul prix affiche
+
+NOTES:
+- Header OVH a 60px au lieu de 50px
+- Sidebar a 240px au lieu de 280px
+
+VERDICT: CONFORME (modal commande complexe)
+================================================================================

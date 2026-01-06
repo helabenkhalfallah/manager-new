@@ -1,0 +1,42 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-backup-codes-manage.svg
+Route:   /general/account/profile/security/2fa/backup-codes/manage (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| 8 codes remaining     | GET /me/accessRestriction/backupCode → remaining |
+| ABCD-1234-EFGH        | GET /me/accessRestriction/backupCode → codes[] |
+| (used codes striked)  | GET /me/accessRestriction/backupCode → codes[].used |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (700x560)
+   - Header: Manage backup codes + close button
+   - Status banner (green): codes active, count remaining
+   - Warning banner (yellow): security reminder
+   - Section: Your backup codes
+   - Codes grid (3 columns, 4 rows of codes)
+   - Used codes shown with strikethrough
+   - Copy/Download buttons
+   - Footer: Regenerate codes (danger) / Close
+
+INTERACTIONS
+- Close → Dismiss modal
+- Copy → Copy codes to clipboard
+- Download → Download codes as text file
+- Regenerate codes → POST /me/accessRestriction/backupCode (invalidates old)
+
+API ENDPOINTS
+- GET /me/accessRestriction/backupCode - Get backup codes status
+- POST /me/accessRestriction/backupCode - Generate new backup codes
+
+================================================================================

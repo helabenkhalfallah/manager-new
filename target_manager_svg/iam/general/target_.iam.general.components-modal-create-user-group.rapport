@@ -1,0 +1,28 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.iam.components.modal-create-user-group.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+=== ANALYSE ===
+
+viewBox: "0 0 1440 900" - CONFORME
+width/height: 1440x900 - CONFORME
+
+NAV1 (Header OVH):
+- rect width="1440" height="50" class="bg-header" - CONFORME
+- y=0, height=50px, fill=#000E9C - CONFORME
+
+NAV2 (Sous-header):
+- rect x="0" y="50" width="1440" height="40" - CONFORME
+- y=50, height=40px - CONFORME
+
+LEFT PANEL:
+- Non applicable (page modale plein ecran)
+
+RIGHT PANEL:
+- Non applicable (page modale plein ecran)
+
+=== DETAILS ===
+Modal correctement integre dans le canvas 1440x900.
+NAV1 et NAV2 sont visibles en arriere-plan avec modal overlay.

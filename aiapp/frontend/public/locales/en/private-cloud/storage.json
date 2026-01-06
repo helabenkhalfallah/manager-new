@@ -1,0 +1,31 @@
+{
+  "title": "NAS-HA Storage",
+  "description": "Manage your NAS-HA partitions.",
+  "loading": "Loading...",
+  "empty": "No NAS-HA service",
+  "tabs": {
+    "general": "Information",
+    "partitions": "Partitions",
+    "snapshots": "Snapshots",
+    "accesses": "Accesses",
+    "metrics": "Metrics",
+    "tasks": "Tasks"
+  },
+  "modals": {
+    "createPartition": {
+      "title": "Create a partition",
+      "name": "Partition name",
+      "size": "Size (GB)",
+      "protocol": "Protocol"
+    },
+    "createSnapshot": {
+      "title": "Create a snapshot",
+      "description": "Create a snapshot of this partition."
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create"
+  }
+}

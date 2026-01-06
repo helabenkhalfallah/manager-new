@@ -1,0 +1,84 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.fax.received.svg
+Route:   /web-cloud/voip/fax/{serviceNumber}/received
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| +33 9 72 XX XX XX         | GET /telephony/{ba}/fax → item          |
+| Fax principal             | GET /telephony/{ba}/fax/{sn} → description |
+| 5 nouveaux fax            | GET /telephony/{ba}/fax/{sn}/voicemail → unreadCount |
+| 02/01/2026 16:22          | GET /telephony/{ba}/fax/{sn}/voicemail/directories → datetime |
+| +33 1 88 XX XX XX         | GET /telephony/{ba}/fax/{sn}/voicemail/directories → sender |
+| 4                         | GET /telephony/{ba}/fax/{sn}/voicemail/directories → pages |
+| Nouveau/Lu                | GET /telephony/{ba}/fax/{sn}/voicemail/directories → status |
+| Excellente                | GET /telephony/{ba}/fax/{sn}/voicemail/directories → quality |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk] - FAX actif
+   - Recherche
+   - Liste des services fax
+4. RIGHT PANEL
+   - Header: Number + description + badge status
+   - NAV4: [General][Envoyés][Reçus][Paramètres]
+   - Titre: Fax reçus
+   - Toolbar: Refresh, Recherche, Filtre période, Tout delete
+   - Bannière stats (non lus avec action marquer tous lus)
+   - Table fax reçus:
+     * Colonnes: Checkbox, Date, Expéditeur, Pages, Statut, Qualité, Actions
+     * Statuts: Nouveau (bleu), Lu (gris)
+     * Actions: Voir, Télécharger, Transférer email, Delete
+   - Pagination
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic fax → Charge les details du fax
+- Clic NAV4 → Navigation vers l'onglet
+- Clic ↻ → Actualiser la liste
+- Clic filtre Période → Dropdown périodes
+- Clic checkbox → Sélection multiple
+- Clic Marquer tous lus → Marquer tous comme lus
+- Clic Tout delete → Modal confirmation
+- Clic 👁 → Prévisualiser le fax
+- Clic ↓ → Télécharger le fax
+- Clic ✉ → Transférer par email
+- Clic × → Delete le fax
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{ba}/fax → Liste services fax
+GET /telephony/{ba}/fax/{sn}/voicemail/directories → Liste fax reçus
+GET /telephony/{ba}/fax/{sn}/voicemail/directories/{id}/download → Télécharger
+PUT /telephony/{ba}/fax/{sn}/voicemail/directories/{id}/read → Marquer comme lu
+POST /telephony/{ba}/fax/{sn}/voicemail/directories/{id}/forward → Transférer email
+DELETE /telephony/{ba}/fax/{sn}/voicemail/directories/{id} → Delete
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

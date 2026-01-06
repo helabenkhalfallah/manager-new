@@ -1,0 +1,42 @@
+{
+  "modal": {
+    "add": {
+      "title": "Ajouter un moyen de paiement",
+      "description": "Sélectionnez le type de moyen de paiement que vous souhaitez ajouter.",
+      "type": "Type de paiement",
+      "creditCard": "Carte bancaire",
+      "bankAccount": "Compte bancaire (SEPA)",
+      "paypal": "PayPal",
+      "descriptionLabel": "Description (optionnel)",
+      "descriptionPlaceholder": "ex: Carte personnelle",
+      "descriptionHint": "Un libellé pour identifier ce moyen de paiement",
+      "setDefault": "Définir comme moyen de paiement par défaut",
+      "info": "Vous serez redirigé pour finaliser l'enregistrement du moyen de paiement.",
+      "error": "Échec de l'ajout du moyen de paiement"
+    },
+    "default": {
+      "title": "Définir par défaut",
+      "description": "Ce moyen de paiement sera utilisé pour tous les renouvellements automatiques et achats futurs.",
+      "method": "Moyen de paiement",
+      "info": "Vous pouvez modifier votre moyen de paiement par défaut à tout moment.",
+      "error": "Échec de la définition du moyen de paiement par défaut"
+    },
+    "delete": {
+      "title": "Supprimer le moyen de paiement",
+      "description": "Êtes-vous sûr de vouloir supprimer ce moyen de paiement ?",
+      "warning": "Cette action est irréversible.",
+      "isDefaultWarning": "C'est votre moyen de paiement par défaut. Veuillez en définir un autre par défaut avant de supprimer.",
+      "method": "Moyen de paiement",
+      "error": "Échec de la suppression du moyen de paiement"
+    }
+  },
+  "actions": {
+    "cancel": "Annuler",
+    "continue": "Continuer",
+    "adding": "Ajout en cours...",
+    "setting": "Définition...",
+    "setDefault": "Définir par défaut",
+    "deleting": "Suppression...",
+    "delete": "Supprimer"
+  }
+}

@@ -1,0 +1,59 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.calls.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}/calls
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 30/12/2025 14:32      | GET /telephony/{ba}/line/{sn}/calls → datetime|
+| ↙ Entrant / ↗ Sortant | calls → wayType (incoming/outgoing)           |
+| 0612345678            | calls → called/calling                        |
+| 02:45                 | calls → duration (seconds → mm:ss)            |
+| Répondu/Manqué/Abouti | calls → planType / status                     |
+| Mobile/Fixe France    | calls → destinationType                       |
+| 156 total             | Pagination count                              |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Calls
+   - NAV3: General | Phone | [Calls] | Transferts | Email | Consommation | Options
+   - NAV4: [History] | Filtrage entrant | Filtrage sortant
+   - Toolbar: Refresh + Export CSV
+   - Table history calls:
+     * Date/heure
+     * Type (entrant/sortant avec icône)
+     * Number (lien cliquable)
+     * Durée (mm:ss)
+     * Statut (badge couleur)
+     * Destination (type)
+   - Pagination
+
+# STATUTS APPELS
+| Statut   | Badge Color | Description           |
+|----------|-------------|-----------------------|
+| Répondu  | #DEF7EC     | Call entrant pris    |
+| Abouti   | #DEF7EC     | Call sortant abouti  |
+| Manqué   | #FEE2E2     | Call entrant manqué  |
+| Rejeté   | #FEF3C7     | Call rejeté/filtré   |
+
+# INTERACTIONS
+- Clic NAV4 sous-tab → Navigation History/Filtrage
+- Clic number → Call Click2Call ou details
+- Clic Export CSV → Téléloading fichier
+- Pagination → Navigation pages
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}/calls             → History calls
+GET /telephony/{ba}/line/{sn}/calls?limit=10    → Pagination
+GET /telephony/{ba}/line/{sn}/calls/filtering   → Règles filtrage
+
+================================================================================

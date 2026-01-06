@@ -1,0 +1,34 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.access.overthebox.modal.priorities.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 550 450" - CONFORME (modal)
+[PASS] width/height: 550x450 - CONFORME (modal)
+[N/A] NAV1: N/A - Modal overlay
+[N/A] NAV2: N/A - Modal overlay
+[N/A] Content area: Modal content - N/A
+[N/A] LEFT PANEL: N/A - Modal
+[N/A] RIGHT PANEL: N/A - Modal
+
+STRUCTURE ANALYSIS
+================================================================================
+- Type: MODAL DIALOG
+- Contenu: Gestion priorites connexions (drag & drop)
+- Elements: 
+  - Header avec titre et bouton fermer
+  - Liste connexions reordonnables
+  - Indicateurs de priorite (1, 2, 3)
+  - Banniere info failover
+  - Boutons Cancel/Appliquer
+
+NOTE: Modal conforme aux standards modals OVH.
+Dimensions adaptees au contenu modal.
+
+VERDICT: CONFORME (modal)
+================================================================================

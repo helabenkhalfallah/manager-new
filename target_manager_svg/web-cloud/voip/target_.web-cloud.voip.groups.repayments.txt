@@ -1,0 +1,86 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.repayments.svg
+Route:   /web-cloud/voip/{billingAccount}/repayments
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| ovh-telecom-123       | Route param {billingAccount}                  |
+| 347,82 €              | GET repayments/balance → amount               |
+| 89,50 €               | GET repayments/current → amount               |
+| 1 248,60 €            | GET repayments/total → amount (12 mois)       |
+| 15/01/2025            | GET repayments/next → date                    |
+| Décembre 2024         | repayments[].period                           |
+| +33 892 123 456       | repayments[].number                           |
+| 0,80€/call           | repayments[].tariff                           |
+| 156                   | repayments[].callCount                        |
+| 423 min               | repayments[].duration                         |
+| 124,80 €              | repayments[].amount                           |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des groupes
+4. RIGHT PANEL
+   - Header: Groupe + breadcrumb /Reversements
+   - NAV3: Dashboard | General | Services | Facturation | [Reversements] | Sécurité
+   - Bannière info: Explication reversements
+   - Stats cards: Solde actuel, Revenus mois, Total 12 mois, Prochain versement
+   - Table history: Période, Number, Type, Calls, Minutes, Montant, Statut
+
+# QU'EST-CE QUE LES REVERSEMENTS ?
+Les reversements sont les revenus générés par les numbers surtaxés :
+- Numbers en 08 92/93/94/95/96/97/98/99
+- Numbers en 09 18/19/36/37...
+- Facturation à l'call ou à la minute
+- OVH reverse la part opérateur au client
+
+# CONDITIONS DE VERSEMENT
+- Solde minimum: 50€ HT
+- Fréquence: Mensuelle (le 15 du mois)
+- Délai: M+1 (revenus de décembre versés en janvier)
+- Mode: Virement bancaire sur RIB enregistré
+
+# COLONNES TABLE
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Période | 160px | Mois et année |
+| Number | 200px | Number surtaxé |
+| Type | 150px | Badge tarification |
+| Calls | 120px | Nombre d'calls |
+| Minutes | 120px | Durée totale |
+| Montant HT | 130px | Revenus générés |
+| Statut | 100px | Badge En attente/Versé |
+
+# TYPES DE TARIFICATION
+| Type | Couleur | Description |
+|------|---------|-------------|
+| X,XX€/call | Violet #F3E8FF | Facturation fixe par call |
+| X,XX€/min | Bleu #DBEAFE | Facturation à la minute |
+| Gratuit | Vert #DEF7EC | Number gratuit (pas de reversement) |
+
+# STATUTS REVERSEMENT
+| Statut | Couleur | Description |
+|--------|---------|-------------|
+| En attente | Orange #FEF3C7 | En cours de calcul/validation |
+| Versé | Vert #DEF7EC | Virement effectué |
+| Bloqué | Rouge #FEE2E2 | Problème (RIB manquant, etc.) |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic période → Detail du mois
+- Export CSV → Télécharger history
+
+# API ENDPOINTS
+GET /telephony/{ba}/repaymentConsumption → Liste consommations
+GET /telephony/{ba}/repaymentConsumption/{id} → Detail période
+GET /telephony/{ba}/repaymentConsumption/balance → Solde actuel
+POST /telephony/{ba}/repaymentConsumption/export → Export CSV
+
+================================================================================

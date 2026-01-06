@@ -1,0 +1,25 @@
+{
+  "title": "Containers & Orchestration",
+  "description": "Containerization services.",
+  "loading": "Loading...",
+  "tabs": {
+    "general": "Overview",
+    "kubernetes": "Managed Kubernetes",
+    "registry": "Container Registry",
+    "serverless": "Serverless"
+  },
+  "noProject": {
+    "title": "No project selected",
+    "description": "Select a project to view container services."
+  },
+  "serverless": {
+    "title": "Serverless",
+    "description": "Serverless containers",
+    "empty": "No serverless containers",
+    "create": "Deploy a container",
+    "confirmDelete": "Are you sure you want to delete this container?",
+    "logs": "View logs",
+    "delete": "Delete",
+    "metrics": "Metrics"
+  }
+}

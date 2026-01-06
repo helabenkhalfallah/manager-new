@@ -1,0 +1,29 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-guides-panel.svg
+Route:   N/A (Component)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Panel de guides VMware affichant une liste de liens vers la documentation.
+Variante du dropdown guides avec plus de liens visibles.
+
+# STRUCTURE COMPOSANT
+- Bouton "Guides" avec chevron
+- Panel dropdown ouvert
+- Liste de liens documentaires
+
+# LIENS GUIDES
+- Démarrer avec VMware on OVHcloud
+- Configurer vSphere
+- Gérer les utilisateurs vSphere
+- Configurer NSX
+- Sauvegarder avec Veeam
+
+# INTERACTIONS
+- Clic lien → Ouvre documentation (nouvel onglet)
+- Tous les liens ont le symbole ↗ indiquant ouverture externe
+
+================================================================================

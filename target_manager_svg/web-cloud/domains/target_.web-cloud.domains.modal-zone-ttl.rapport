@@ -1,0 +1,35 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.modal-zone-ttl.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (standalone component, not full page)
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status      |
+|----------------------------|-----------------|-----------------|-------------|
+| viewBox                    | 0 0 1440 900    | 0 0 550 340     | N/A (MODAL) |
+| Canvas width               | 1440            | 550             | N/A (MODAL) |
+| Canvas height              | 900             | 340             | N/A (MODAL) |
+| NAV1 (y=0, h=50)           | Required        | Not present     | N/A (MODAL) |
+| NAV2 (y=50, h=40)          | Required        | Not present     | N/A (MODAL) |
+| Content (y=105)            | Required        | Not present     | N/A (MODAL) |
+| LEFT PANEL (x=24, w=280)   | Required        | Not present     | N/A (MODAL) |
+| RIGHT PANEL (x=320, w=1096)| Required        | Not present     | N/A (MODAL) |
+--------------------------------------------------------------------------------
+
+VERDICT: CONFORME (Modal)
+--------------------------------------------------------------------------------
+Modal dialogs are standalone components with their own dimensions.
+This is a modal for editing default TTL with:
+- Modal dimensions: 450x280
+- Header "Edit le TTL par defaut"
+- Info banner explaining TTL purpose
+- TTL value dropdown with unit display
+- Common values hint (300, 3600, 86400)
+- Cancel/Edit buttons
+
+================================================================================

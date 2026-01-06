@@ -1,0 +1,21 @@
+/* IAM / OBSERVABILITY / AUDIT - AccessTab Styles */
+.access-tab { padding: 0; }
+.access-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.access-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.access-header .btn-refresh { padding: 8px 16px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 4px; cursor: pointer; }
+.access-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.access-table th { text-align: left; padding: 12px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0; font-weight: 600; }
+.access-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+.access-table .timestamp { color: #666; font-size: 13px; white-space: nowrap; }
+.access-table .ip { font-family: monospace; font-size: 13px; }
+.access-table .path { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: monospace; font-size: 13px; }
+.method-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.method-badge.get { background: #d4edda; color: #155724; }
+.method-badge.post { background: #cce5ff; color: #004085; }
+.method-badge.put { background: #fff3cd; color: #856404; }
+.method-badge.delete { background: #f8d7da; color: #721c24; }
+.status-code { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; font-family: monospace; }
+.status-code.success { background: #d4edda; color: #155724; }
+.status-code.warning { background: #fff3cd; color: #856404; }
+.status-code.error { background: #f8d7da; color: #721c24; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

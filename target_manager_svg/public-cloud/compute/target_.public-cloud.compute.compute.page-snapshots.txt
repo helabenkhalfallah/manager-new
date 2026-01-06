@@ -1,0 +1,78 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.page-snapshots.svg
+Route:   /public-cloud/compute/snapshots
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| snap-web-prod-2024-12    | GET /cloud/project/{serviceName}/snapshot → [].name |
+| web-server-01            | GET /cloud/project/{serviceName}/snapshot → [].sourceInstance |
+| GRA11                    | GET /cloud/project/{serviceName}/snapshot → [].region |
+| 29/12/2024               | GET /cloud/project/{serviceName}/snapshot → [].createdAt |
+| 25 GB                    | GET /cloud/project/{serviceName}/snapshot → [].size |
+| Active                   | GET /cloud/project/{serviceName}/snapshot → [].status |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page header with title and description
+2. Create button
+3. Snapshots table
+
+# PAGE HEADER
+- Title: "Snapshots"
+- Description: "Instantanés de vos instances Public Cloud."
+
+# CREATE BUTTON
+- Label: "+ Créer snapshot"
+- Style: Primary (#0050D7)
+
+# TABLE COLUMNS
+| Column          | Content              |
+|-----------------|----------------------|
+| Nom             | Snapshot name        |
+| Instance source | Source instance      |
+| Région          | Region code          |
+| Créé le         | Creation date        |
+| Taille          | Snapshot size        |
+| État            | Status badge         |
+| Actions         | Menu button (⋮)      |
+
+# STATUS BADGES
+| Status   | Background | Text Color |
+|----------|------------|------------|
+| Active   | #DCFCE7    | #16A34A    |
+| Création | #FEF3C7    | #92400E    |
+| Error    | #FEE2E2    | #DC2626    |
+
+# SAMPLE SNAPSHOTS
+| Name                   | Source        | Region | Date       | Size  | Status   |
+|------------------------|---------------|--------|------------|-------|----------|
+| snap-web-prod-2024-12  | web-server-01 | GRA11  | 29/12/2024 | 25 GB | Active   |
+| snap-db-backup         | db-primary    | GRA11  | 28/12/2024 | 80 GB | Active   |
+| snap-api-before-deploy | api-backend   | SBG5   | 25/12/2024 | 30 GB | Active   |
+| snap-dev-test          | dev-sandbox   | BHS5   | 20/12/2024 | 15 GB | Création |
+
+# ACTION MENU OPTIONS
+- Créer une instance
+- Télécharger
+- Renommer
+- Supprimer
+
+# INTERACTIONS
+- Click "+ Créer snapshot" → Open create snapshot modal
+- Click snapshot name → View snapshot details
+- Click ⋮ → Show action menu
+- Click "Créer une instance" → Create instance from snapshot
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/snapshot
+POST /cloud/project/{serviceName}/snapshot
+DELETE /cloud/project/{serviceName}/snapshot/{snapshotId}
+POST /cloud/project/{serviceName}/snapshot/{snapshotId}/createInstance
+
+================================================================================

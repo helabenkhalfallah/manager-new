@@ -1,0 +1,1347 @@
+# PROMPT STATIC v2 - Site Navigable depuis SVG Target (Aligné Terminologie Officielle)
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+
+Version: v2.0 (2026-01-02)
+Remplace: prompt_static.txt v1
+Aligné sur: prompt_target.txt v5, prompt_split.txt v3
+
+Changelog v1→v2:
+- Terminologie officielle NAV1-NAV4 avec positions fixes
+- NAV3 = Groupement (LEFT PANEL, au-dessus recherche)
+- NAV4 = Fonction (RIGHT PANEL, tabs principaux)
+- SUBTABS = sous-onglets (optionnel, sous NAV4)
+- Nouvelle convention de nommage fichiers avec NAV3
+- Structure JSON alignée
+
+---
+
+## 0. TERMINOLOGIE OFFICIELLE
+
+### 0.1 Définitions et positions
+
+┌─────────┬──────────────┬──────────────┬─────────────────────────────────────────┐
+│ Niveau  │ Nom          │ Position     │ Description                             │
+├─────────┼──────────────┼──────────────┼─────────────────────────────────────────┤
+│ NAV1    │ Univers      │ Header bleu  │ Web Cloud, Public Cloud, Network...    │
+│         │              │ (y=0-50)     │                                         │
+│ NAV2    │ Produit      │ Sous-header  │ Domaines, Hébergement, Emails, VoIP... │
+│         │              │ (y=50-90)    │                                         │
+│ NAV3    │ Groupement   │ LEFT PANEL   │ [Général] [Sites] [Expert]              │
+│         │              │ (au-dessus   │ Filtre les NAV4 affichés                │
+│         │              │ recherche)   │                                         │
+│ NAV4    │ Fonction     │ RIGHT PANEL  │ FTP, SSL, BDD, CDN, Cron...            │
+│         │              │ (tabs)       │ Onglets principaux                      │
+│ SUBTABS │ Sous-tabs    │ RIGHT PANEL  │ Statut, Diagnostic, Thèmes, Plugins    │
+│         │              │ (sous NAV4)  │ Optionnel                               │
+└─────────┴──────────────┴──────────────┴─────────────────────────────────────────┘
+
+### 0.2 Structure visuelle
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ NAV1 - Univers (Header bleu OVH, y=0-50)                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV2 - Produit (Sous-header blanc, y=50-90)                                 │
+├───────────────────────┬─────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)    │ RIGHT PANEL (flex: 1)                               │
+│ ┌───────────────────┐ │ ┌─────────────────────────────────────────────────┐ │
+│ │ NAV3 - Groupement │ │ │ Titre service                                   │ │
+│ │ [Général][Sites]  │ │ ├─────────────────────────────────────────────────┤ │
+│ ├───────────────────┤ │ │ NAV4 - Fonction                                 │ │
+│ │ 🔍 Rechercher...  │ │ │ [FTP] [SSL] [BDD] [CDN] [Cron]                  │ │
+│ ├───────────────────┤ │ ├─────────────────────────────────────────────────┤ │
+│ │ Liste services    │ │ │ SUBTABS (optionnel)                             │ │
+│ │                   │ │ │ [Statut] [Diagnostic]                           │ │
+│ │                   │ │ ├─────────────────────────────────────────────────┤ │
+│ │                   │ │ │ Contenu de l'onglet sélectionné                 │ │
+│ └───────────────────┘ │ └─────────────────────────────────────────────────┘ │
+└───────────────────────┴─────────────────────────────────────────────────────┘
+```
+
+### 0.3 Règles de position CRITIQUES
+
+- **NAV3** (Groupement) est **TOUJOURS** dans le LEFT PANEL, **AU-DESSUS** de la recherche
+- **NAV4** (Fonction) est **TOUJOURS** dans le RIGHT PANEL (tabs principaux)
+- **SUBTABS** sont **TOUJOURS** sous les NAV4 tabs, dans le RIGHT PANEL
+
+---
+
+## 1. Contexte et objectif
+
+Générer un **site HTML statique navigable** à partir des SVG target_ du New Manager OVHcloud.
+
+**Input :** Archives `target_*.tar` contenant :
+- Fichiers `.svg` : mockups visuels complets (1440x900px)
+- Fichiers `.txt` : spécifications (design tokens, actions, APIs)
+
+**Output :** Site HTML statique dans `/home/ubuntu/aiapp/static/`
+
+**Déploiement :** `https://manager.di2amp.com/static/`
+
+---
+
+## 2. WORKFLOW EN 2 PHASES
+
+```
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│   SVG Source    │────▶│   JSON Config   │────▶│   HTML Final    │
+│  (target_.svg)  │ P1  │  (zones, liens) │ P2  │  (cliquable)    │
+└─────────────────┘     └─────────────────┘     └─────────────────┘
+     VISUEL              CONFIGURATION           NAVIGABLE
+   (inchangé)          (vérifiable/éditable)   (site final)
+```
+
+### PHASE 1 : DISCOVER (SVG → JSON)
+
+**But :** Analyser le SVG et créer un fichier JSON de configuration des liens.
+
+**Actions :**
+1. Lire le SVG source
+2. Identifier TOUTES les zones cliquables :
+   - NAV1 (header bleu, y≈32)
+   - NAV2 (sous-header, y≈75)
+   - NAV3 (groupement dans LEFT PANEL, y≈10-44)
+   - NAV4 (tabs dans RIGHT PANEL)
+   - SUBTABS (sous NAV4, optionnel)
+   - **ACTIONS** (boutons, liens texte dans le contenu)
+3. Extraire les coordonnées X/Y de chaque élément
+4. Créer le fichier JSON avec URLs cibles
+
+**Le JSON est vérifiable et éditable manuellement avant génération.**
+
+### PHASE 2 : GENERATE (SVG + JSON → HTML)
+
+**But :** Combiner le SVG et le JSON pour créer le HTML avec liens cliquables.
+
+**Actions :**
+1. Lire le SVG source
+2. Lire le JSON de configuration
+3. Pour chaque zone du JSON, envelopper le `<text>` avec `<a href>`
+4. Utiliser les coordonnées X/Y pour un matching précis
+5. Générer le fichier HTML final
+
+---
+
+## 3. Triplet de fichiers
+
+**Chaque page a 3 fichiers dans le même répertoire :**
+
+```
+target_.web-cloud.hosting.expert.ftp.svg   # Visuel (source)
+target_.web-cloud.hosting.expert.ftp.txt   # Description textuelle
+target_.web-cloud.hosting.expert.ftp.json  # Configuration des liens (créé par DISCOVER)
+```
+
+| Fichier | Rôle | Créé par |
+|---------|------|----------|
+| `.svg` | Visuel de la page | Designer/Outil |
+| `.txt` | Description textuelle | Designer/Outil |
+| `.json` | Configuration des liens | **PHASE DISCOVER** |
+
+---
+
+## 4. FORMAT JSON - Configuration des liens (aligné terminologie)
+
+### 4.1 Structure complète
+
+```json
+{
+  "meta": {
+    "svg_source": "target_.web-cloud.hosting.expert.ftp.svg",
+    "html_target": "/static/web-cloud/hosting/expert/ftp.html",
+    "nav1": "web-cloud",
+    "nav2": "hosting",
+    "nav3": "expert",
+    "nav4": "ftp",
+    "title": "FTP-SSH",
+    "last_updated": "2026-01-02T14:00:00"
+  },
+  "nav1": {
+    "active": "Web Cloud",
+    "items": [
+      {"label": "Accueil", "url": "/static/index.html", "x": 40, "y": 32},
+      {"label": "Public Cloud", "url": "/static/public-cloud/index.html", "x": 110, "y": 32},
+      {"label": "Web Cloud", "url": "/static/web-cloud/index.html", "x": 510, "y": 32}
+    ]
+  },
+  "nav2": {
+    "active": "Hébergement",
+    "items": [
+      {"label": "Accueil", "url": "/static/web-cloud/index.html", "x": 40, "y": 75},
+      {"label": "Domaines et DNS", "url": "/static/web-cloud/domain/index.html", "x": 110, "y": 75},
+      {"label": "Hébergement", "url": "/static/web-cloud/hosting/index.html", "x": 240, "y": 75}
+    ]
+  },
+  "nav3": {
+    "active": "Expert",
+    "position": "left_panel",
+    "description": "Groupement - filtre les NAV4 affichés",
+    "items": [
+      {"label": "Général", "id": "general", "url": "/static/web-cloud/hosting/general/general.html"},
+      {"label": "Sites", "id": "sites", "url": "/static/web-cloud/hosting/sites/multisite.html"},
+      {"label": "Expert", "id": "expert", "url": "/static/web-cloud/hosting/expert/ftp.html"}
+    ]
+  },
+  "nav4": {
+    "active": "FTP",
+    "position": "right_panel",
+    "group": "expert",
+    "description": "Fonction - tabs principaux filtrés par NAV3",
+    "items": [
+      {"label": "FTP", "url": "/static/web-cloud/hosting/expert/ftp.html"},
+      {"label": "BDD", "url": "/static/web-cloud/hosting/expert/database.html"},
+      {"label": "BDD Cloud", "url": "/static/web-cloud/hosting/expert/clouddb.html"},
+      {"label": "CDN", "url": "/static/web-cloud/hosting/expert/cdn.html"},
+      {"label": "Boost", "url": "/static/web-cloud/hosting/expert/boost.html"},
+      {"label": "Emails", "url": "/static/web-cloud/hosting/expert/emails.html"},
+      {"label": "Variables", "url": "/static/web-cloud/hosting/expert/envvars.html"},
+      {"label": "Runtimes", "url": "/static/web-cloud/hosting/expert/runtimes.html"},
+      {"label": "Cron", "url": "/static/web-cloud/hosting/expert/cron.html"},
+      {"label": "Tâches", "url": "/static/web-cloud/hosting/expert/tasks.html"}
+    ]
+  },
+  "subtabs": {
+    "active": "Statut",
+    "parent": "ftp",
+    "description": "Sous-tabs optionnels sous NAV4",
+    "items": [
+      {"label": "Statut", "url": "/static/web-cloud/hosting/expert/ftp.html"},
+      {"label": "Diagnostic", "url": "/static/web-cloud/hosting/expert/ftp-diagnostic.html"}
+    ]
+  },
+  "actions": [
+    {"label": "Modifier →", "type": "link", "x": 180, "y": 185, "url": "/static/web-cloud/hosting/expert/ftp-edit.html"},
+    {"label": "↻ Rafraîchir", "type": "refresh", "x": 795, "y": 170, "url": "/static/web-cloud/hosting/expert/tasks.html"},
+    {"label": "+ Ajouter utilisateur", "type": "add", "x": 805, "y": 339, "url": "/static/web-cloud/hosting/expert/ftp-modal-create.html"}
+  ],
+  "sidebar": {
+    "type": "service-list",
+    "clickable": false
+  }
+}
+```
+
+### 4.2 Coordonnées X/Y obligatoires
+
+**IMPORTANT :** Les coordonnées X/Y sont **obligatoires** pour NAV1, NAV2 et ACTIONS.
+
+Elles permettent un matching précis et évitent les erreurs de liens dupliqués.
+
+```json
+{"label": "Web Cloud", "url": "/static/web-cloud/index.html", "x": 510, "y": 32}
+```
+
+### 4.3 Types d'actions
+
+| Type | Pattern texte | Exemple |
+|------|---------------|---------|
+| `link` | `... →` | `Modifier →`, `Zone DNS →`, `Commander →` |
+| `add` | `+ ...` | `+ Ajouter une entrée`, `+ Commander hébergement` |
+| `refresh` | `↻ ...` | `↻ Rafraîchir` |
+| `edit` | `Modifier ...` | `Modifier TTL` |
+| `delete` | `Supprimer ...` | `Supprimer l'enregistrement` |
+| `activate` | `Activer ...` | `Activer DNSSEC` |
+| `deactivate` | `Désactiver ...` | `Désactiver` |
+| `export` | `Exporter ...` | `Exporter en CSV` |
+| `import` | `Importer ...` | `Importer zone` |
+| `button` | Autre | `Gérer les contacts` |
+
+---
+
+## 5. DÉTECTION DES ÉLÉMENTS (Phase DISCOVER)
+
+### 5.1 Patterns de détection par niveau
+
+**NAV1 - Header bleu (y ≈ 32) :**
+```python
+# Textes avec y proche de 32, dans le header bleu
+nav1_pattern = r'<text[^>]*y="3[0-4]"[^>]*>([^<]+)</text>'
+```
+
+**NAV2 - Sous-header (y ≈ 75) :**
+```python
+# Textes avec y proche de 75, dans le sous-header blanc
+nav2_pattern = r'<text[^>]*y="7[3-7]"[^>]*>([^<]+)</text>'
+```
+
+**NAV3 - Groupement LEFT PANEL (y ≈ 10-44 dans le groupe translate) :**
+```python
+# Dans le LEFT PANEL, au-dessus de la recherche
+# Généralement dans <g transform="translate(24, 105)">
+# Boutons toggle: [Général] [Sites] [Expert]
+nav3_pattern = r'<text[^>]*y="(1[0-9]|2[0-9]|3[0-9]|4[0-4])"[^>]*text-anchor="middle"[^>]*>([^<]+)</text>'
+```
+
+**NAV4 - Fonction RIGHT PANEL (y ≈ 17 dans le groupe tabs) :**
+```python
+# Dans le RIGHT PANEL, ligne de tabs
+# Généralement dans <g transform="translate(0, 38)">
+nav4_pattern = r'<text[^>]*y="17"[^>]*text-anchor="middle"[^>]*>([^<]+)</text>'
+```
+
+**SUBTABS (y ≈ 14 dans le groupe sous-tabs) :**
+```python
+# Sous les NAV4, généralement y=14
+# Pas de text-anchor="middle" (aligné à gauche)
+subtabs_pattern = r'<text[^>]*y="14"[^>]*class="text-(primary|muted)"[^>]*>([^<]+)</text>'
+```
+
+### 5.2 Patterns de détection des ACTIONS
+
+```python
+action_patterns = [
+    (r'.*→$', 'link'),           # Modifier →, Zone DNS →, Commander →
+    (r'^\+\s+.*', 'add'),        # + Ajouter une entrée
+    (r'^↻\s+.*', 'refresh'),     # ↻ Rafraîchir
+    (r'^Modifier\b', 'edit'),    # Modifier, Modifier TTL
+    (r'^Supprimer\b', 'delete'),
+    (r'^Activer\b', 'activate'),
+    (r'^Désactiver\b', 'deactivate'),
+    (r'^Desactiver\b', 'deactivate'),  # Sans accent
+    (r'^Commander\b', 'order'),
+    (r'^Exporter\b', 'export'),
+    (r'^Importer\b', 'import'),
+    (r'^Configurer\b', 'config'),
+    (r'^Gérer\b', 'button'),
+    (r'^Gerer\b', 'button'),      # Sans accent
+    (r'^Voir\b', 'view'),
+]
+```
+
+### 5.3 Extraction des coordonnées
+
+Pour chaque `<text>` détecté, extraire X et Y :
+
+```xml
+<text x="180" y="185" class="text-primary" font-size="11">Modifier →</text>
+```
+
+→ Résultat JSON :
+```json
+{"label": "Modifier →", "type": "link", "x": 180, "y": 185, "url": "..."}
+```
+
+---
+
+## 6. GÉNÉRATION HTML (Phase GENERATE)
+
+### 6.1 Matching par coordonnées
+
+Utiliser les coordonnées X/Y du JSON pour trouver le bon `<text>` :
+
+```python
+def find_and_wrap_text(svg_content, label, url, x, y, tolerance=5):
+    """
+    Trouve le <text> avec le label aux coordonnées X,Y (±tolérance)
+    et l'enveloppe avec <a href>
+    """
+    # Pattern avec coordonnées exactes
+    pattern = rf'(<text[^>]*x="{x}"[^>]*y="{y}"[^>]*>){re.escape(label)}(</text>)'
+
+    # Si pas trouvé, essayer avec tolérance ±5 pixels
+    for dx in range(-tolerance, tolerance+1):
+        for dy in range(-tolerance, tolerance+1):
+            pattern = rf'(<text[^>]*x="{x+dx}"[^>]*y="{y+dy}"[^>]*>){re.escape(label)}(</text>)'
+            if re.search(pattern, svg_content):
+                replacement = rf'<a href="{url}" style="cursor:pointer">\1{label}\2</a>'
+                return re.sub(pattern, replacement, svg_content, count=1)
+    return svg_content
+```
+
+### 6.2 Ordre de traitement
+
+1. NAV1 (avec coordonnées)
+2. NAV2 (avec coordonnées)
+3. NAV3 (dans LEFT PANEL, avec text-anchor="middle")
+4. NAV4 (dans RIGHT PANEL, avec text-anchor="middle")
+5. SUBTABS (sous NAV4)
+6. ACTIONS (avec coordonnées)
+
+### 6.3 Template HTML final
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{TITLE} - OVHcloud Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="svg-container">
+    <!-- SVG avec liens <a href> injectés -->
+  </div>
+</body>
+</html>
+```
+
+---
+
+## 7. Convention de nommage (alignée NAV3/NAV4)
+
+### 7.1 Mapping SVG → HTML (avec NAV3)
+
+| Pattern SVG | Chemin HTML |
+|-------------|-------------|
+| `target_.{nav1}.{nav2}.{nav3}.{nav4}.svg` | `/{nav1}/{nav2}/{nav3}/{nav4}.html` |
+| `target_.{nav1}.{nav2}.{nav3}.{nav4}.modal-{action}.svg` | `/{nav1}/{nav2}/{nav3}/{nav4}/modal-{action}.html` |
+| `target_.{nav1}.{nav2}.index.svg` | `/{nav1}/{nav2}/index.html` |
+| `target_.{nav1}.index.svg` | `/{nav1}/index.html` |
+
+### 7.2 Exemples concrets (Hosting)
+
+| Fichier SVG | Fichier HTML | NAV3 | NAV4 |
+|-------------|--------------|------|------|
+| `target_.web-cloud.hosting.general.general.svg` | `/web-cloud/hosting/general/general.html` | general | general |
+| `target_.web-cloud.hosting.general.offer.svg` | `/web-cloud/hosting/general/offer.html` | general | offer |
+| `target_.web-cloud.hosting.general.statistics.svg` | `/web-cloud/hosting/general/statistics.html` | general | statistics |
+| `target_.web-cloud.hosting.sites.multisite.svg` | `/web-cloud/hosting/sites/multisite.html` | sites | multisite |
+| `target_.web-cloud.hosting.sites.ssl.svg` | `/web-cloud/hosting/sites/ssl.html` | sites | ssl |
+| `target_.web-cloud.hosting.expert.ftp.svg` | `/web-cloud/hosting/expert/ftp.html` | expert | ftp |
+| `target_.web-cloud.hosting.expert.database.svg` | `/web-cloud/hosting/expert/database.html` | expert | database |
+| `target_.web-cloud.hosting.expert.cdn.svg` | `/web-cloud/hosting/expert/cdn.html` | expert | cdn |
+
+### 7.3 Exemples concrets (Domain)
+
+| Fichier SVG | Fichier HTML | NAV3 | NAV4 |
+|-------------|--------------|------|------|
+| `target_.web-cloud.domain.general.general.svg` | `/web-cloud/domain/general/general.html` | general | general |
+| `target_.web-cloud.domain.general.contacts.svg` | `/web-cloud/domain/general/contacts.html` | general | contacts |
+| `target_.web-cloud.domain.dns.zone.svg` | `/web-cloud/domain/dns/zone.html` | dns | zone |
+| `target_.web-cloud.domain.dns.dnssec.svg` | `/web-cloud/domain/dns/dnssec.html` | dns | dnssec |
+| `target_.web-cloud.domain.expert.glue.svg` | `/web-cloud/domain/expert/glue.html` | expert | glue |
+| `target_.web-cloud.domain.expert.tasks.svg` | `/web-cloud/domain/expert/tasks.html` | expert | tasks |
+
+### 7.4 Modales
+
+| Fichier SVG | Fichier HTML |
+|-------------|--------------|
+| `target_.web-cloud.hosting.expert.ftp.modal-create.svg` | `/web-cloud/hosting/expert/ftp/modal-create.html` |
+| `target_.web-cloud.hosting.expert.ftp.modal-delete.svg` | `/web-cloud/hosting/expert/ftp/modal-delete.html` |
+| `target_.web-cloud.domain.dns.zone.modal-add.svg` | `/web-cloud/domain/dns/zone/modal-add.html` |
+
+---
+
+## 8. Navigation complète (NAV1, NAV2, NAV3, NAV4, SUBTABS)
+
+### 8.1 NAV1 - Header bleu (y ≈ 32)
+
+Position: y=0-50, background=#000E9C
+
+| Label | URL | X |
+|-------|-----|---|
+| Accueil | `/static/index.html` | 40 |
+| Public Cloud | `/static/public-cloud/index.html` | 110 |
+| Hosted Private Cloud | `/static/private-cloud/index.html` | 210 |
+| Bare Metal Cloud | `/static/bare-metal/index.html` | 370 |
+| Web Cloud | `/static/web-cloud/index.html` | 510 |
+| Network | `/static/network/index.html` | 620 |
+| IAM / Securite | `/static/iam/index.html` | 700 |
+| Licences | `/static/license/index.html` | 810 |
+
+### 8.2 NAV2 - Sous-header (y ≈ 75)
+
+Position: y=50-90, background=#FFFFFF
+
+**Web Cloud :**
+
+| Label | URL | X |
+|-------|-----|---|
+| Accueil | `/static/web-cloud/index.html` | 40 |
+| Domaines et DNS | `/static/web-cloud/domain/index.html` | 110 |
+| Hébergement | `/static/web-cloud/hosting/index.html` | 240 |
+| Wordpress | `/static/web-cloud/wordpress/index.html` | 345 |
+| Emails | `/static/web-cloud/emails/index.html` | 430 |
+| VoIP | `/static/web-cloud/voip/index.html` | 500 |
+| Accès | `/static/web-cloud/access/index.html` | 550 |
+
+### 8.3 NAV3 - Groupement (LEFT PANEL)
+
+**Position :** Dans le LEFT PANEL (280px), **AU-DESSUS** de la barre de recherche.
+**Rôle :** Filtre les NAV4 (tabs) affichés dans le RIGHT PANEL.
+**Style :** Boutons toggle avec `text-anchor="middle"`.
+
+| Section (NAV2) | NAV3 disponibles | Description |
+|----------------|------------------|-------------|
+| Hosting | [Général] [Sites] [Expert] | 3 groupements |
+| Domain | [Général] [DNS] [Expert] | 3 groupements |
+| Emails | [Comptes] [Sécurité] [Avancé] | 3 groupements |
+| VoIP Lines | [Général] [Appels] [Options] | 3 groupements |
+| VoIP Groups | [Dashboard] [Services] [Admin] | 3 groupements |
+| Wordpress | [Général] [Extensions] | 2 groupements |
+
+**Comportement :**
+- Clic sur NAV3 → filtre les NAV4 affichés dans RIGHT PANEL
+- La liste des services (sidebar) reste identique
+- [Général] est le groupement par défaut au chargement
+- Le premier NAV4 du groupement est auto-sélectionné
+
+**JSON :**
+```json
+"nav3": {
+  "active": "Expert",
+  "position": "left_panel",
+  "items": [
+    {"label": "Général", "id": "general", "url": "/static/web-cloud/hosting/general/general.html"},
+    {"label": "Sites", "id": "sites", "url": "/static/web-cloud/hosting/sites/multisite.html"},
+    {"label": "Expert", "id": "expert", "url": "/static/web-cloud/hosting/expert/ftp.html"}
+  ]
+}
+```
+
+### 8.4 NAV4 - Fonction (RIGHT PANEL tabs)
+
+**Position :** Dans le RIGHT PANEL, sous le titre du service.
+**Rôle :** Tabs principaux de navigation par fonction.
+**Style :** Boutons pill avec `text-anchor="middle"`.
+
+**Hosting - NAV4 par groupement NAV3 :**
+
+| NAV3 (Groupement) | NAV4 (Fonction) disponibles |
+|-------------------|----------------------------|
+| **Général** | general, offer, statistics, modules, logs, seo, indy |
+| **Sites** | multisite, ssl |
+| **Expert** | ftp, database, clouddb, cdn, boost, emails, envvars, runtimes, cron, tasks |
+
+**Domain - NAV4 par groupement NAV3 :**
+
+| NAV3 (Groupement) | NAV4 (Fonction) disponibles |
+|-------------------|----------------------------|
+| **Général** | general, contacts, alldom |
+| **DNS** | zone, dnssec, dnsservers, dynhost, spf, dkim, dmarc, arc, caa, bimi |
+| **Expert** | glue, tasks |
+
+**Emails - NAV4 par groupement NAV3 :**
+
+| NAV3 (Groupement) | NAV4 (Fonction) disponibles |
+|-------------------|----------------------------|
+| **Comptes** | accounts, redirections, responders, lists |
+| **Sécurité** | dns-config, antispam, signature |
+| **Avancé** | resources, contacts, audit, devices, tasks |
+
+**JSON :**
+```json
+"nav4": {
+  "active": "FTP",
+  "position": "right_panel",
+  "group": "expert",
+  "items": [
+    {"label": "FTP", "url": "/static/web-cloud/hosting/expert/ftp.html"},
+    {"label": "BDD", "url": "/static/web-cloud/hosting/expert/database.html"},
+    {"label": "CDN", "url": "/static/web-cloud/hosting/expert/cdn.html"}
+  ]
+}
+```
+
+### 8.5 SUBTABS (sous NAV4, optionnel)
+
+**Position :** Sous les tabs NAV4, dans le RIGHT PANEL.
+**Rôle :** Sous-navigation au sein d'une fonction NAV4.
+**Style :** Texte souligné, actif=primary+underline, inactif=muted.
+
+**Exemples de SUBTABS :**
+
+| NAV4 (Fonction) | SUBTABS disponibles |
+|-----------------|---------------------|
+| Database | [Statut] [Statistiques] [Dumps] |
+| Logs | [Logs Web] [Logs Erreurs] |
+| Extensions (WordPress) | [Thèmes] [Plugins] |
+| Consommation (VoIP) | [Appels entrants] [Appels sortants] |
+
+**JSON :**
+```json
+"subtabs": {
+  "active": "Statut",
+  "parent": "database",
+  "items": [
+    {"label": "Statut", "url": "/static/web-cloud/hosting/expert/database.html"},
+    {"label": "Statistiques", "url": "/static/web-cloud/hosting/expert/database-stats.html"},
+    {"label": "Dumps", "url": "/static/web-cloud/hosting/expert/database-dumps.html"}
+  ]
+}
+```
+
+---
+
+## 9. Scripts Python
+
+### 9.1 discover_json_v2.py
+
+Phase 1 : Analyse SVG → Crée JSON (aligné nouvelle terminologie)
+
+```bash
+python3 /home/ubuntu/action-static/discover_json_v2.py web-cloud/hosting
+python3 /home/ubuntu/action-static/discover_json_v2.py web-cloud/hosting/expert/ftp
+```
+
+### 9.2 generate_batch_html_v2.py
+
+Phase 2 : SVG + JSON → HTML
+
+```bash
+python3 /home/ubuntu/action-static/generate_batch_html_v2.py web-cloud/hosting
+python3 /home/ubuntu/action-static/generate_batch_html_v2.py web-cloud/hosting/expert/ftp
+```
+
+---
+
+## 10. Workflow complet
+
+```
+1. DISCOVER   → python3 discover_json_v2.py <nav1>/<nav2>
+               Analyse SVG, crée les fichiers JSON
+
+2. VÉRIFIER   → Inspecter les JSON générés
+               Vérifier nav3, nav4, subtabs, actions
+               Corriger manuellement si nécessaire
+
+3. GENERATE   → python3 generate_batch_html_v2.py <nav1>/<nav2>
+               Combine SVG + JSON → HTML avec liens
+
+4. DÉPLOYER   → /home/ubuntu/aiapp/scripts/D3-deploy_static.sh
+               Synchronise vers /var/www/aiapp/static/
+
+5. TESTER     → https://manager.di2amp.com/static/
+```
+
+---
+
+## 11. Chemins importants
+
+| Élément | Chemin |
+|---------|--------|
+| SVG Source | `/home/ubuntu/target_manager_svg/` |
+| JSON Config | `/home/ubuntu/target_manager_svg/` (à côté du SVG) |
+| HTML Dest | `/home/ubuntu/aiapp/static/` |
+| Scripts | `/home/ubuntu/action-static/` |
+| Déploiement | `/home/ubuntu/aiapp/scripts/D3-deploy_static.sh` |
+| URL Prod | `https://manager.di2amp.com/static/` |
+
+---
+
+## 12. Règles critiques
+
+### 12.1 Toujours utiliser le workflow en 2 phases
+
+```
+SVG → JSON (DISCOVER) → HTML (GENERATE)
+```
+
+**Ne jamais sauter la phase JSON.** Le JSON permet :
+- Vérification manuelle avant génération
+- Debugging plus facile
+- Réutilisation si le SVG change légèrement
+
+### 12.2 Coordonnées X/Y obligatoires
+
+Toujours extraire les coordonnées pour :
+- NAV1 (x, y=32)
+- NAV2 (x, y=75)
+- ACTIONS (x, y variables)
+
+### 12.3 Respecter la hiérarchie NAV3/NAV4
+
+- NAV3 = Groupement (LEFT PANEL) → filtre les NAV4
+- NAV4 = Fonction (RIGHT PANEL) → tabs principaux
+- Ne pas confondre avec l'ancienne terminologie
+
+### 12.4 Gérer les accents
+
+Supporter les variantes avec/sans accents :
+- `entrée` / `entree`
+- `Désactiver` / `Desactiver`
+- `Gérer` / `Gerer`
+
+---
+
+## 13. Debugging
+
+### 13.1 Vérifier le JSON généré
+
+```bash
+# Vérifier structure NAV3/NAV4
+cat /home/ubuntu/target_manager_svg/web-cloud/hosting/expert/target_.web-cloud.hosting.expert.ftp.json | jq '.nav3, .nav4'
+
+# Vérifier les actions
+cat fichier.json | jq '.actions'
+```
+
+### 13.2 Compter les liens dans le HTML
+
+```bash
+grep -c '<a href=' /home/ubuntu/aiapp/static/web-cloud/hosting/expert/ftp.html
+```
+
+### 13.3 Vérifier une action spécifique
+
+```bash
+grep -E 'Modifier|Rafraîchir|Ajouter' /home/ubuntu/aiapp/static/web-cloud/hosting/expert/ftp.html
+```
+
+---
+
+## 14. Résumé des commandes
+
+| Commande | Phase | Description |
+|----------|-------|-------------|
+| `discover <nav1>/<nav2>` | 1 | Analyse SVG → crée JSON |
+| `discover <nav1>/<nav2>/<nav3>/<nav4>` | 1 | Analyse un SVG spécifique |
+| `generate <nav1>/<nav2>` | 2 | SVG + JSON → HTML |
+| `generate <nav1>/<nav2>/<nav3>/<nav4>` | 2 | Génère un HTML spécifique |
+| `deploy` | - | Déploie vers prod |
+| `status` | - | État actuel (SVG/JSON/HTML) |
+| `diff` | - | Liste les fichiers obsolètes |
+
+---
+
+## 15. VALIDATION POST-DISCOVER
+
+### 15.1 Checklist de validation
+
+Après chaque DISCOVER, vérifier :
+
+```bash
+# 1. Vérifier que nav3 et nav4 sont présents
+for json in /home/ubuntu/target_manager_svg/web-cloud/<section>/**/*.json; do
+  nav3=$(jq -r '.nav3.active // "MISSING"' "$json")
+  nav4=$(jq -r '.nav4.active // "MISSING"' "$json")
+  echo "$json: nav3=$nav3, nav4=$nav4"
+done
+
+# 2. Vérifier que toutes les URLs pointent vers des pages existantes
+for json in /home/ubuntu/target_manager_svg/web-cloud/<section>/**/*.json; do
+  jq -r '.. | .url? // empty' "$json" | while read url; do
+    target="${url#/static/}"
+    if [ ! -f "/home/ubuntu/aiapp/static/$target" ] && [ "$url" != "#" ]; then
+      echo "❌ MANQUANT: $target (référencé dans $json)"
+    fi
+  done
+done
+```
+
+### 15.2 Erreurs courantes
+
+| Erreur | Cause | Solution |
+|--------|-------|----------|
+| `nav3` manquant | Ancien format JSON | Régénérer avec nouveau discover |
+| `nav4` au lieu de tabs | Ancien naming | Migrer JSON |
+| URL vers `#` | Action sans page | OK si action API, sinon corriger |
+| URL vers page inexistante | SVG manquant | Créer le SVG ou corriger l'URL |
+
+---
+
+## 16. PAGES REDONDANTES
+
+### 16.1 Cas identifié : index.svg vs general.svg
+
+Certaines sections ont deux pages avec le même contenu :
+- `index.svg` : point d'entrée (landing page)
+- `general.svg` : onglet "Général" (première fonction NAV4)
+
+### 16.2 Règle de gestion
+
+| Situation | Action |
+|-----------|--------|
+| `index.svg` = landing page vide | Rediriger vers `general/general.html` |
+| `index.svg` = contenu différent | Garder les deux |
+| `index.svg` = doublon exact | Supprimer `index.svg` |
+
+---
+
+## 17. MAPPINGS SPÉCIFIQUES PAR SECTION
+
+### 17.1 Pourquoi des mappings spécifiques ?
+
+Chaque section a ses propres conventions d'actions et URLs cibles.
+Le script `discover_json_v2.py` utilise un dictionnaire `section_mapping`.
+
+### 17.2 Mapping Hosting (avec NAV3)
+
+```python
+"hosting": {
+    # Actions groupement Expert
+    "modifier utilisateur ftp": "/static/web-cloud/hosting/expert/ftp/modal-edit.html",
+    "ajouter utilisateur ftp": "/static/web-cloud/hosting/expert/ftp/modal-create.html",
+    "créer base de données": "/static/web-cloud/hosting/expert/database/modal-create.html",
+
+    # Actions groupement Sites
+    "ajouter un domaine": "/static/web-cloud/hosting/sites/multisite/modal-add.html",
+    "commander ssl": "/static/web-cloud/hosting/sites/ssl/modal-order.html",
+
+    # Actions groupement Général
+    "modifier l'offre": "/static/web-cloud/hosting/general/offer/modal-change.html",
+}
+```
+
+### 17.3 Mapping Domain (avec NAV3)
+
+```python
+"domain": {
+    # Actions groupement Général
+    "modifier →": "/static/web-cloud/domain/general/contacts.html",
+    "↻ renouveler": "/static/web-cloud/domain/general/general/modal-renew.html",
+
+    # Actions groupement DNS
+    "+ ajouter une entrée": "/static/web-cloud/domain/dns/zone/modal-add.html",
+    "modifier ttl": "/static/web-cloud/domain/dns/zone/modal-ttl.html",
+    "activer dnssec": "/static/web-cloud/domain/dns/dnssec/modal-enable.html",
+}
+```
+
+---
+
+## 18. RÉPERTOIRES DE SUIVI
+
+### 18.1 Structure
+
+```
+/home/ubuntu/action-static/
+├── todo/                    # SVG à créer (pages manquantes)
+│   ├── web-cloud.hosting.txt
+│   ├── web-cloud.domain.txt
+│   └── web-cloud.voip.txt
+├── toremove/                # SVG à supprimer (doublons)
+│   └── duplicates.txt
+└── tmp/                     # Backups temporaires
+```
+
+### 18.2 Format fichiers todo (avec NAV3/NAV4)
+
+```
+=== SVG manquants pour web-cloud.hosting ===
+Date: 2026-01-02
+
+NAV3: expert
+❌ target_.web-cloud.hosting.expert.ftp.modal-create.svg
+❌ target_.web-cloud.hosting.expert.database.modal-create.svg
+
+NAV3: sites
+❌ target_.web-cloud.hosting.sites.ssl.modal-order.svg
+
+NAV3: general
+✅ Tous les SVG présents
+```
+
+---
+
+## 19. SUBTABS (anciennement NAV4 dans v1)
+
+### 19.1 Définition
+
+SUBTABS = sous-onglets à l'intérieur d'un NAV4 (Fonction).
+Ce ne sont **PAS** des NAV4, mais un niveau optionnel de sous-navigation.
+
+### 19.2 Détection
+
+- Position : sous les tabs NAV4 (y variable selon page)
+- PAS de `text-anchor="middle"` (aligné à gauche généralement)
+- Classe `text-primary` (actif) ou `text-muted` (inactif)
+
+```xml
+<g transform="translate(0, 70)">
+  <text x="16" y="14" class="text-primary" font-size="12" font-weight="600">Thèmes</text>
+  <text x="80" y="14" class="text-muted" font-size="12">Plugins</text>
+</g>
+```
+
+### 19.3 JSON
+
+```json
+"subtabs": {
+  "active": "Thèmes",
+  "parent": "extensions",
+  "items": [
+    {"label": "Thèmes", "url": "/static/web-cloud/wordpress/extensions/themes.html"},
+    {"label": "Plugins", "url": "/static/web-cloud/wordpress/extensions/plugins.html"}
+  ]
+}
+```
+
+### 19.4 Sections avec SUBTABS
+
+| Section | NAV4 parent | SUBTABS |
+|---------|-------------|---------|
+| WordPress | Extensions | Thèmes, Plugins |
+| Hosting | Database | Statut, Statistiques, Dumps |
+| Hosting | Logs | Logs Web, Logs Erreurs |
+| VoIP | Consommation | Appels entrants, Appels sortants |
+
+---
+
+## 20. LIENS EXTERNES
+
+### 20.1 Définition
+
+Liens qui pointent vers des ressources externes (pas de page HTML interne).
+
+**RÈGLE :** Tous les liens externes pointent vers `/static/lien_externe.html`
+
+### 20.2 Types de liens externes
+
+| Label | Type | Destination |
+|-------|------|-------------|
+| `📝 Admin WP` | Externe | `/static/lien_externe.html` |
+| `🌐 Visiter` | Externe | `/static/lien_externe.html` |
+| `Guides` | Externe | `/static/lien_externe.html` |
+| `https://...` | URL affichée | `/static/lien_externe.html` |
+
+### 20.3 JSON
+
+```json
+{
+  "label": "📝 Admin WP",
+  "type": "external",
+  "x": 50,
+  "y": 19,
+  "url": "/static/lien_externe.html"
+}
+```
+
+---
+
+## 21. BOUTONS MODAUX
+
+### 21.1 Définition
+
+Boutons dans les modales (Annuler, Créer, Supprimer, etc.).
+
+### 21.2 Types de boutons
+
+| Label | Type | URL cible |
+|-------|------|-----------|
+| `Annuler` | cancel | Page parent |
+| `Fermer` | close | Page parent |
+| `Créer` | submit | `tasks.html` |
+| `Enregistrer` | submit | Page parent |
+| `Supprimer` | danger | `tasks.html` puis `index.html` |
+
+### 21.3 Détermination de l'URL parent (avec NAV3/NAV4)
+
+```python
+def get_parent_page(modal_filepath):
+    """
+    /web-cloud/hosting/expert/ftp/modal-create.html
+    → /web-cloud/hosting/expert/ftp.html
+
+    /web-cloud/domain/dns/zone/modal-add.html
+    → /web-cloud/domain/dns/zone.html
+    """
+    # Remonter d'un niveau depuis le dossier modal
+    parent_dir = os.path.dirname(modal_filepath)
+    nav4 = os.path.basename(parent_dir)
+    parent_parent = os.path.dirname(parent_dir)
+    return f"{parent_parent}/{nav4}.html"
+```
+
+---
+
+## 22. EMOJIS DANS LES LABELS
+
+### 22.1 Emojis courants
+
+| Emoji | Signification | Type d'action |
+|-------|---------------|---------------|
+| 📝 | Admin/Édition | Lien externe |
+| 🌐 | Web/Visiter | Lien externe |
+| 🗑 | Supprimer/Vider | Action dangereuse |
+| ↩ | Restaurer | Action de backup |
+| 🔒 | SSL/Sécurité | Action modale |
+| 🔑 | Mot de passe | Action modale |
+| ⬆ | Mise à jour | Action API |
+| 💡 | Conseil | Informatif (non cliquable) |
+| ⚠️ | Avertissement | Informatif (non cliquable) |
+
+---
+
+## 23. CATÉGORIES D'ÉLÉMENTS NON CLIQUABLES
+
+### 23.1 Classification
+
+| Catégorie | Exemples | Action |
+|-----------|----------|--------|
+| **Externe** | Admin WP, Visiter, Guides | `href="/static/lien_externe.html"` |
+| **API** | Vider cache, MAJ, Rafraîchir | `href="tasks.html"` |
+| **Modal** | Restaurer, SSL, Supprimer | `href="modal-xxx.html"` |
+| **Informatif** | URLs affichées, badges | Ne pas wrapper |
+
+### 23.2 Résolution
+
+| Si catégorie | Alors |
+|--------------|-------|
+| Externe | `<a href="/static/lien_externe.html">` |
+| API | `<a href="tasks.html">` |
+| Modal | `<a href="modal-xxx.html">` |
+| Informatif | Laisser tel quel |
+
+---
+
+## 24. FORMAT FICHIERS TODO (avec NAV3/NAV4)
+
+### 24.1 Nouveau format de nommage
+
+**Format :** `{nav1}.{nav2}.txt`
+
+Exemples :
+- `web-cloud.hosting.txt`
+- `web-cloud.domain.txt`
+- `web-cloud.voip.txt`
+
+### 24.2 Contenu du fichier
+
+```
+=== SVG manquants pour web-cloud.hosting ===
+Date: 2026-01-02
+
+NAV3: general (Groupement Général)
+├── NAV4: general ✅
+├── NAV4: offer ✅
+├── NAV4: statistics ✅
+├── NAV4: modules ✅
+│   └── modal-install ❌ MANQUANT
+├── NAV4: logs ✅
+├── NAV4: seo ✅
+└── NAV4: indy ✅
+
+NAV3: sites (Groupement Sites)
+├── NAV4: multisite ✅
+│   ├── modal-add ❌ MANQUANT
+│   └── modal-edit ✅
+└── NAV4: ssl ✅
+    └── modal-order ❌ MANQUANT
+
+NAV3: expert (Groupement Expert)
+├── NAV4: ftp ✅
+│   ├── modal-create ❌ MANQUANT
+│   └── modal-delete ✅
+├── NAV4: database ✅
+...
+
+Total: 4 SVG manquants
+```
+
+---
+
+## 25. MODES D'EXÉCUTION
+
+### 25.1 Deux environnements
+
+| Mode | Interface | Actions disponibles |
+|------|-----------|---------------------|
+| **Web** | claude.ai/chat | Toutes |
+| **Shell** | `claude` CLI | Toutes + filesystem direct |
+
+### 25.2 Format homogène des commandes
+
+```
+<action> [<chemin>] [--options]
+```
+
+**Chemins (alignés NAV1/NAV2/NAV3/NAV4) :**
+- `web-cloud` → Tout l'univers
+- `web-cloud/hosting` → Toute la section
+- `web-cloud/hosting/expert` → Tout le groupement NAV3
+- `web-cloud/hosting/expert/ftp` → Une fonction NAV4 spécifique
+
+**Exemples :**
+- `discover web-cloud/hosting` → Analyse tous les SVG hosting
+- `generate web-cloud/hosting/expert/ftp` → Génère ftp.html uniquement
+- `check web-cloud/domain/dns` → Vérifie le groupement DNS
+
+---
+
+## 26. ACTIONS STANDARD
+
+### 26.1 Action `menu`
+
+Affiche toutes les actions disponibles avec leur description.
+
+**Output attendu :**
+```
+----------------*--------------------------*--------------------------------------------------------------------------------
+                              STATIC SITE GENERATOR - SVG → JSON → HTML
+                              (Aligné terminologie NAV1/NAV2/NAV3/NAV4)
+----------------*--------------------------*--------------------------------------------------------------------------------
+action          | parametres               | explication
+----------------*--------------------------*--------------------------------------------------------------------------------
+                |                          |
+    NAVIGATION  |                          |
+----------------*--------------------------*--------------------------------------------------------------------------------
+init            |                          | reload les prompts
+menu            |                          | afficher ce menu
+context         | <chemin>                 | changer le contexte (ex: context web-cloud/hosting)
+----------------*--------------------------*--------------------------------------------------------------------------------
+                |                          |
+    ANALYSE     |                          |
+----------------*--------------------------*--------------------------------------------------------------------------------
+status          |                          | état global: compter SVG/JSON/HTML
+status          | NAV1/NAV2                | état d'une section
+status          | NAV1/NAV2/NAV3           | état d'un groupement
+diff            |                          | comparer dates SVG/JSON/HTML
+check           | <chemin>                 | vérifier liens 404, nav3/nav4 manquants
+analyze         | NAV1/NAV2/NAV3/NAV4      | analyse détaillée d'une page
+todo            |                          | afficher tous les SVG manquants
+----------------*--------------------------*--------------------------------------------------------------------------------
+                |                          |
+    GÉNÉRATION  |                          |
+----------------*--------------------------*--------------------------------------------------------------------------------
+discover        | <chemin>                 | Phase 1: SVG → JSON
+generate        | <chemin>                 | Phase 2: JSON → HTML
+fix             | <chemin>                 | corriger automatiquement
+----------------*--------------------------*--------------------------------------------------------------------------------
+                |                          |
+    DÉPLOIEMENT |                          |
+----------------*--------------------------*--------------------------------------------------------------------------------
+deploy          |                          | déployer tout vers prod
+----------------*--------------------------*--------------------------------------------------------------------------------
+
+📍 Contexte actuel: {CONTEXT}
+
+Exemples:
+  discover web-cloud/hosting              → analyse tous les SVG, crée les JSON
+  generate web-cloud/hosting/expert/ftp   → génère ftp.html uniquement
+  check web-cloud/domain/dns              → vérifie le groupement DNS
+```
+
+### 26.2 Actions par niveau
+
+| Action | NAV1 | NAV2 | NAV3 | NAV4 | Description |
+|--------|:----:|:----:|:----:|:----:|-------------|
+| `status` | ✅ | ✅ | ✅ | ❌ | État global ou section |
+| `diff` | ✅ | ✅ | ✅ | ❌ | Compare au niveau section |
+| `discover` | ✅ | ✅ | ✅ | ✅ | Analyse SVG |
+| `generate` | ✅ | ✅ | ✅ | ✅ | Génère HTML |
+| `check` | ✅ | ✅ | ✅ | ✅ | Vérifie liens |
+| `analyze` | ❌ | ❌ | ❌ | ✅ | Analyse une page |
+| `fix` | ❌ | ✅ | ✅ | ✅ | Corrige problèmes |
+| `todo` | ✅ | ✅ | ✅ | ❌ | SVG manquants |
+| `deploy` | ✅ | ❌ | ❌ | ❌ | Déploie tout |
+
+---
+
+## 27. CONTEXTE DE NAVIGATION (aligné NAV1/NAV2/NAV3/NAV4)
+
+### 27.1 Hiérarchie des chemins
+
+```
+<NAV1>/<NAV2>/<NAV3>/<NAV4>
+```
+
+| Niveau | Exemple | Description |
+|--------|---------|-------------|
+| NAV1 | `web-cloud` | Univers principal |
+| NAV2 | `web-cloud/hosting` | Section (Produit) |
+| NAV3 | `web-cloud/hosting/expert` | Groupement (LEFT PANEL) |
+| NAV4 | `web-cloud/hosting/expert/ftp` | Fonction (RIGHT PANEL) |
+
+### 27.2 Arborescence NAV complète
+
+```
+NAV1: web-cloud/
+│
+├── NAV2: hosting/
+│   ├── NAV3: general/                    # Groupement [Général]
+│   │   ├── NAV4: general                 # Tab Home
+│   │   ├── NAV4: offer                   # Tab Offre
+│   │   ├── NAV4: statistics              # Tab Statistiques
+│   │   ├── NAV4: modules                 # Tab Modules
+│   │   ├── NAV4: logs                    # Tab Logs
+│   │   │   └── subtabs: web, errors
+│   │   ├── NAV4: seo                     # Tab SEO
+│   │   └── NAV4: indy                    # Tab Indy
+│   │
+│   ├── NAV3: sites/                      # Groupement [Sites]
+│   │   ├── NAV4: multisite               # Tab Multisite
+│   │   └── NAV4: ssl                     # Tab SSL
+│   │
+│   └── NAV3: expert/                     # Groupement [Expert]
+│       ├── NAV4: ftp                     # Tab FTP-SSH
+│       ├── NAV4: database                # Tab BDD
+│       │   └── subtabs: status, stats, dumps
+│       ├── NAV4: clouddb                 # Tab BDD Cloud
+│       ├── NAV4: cdn                     # Tab CDN
+│       ├── NAV4: boost                   # Tab Boost
+│       ├── NAV4: emails                  # Tab Emails
+│       ├── NAV4: envvars                 # Tab Variables
+│       ├── NAV4: runtimes                # Tab Runtimes
+│       ├── NAV4: cron                    # Tab Cron
+│       └── NAV4: tasks                   # Tab Tâches
+│
+├── NAV2: domain/
+│   ├── NAV3: general/
+│   │   └── NAV4: general, contacts, alldom
+│   ├── NAV3: dns/
+│   │   └── NAV4: zone, dnssec, dnsservers, dynhost, spf, dkim, dmarc, arc, caa, bimi
+│   └── NAV3: expert/
+│       └── NAV4: glue, tasks
+│
+├── NAV2: wordpress/
+│   ├── NAV3: general/
+│   │   └── NAV4: general, domains, performance, backups, tasks
+│   └── NAV3: extensions/
+│       └── NAV4: extensions
+│           └── subtabs: themes, plugins
+│
+├── NAV2: emails/
+│   ├── NAV3: general/
+│   │   └── NAV4: accounts, redirections, responders, lists
+│   ├── NAV3: security/
+│   │   └── NAV4: dns-config, antispam, signature
+│   └── NAV3: advanced/
+│       └── NAV4: resources, contacts, audit, devices, tasks
+│
+└── NAV2: voip/
+    ├── lines/
+    │   ├── NAV3: general/
+    │   │   └── NAV4: general, phone, consumption, options
+    │   └── NAV3: calls/
+    │       └── NAV4: calls, forward, voicemail
+    ├── groups/
+    │   └── NAV3: ...
+    ├── numbers/
+    │   └── NAV3: ...
+    └── fax/
+        └── NAV3: ...
+
+NAV1: public-cloud/
+├── NAV2: instances, block-storage, object-storage, databases...
+
+NAV1: bare-metal/
+├── NAV2: dedicated, vps, ip, vrack, nasha...
+
+NAV1: private-cloud/
+├── NAV2: vmware, nutanix...
+
+NAV1: network/
+├── NAV2: cdn, iplb, vrack...
+```
+
+---
+
+## 28. RÈGLES DE LIENS OBLIGATOIRES
+
+### 28.1 Principe fondamental
+
+**TOUT élément visuellement cliquable DOIT avoir un `<a href>`.**
+
+### 28.2 Mapping des destinations par type
+
+| Bouton | Destination |
+|--------|-------------|
+| **× (close)** | Page parent NAV4 |
+| **Annuler** | Page parent NAV4 |
+| **Enregistrer** | Page parent NAV4 |
+| **Supprimer** (danger) | `tasks.html` |
+| **Créer** | `tasks.html` |
+| **Actions API** | `tasks.html` |
+| **Liens externes** | `/static/lien_externe.html` |
+
+### 28.3 INTERDICTION DE `href="#"`
+
+**RÈGLE ABSOLUE:** Le lien `href="#"` est **INTERDIT** car il ne navigue nulle part.
+
+**Remplacement obligatoire :**
+
+| Type d'élément | Destination correcte |
+|----------------|----------------------|
+| Icône 🌐 | `/static/lien_externe.html` |
+| Liens domaine | `/static/lien_externe.html` |
+| Actions API | `tasks.html` |
+| Boutons modaux | Page parent ou `tasks.html` |
+
+---
+
+## 29. MIGRATION DEPUIS v1
+
+### 29.1 Correspondance ancienne/nouvelle terminologie
+
+| Ancien (v1) | Nouveau (v2) | Position |
+|-------------|--------------|----------|
+| `nav3` (tabs) | `nav4` | RIGHT PANEL |
+| `nav4` (sub-tabs) | `subtabs` | RIGHT PANEL (sous nav4) |
+| - | `nav3` (nouveau) | LEFT PANEL |
+
+### 29.2 Script de migration JSON
+
+```python
+# migrate_json_v1_to_v2.py
+
+def migrate(json_data):
+    # 1. Renommer nav3 → nav4
+    if 'nav3' in json_data:
+        json_data['nav4'] = json_data.pop('nav3')
+        json_data['nav4']['position'] = 'right_panel'
+
+    # 2. Renommer nav4 → subtabs
+    if 'nav4' in json_data and is_subtabs(json_data['nav4']):
+        json_data['subtabs'] = json_data.pop('nav4')
+
+    # 3. Ajouter nav3 groupement
+    nav3_id = infer_nav3_from_filename(json_data['meta']['svg_source'])
+    json_data['nav3'] = {
+        'active': nav3_id.capitalize(),
+        'position': 'left_panel',
+        'items': get_nav3_items_for_section(json_data['meta']['nav2'])
+    }
+
+    # 4. Mettre à jour meta
+    json_data['meta']['nav3'] = nav3_id
+    json_data['meta']['nav4'] = infer_nav4_from_filename(json_data['meta']['svg_source'])
+
+    return json_data
+```
+
+### 29.3 Script de renommage fichiers SVG
+
+```bash
+# rename_svg_v1_to_v2.sh
+
+# Exemple: target_.web-cloud.hosting.ftp.svg
+# Devient: target_.web-cloud.hosting.expert.ftp.svg
+
+# Mapping par défaut
+declare -A NAV3_MAP=(
+  ["ftp"]="expert" ["database"]="expert" ["cdn"]="expert" ["cron"]="expert"
+  ["ssl"]="sites" ["multisite"]="sites"
+  ["general"]="general" ["offer"]="general" ["statistics"]="general"
+)
+```
+
+---
+
+## 30. CHECKLIST FINALE
+
+### Avant DISCOVER
+- [ ] SVG source existe avec convention `target_.{nav1}.{nav2}.{nav3}.{nav4}.svg`
+- [ ] TXT documentation existe
+
+### Après DISCOVER
+- [ ] JSON contient `nav3` (groupement, LEFT PANEL)
+- [ ] JSON contient `nav4` (fonction, RIGHT PANEL)
+- [ ] JSON contient `subtabs` si applicable
+- [ ] JSON contient `actions` avec coordonnées X/Y
+- [ ] Toutes les URLs pointent vers des pages existantes ou `tasks.html`
+- [ ] Pas de `href="#"`
+
+### Après GENERATE
+- [ ] HTML généré avec tous les liens
+- [ ] NAV1, NAV2, NAV3, NAV4 cliquables
+- [ ] Actions cliquables
+- [ ] Test navigation fonctionnel
+
+### Avant DEPLOY
+- [ ] `check <section>` sans erreur
+- [ ] Test local OK
+
+---
+
+================================================================================
+FIN PROMPT STATIC v2 (Aligné terminologie officielle NAV1-NAV4)
+================================================================================

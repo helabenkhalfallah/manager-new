@@ -1,0 +1,72 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.orders.svg
+Route:   /web-cloud/voip/{billingAccount}/orders
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| ovh-telecom-123       | Route param {billingAccount}                  |
+| #ORD-2024-001234      | GET orders → orderId                          |
+| Line SIP             | orders[].type                                 |
+| 3 nouvelles lines    | orders[].description                          |
+| En cours              | orders[].status                               |
+| 28/12/2024            | orders[].date                                 |
+| 12 commandes          | Compteur pagination                           |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des groupes
+4. RIGHT PANEL
+   - Header: Groupe + breadcrumb /Commandes
+   - NAV3: Dashboard | General | Services | [Commandes] | Portabilité | Facturation
+   - Toolbar: Refresh, Recherche, Filtres (Type, Statut), + Nouvelle commande
+   - Table commandes: Référence, Type, Description, Statut, Date, Actions
+
+# COLONNES TABLE
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Référence | 160px | ID commande #ORD-XXXX |
+| Type | 170px | Badge (Line SIP/Number/Trunk/Fax) |
+| Description | 250px | Texte descriptif |
+| Statut | 150px | Badge (En cours/Livrée/Annulée) |
+| Date | 150px | Format DD/MM/YYYY |
+| Actions | 100px | Lien "Details →" |
+
+# TYPES DE COMMANDE
+| Type | Couleur Badge | Description |
+|------|---------------|-------------|
+| Line SIP | Bleu #DBEAFE | Nouvelles lines téléphoniques |
+| Number | Vert #DEF7EC | Numbers géographiques/spéciaux |
+| Trunk SIP | Violet #F3E8FF | Access opérateur |
+| Fax | Orange #FEF3C7 | Lines fax virtuelles |
+
+# STATUTS COMMANDE
+| Statut | Couleur Badge | Description |
+|--------|---------------|-------------|
+| En cours | Orange #FEF3C7 | Commande en traitement |
+| Livrée | Vert #DEF7EC | Commande finalisée |
+| Annulée | Rouge #FEE2E2 | Commande annulée |
+| En attente | Gris #F3F4F6 | En attente de paiement/validation |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic ↻ → Rafraîchir liste
+- Clic filtre Type → Filtrer par type de commande
+- Clic filtre Statut → Filtrer par statut
+- Clic "+ Nouvelle commande" → Assistant commande
+- Clic "Details →" → Page detail commande
+
+# API ENDPOINTS
+GET /telephony/{ba}/order → Liste des commandes
+GET /telephony/{ba}/order/{id} → Detail commande
+POST /telephony/{ba}/order → Nouvelle commande
+GET /telephony/{ba}/order/{id}/status → Statut commande
+
+================================================================================

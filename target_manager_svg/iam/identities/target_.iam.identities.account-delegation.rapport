@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.identities.account-delegation.svg
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+CRITERES VERIFIES:
+================================================================================
+
+[OK]   viewBox: "0 0 1440 900"
+
+[OK]   NAV1 height: 50px
+       - <rect width="1440" height="50" class="bg-header"/>
+
+[OK]   NAV2: Present a y=50
+       - <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+       - Ligne separatrice a y=89
+
+[OK]   Structure panels conforme
+       - Modal overlay presente
+       - Design system respecte
+
+================================================================================
+REMARQUES:
+================================================================================
+
+- Page de type modal (delegation de compte)
+- Structure NAV1/NAV2 correcte
+- Dimensions et positionnement conformes au design system
+
+================================================================================

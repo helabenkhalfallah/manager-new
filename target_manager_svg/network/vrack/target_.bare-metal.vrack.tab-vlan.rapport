@@ -1,0 +1,6 @@
+DEVIATION: Canvas viewBox="0 0 1440 800" (expected 0 0 1440 900)
+DEVIATION: NAV1 height=60px (expected 50px)
+DEVIATION: NAV2 missing (sidebar starts at y=60)
+DEVIATION: LEFT PANEL x=0 width=240px (expected x=24 width=280px)
+DEVIATION: Content area starts at y=100 (expected y=105)
+DEVIATION: RIGHT PANEL structure non-standard (content at x=280, not x=320)

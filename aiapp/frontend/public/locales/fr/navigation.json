@@ -1,0 +1,114 @@
+{
+  "loading": "Chargement...",
+  "universes": {
+    "general": "General",
+    "home": "Accueil",
+    "publicCloud": "Public Cloud",
+    "privateCloud": "Hosted Private Cloud",
+    "bareMetal": "Bare Metal Cloud",
+    "webCloud": "Web Cloud",
+    "network": "Network",
+    "iam": "IAM / Sécurité",
+    "license": "Licences",
+    "telecom": "Telecom"
+  },
+  "sections": {
+    "general": {
+      "general": "General",
+      "account": "Mon compte",
+      "billing": "Facturation",
+      "support": "Support",
+      "carbon": "Carbon Calculator",
+      "api": "API"
+    },
+    "home": {
+      "dashboard": "Tableau de bord",
+      "account": "Mon compte",
+      "billing": "Facturation",
+      "support": "Support",
+      "carbon": "Carbon Calculator",
+      "api": "API"
+    },
+    "publicCloud": {
+      "home": "Accueil",
+      "project": "Projet",
+      "instances": "Instances",
+      "blockStorage": "Block Storage",
+      "objectStorage": "Object Storage",
+      "databases": "Databases",
+      "kubernetes": "Kubernetes",
+      "registry": "Container Registry",
+      "ai": "AI & Machine Learning",
+      "loadBalancer": "Load Balancer"
+    },
+    "privateCloud": {
+      "home": "Accueil",
+      "vmware": "VMware",
+      "nutanix": "Nutanix",
+      "sap": "SAP HANA"
+    },
+    "bareMetal": {
+      "home": "Accueil",
+      "dedicated": "Serveurs dédiés",
+      "vps": "VPS",
+      "nasha": "NAS-HA",
+      "netapp": "NetApp",
+      "housing": "Housing"
+    },
+    "webCloud": {
+      "home": "Accueil",
+      "domainsDns": "Domaines & DNS",
+      "hosting": "Hébergement",
+      "wordpress": "WordPress",
+      "emails": "Emails & Collab",
+      "voip": "VoIP",
+      "access": "Accès"
+    },
+    "network": {
+      "home": "Accueil",
+      "ip": "IP",
+      "vrack": "vRack",
+      "loadBalancer": "Load Balancer",
+      "cdn": "CDN",
+      "cloudConnect": "Cloud Connect",
+      "vrackServices": "vRack Services",
+      "security": "Network Security"
+    },
+    "iam": {
+      "home": "Identités & Accès",
+      "secret": "Secret Manager",
+      "okms": "Key Management",
+      "hsm": "Hardware Security Module",
+      "dbaasLogs": "Logs Data Platform",
+      "metrics": "Metrics & Monitoring"
+    },
+    "license": {
+      "home": "Licences"
+    }
+  },
+  "sidebar": {
+    "viewList": "Vue liste",
+    "viewGrid": "Vue grille",
+    "search": "Rechercher...",
+    "list": "Liste",
+    "all": "Tout",
+    "noResults": "Aucun résultat"
+  },
+  "userMenu": {
+    "account": "Mon compte",
+    "billing": "Facturation",
+    "support": "Support",
+    "logout": "Déconnexion",
+    "supportLevel": {
+      "standard": "Standard",
+      "premium": "Premium",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "role": {
+      "admin": "Administrateur",
+      "technical": "Technique",
+      "billing": "Facturation"
+    }
+  }
+}

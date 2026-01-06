@@ -1,0 +1,15 @@
+{
+  "title": "Anti-DDoS Game",
+  "description": "DDoS protection for game servers.",
+  "loading": "Loading...",
+  "empty": "No Anti-DDoS Game service",
+  "tabs": {
+    "summary": "Summary",
+    "general": "Information",
+    "profils": "Profiles",
+    "profiles": "Profiles",
+    "statistiques": "Statistics",
+    "statistics": "Statistics",
+    "tasks": "Tasks"
+  }
+}

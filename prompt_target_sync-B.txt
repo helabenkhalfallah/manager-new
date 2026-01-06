@@ -1,0 +1,223 @@
+# =============================================================================
+# PROMPT: SYNC-B - Extraction Arborescence Actuelle new_manager
+# =============================================================================
+#
+# OBJECTIF: Extraire l'arborescence actuelle du new_manager (aiapp/frontend/...)
+#           pour comparaison avec l'arborescence cible (générée par SYNC-A)
+#
+# PREREQUIS: SYNC-A doit être terminé (sync-arbo.global.target.txt existe)
+#
+# MODE D'EXECUTION: Automatique, par lots progressifs, sans intervention humaine
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PROMPT PRECEDENT
+# -----------------------------------------------------------------------------
+#
+# SYNC-A: /home/ubuntu/prompt_target_sync-A.txt
+#   - Tâches 0-3: Extraction arbo cible depuis prompt_target.*.txt
+#   - Output: sync-arbo.global.target.txt
+#
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# REGLES ABSOLUES
+# -----------------------------------------------------------------------------
+
+INTERDIT:
+  - Scripts Bash ou Python (tout doit être fait par le LLM)
+  - Hallucinations (ne rien inventer, tout doit venir des fichiers sources)
+  - Sauter des étapes (chaque tâche doit être TERMINEE avant la suivante)
+
+OBLIGATOIRE:
+  - Traiter par lots de 5 répertoires maximum à la fois
+  - Vérifier la complétion de chaque étape avant de continuer
+  - Boucler automatiquement si une vérification échoue
+
+# -----------------------------------------------------------------------------
+# CHEMINS DE REFERENCE
+# -----------------------------------------------------------------------------
+
+INPUT (à scanner):
+  - /home/ubuntu/aiapp/frontend/src/pages/          # Code React
+  - /home/ubuntu/aiapp/frontend/public/locales/     # Traductions
+
+OUTPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo-global-current.txt       # Arbo répertoires
+  - /home/ubuntu/action-code/todo/sync-arbo-global-current-files.txt # Liste fichiers
+
+REFERENCE (de SYNC-A):
+  - /home/ubuntu/action-code/todo/sync-arbo.global.target.txt        # Arbo cible
+
+# =============================================================================
+# TACHE 4: EXTRACTION ARBORESCENCE ACTUELLE
+# =============================================================================
+
+## SOUS-TACHE 4a: Lister les répertoires
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Scanner récursivement les répertoires:
+     - /home/ubuntu/aiapp/frontend/src/pages/
+     - /home/ubuntu/aiapp/frontend/public/locales/
+
+  2. Traiter par lots de 5 répertoires de premier niveau (NAV1):
+     - Lister chaque NAV1 et ses sous-répertoires
+     - Annoter avec le niveau de navigation
+
+  3. Écrire dans sync-arbo-global-current.txt:
+     ```
+     # =================================================================
+     # ARBORESCENCE ACTUELLE - new_manager
+     # =================================================================
+     # Généré le: YYYY-MM-DD HH:MM
+     # Source: aiapp/frontend/src/pages/ + public/locales/
+     # =================================================================
+
+     # --- PAGES ---
+     aiapp/frontend/src/pages/
+     ├── bare-metal/                         # NAV1
+     │   ├── dedicated/                      # NAV2
+     │   │   ├── tabs/                       # (legacy - à migrer)
+     │   │   │   ├── general/                # NAV3
+     │   │   │   └── ...
+     │   │   └── index.tsx
+     │   └── ...
+     ├── general/                            # NAV1
+     │   ├── account/                        # NAV2
+     │   │   └── ...
+     │   └── ...
+     └── ...
+
+     # --- LOCALES ---
+     aiapp/frontend/public/locales/
+     ├── en/
+     │   └── ...
+     ├── fr/
+     │   └── ...
+     └── ...
+     ```
+
+BOUCLE (par lots de 5 NAV1):
+  - Lot 1: bare-metal, general, iam, license, network
+  - Lot 2: private-cloud, public-cloud, web-cloud, ...
+  - Continuer jusqu'à complétion
+
+PROGRESSION:
+  - Afficher "Lot X/Y traité - NAV1: [liste]"
+
+VALIDATION:
+  - sync-arbo-global-current.txt existe
+  - Contient tous les répertoires de pages/ et locales/
+
+## SOUS-TACHE 4b: Lister les fichiers
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Scanner récursivement les fichiers:
+     - /home/ubuntu/aiapp/frontend/src/pages/**/*
+     - /home/ubuntu/aiapp/frontend/public/locales/**/*
+
+  2. Traiter par lots de 5 répertoires NAV1:
+     - Lister tous les fichiers de chaque NAV1
+     - Indiquer le type (tsx, css, service.ts, types.ts, json, etc.)
+
+  3. Écrire dans sync-arbo-global-current-files.txt:
+     ```
+     # =================================================================
+     # FICHIERS ACTUELS - new_manager
+     # =================================================================
+     # Généré le: YYYY-MM-DD HH:MM
+     # Source: aiapp/frontend/src/pages/ + public/locales/
+     # Total: N fichiers
+     # =================================================================
+
+     # --- NAV1: bare-metal ---
+     aiapp/frontend/src/pages/bare-metal/
+     ├── dedicated/
+     │   ├── index.tsx                       # Page principale
+     │   ├── dedicated.types.ts              # Types
+     │   └── tabs/
+     │       ├── general/
+     │       │   ├── GeneralTab.tsx          # Composant
+     │       │   ├── GeneralTab.css          # Styles
+     │       │   └── GeneralTab.service.ts   # Services API
+     │       └── ...
+     └── ...
+
+     # --- NAV1: general ---
+     aiapp/frontend/src/pages/general/
+     └── ...
+
+     # --- LOCALES ---
+     aiapp/frontend/public/locales/
+     ├── en/
+     │   ├── bare-metal.json
+     │   ├── general.json
+     │   └── ...
+     ├── fr/
+     │   └── ...
+     └── ...
+     ```
+
+BOUCLE (par lots de 5 NAV1):
+  - Même découpage que 4a
+  - Traiter un NAV1 complètement avant le suivant
+
+PROGRESSION:
+  - Afficher "Lot X/Y traité - N fichiers listés pour NAV1: [liste]"
+
+VALIDATION:
+  - sync-arbo-global-current-files.txt existe
+  - Contient tous les fichiers .tsx, .ts, .css, .json
+
+## SOUS-TACHE 4c: Vérification et complétion
+# -----------------------------------------------------------------------------
+
+VERIFICATIONS OBLIGATOIRES:
+  - [ ] sync-arbo-global-current.txt existe et est complet
+  - [ ] sync-arbo-global-current-files.txt existe et est complet
+  - [ ] Tous les NAV1 de pages/ sont présents
+  - [ ] Locales/ est inclus
+
+COMPARAISON RAPIDE:
+  - Compter le nombre de NAV1 dans sync-arbo-global-current.txt
+  - Compter le nombre de fichiers dans sync-arbo-global-current-files.txt
+  - Afficher les totaux
+
+SI VERIFICATIONS OK:
+  - Afficher "=== TACHE 4 TERMINEE ==="
+  - Afficher "Répertoires: N | Fichiers: M"
+  - Afficher "Prêt pour SYNC-C (comparaison target vs current)"
+
+SI INCOMPLET:
+  - Identifier les éléments manquants
+  - RETOURNER à 4a ou 4b selon le problème
+
+# =============================================================================
+# RESUME DU WORKFLOW
+# =============================================================================
+#
+#   PREREQUIS: SYNC-A terminé (sync-arbo.global.target.txt existe)
+#       │
+#       ▼
+#   TACHE 4: Extraction arborescence actuelle
+#       │
+#       ├─► 4a: Lister répertoires (par lots de 5 NAV1)
+#       │       → sync-arbo-global-current.txt
+#       │
+#       ├─► 4b: Lister fichiers (par lots de 5 NAV1)
+#       │       → sync-arbo-global-current-files.txt
+#       │
+#       └─► 4c: Vérification ──► Si incomplet → retour 4a/4b
+#       │
+#       ▼
+#   SYNC-B TERMINE
+#       │
+#       ▼
+#   Prêt pour SYNC-C (comparaison et plan de migration)
+#
+# =============================================================================
+# FIN DU PROMPT
+# =============================================================================

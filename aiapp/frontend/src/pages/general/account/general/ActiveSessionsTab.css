@@ -1,0 +1,14 @@
+/* GENERAL / ACCOUNT / SECURITY / SESSIONS / ACTIVE - Styles */
+.active-sessions-tab { padding: 0; }
+.active-sessions-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.sessions-list { border: 1px solid #e0e0e0; border-radius: 8px; }
+.session-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+.session-item:last-child { border-bottom: none; }
+.session-item.current { background: #f0f7ff; }
+.session-info { flex: 1; }
+.session-ip { font-family: monospace; font-weight: 500; }
+.session-agent { font-size: 12px; color: #666; }
+.session-time { font-size: 12px; color: #999; }
+.current-badge { background: #0050d3; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 8px; }
+.btn-revoke { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+.btn-revoke-all { background: #6c757d; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 16px; }

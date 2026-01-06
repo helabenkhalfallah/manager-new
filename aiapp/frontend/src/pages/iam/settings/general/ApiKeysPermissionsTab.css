@@ -1,0 +1,9 @@
+/* IAM / SETTINGS / API-KEYS - PermissionsTab Styles */
+.apikeys-permissions-tab { padding: 0; }
+.tab-header { margin-bottom: 20px; }
+.tab-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.permissions-list { display: flex; flex-direction: column; gap: 8px; }
+.permission-item { display: flex; gap: 16px; padding: 12px 16px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; align-items: center; }
+.permission-method { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; min-width: 60px; text-align: center; background: #e3f2fd; color: #1565c0; }
+.permission-path { font-family: monospace; font-size: 13px; color: #333; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.zerto-summary.svg
+Type: Component (Page Content) - 900x650
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant contenu page
+[OK] Dimensions: 900x650
+[OK] Design system colors: Correct
+[OK] Cards avec border-radius rx="8"
+[OK] Form elements corrects
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Resume configuration Zerto"
+- Card resume:
+  - Type PRA, Datacenter principal, Private Cloud principal/secondaire
+- Card formulaire VPN:
+  - Cle pre-partagee, IP publique, IP interne
+  - Bouton "Valider la configuration"
+- Section suppression Zerto avec bouton danger
+
+================================================================================

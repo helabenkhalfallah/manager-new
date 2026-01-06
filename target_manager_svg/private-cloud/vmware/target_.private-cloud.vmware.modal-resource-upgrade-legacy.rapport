@@ -1,0 +1,42 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-resource-upgrade-legacy.svg
+Type: Modal conversion forfait mensuel
+Dimensions: 1440x900
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #0050D7 (primary), #DBEAFE (info), #F9FAFB (muted)
+- Typographie: Source Sans Pro - OK
+- Modal: rx="8" - OK
+
+VERIFICATION PIXEL-PERFECT:
+[OK] NAV1: height=50px
+[OK] NAV2: height=40px, y=50
+
+STRUCTURE COMPOSANT:
+- Overlay sombre: OK
+- NAV1 + NAV2 en arriere-plan: OK
+- Modal centree (700x580): OK
+- Header modal: OK
+- Stepper 3 etapes: OK
+- Info banner: OK
+- Liste ressources:
+  - Host selectionne (check): OK
+  - Datastore non selectionne: OK
+- Prix mensuels: OK
+- Total selectionne: OK
+- Boutons Annuler/Suivant: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Modal structure avec NAV visible
+[OK] Selection pattern
+[OK] Pricing display
+[OK] Stepper pattern
+
+================================================================================

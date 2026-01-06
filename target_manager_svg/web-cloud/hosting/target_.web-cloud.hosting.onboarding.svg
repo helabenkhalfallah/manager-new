@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="550" viewBox="0 0 1100 550" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Web Cloud - Hosting Onboarding</title>
+  <rect width="1100" height="550" fill="#F9FAFB"/>
+  <g transform="translate(30, 30)">
+    <text x="0" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="22" font-weight="600">Hébergements web</text>
+    <text x="0" y="28" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Hébergez vos sites web avec OVHcloud</text>
+  </g>
+  <!-- Empty state -->
+  <g transform="translate(350, 100)">
+    <rect x="0" y="0" width="400" height="350" rx="8" fill="white" stroke="#E5E7EB"/>
+    <g transform="translate(100, 40)">
+      <rect x="0" y="0" width="200" height="120" rx="8" fill="#EFF6FF"/>
+      <text x="70" y="50" fill="#0050D7" font-family="system-ui, sans-serif" font-size="48">🌐</text>
+      <text x="50" y="90" fill="#0050D7" font-family="system-ui, sans-serif" font-size="14">Hébergement Web</text>
+    </g>
+    <g transform="translate(50, 180)">
+      <text x="100" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Aucun hébergement</text>
+      <text x="30" y="30" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Vous n'avez pas encore d'hébergement web.</text>
+      <text x="35" y="50" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Commencez par Orderr votre premier</text>
+      <text x="95" y="70" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">hébergement OVHcloud.</text>
+    </g>
+    <g transform="translate(100, 280)">
+      <rect x="0" y="0" width="200" height="45" rx="4" fill="#0050D7"/>
+      <text x="30" y="30" fill="white" font-family="system-ui, sans-serif" font-size="14">Orderr un hébergement</text>
+    </g>
+  </g>
+  <!-- Features -->
+  <g transform="translate(30, 470)">
+    <rect x="0" y="0" width="1040" height="60" rx="8" fill="white" stroke="#E5E7EB"/>
+    <g transform="translate(30, 20)">
+      <text x="0" y="0" fill="#16A34A" font-family="system-ui, sans-serif" font-size="16">✓</text>
+      <text x="25" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12">SSL gratuit inclus</text>
+    </g>
+    <g transform="translate(200, 20)">
+      <text x="0" y="0" fill="#16A34A" font-family="system-ui, sans-serif" font-size="16">✓</text>
+      <text x="25" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12">Domain offert la 1ère année</text>
+    </g>
+    <g transform="translate(430, 20)">
+      <text x="0" y="0" fill="#16A34A" font-family="system-ui, sans-serif" font-size="16">✓</text>
+      <text x="25" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12">PHP 8.x, Node.js, Python</text>
+    </g>
+    <g transform="translate(630, 20)">
+      <text x="0" y="0" fill="#16A34A" font-family="system-ui, sans-serif" font-size="16">✓</text>
+      <text x="25" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12">Bases de données MySQL</text>
+    </g>
+    <g transform="translate(850, 20)">
+      <text x="0" y="0" fill="#16A34A" font-family="system-ui, sans-serif" font-size="16">✓</text>
+      <text x="25" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12">Sauvegardes automatiques</text>
+    </g>
+  </g>
+</svg>

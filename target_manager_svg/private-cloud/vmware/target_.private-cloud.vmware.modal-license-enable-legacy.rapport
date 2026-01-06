@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-license-enable-legacy.svg
+Type: Component (Modal) - 640x380
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal autonome avec overlay
+[OK] Dimensions: 640x380
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal: Border-radius rx="8"
+[OK] Header: #F9FAFB
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Activer les licences SPLA"
+- Texte d'information sur l'activation
+- Checkbox d'acceptation CGV
+- Liste des contrats a accepter:
+  - Conditions Generales SPLA Microsoft
+  - Conditions Particulieres Licences OVHcloud
+  - Annexe Tarification SPLA
+- Bouton Confirmer desactive (checkbox non cochee)
+
+================================================================================

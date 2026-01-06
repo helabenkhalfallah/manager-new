@@ -1,0 +1,72 @@
+{
+  "title": "Privacy",
+  "description": "Manage your privacy preferences",
+  "loading": "Loading...",
+  "errors": {
+    "loadError": "Error loading",
+    "invalidCode": "Invalid code"
+  },
+  "status": {
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "cancelled": "Cancelled",
+    "blocked": "Blocked",
+    "pending": "Pending"
+  },
+  "rights": {
+    "title": "Your rights",
+    "access": {
+      "title": "Right of access",
+      "description": "Access your personal data"
+    },
+    "rectification": {
+      "title": "Right to rectification",
+      "description": "Correct your personal data"
+    },
+    "erasure": {
+      "title": "Right to erasure",
+      "description": "Request deletion of your data"
+    },
+    "portability": {
+      "title": "Right to portability",
+      "description": "Export your data in a standard format"
+    }
+  },
+  "requests": {
+    "title": "My requests",
+    "pending": "Request in progress",
+    "resendEmail": "Resend email",
+    "history": "Request history"
+  },
+  "erasure": {
+    "warning": "Data deletion is irreversible",
+    "requestButton": "Request deletion",
+    "unavailable": "Deletion is not available at this time"
+  },
+  "learnMore": {
+    "title": "Learn more",
+    "privacyPolicy": "Privacy policy"
+  },
+  "modal": {
+    "confirmRequest": {
+      "title": "Confirm request",
+      "description": "A confirmation email will be sent to you"
+    },
+    "enterCode": {
+      "title": "Enter validation code",
+      "description": "Enter the code received by email",
+      "placeholder": "6-digit code"
+    },
+    "emailSent": "Email sent"
+  },
+  "dataUsage": "Data usage",
+  "marketing": "Marketing communications",
+  "marketingDescription": "Receive OVHcloud offers and news",
+  "analytics": "Analytics",
+  "analyticsDescription": "Help us improve our services",
+  "thirdParty": "Third-party partners",
+  "thirdPartyDescription": "Data sharing with our partners",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "save": "Save"
+}

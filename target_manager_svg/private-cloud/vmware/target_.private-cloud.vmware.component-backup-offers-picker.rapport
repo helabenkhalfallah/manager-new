@@ -1,0 +1,32 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.component-backup-offers-picker.svg
+Type: Component (Picker) - 1056x400
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant picker d'offres
+[OK] Dimensions: 1056x400
+[OK] Design system colors: Correct
+[OK] Radio cards avec selection visuelle
+[OK] Border selected: #0050D7 stroke-width="2"
+
+================================================================================
+DETAILS
+================================================================================
+
+- Titre "Selection de l'offre Veeam Backup"
+- 3 cartes radio:
+  - Veeam Backup Standard (offre actuelle): 5EUR HT/VM/mois
+  - Veeam Backup Advanced (selectionne): 10EUR HT/VM/mois
+  - Veeam Backup Premium: 20EUR HT/VM/mois
+- Features listees pour chaque offre
+
+================================================================================

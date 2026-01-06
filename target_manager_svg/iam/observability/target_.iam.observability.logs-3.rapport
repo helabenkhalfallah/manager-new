@@ -1,0 +1,16 @@
+CONFORME
+
+Fichier: target_.iam.observability.logs-3.svg
+
+Criteres verifies:
+- viewBox: "0 0 1440 900" - CONFORME
+- NAV1 height: 50px - CONFORME
+- NAV2 y: 50 - CONFORME
+- LEFT PANEL: N/A (page full-width)
+- RIGHT PANEL: N/A (page full-width avec main card)
+
+Notes:
+- Structure full-width avec main card x=24 w=1392
+- Content area y=105 (apres NAV1+NAV2+gap)
+- NAV4 tabs presents (Politiques d'acces, Activite, Audit)
+- Design system respecte

@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-dc-zerto.svg
+Type: Page/Tab content (composant autonome)
+Dimensions: 1100x700
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #0050D7 (primary), #F9FAFB (bg)
+- Typographie: system-ui - acceptable
+- Structure: Header + Content
+
+STRUCTURE:
+- Header OVH simplifie: OK
+- Titre page: OK
+- Warning banner: OK
+- Cards selection type PRA: OK
+- Bouton action: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Cards avec radio selection
+[OK] Warning banner #FEF3C7
+[OK] Illustrations diagrammes PRA
+
+POINTS A AMELIORER:
+[!] Header simplifie (60px) au lieu de NAV1 complet (50px)
+[!] Pas de structure LEFT/RIGHT panel standard
+[!] Dimensions non-standard (1100x700 vs 1440x900)
+
+NOTES:
+- Composant autonome pour configuration Zerto
+- Design fonctionnel mais layout non-standard
+
+================================================================================

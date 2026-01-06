@@ -1,0 +1,34 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dynhost-login-edit.svg
+Route:   /web-cloud/domain/{domainName}/dynhost/logins/edit
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| dyn                   | /domain/zone/{z}/dynHost/login → subDomain |
+| example.com           | /domain/zone → item                     |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Edit un identifiant d'access" + bouton close (×)
+2. CONTENT
+   - Description action
+   - Input sous-domain + suffixe .example.com
+   - Input mot de passe (optionnel, laisser vide si pas de changement)
+   - Input confirmation mot de passe
+3. FOOTER - Boutons Cancel / Edit
+
+# CHAMPS
+- Sous-domain: Obligatoire
+- Mot de passe: Optionnel (8-32 caractères alphanumériques)
+- Confirmation: Obligatoire si mot de passe rempli
+
+# API ENDPOINTS
+PUT /domain/zone/{zone}/dynHost/login/{login} - Edit login
+
+================================================================================

@@ -1,0 +1,45 @@
+# Cahier des Charges : network/load-balancer - List LBs
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Liste avec datagrid
+**Fonction:** Lister tous les Load Balancers du compte
+**Contexte:** Page principale Network > Load Balancer
+
+## 2. HEADER
+
+### Titre
+"Load Balancer" (22px, bold)
+
+### Boutons
+- Guides ▼ (btn-outline)
+- + Orderr (btn-outline, #0050D7)
+
+## 3. DATAGRID
+
+### Colonnes
+| Colonne | Largeur |
+|---------|---------|
+| Nom | 270px |
+| Service | 250px |
+| Datacenter | 200px |
+| Statut | 150px |
+| Actions | 50px |
+
+### ActionMenu
+- Voir les details
+- Supprimer (rouge)
+
+## 4. APIS & ENDPOINTS
+
+```
+GET /ipLoadbalancing
+GET /ipLoadbalancing/{serviceName}
+```
+
+## 5. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| page_title | Load Balancer |
+| btn_order | Orderr |

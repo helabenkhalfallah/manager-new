@@ -1,0 +1,13 @@
+{
+  "title": "Private Cloud",
+  "subtitle": "Gérez vos infrastructures Hosted Private Cloud OVHcloud.",
+  "services": {
+    "count": "{{count}} service(s)",
+    "vmware": "VMware on OVHcloud",
+    "nutanix": "Nutanix on OVHcloud",
+    "managedBaremetal": "Managed Bare Metal",
+    "sap": "SAP HANA",
+    "veeam": "Veeam Backup",
+    "storage": "Stockage"
+  }
+}

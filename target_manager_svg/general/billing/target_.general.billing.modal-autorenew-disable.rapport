@@ -1,0 +1,25 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.general.billing.modal-autorenew-disable.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+CHECKS PASSED:
+- [OK] viewBox: 0 0 1440 900
+- [OK] width/height: 1440x900
+- [OK] NAV1: height=50px, background=#000E9C
+- [OK] NAV2: y=50, height=40px
+- [OK] Modal overlay starts at y=90 (after NAV2)
+
+DETAILS:
+- Canvas dimensions correct
+- NAV1/NAV2 structure correct
+- Modal page - no panel structure required
+- Disable auto-renewal confirmation modal
+
+RECOMMENDATION:
+- None - file is compliant
+================================================================================

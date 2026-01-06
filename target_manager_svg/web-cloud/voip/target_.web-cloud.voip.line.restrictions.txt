@@ -1,0 +1,78 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.restrictions.svg
+Route:   /web-cloud/voip/line/{serviceNumber}/restrictions
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| +33 1 23 45 67 89         | GET /telephony/{ba}/line → item         |
+| Poste Accueil             | GET /telephony/{ba}/line/{sn} → description |
+| Autorisé/Bloqué           | GET /telephony/{ba}/line/{sn}/options → outgoingTypes |
+| +33 1 99 99 99 99         | GET /telephony/{ba}/line/{sn}/phone/phonebook → blacklist |
+| Démarchage commercial     | GET /telephony/{ba}/line/{sn}/phone/phonebook → reason |
+| 42                        | GET /telephony/{ba}/line/{sn}/phone/phonebook → blockedCount |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk]
+   - Recherche
+   - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + description + badge status
+   - NAV4: [General][Consommation][Calls][Phone][Options]
+   - Sous-tabs: Renvoi, Filtrage (actif), Email, Click-to-Call
+   - Titre: Restrictions d'calls
+   - Section Calls sortants:
+     * Cards restrictions: France métro, Mobiles, International, Numbers spéciaux
+     * Statut: Autorisé (vert) / Bloqué (rouge)
+   - Section Liste noire calls entrants:
+     * Toolbar: Refresh, Recherche, + Bloquer number
+     * Table: Number, Motif, Date ajout, Calls bloqués, Actions
+   - Bannière warning (restrictions groupe)
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic line → Charge les details de la line
+- Clic NAV4 → Navigation vers l'onglet
+- Clic sous-tab → Navigation vers la fonctionnalité
+- Clic card restriction → Modal info (readonly)
+- Clic + Bloquer number → Modal ajout liste noire
+- Clic × → Delete de la liste noire
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{ba}/line → Liste lines
+GET /telephony/{ba}/line/{sn} → Details line
+GET /telephony/{ba}/line/{sn}/options → Options restrictions sortantes
+GET /telephony/{ba}/line/{sn}/phone/phonebook → Liste noire
+POST /telephony/{ba}/line/{sn}/phone/phonebook → Add à liste noire
+DELETE /telephony/{ba}/line/{sn}/phone/phonebook/{id} → Retirer de liste noire
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

@@ -1,0 +1,71 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.general.onboarding.svg
+Route: /bare-metal/general (empty/onboarding state)
+Version: v1 (2026-01-04)
+================================================================================
+
+# ONBOARDING / EMPTY STATE
+
+This SVG demonstrates the onboarding state for new users who have no services
+in the Bare Metal Cloud universe.
+
+## CONDITION
+
+Display this state when:
+- User has 0 dedicated servers AND
+- User has 0 VPS AND
+- User has 0 storage services (NAS-HA, NetApp, Ceph)
+
+## VISUAL DIFFERENCES FROM DEFAULT STATE
+
+| Element               | Default State           | Onboarding State          |
+|-----------------------|------------------------|---------------------------|
+| Welcome banner        | Hidden                 | Visible (blue #DBEAFE)    |
+| Tile counters         | "X services"           | "0 services"              |
+| Tile link             | "Access →"             | "Order →" (button style)  |
+| Recent Services       | Table with 5 rows      | Hidden                    |
+| Alerts section        | Visible if alerts > 0  | Hidden                    |
+| Empty illustration    | Hidden                 | Visible (centered card)   |
+| Overview KPIs         | Real numbers           | All zeros, "—" for region |
+
+## BANNER DETAILS
+
+| Property     | Value                                            |
+|--------------|--------------------------------------------------|
+| Background   | #DBEAFE (info blue)                              |
+| Icon         | 👋 (wave emoji)                                  |
+| Title        | "Welcome to Bare Metal Cloud!"                   |
+| Description  | "Get started by ordering your first..."          |
+| CTA Button   | "Get Started →" → links to product catalog       |
+
+## EMPTY STATE CARD
+
+| Property     | Value                                            |
+|--------------|--------------------------------------------------|
+| Border       | Dashed, 2px, #D1D5DB                             |
+| Title        | "No services yet"                                |
+| Description  | "Start building your infrastructure..."          |
+| CTA Button   | "Explore Products →" → links to product catalog  |
+
+## USER JOURNEY
+
+1. New user lands on /bare-metal/general
+2. Sees welcome banner with call-to-action
+3. Sees empty tiles with "Order" buttons
+4. Sees empty state illustration
+5. Clicks any CTA → redirected to product ordering page
+
+## IMPLEMENTATION
+
+```typescript
+const hasServices = dedicatedCount + vpsCount + storageCount > 0;
+
+if (!hasServices) {
+  return <OnboardingState />;
+}
+return <DashboardState />;
+```
+
+================================================================================

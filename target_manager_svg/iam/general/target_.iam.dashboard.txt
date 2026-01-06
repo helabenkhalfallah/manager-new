@@ -1,0 +1,98 @@
+# Cahier des Charges : iam/dashboard - Dashboard IAM
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page dashboard
+- **URL** : /iam
+- **Objectif** : Vue d'ensemble de la gestion des identitys et des access
+
+## 2. DIMENSIONS
+| Propriété | Value |
+|-----------|--------|
+| Largeur | 1440px |
+| Hauteur | 900px |
+
+## 3. LAYOUT
+| Zone | Largeur | Contenu |
+|------|---------|---------|
+| Sidebar | 240px | Navigation OVHcloud |
+| Content | 1120px | Dashboard IAM |
+
+## 4. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud (bleu #000E9C)
+- **OdsSidebar** : Navigation (bleu foncé #1E3A5F)
+- **OdsBreadcrumb** : Accueil / IAM
+- **OdsCard** : Stats cards + sections
+- **OdsText** : Titres et contenus
+- **OdsButton** : Actions rapides
+
+## 5. STATS CARDS (4 colonnes)
+| Card | Icône | Couleur | Value | Label | Action |
+|------|-------|---------|--------|-------|--------|
+| Users | 👤 | #3B82F6 | 12 | Users locaux | Gérer → |
+| Groups | 👥 | #8B5CF6 | 4 | Groups | Gérer → |
+| Policys | 🛡️ | #10B981 | 8 | Policys | Gérer → |
+| Keys API | 🔑 | #F59E0B | 5 | Keys API | Gérer → |
+
+### Style card
+| Propriété | Value |
+|-----------|--------|
+| Taille | 260x120px |
+| Border radius | 8px |
+| Icône background | Couleur à 10% opacité |
+
+## 6. ACTIVITÉ RÉCENTE
+| Propriété | Value |
+|-----------|--------|
+| Taille | 700x380px |
+| Titre | "Activité récente" |
+
+### Types d'événements
+| Type | Couleur indicateur |
+|------|-------------------|
+| Connexion | #10B981 vert |
+| Modification policy | #3B82F6 bleu |
+| Ajout group | #8B5CF6 violet |
+| Key API créée | #F59E0B orange |
+| Key API expirée | #EF4444 rouge |
+
+### Ligne d'activité
+| Élément | Description |
+|---------|-------------|
+| Indicateur | Cercle 16px couleur |
+| Titre | Description de l'action |
+| Detail | "Il y a X heures par [user]" |
+
+### Lien
+| Texte | Action |
+|-------|--------|
+| Voir toute l'activité → | Navigation vers logs |
+
+## 7. ACTIONS RAPIDES
+| Propriété | Value |
+|-----------|--------|
+| Taille | 380x380px |
+| Titre | "Actions rapides" |
+
+### Actions disponibles
+| Action | Icône |
+|--------|-------|
+| Create un user | + |
+| Create un group | + |
+| Create une policy | + |
+| Create une key API | + |
+| Configurer SSO | ⚙ |
+
+### Style bouton action
+| Propriété | Value |
+|-----------|--------|
+| Taille | 332x50px |
+| Border | #E5E7EB |
+| Background | #FFFFFF |
+
+## 8. APIS & ENDPOINTS
+- GET /iam/users - Liste users
+- GET /iam/groups - Liste groups
+- GET /iam/policies - Liste policys
+- GET /iam/apikeys - Liste keys API
+- GET /iam/logs - Logs d'activité récente
+

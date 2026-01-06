@@ -1,0 +1,56 @@
+# Cahier des Charges : public-cloud/project - Onglet Snapshots
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Dashboard Project - Onglet Snapshots
+- **Type** : Page liste avec datagrid
+- **Objectif** : Afficher les snapshots du Project
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar
+- Breadcrumb
+- Titre Project
+- Onglets (Snapshots actif)
+- Tableau snapshots
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : Onglets ressources (Snapshots actif)
+- **OdsChip** : Compteur (3)
+- **OdsDatagrid** : Liste snapshots
+- **OdsBadge** : Statut active (vert)
+
+## 4. ONGLETS
+| Onglet | Actif |
+|--------|-------|
+| Instances | - |
+| Volumes | - |
+| **Snapshots** | ✅ |
+| Object Storage | - |
+| Networkx | - |
+| Clés SSH | - |
+| Quota | - |
+
+## 5. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Nom du snapshot |
+| Taille | Taille en GB |
+| Région | Code région |
+| Création | Date création |
+| Statut | Badge active |
+
+### Données exemple
+| Nom | Taille | Région | Création | Statut |
+|-----|--------|--------|----------|--------|
+| snap-web-server-01-2024-12 | 20 GB | GRA11 | 26/12/2024 | 🟢 active |
+| snap-api-backend-weekly | 15 GB | GRA11 | 22/12/2024 | 🟢 active |
+| snap-db-backup-monthly | 50 GB | SBG5 | 01/12/2024 | 🟢 active |
+
+## 6. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/snapshot
+  - Liste des snapshots du Project
+- DELETE /cloud/project/{projectId}/snapshot/{snapshotId}
+  - Supprime un snapshot

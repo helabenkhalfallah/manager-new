@@ -1,0 +1,47 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-step-validation.svg
+Route: /license/{type}/{serviceName}/upgrade (step 3)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Step 3 of the license upgrade wizard - Final validation.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 3-step stepper (all completed up to step 3)
+   - Detailed order summary
+   - Terms and conditions checkboxes
+   - Navigation buttons
+
+# STEPPER
+- Step 1: Options (completed - checkmark)
+- Step 2: Duration (completed - checkmark)
+- Step 3: Validation (active - number 3 highlighted)
+
+# ORDER SUMMARY
+- Current license details
+- New license details
+- IP address
+- Commitment duration
+- Monthly price
+- Total amount with savings badge
+
+# TERMS AND CONDITIONS
+- General terms of sale checkbox
+- Service-specific terms checkbox
+- Immediate upgrade acknowledgment checkbox
+
+# NAVIGATION
+- Previous button (outline)
+- Order button (primary - final action)
+
+# API ENDPOINTS
+POST /order/cart/{cartId}/checkout - Generate order
+GET /me/order/{orderId} - Get order confirmation
+
+================================================================================

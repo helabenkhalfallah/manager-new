@@ -1,0 +1,162 @@
+# Cahier des Charges : iam/dashboard
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.general.iam.dashboard.svg |
+| **NAV1** | home |
+| **NAV2** | iam |
+| **Type** | Dashboard |
+| **Description** | Tableau de bord principal IAM avec liste des politiques |
+
+---
+
+## 2. LAYOUT
+
+| Zone | Valeur |
+|------|--------|
+| Type | Page avec LEFT PANEL |
+| LEFT PANEL | 280px |
+| RIGHT PANEL | 1096×765px |
+
+---
+
+## 3. LEFT PANEL
+
+### 3.1 Recherche
+
+| Dimensions | 256×34px |
+| Placeholder | 🔍 Rechercher... |
+
+### 3.2 Menu Mon compte
+
+| Item | État |
+|------|------|
+| Informations personnelles | Inactif |
+| Sécurité | Inactif |
+| Contacts | Inactif |
+| IAM (Identités et Accès) | Actif (#E8F0FE) |
+
+---
+
+## 4. RIGHT PANEL
+
+### 4.1 Header
+
+| Titre | Gestion des identités et des accès (IAM) |
+| Font-size | 18px |
+| Font-weight | 600 |
+| Bouton guides | 📖 Guides (80×32px) |
+
+### 4.2 NAV4 Tabs (style boutons)
+
+| Tab | État | Dimensions |
+|-----|------|------------|
+| Politiques | Actif (primary) | 120×36px |
+| Identités | Inactif | 120×36px |
+| Groupes de ressources | Inactif | 160×36px |
+| Applications | Inactif | 120×36px |
+
+---
+
+## 5. ACTIONS
+
+| Bouton | Style | Dimensions |
+|--------|-------|------------|
+| + Créer une politique | Primary | 170×36px |
+| 🔍 Rechercher une politique... | Input search | 250×36px |
+
+---
+
+## 6. BANDEAU INFO
+
+| Dimensions | 1048×40px |
+| Background | #DBEAFE |
+| Texte | ℹ️ Définissez des politiques pour contrôler l'accès aux ressources de votre organisation. |
+| Font-size | 12px |
+| Couleur | #1E40AF |
+
+---
+
+## 7. TABLEAU POLITIQUES
+
+### 7.1 Colonnes
+
+| Colonne | Largeur |
+|---------|---------|
+| Nom de la politique | 334px |
+| Identités | 150px |
+| Ressources | 150px |
+| Permissions | 170px |
+| Statut | 130px |
+| Actions | 114px |
+
+### 7.2 Badge statut
+
+| Statut | Background | Texte |
+|--------|------------|-------|
+| Actif | #DEF7EC | #03543F |
+
+---
+
+## 8. DONNÉES EXEMPLE
+
+| Nom | Identités | Ressources | Permissions | Statut |
+|-----|-----------|------------|-------------|--------|
+| Admin-Full-Access | 3 Users | Toutes | * | Actif |
+| ReadOnly-Billing | 2 Users | Billing | read | Actif |
+| Tech-Servers-Manage | 5 Users | Dedicated Servers | read, update | Actif |
+
+---
+
+## 9. PAGINATION
+
+| Position | Gauche |
+| Texte | Affichage 1 - 3 sur 3 politiques |
+| Font-size | 11px |
+
+---
+
+## 10. APIS & ENDPOINTS
+
+### 10.1 Lister les politiques
+
+```
+GET /me/iam/policy
+```
+
+Response:
+```json
+[
+  {
+    "id": "policy-001",
+    "name": "Admin-Full-Access",
+    "identitiesCount": 3,
+    "resourcesScope": "all",
+    "permissions": ["*"],
+    "status": "active"
+  }
+]
+```
+
+---
+
+## 11. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `iam_dashboard_title` | Gestion des identités et des accès (IAM) |
+| `iam_dashboard_tab_policies` | Politiques |
+| `iam_dashboard_tab_identities` | Identités |
+| `iam_dashboard_tab_groups` | Groupes de ressources |
+| `iam_dashboard_tab_apps` | Applications |
+| `iam_dashboard_create` | Créer une politique |
+| `iam_dashboard_search` | Rechercher une politique... |
+| `iam_dashboard_info` | Définissez des politiques pour contrôler l'accès aux ressources de votre organisation. |
+| `iam_dashboard_col_name` | Nom de la politique |
+| `iam_dashboard_col_identities` | Identités |
+| `iam_dashboard_col_resources` | Ressources |
+| `iam_dashboard_col_permissions` | Permissions |
+| `iam_dashboard_col_status` | Statut |
+| `iam_dashboard_status_active` | Actif |

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-header { fill: #000E9C; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-dark { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #1F2937; }
+      .text-muted { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; fill: #6B7280; }
+      .text-white { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #FFFFFF; }
+      .text-primary { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #0050D7; }
+      .text-danger { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; fill: #DC2626; }
+      .text-title { font-family: 'Source Sans Pro', sans-serif; font-size: 18px; font-weight: 600; fill: #1F2937; }
+      .text-section { font-family: 'Source Sans Pro', sans-serif; font-size: 16px; font-weight: 600; fill: #1F2937; }
+      .text-label { font-family: 'Source Sans Pro', sans-serif; font-size: 12px; font-weight: 500; fill: #6B7280; }
+      .card { fill: #FFFFFF; stroke: #E5E7EB; }
+      .badge-success { fill: #DCFCE7; }
+      .text-success { font-family: 'Source Sans Pro', sans-serif; font-size: 11px; fill: #16A34A; }
+      .btn-primary { fill: #0050D7; }
+      .btn-secondary { fill: #FFFFFF; stroke: #E5E7EB; }
+      .btn-danger { fill: #FFFFFF; stroke: #DC2626; }
+      .bg-info { fill: #EFF6FF; stroke: #BFDBFE; }
+    </style>
+  </defs>
+
+  <!-- Background page -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- Header NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Home</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="120" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Dedicated Servers</text>
+  <text x="170" y="75" class="text-primary" font-size="14" font-weight="600">VPS</text>
+  <rect x="165" y="85" width="35" height="3" fill="#0050D7"/>
+
+  <!-- LEFT PANEL -->
+  <g transform="translate(24, 105)">
+    <rect width="280" height="765" rx="8" class="bg-white" stroke="#E5E7EB"/>
+    <text x="16" y="30" class="text-section" font-size="15">VPS</text>
+    <rect x="16" y="50" width="248" height="36" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="28" y="74" class="text-muted">Search...</text>
+  </g>
+
+  <!-- RIGHT PANEL -->
+  <g transform="translate(320, 105)">
+    <rect width="1096" height="765" rx="8" class="bg-white" stroke="#E5E7EB"/>
+
+    <!-- Header -->
+    <text x="24" y="30" class="text-title">Snapshot</text>
+    <text x="24" y="52" class="text-muted">Save the current state of your VPS to restore it later.</text>
+
+    <!-- Snapshot card -->
+    <g transform="translate(24, 85)">
+      <rect x="0" y="0" width="1048" height="200" rx="8" class="card"/>
+
+      <!-- Current snapshot info -->
+      <g transform="translate(24, 24)">
+        <text x="0" y="0" class="text-section">Current Snapshot</text>
+
+        <g transform="translate(0, 40)">
+          <text x="0" y="0" class="text-label">Creation date</text>
+          <text x="0" y="20" class="text-dark">2026-01-01 14:30:00</text>
+        </g>
+
+        <g transform="translate(220, 40)">
+          <text x="0" y="0" class="text-label">Description</text>
+          <text x="0" y="20" class="text-dark">Before system update</text>
+        </g>
+
+        <g transform="translate(480, 40)">
+          <text x="0" y="0" class="text-label">Size</text>
+          <text x="0" y="20" class="text-dark">12.5 GB</text>
+        </g>
+
+        <g transform="translate(620, 40)">
+          <text x="0" y="0" class="text-label">Status</text>
+          <g transform="translate(0, 10)">
+            <rect x="0" y="0" width="70" height="22" rx="4" class="badge-success"/>
+            <text x="10" y="15" class="text-success">Available</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Action buttons -->
+      <g transform="translate(24, 130)">
+        <rect x="0" y="0" width="100" height="40" rx="4" class="btn-primary"/>
+        <text x="26" y="26" class="text-white" font-size="13">Restore</text>
+
+        <rect x="120" y="0" width="140" height="40" rx="4" class="btn-secondary"/>
+        <text x="145" y="26" class="text-dark" font-size="13">New snapshot</text>
+
+        <rect x="280" y="0" width="100" height="40" rx="4" class="btn-danger"/>
+        <text x="308" y="26" class="text-danger">Delete</text>
+      </g>
+    </g>
+
+    <!-- Info message -->
+    <g transform="translate(24, 310)">
+      <rect x="0" y="0" width="1048" height="70" rx="8" class="bg-info"/>
+      <text x="20" y="28" class="text-primary" font-size="13" font-weight="500">ℹ Information</text>
+      <text x="20" y="50" class="text-dark" font-size="13">Only one snapshot can be kept at a time. Creating a new snapshot will replace the existing one.</text>
+    </g>
+  </g>
+</svg>

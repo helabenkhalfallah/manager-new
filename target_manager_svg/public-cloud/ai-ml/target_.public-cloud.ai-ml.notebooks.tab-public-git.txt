@@ -1,0 +1,81 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.ai-ml.notebooks.tab-public-git.svg
+Route:   /public-cloud/ai-ml/ai-notebooks/{notebookId}/git-public
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                              | Source API                                    |
+|------------------------------------------|-----------------------------------------------|
+| my-notebook                              | GET /cloud/project/{serviceName}/ai/notebook/{id} → name |
+| https://github.com/pytorch/examples.git  | GET /cloud/project/{serviceName}/ai/notebook/{id}/git → [].url |
+| /workspace/pytorch-examples              | GET /cloud/project/{serviceName}/ai/notebook/{id}/git → [].mountPath |
+| Lecture Seule                            | GET /cloud/project/{serviceName}/ai/notebook/{id}/git → [].permission |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Header OVH (Public Cloud actif)
+2. Sidebar - AI Notebooks selected
+3. Main Content
+   - Breadcrumb with notebook name
+   - Tabs: Dashboard / Containers / Git Public (active) / Backups / Logs
+   - Page title
+   - Description
+   - Add button
+   - Git repos table
+
+# TABS
+| Tab        | Active |
+|------------|--------|
+| Dashboard  | No     |
+| Containers | No     |
+| Git Public | Yes    |
+| Backups    | No     |
+| Logs       | No     |
+
+# ADD BUTTON
+- Label: "+ Add un Git public"
+- Style: Outline with primary text
+
+# TABLE COLUMNS
+| Column              | Content              |
+|---------------------|----------------------|
+| URL du dépôt Git    | Full Git URL         |
+| Répertoire de montage| Mount path          |
+| Permission          | RO badge             |
+| Actions             | Menu button (⋮)      |
+
+# PERMISSION BADGE
+- Lecture Seule: blue (#DBEAFE, #1E40AF)
+- Note: Public Git repos are always read-only
+
+# ACTION MENU
+- Trigger: ⋮ button
+- Dropdown with shadow
+- Action: "Supprimer" (red)
+
+# SAMPLE DATA
+| URL                                         | Mount Path                  |
+|---------------------------------------------|-----------------------------|
+| https://github.com/pytorch/examples.git     | /workspace/pytorch-examples |
+| https://github.com/huggingface/transformers.git| /workspace/transformers  |
+
+# DESCRIPTION TEXT
+"Vous pouvez attacher des dépôts Git public."
+
+# INTERACTIONS
+- Click tab → Navigate to tab
+- Click "+ Add un Git public" → Open add Git modal
+- Click ⋮ → Show action menu
+- Click "Supprimer" → Delete Git attachment
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}/git
+POST /cloud/project/{serviceName}/ai/notebook/{notebookId}/git
+DELETE /cloud/project/{serviceName}/ai/notebook/{notebookId}/git/{gitId}
+
+================================================================================

@@ -1,0 +1,80 @@
+# Cahier des Charges : public-cloud/volume-backup - Page create volume depuis backup
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page formulaire de creation
+- **Contexte** : Volume Backup Public Cloud
+- **Objectif** : Create un nouveau volume à partir d'une backup
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 900px |
+| Hauteur | 500px |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre, labels
+- **OdsBreadcrumb** : Fil d'Ariane
+- **OdsCard** : Container formulaire
+- **OdsInput** : Nom du volume
+- **OdsSelect** : Type de volume
+- **OdsMessage** : Estimation du prix
+- **OdsButton** : Cancel, Create le volume
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Create votre volume à partir d'une backup" |
+
+## 5. FIL D'ARIANE
+| Niveau | Texte |
+|--------|-------|
+| 1 | Volume Backup (lien) |
+| 2 | Create un volume |
+
+## 6. FORMULAIRE
+
+### Champ Localisation
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Localisation" |
+| Type | Lecture seule (verrouillé 🔒) |
+| Valeur | Region du backup (ex: GRA11) |
+
+### Champ Type de volume
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Type de volume" |
+| Type | OdsSelect |
+| Options | high-speed, classic |
+
+### Champ Nom du volume
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Nom du volume" |
+| Type | OdsInput |
+| Placeholder | volume-from-backup-01 |
+
+### Champ Capacité
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Capacité du volume" |
+| Type | Lecture seule (verrouillé) |
+| Unité | Go |
+| Aide | "La taille maximale dépend de votre quota disponible." |
+
+## 7. ESTIMATION DU PRIX
+| Type | Contenu |
+|------|---------|
+| Info (bleu) | "Montant estimé : {prix} € HT/mois" |
+
+## 8. FOOTER
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Retour |
+| Create le volume | Primary (bleu) | Crée le volume |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{serviceName}/volume/snapshot/{snapshotId} - Infos backup
+- GET /cloud/project/{serviceName}/region/{regionName}/volumeType - Types disponibles
+- POST /cloud/project/{serviceName}/volume - Create volume depuis backup
+

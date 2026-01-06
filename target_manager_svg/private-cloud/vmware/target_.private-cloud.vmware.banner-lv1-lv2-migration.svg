@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1056" height="50" viewBox="0 0 1056 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>VMware - LV1 to LV2 Migration Banner</title>
+  <defs>
+    <style>
+      .bg-warning { fill: #FEF3C7; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .border-warning { stroke: #FCD34D; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Warning Banner -->
+  <rect x="0" y="0" width="1056" height="50" rx="6" class="bg-warning"/>
+  <rect x="0" y="0" width="1056" height="50" rx="6" class="border-warning"/>
+  <text x="20" y="22" class="text-warning" font-size="13" font-weight="600">⚠️ Migration LV1 vers LV2 requise</text>
+  <text x="20" y="40" class="text-warning" font-size="12">Votre infrastructure nécessite une migration vers la nouvelle version. Consultez le guide de migration ↗</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" width="450" height="100">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-muted { fill: #F6F6F9; }
+      .bg-success { fill: #DEF7EC; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="450" height="100" class="bg-muted"/>
+
+  <!-- Component Row -->
+  <rect x="10" y="10" width="430" height="80" rx="8" class="bg-white"/>
+  <rect x="10" y="10" width="430" height="80" rx="8" class="border"/>
+
+  <!-- Label -->
+  <text x="30" y="40" class="text-muted" font-size="12">Logs Datadog</text>
+
+  <!-- Status Badge -->
+  <rect x="30" y="50" width="60" height="24" rx="4" class="bg-success"/>
+  <text x="42" y="67" class="text-success" font-size="11">Activé</text>
+
+  <!-- Action Menu -->
+  <g transform="translate(395, 35)">
+    <rect x="0" y="0" width="28" height="28" rx="4" fill="#F3F4F6"/>
+    <text x="11" y="19" class="text-muted" font-size="14">⋮</text>
+
+    <!-- Dropdown (visible state) -->
+    <rect x="-110" y="32" width="140" height="50" rx="4" class="bg-white"/>
+    <rect x="-110" y="32" width="140" height="50" rx="4" class="border"/>
+    <text x="-95" y="55" class="text-primary" font-size="12">Configurer</text>
+    <line x1="-100" y1="62" x2="20" y2="62" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="-95" y="78" class="text-error" font-size="12">Désactiver</text>
+  </g>
+</svg>

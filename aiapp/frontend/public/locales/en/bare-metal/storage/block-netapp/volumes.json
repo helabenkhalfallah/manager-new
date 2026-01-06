@@ -1,0 +1,34 @@
+{
+  "title": "Volumes",
+  "description": "Manage your storage volumes.",
+  "loading": "Loading volumes...",
+  "empty": "No volumes",
+  "create": "Create a volume",
+  "columns": {
+    "name": "Name",
+    "size": "Size",
+    "protocol": "Protocol",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "resize": "Resize",
+    "snapshot": "Create snapshot"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a volume",
+      "name": "Volume name",
+      "size": "Size (GB)",
+      "protocol": "Protocol",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete volume",
+      "confirm": "Do you really want to delete this volume?",
+      "warning": "This action is irreversible."
+    }
+  }
+}

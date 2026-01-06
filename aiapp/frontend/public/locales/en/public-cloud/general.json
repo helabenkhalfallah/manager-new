@@ -1,0 +1,82 @@
+{
+  "title": "Public Cloud",
+  "subtitle": "Manage your cloud infrastructure",
+  "description": "Manage your Public Cloud resources.",
+  "loading": "Loading...",
+  "selectProject": "Select a project",
+  "noProjects": "No projects",
+  "createProject": "Create a project",
+  "tabs": {
+    "compute": "Compute",
+    "storage": "Storage",
+    "network": "Network",
+    "containers": "Containers",
+    "databases": "Databases",
+    "aiMl": "AI & ML"
+  },
+  "common": {
+    "region": "Region",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "cards": {
+    "instances": {
+      "title": "Instances",
+      "description": "Virtual machines in the cloud"
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Manage your Public Cloud projects"
+    },
+    "storage": {
+      "title": "Storage",
+      "description": "Block, object and archive storage"
+    },
+    "blockStorage": {
+      "title": "Block Storage",
+      "description": "High-performance block volumes"
+    },
+    "objectStorage": {
+      "title": "Object Storage",
+      "description": "S3-compatible object storage"
+    },
+    "network": {
+      "title": "Network",
+      "description": "Private networks, floating IPs, load balancers"
+    },
+    "containers": {
+      "title": "Containers",
+      "description": "Kubernetes, registry, serverless"
+    },
+    "kubernetes": {
+      "title": "Kubernetes",
+      "description": "Managed Kubernetes clusters"
+    },
+    "registry": {
+      "title": "Container Registry",
+      "description": "Private Docker registry"
+    },
+    "databases": {
+      "title": "Databases",
+      "description": "Managed databases"
+    },
+    "ai": {
+      "title": "AI & Machine Learning",
+      "description": "AI and ML services"
+    },
+    "aiMl": {
+      "title": "AI & ML",
+      "description": "Notebooks, training, inference"
+    }
+  },
+  "quicklinks": {
+    "title": "Quick links",
+    "instances": "Instances",
+    "storage": "Storage",
+    "network": "Network",
+    "kubernetes": "Kubernetes",
+    "compute": "Compute",
+    "containers": "Containers",
+    "databases": "Databases"
+  }
+}

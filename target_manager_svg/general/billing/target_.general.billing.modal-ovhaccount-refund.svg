@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="230" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="390" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="490" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="580" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="660" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1350" y="29" class="text-white" font-size="12" text-anchor="middle">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon account</text>
+  <text x="210" y="75" class="text-primary" font-size="14" font-weight="600">Invoicing</text>
+  <rect x="205" y="86" width="70" height="3" fill="#0050D7"/>
+  <text x="300" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- Modal -->
+  <rect x="470" y="290" width="500" height="280" rx="8" class="bg-white"/>
+
+  <!-- Header -->
+  <rect x="470" y="290" width="500" height="50" rx="8" fill="#F9FAFB"/>
+  <text x="500" y="322" class="text-dark" font-size="16" font-weight="600">Demander un remboursement</text>
+  <text x="940" y="322" class="text-muted" font-size="18">x</text>
+
+  <!-- Content -->
+  <text x="500" y="375" class="text-dark" font-size="13">Vous souhaitez demander le remboursement de</text>
+  <text x="500" y="400" class="text-dark" font-size="18" font-weight="600">25,50 EUR</text>
+  <text x="590" y="400" class="text-dark" font-size="13">de votre compte prepaye.</text>
+
+  <text x="500" y="445" class="text-muted" font-size="12">Le remboursement sera effectue sur votre moyen de paiement</text>
+  <text x="500" y="463" class="text-muted" font-size="12">par defaut dans un delai de 5 a 10 jours ouvres.</text>
+
+  <!-- Buttons -->
+  <rect x="700" y="500" width="100" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="750" y="524" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+
+  <rect x="810" y="500" width="130" height="36" rx="4" class="bg-primary"/>
+  <text x="875" y="524" class="text-white" font-size="13" text-anchor="middle">Confirmer</text>
+</svg>

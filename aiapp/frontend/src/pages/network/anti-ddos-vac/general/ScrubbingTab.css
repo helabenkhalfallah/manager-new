@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK ANTI-DDOS-VAC GENERAL SCRUBBINGTAB - Tab styles
+   ============================================================ */
+
+.scrubbing-tab { padding: 0; }
+.scrubbing-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.scrubbing-tab .info-text { color: #666; }

@@ -1,0 +1,341 @@
+# PROMPT: Reorganisation des fichiers SVG "other" dans target_manager_svg
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+
+## OBJECTIF
+
+Reorganiser les fichiers SVG actuellement dans les repertoires `other/` vers leurs repertoires NAV1/NAV2 corrects dans `target_manager_svg/`.
+
+**IMPORTANT** : Le NAV1 ET le NAV2 peuvent changer. Un fichier dans `bare-metal/other/` peut etre deplace vers `network/cdn/` si son nom indique qu'il appartient a cette categorie.
+
+**RENOMMAGE OBLIGATOIRE** : Les fichiers doivent etre renommes selon la convention :
+```
+target_.<NAV1>.<NAV2>.<description>.svg
+```
+
+Exemple :
+- Ancien : `target_.bare-metal.cdn.tab-domain-statistics.svg`
+- Nouveau : `target_.network.cdn.tab-domain-statistics.svg`
+
+---
+
+## MODE D'EXECUTION
+
+**AUTONOME ET PROGRESSIF** : Ce processus s'execute par lots de 5 fichiers sans intervention humaine.
+- Traiter un lot, puis passer automatiquement au suivant
+- Ne jamais attendre de confirmation entre les lots
+- Continuer jusqu'a epuisement de tous les lots
+
+---
+
+## PHASE 0 : PREPARATION - Generation des tar
+
+### Etape A : Executer le script de generation
+
+```bash
+cd /home/ubuntu && ./target_generate_manager_svg_tars.sh
+```
+
+Ce script genere des fichiers tar dans `/home/ubuntu/` :
+- `target_manager_NAV1.NAV2.tar` : fichiers BIEN places (references)
+- `target_manager_NAV1.other.tar` : fichiers MAL places (a reorganiser)
+- `target_manager_other.tar` : fichiers sans NAV1 determine
+
+### Etape B : Identifier les tar "other"
+
+```bash
+ls -la /home/ubuntu/target_manager_*other*.tar
+```
+
+**Action** : Ecrire la liste dans `action-svg/todo/order-other-tars.txt`
+
+### Etape C : Generer la liste des destinations valides
+
+```bash
+find /home/ubuntu/aiapp/frontend/src/pages/ -type d -mindepth 2 -maxdepth 2 | \
+  sed "s|.*/pages/||" | sort > /home/ubuntu/action-svg/todo/order-target.txt
+```
+
+Cette liste definit les repertoires cibles valides : `target_manager_svg/NAV1/NAV2/`
+
+---
+
+## PHASE 1 : INVENTAIRE - Extraction des fichiers "other"
+
+### Etape A : Lister les fichiers dans chaque tar "other"
+
+Pour chaque tar "other" identifie :
+
+```bash
+tar -tf /home/ubuntu/target_manager_NAV1.other.tar
+```
+
+### Etape B : Inventaire complet (tous types de fichiers)
+
+```bash
+# Lister les bases uniques (sans extension) pour tous les types de fichiers dans other/
+find /home/ubuntu/target_manager_svg/*/other -type f \( -name "*.svg" -o -name "*.txt" -o -name "*.json" -o -name "*.ss" \) 2>/dev/null | \
+  sed 's/\.[^.]*$//' | sort -u > /home/ubuntu/action-svg/todo/order-other-bases.txt
+```
+
+**Action** : Ecrire dans `action-svg/todo/order-other-bases.txt`
+
+### Etape C : Detection des fichiers orphelins
+
+Pour chaque base, verifier si le .svg existe :
+
+```bash
+while read base; do
+  if [ ! -f "${base}.svg" ]; then
+    echo "$base" >> /home/ubuntu/action-svg/todo/order-other-orphans.txt
+  else
+    echo "$base" >> /home/ubuntu/action-svg/todo/order-other-todo.txt
+  fi
+done < /home/ubuntu/action-svg/todo/order-other-bases.txt
+```
+
+**Fichiers generes :**
+- `order-other-todo.txt` : bases avec .svg (traitement normal - a reorganiser)
+- `order-other-orphans.txt` : bases SANS .svg (fichiers orphelins - restent dans other/)
+
+### Etape D : Log des orphelins
+
+Les fichiers orphelins (sans .svg) restent dans other/ mais sont logues :
+
+```bash
+echo "=== FICHIERS ORPHELINS (sans .svg) ===" >> /home/ubuntu/action-svg/todo/order-other-log.txt
+cat /home/ubuntu/action-svg/todo/order-other-orphans.txt >> /home/ubuntu/action-svg/todo/order-other-log.txt
+```
+
+### Etape E : Decouper en lots de 5 bases
+
+- `action-svg/todo/order-other-lot-001.txt`
+- `action-svg/todo/order-other-lot-002.txt`
+- ... etc
+
+Chaque fichier lot contient exactement 5 bases (ou moins pour le dernier lot).
+Les fichiers associes (.svg, .txt, .json, .ss) sont deplaces ensemble automatiquement.
+
+---
+
+## PHASE 2 : TRAITEMENT - Execution par lots
+
+### Boucle principale (AUTOMATIQUE, SANS INTERVENTION)
+
+Pour chaque fichier `action-svg/todo/order-other-lot-XXX.txt` existant :
+
+#### Etape A : Analyse et decision (par le LLM, PAS de script)
+
+Pour chaque fichier SVG du lot, analyser :
+
+1. **Le nom du fichier** : format `target_.<NAV1-source>.<indice>.<description>.svg`
+2. **L'indice dans le nom** : identifier le mot-cle (ex: `cdn`, `license`, `load-balancer`)
+3. **Determiner NAV1 destination** : a quel NAV1 appartient cet indice ?
+4. **Determiner NAV2 destination** : quel NAV2 dans ce NAV1 ?
+5. **Comparaison avec order-target.txt** : verifier que NAV1/NAV2 existe
+
+**Decision** :
+- Chemin destination : `target_manager_svg/NAV1/NAV2/`
+- Nouveau nom : `target_.<NAV1>.<NAV2>.<description>.svg`
+
+#### Etape B : Regles de decision (NAV1 + NAV2)
+
+| Indice dans le nom | NAV1 | NAV2 |
+|--------------------|------|------|
+| `hosting`, `hebergement` | web-cloud | hosting |
+| `domain`, `dns`, `zone` | web-cloud | domains |
+| `email`, `mail`, `mx` | web-cloud | emails |
+| `voip`, `telephony`, `sip` | web-cloud | voip |
+| `wordpress` | web-cloud | wordpress |
+| `access` | web-cloud | access |
+| `billing`, `invoice`, `payment` | general | billing |
+| `account`, `profile`, `user` | general | account |
+| `support`, `ticket` | general | support |
+| `api`, `token`, `credential` | general | api |
+| `carbon` | general | carbon |
+| `cdn`, `cache` | network | cdn |
+| `vrack`, `vlan` | network | vrack |
+| `ip`, `subnet`, `failover` | network | subnet |
+| `load-balancer`, `lb`, `iplb` | network | load-balancer |
+| `anti-ddos`, `vac` | network | anti-ddos-vac |
+| `ovhcloud-connect`, `occ` | network | ovhcloud-connect |
+| `vpn` | network | vpn |
+| `vps` | bare-metal | vps |
+| `dedicated`, `server` | bare-metal | dedicated |
+| `housing` | bare-metal | housing |
+| `nas-ha`, `nasha`, `storage` | bare-metal | storage |
+| `nutanix` | private-cloud | nutanix |
+| `vmware`, `vsphere`, `dedicated-cloud` | private-cloud | vmware |
+| `veeam` | private-cloud | veeam |
+| `sap` | private-cloud | sap |
+| `managed-baremetal` | private-cloud | managed-baremetal |
+| `instance`, `vm` | public-cloud | compute |
+| `kubernetes`, `kube`, `k8s` | public-cloud | containers |
+| `database`, `db`, `sql`, `mongodb`, `mysql`, `postgresql` | public-cloud | databases |
+| `object-storage`, `s3`, `swift` | public-cloud | storage |
+| `block-storage`, `volume` | public-cloud | storage |
+| `ai`, `ml`, `notebook`, `training` | public-cloud | ai-ml |
+| `quantum` | public-cloud | quantum |
+| `project` | public-cloud | project |
+| `iam`, `identity`, `policy`, `group` | iam | general |
+| `secret`, `vault` | iam | secrets |
+| `okms`, `kms`, `key` | iam | keys |
+| `logs`, `dbaas-logs` | iam | observability |
+| `metrics` | iam | observability |
+| `license`, `plesk`, `cpanel`, `cloudlinux`, `directadmin`, `sqlserver`, `virtuozzo`, `windows`, `office` | license | (selon indice) |
+
+#### Etape C : Fichiers non determines ou speciaux
+
+Laisser dans `target_manager_svg/NAV1/other/` ou `target_manager_svg/other/` :
+- Fichiers dont le NAV2 ne peut etre determine avec certitude
+- Fichiers se terminant par `~1~` ou `~2~` (doublons)
+
+#### Etape D : Deplacements ET renommage
+
+**IMPORTANT** : Toujours deplacer ET renommer TOUS les fichiers associes ensemble :
+- `fichier.svg` → nouveau nom avec NAV1/NAV2 corrects
+- `fichier.txt` (s'il existe) → meme renommage
+- `fichier.json` (s'il existe) → meme renommage
+- `fichier.ss` (s'il existe) → meme renommage
+
+**Convention de nommage :**
+```
+Ancien : target_.<NAV1-source>.<indice>.<description>.svg
+Nouveau : target_.<NAV1-dest>.<NAV2-dest>.<description>.svg
+```
+
+**Exemple complet :**
+```bash
+# Fichier source : bare-metal/other/target_.bare-metal.cdn.tab-domain-statistics.svg
+# Destination : network/cdn/target_.network.cdn.tab-domain-statistics.svg
+
+# Creer le repertoire cible si necessaire
+mkdir -p /home/ubuntu/target_manager_svg/network/cdn/
+
+# Deplacer ET renommer le SVG
+mv /home/ubuntu/target_manager_svg/bare-metal/other/target_.bare-metal.cdn.tab-domain-statistics.svg \
+   /home/ubuntu/target_manager_svg/network/cdn/target_.network.cdn.tab-domain-statistics.svg
+
+# Deplacer ET renommer le TXT (s'il existe)
+mv /home/ubuntu/target_manager_svg/bare-metal/other/target_.bare-metal.cdn.tab-domain-statistics.txt \
+   /home/ubuntu/target_manager_svg/network/cdn/target_.network.cdn.tab-domain-statistics.txt 2>/dev/null || true
+
+# Deplacer ET renommer le JSON (s'il existe)
+mv /home/ubuntu/target_manager_svg/bare-metal/other/target_.bare-metal.cdn.tab-domain-statistics.json \
+   /home/ubuntu/target_manager_svg/network/cdn/target_.network.cdn.tab-domain-statistics.json 2>/dev/null || true
+
+# Deplacer ET renommer le SS (s'il existe)
+mv /home/ubuntu/target_manager_svg/bare-metal/other/target_.bare-metal.cdn.tab-domain-statistics.ss \
+   /home/ubuntu/target_manager_svg/network/cdn/target_.network.cdn.tab-domain-statistics.ss 2>/dev/null || true
+```
+
+#### Etape E : Fin du lot
+
+1. Logger les deplacements effectues dans `action-svg/todo/order-other-log.txt` :
+```
+[LOT-XXX] target_.bare-metal.cdn.tab-domain-statistics.svg → target_.network.cdn.tab-domain-statistics.svg (bare-metal/other → network/cdn)
+```
+
+2. Supprimer le fichier lot traite :
+```bash
+rm action-svg/todo/order-other-lot-XXX.txt
+```
+
+3. **PASSER AUTOMATIQUEMENT AU LOT SUIVANT** (pas d'attente)
+
+---
+
+## PHASE 3 : FINALISATION - Verification et nettoyage
+
+### Etape A : Regenerer les tar
+
+```bash
+cd /home/ubuntu && ./target_generate_manager_svg_tars.sh
+```
+
+### Etape B : Verifier les tar "other" restants
+
+```bash
+ls -la /home/ubuntu/target_manager_*other*.tar
+```
+
+Si des tar "other" existent encore, lister leur contenu pour analyse manuelle.
+
+### Etape C : Supprimer les repertoires vides
+
+```bash
+find /home/ubuntu/target_manager_svg -type d -name "other" -empty -delete
+```
+
+**ATTENTION** : Ne JAMAIS supprimer de fichiers, uniquement les repertoires vides.
+
+### Etape D : Resume final
+
+Annoncer la fin du processus avec :
+- Nombre de fichiers traites
+- Nombre de fichiers deplaces
+- Nombre de fichiers restes dans "other" (non determines)
+- Liste des NAV1/NAV2 enrichis
+
+---
+
+## REGLES CRITIQUES
+
+| Regle | Description |
+|-------|-------------|
+| **AUTONOMIE** | Executer tous les lots sans attendre de confirmation |
+| **PROGRESSIF** | Traiter 5 fichiers par lot, puis enchainer |
+| **GROUPE FICHIERS** | Toujours deplacer .svg + .txt + .json + .ss ensemble |
+| **RENOMMAGE** | Toujours renommer selon `target_.<NAV1>.<NAV2>.<description>.svg` |
+| **NAV1 CHANGE** | Le NAV1 destination peut etre different du NAV1 source |
+| **LLM DECIDE** | Pas de script bash/python pour la decision de destination |
+| **ZERO SUPPRESSION** | Ne jamais supprimer de fichiers, seulement les dossiers vides |
+| **DOUBLONS** | Fichiers ~1~ ~2~ restent dans /other/ |
+| **INCERTITUDE** | Si doute sur NAV1/NAV2, laisser dans /other/ |
+
+---
+
+## ARBORESCENCE TODO
+
+```
+action-svg/
+└── todo/
+    ├── order-target.txt           # Liste NAV1/NAV2 valides (Phase 0)
+    ├── order-other-tars.txt       # Liste des tar "other" (Phase 0)
+    ├── order-other-bases.txt      # Toutes les bases uniques (svg+txt+json+ss)
+    ├── order-other-todo.txt       # Bases avec .svg (traitement normal)
+    ├── order-other-orphans.txt    # Bases SANS .svg (fichiers orphelins)
+    ├── order-other-lot-001.txt    # Lot 1 (5 bases) - supprime apres traitement
+    ├── order-other-lot-002.txt    # Lot 2 (5 bases) - supprime apres traitement
+    ├── ...
+    ├── order-other-log.txt        # Log des deplacements + orphelins (Phase 2)
+    └── order-other-done.txt       # Resume final (Phase 3)
+```
+
+---
+
+## REFERENCES TAR
+
+| Type de tar | Contenu | Usage |
+|-------------|---------|-------|
+| `target_manager_NAV1.NAV2.tar` | Fichiers bien places | Reference des destinations |
+| `target_manager_NAV1.other.tar` | Fichiers mal places dans NAV1 | A reorganiser |
+| `target_manager_other.tar` | Fichiers sans NAV1 determine | A reorganiser |
+
+---
+
+## DEMARRAGE
+
+```bash
+# 1. Generer les tar
+cd /home/ubuntu && ./target_generate_manager_svg_tars.sh
+
+# 2. Lancer le processus
+# L'agent commence par Phase 0, puis enchaine automatiquement
+```

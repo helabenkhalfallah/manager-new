@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <g transform="translate(420, 220)" class="modal-shadow">
+    <rect x="0" y="0" width="600" height="440" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="440" rx="8" class="border"/>
+
+    <!-- Header -->
+    <rect x="0" y="0" width="600" height="55" rx="8" fill="#F9FAFB"/>
+    <rect x="0" y="47" width="600" height="8" fill="#F9FAFB"/>
+    <text x="25" y="35" class="text-dark" font-size="16" font-weight="600">Exporter en CSV</text>
+
+    <g transform="translate(555, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">x</text>
+    </g>
+
+    <g transform="translate(25, 75)">
+      <!-- Service type -->
+      <text x="0" y="0" class="text-dark" font-size="13" font-weight="500">Type de service</text>
+      <rect x="0" y="15" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="41" class="text-dark" font-size="13">Tous les services</text>
+      <text x="520" y="41" class="text-muted" font-size="12">▾</text>
+
+      <!-- Columns selection -->
+      <text x="0" y="90" class="text-dark" font-size="13" font-weight="500">Colonnes a exporter</text>
+
+      <g transform="translate(0, 110)">
+        <!-- Row 1 -->
+        <rect x="0" y="0" width="18" height="18" rx="3" fill="#0050D7"/>
+        <text x="6" y="14" class="text-white" font-size="12">✓</text>
+        <text x="30" y="14" class="text-dark" font-size="12">Nom du service</text>
+
+        <rect x="180" y="0" width="18" height="18" rx="3" fill="#0050D7"/>
+        <text x="186" y="14" class="text-white" font-size="12">✓</text>
+        <text x="210" y="14" class="text-dark" font-size="12">Type</text>
+
+        <rect x="310" y="0" width="18" height="18" rx="3" fill="#0050D7"/>
+        <text x="316" y="14" class="text-white" font-size="12">✓</text>
+        <text x="340" y="14" class="text-dark" font-size="12">Region</text>
+
+        <!-- Row 2 -->
+        <rect x="0" y="35" width="18" height="18" rx="3" fill="#0050D7"/>
+        <text x="6" y="49" class="text-white" font-size="12">✓</text>
+        <text x="30" y="49" class="text-dark" font-size="12">IP principale</text>
+
+        <rect x="180" y="35" width="18" height="18" rx="3" fill="#0050D7"/>
+        <text x="186" y="49" class="text-white" font-size="12">✓</text>
+        <text x="210" y="49" class="text-dark" font-size="12">Statut</text>
+
+        <rect x="310" y="35" width="18" height="18" rx="3" fill="#0050D7"/>
+        <text x="316" y="49" class="text-white" font-size="12">✓</text>
+        <text x="340" y="49" class="text-dark" font-size="12">Expiration</text>
+
+        <!-- Row 3 -->
+        <rect x="0" y="70" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="30" y="84" class="text-dark" font-size="12">OS</text>
+
+        <rect x="180" y="70" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="210" y="84" class="text-dark" font-size="12">Gamme</text>
+
+        <rect x="310" y="70" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="340" y="84" class="text-dark" font-size="12">Contacts</text>
+      </g>
+
+      <!-- Preview -->
+      <text x="0" y="230" class="text-muted" font-size="11">Apercu du fichier (6 colonnes selectionnees, 12 services)</text>
+      <rect x="0" y="245" width="550" height="60" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="15" y="265" class="text-muted" font-size="10" font-family="monospace">Nom;Type;Region;IP;Statut;Expiration</text>
+      <text x="15" y="285" class="text-muted" font-size="10" font-family="monospace">ns1234567.ip-51-178-42.eu;Serveur dedie;GRA;51.178.42.123;Actif;...</text>
+    </g>
+
+    <!-- Action buttons -->
+    <g transform="translate(25, 370)">
+      <rect x="0" y="0" width="120" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="27" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+      <rect x="430" y="0" width="120" height="42" rx="4" class="bg-primary"/>
+      <text x="490" y="27" class="text-white" font-size="13" text-anchor="middle">Telecharger</text>
+    </g>
+  </g>
+</svg>

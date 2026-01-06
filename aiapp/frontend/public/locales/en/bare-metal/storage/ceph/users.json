@@ -1,0 +1,35 @@
+{
+  "title": "Users",
+  "description": "Manage Ceph users.",
+  "loading": "Loading users...",
+  "empty": "No users",
+  "create": "Create a user",
+  "columns": {
+    "name": "Name",
+    "key": "Key",
+    "pools": "Allowed pools",
+    "actions": "Actions"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "showKey": "Show key"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a user",
+      "name": "User name",
+      "pools": "Allowed pools",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete user",
+      "confirm": "Do you really want to delete this user?"
+    },
+    "key": {
+      "title": "User key",
+      "copy": "Copy",
+      "copied": "Copied!"
+    }
+  }
+}

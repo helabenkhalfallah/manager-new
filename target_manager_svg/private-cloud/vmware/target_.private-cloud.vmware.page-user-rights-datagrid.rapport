@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-user-rights-datagrid.svg
+Type: Page datagrid droits utilisateur
+Dimensions: 1300x500
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #F9FAFB (bg), #F3F4F6 (table header)
+- Typographie: Source Sans Pro - OK
+- Tableau: headers #F3F4F6 - OK
+
+STRUCTURE:
+- Header OVH: OK
+- Breadcrumb avec retour: OK
+- Card principale: OK
+- Tableau droits par datacenter: OK
+- Colonnes: Datacenter, Acces vSphere, Gestion, Acces vmNetwork, Acces VLans, Actions
+- Menu actions (dropdown ouvert): OK
+- Lignes alternees: OK
+- Pagination: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Tableau droits granulaire
+[OK] Menu actions dropdown
+[OK] Breadcrumb contextuel
+
+================================================================================

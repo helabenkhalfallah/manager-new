@@ -1,0 +1,31 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-datastore-convert.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de confirmation pour convertir un datastore local en datastore global.
+Un datastore global est accessible depuis tous les datacenters du Private Cloud.
+
+# STRUCTURE MODAL
+- Header gris: "Convertir le datastore en global"
+- Body: Message de confirmation + nom datastore
+- Description: Explication de l'effet
+- Footer: Annuler / Confirmer
+
+# INTERACTIONS
+- Clic "Confirmer" → PUT API + fermeture modal
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- PUT /dedicatedCloud/{sn}/datacenter/{dc}/datastore/{ds}/global → convertir en global
+
+# NOTES
+- Action irréversible une fois le datastore converti
+- Le datastore reste attaché au datacenter d'origine
+- Performance réseau peut varier entre datacenters
+
+================================================================================

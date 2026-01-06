@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-backup-storage-edit.svg
+Route:   /bare-metal/vps/{serviceName}/backup-storage (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+# MODAL STRUCTURE
+
+Edit access permissions for an existing IP block.
+
+1. Header: "Edit Access"
+2. Close button (×)
+3. Body: Protocol checkboxes (CIFS, FTP, NFS)
+4. Footer: Cancel + Confirm buttons
+
+# FORM FIELDS
+
+| Field | Type     | Default | Description         |
+|-------|----------|---------|---------------------|
+| CIFS  | Checkbox | Checked | Windows sharing     |
+| FTP   | Checkbox | Checked | FTP access          |
+| NFS   | Checkbox | Unchecked | Linux NFS mount   |
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without changes
+- Toggle checkboxes → Enable/disable protocols
+- Click Confirm → Save changes
+
+# API ENDPOINTS
+
+PUT /dedicated/server/{serviceName}/backupFtp/access/{ipBlock}
+  → Update access permissions
+  Body: { "cifs": true, "ftp": true, "nfs": false }
+
+================================================================================

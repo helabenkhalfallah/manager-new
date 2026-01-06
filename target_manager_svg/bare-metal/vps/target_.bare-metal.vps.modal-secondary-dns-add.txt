@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-secondary-dns-add.svg
+Route:   /bare-metal/vps/{serviceName}/secondary-dns (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+# MODAL STRUCTURE
+
+Add domain to secondary DNS service.
+
+1. Header: "Add Domain to Secondary DNS"
+2. Close button (×)
+3. Body: Domain input field
+4. Footer: Cancel + Confirm buttons
+
+# FORM FIELDS
+
+| Field  | Type  | Required | Validation        |
+|--------|-------|----------|-------------------|
+| Domain | Input | Yes      | Valid domain name |
+
+# PLACEHOLDER
+
+"example.com"
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Enter domain name → Enable Confirm button
+- Click Confirm → Add domain to secondary DNS
+
+# VALIDATION
+
+- Domain must be a valid FQDN
+- Domain must not already exist in list
+- User must own/control the domain
+
+# API ENDPOINTS
+
+POST /vps/{serviceName}/secondaryDnsDomains
+  → Add domain to secondary DNS
+  Body: { "domain": "example.com" }
+
+GET /vps/{serviceName}/secondaryDnsDomains
+  → List configured secondary DNS domains
+
+================================================================================

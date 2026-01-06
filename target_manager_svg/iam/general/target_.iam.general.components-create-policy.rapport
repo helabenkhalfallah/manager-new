@@ -1,0 +1,19 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.iam.components.create-policy.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+CRITERES VERIFIES:
+[X] viewBox="0 0 1440 900" - OK
+[X] NAV1 height=50px - OK (y=0 h=50)
+[X] NAV2 y=50 - OK (y=50 h=40, line y=89)
+[X] LEFT PANEL x=24 w=280 - N/A (page full width sans LEFT PANEL)
+[X] RIGHT PANEL x=320 w=1096 - N/A (main card x=24 w=1392)
+
+DETAILS:
+- Structure NAV1/NAV2 conforme
+- NAV1 header bleu #000E9C height=50px
+- NAV2 y=50 height=40px avec divider y=89
+- Page de formulaire pleine largeur (x=24 w=1392)
+- Layout correct pour page de creation

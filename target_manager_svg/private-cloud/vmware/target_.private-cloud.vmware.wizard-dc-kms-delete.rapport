@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-dc-kms-delete.svg
+Type: Wizard (900x500)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Wizard autonome
+[OK] Dimensions: 900x500
+[OK] Header: #000E9C (60px)
+[OK] Stepper 2 etapes horizontal
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Supprimer le serveur KMS"
+- Etape 1/2: Confirmation
+- Message confirmation suppression "KMS Production"
+- Warning box jaune:
+  - "Action irreversible"
+  - "Verifier qu'aucune VM n'utilise ce serveur KMS"
+- Boutons Cancel / Supprimer (rouge)
+
+================================================================================

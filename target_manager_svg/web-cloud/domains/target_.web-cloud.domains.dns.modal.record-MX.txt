@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-record-MX.svg
+Route:   /web-cloud/domain/{domainName}/zone/add/MX
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example-domain.com    | /domain/zone → zoneName                 |
+| 10                    | Input user (priorité)            |
+| mx1.mail.ovh.net.     | Input user (serveur)             |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Add un enregistrement MX" + bouton close (×)
+2. CONTENT
+   - Bannière info explicative (type MX)
+   - Sous-domain + suffixe (generalement @)
+   - Priorité (0-65535)
+   - Serveur de email (FQDN)
+   - TTL
+   - Aperçu de l'enregistrement
+3. FOOTER - Boutons Cancel / Add
+
+# MODAL TYPE
+- Type: Formulaire MX
+- Dimensions: 600x660px
+- Layout: Formulaire vertical avec aperçu
+
+# CHAMPS
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| Sous-domain | text | Non | Vide = @ |
+| Priorité | number | Oui | 0-65535 |
+| Serveur mail | text | Oui | FQDN terminé par . |
+| TTL | select | Non | Durée de cache |
+
+# PRIORITÉS COURANTES
+| Priorité | Usage |
+|----------|-------|
+| 1-10 | Primaire |
+| 20-50 | Secondaire |
+| 100+ | Backup |
+
+# SERVEURS OVH COURANTS
+- mx1.mail.ovh.net.
+- mx2.mail.ovh.net.
+- mx3.mail.ovh.net.
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/record - Create enregistrement MX
+POST /domain/zone/{zone}/refresh - Rafraîchir zone
+
+================================================================================

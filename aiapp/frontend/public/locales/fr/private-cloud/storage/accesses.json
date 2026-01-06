@@ -1,0 +1,40 @@
+{
+  "title": "Accès",
+  "description": "Gérez les accès à vos partitions.",
+  "loading": "Chargement des accès...",
+  "empty": "Aucun accès configuré",
+  "add": "Ajouter un accès",
+  "columns": {
+    "ip": "Adresse IP",
+    "partition": "Partition",
+    "type": "Type",
+    "permissions": "Permissions",
+    "actions": "Actions"
+  },
+  "type": {
+    "readonly": "Lecture seule",
+    "readwrite": "Lecture/Écriture"
+  },
+  "types": {
+    "readonly": "Lecture seule",
+    "readwrite": "Lecture/Écriture"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "revoke": "Révoquer l'accès"
+  },
+  "modal": {
+    "add": {
+      "title": "Ajouter un accès",
+      "ip": "Adresse IP ou CIDR",
+      "partition": "Partition",
+      "permissions": "Permissions",
+      "submit": "Ajouter"
+    },
+    "delete": {
+      "title": "Supprimer l'accès",
+      "confirm": "Voulez-vous vraiment supprimer cet accès ?"
+    }
+  }
+}

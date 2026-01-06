@@ -1,0 +1,155 @@
+{
+  "title": "My services",
+  "description": "Manage the renewal of your OVHcloud services.",
+  "loading": "Loading services...",
+  "empty": "No services found",
+  "filters": {
+    "all": "All",
+    "auto": "Automatic",
+    "manual": "Manual"
+  },
+  "table": {
+    "service": "Service",
+    "type": "Type",
+    "expiration": "Expiration",
+    "renewal": "Renewal",
+    "status": "Status"
+  },
+  "type": {
+    "auto": "Automatic",
+    "manual": "Manual"
+  },
+  "actions": {
+    "activate": "Activate",
+    "activating": "Activating...",
+    "cancelTermination": "Cancel termination",
+    "cancelling": "Cancelling...",
+    "disable": "Disable",
+    "enable": "Enable",
+    "processing": "Processing...",
+    "renew": "Renew",
+    "renewing": "Renewing...",
+    "requestTermination": "Request termination",
+    "terminate": "Terminate",
+    "terminating": "Terminating...",
+    "updating": "Updating..."
+  },
+  "detail": {
+    "autoRenew": "Auto-renewal",
+    "back": "Back to list",
+    "billing": "Billing",
+    "deleteAtExpiration": "Delete at expiration",
+    "description": "Description",
+    "disabled": "Disabled",
+    "enabled": "Enabled",
+    "expiration": "Expiration date",
+    "information": "Information",
+    "loading": "Loading...",
+    "manage": "Manage",
+    "name": "Name",
+    "nextBilling": "Next billing",
+    "notFound": "Service not found",
+    "plan": "Plan",
+    "renewal": "Renewal",
+    "serviceId": "Service ID",
+    "terminate": "Terminate",
+    "yes": "Yes"
+  },
+  "commitment": {
+    "available": "Available commitments",
+    "availableDescription": "Save by committing for a longer period",
+    "back": "Back",
+    "committing": "Committing...",
+    "confirm": "Confirm",
+    "confirmText": "Do you confirm this commitment?",
+    "current": "Current commitment",
+    "endDate": "End date",
+    "loading": "Loading commitments...",
+    "months": "{{count}} months",
+    "noCommitment": {
+      "description": "No commitment available for this service",
+      "title": "No commitment"
+    },
+    "save": "Save",
+    "startDate": "Start date",
+    "title": "Commitment"
+  },
+  "errors": {
+    "commitError": "Commitment error",
+    "loadError": "Loading error",
+    "loadFailed": "Failed to load services",
+    "updateError": "Update error"
+  },
+  "modal": {
+    "activation": {
+      "error": "Activation error",
+      "info": "The service will be activated immediately",
+      "message": "Do you want to activate this service?",
+      "service": "Service",
+      "title": "Activate service",
+      "type": "Type"
+    },
+    "autorenew": {
+      "blocked": "Modification blocked",
+      "currentStatus": "Current status",
+      "disableTitle": "Disable auto-renewal",
+      "disableWarning": "Your service will not be renewed automatically",
+      "disabled": "Disabled",
+      "enableInfo": "Your service will be renewed automatically",
+      "enableTitle": "Enable auto-renewal",
+      "enabled": "Enabled",
+      "error": "Modification error",
+      "service": "Service"
+    },
+    "cancelResiliation": {
+      "error": "Cancellation error",
+      "info": "The termination request will be cancelled",
+      "message": "Do you want to cancel the termination?",
+      "service": "Service",
+      "terminationDate": "Scheduled termination date",
+      "title": "Cancel termination"
+    },
+    "renew": {
+      "currentExpiration": "Current expiration",
+      "error": "Renewal error",
+      "info": "The renewal will be processed immediately",
+      "months": "{{count}} months",
+      "period": "Renewal period",
+      "service": "Service",
+      "title": "Renew service",
+      "total": "Total"
+    },
+    "resiliation": {
+      "acknowledge": "I understand this action is irreversible",
+      "atExpiration": "At expiration date",
+      "atExpirationDate": "The service will be terminated on {{date}}",
+      "error": "Termination error",
+      "expiration": "Expiration date",
+      "immediate": "Immediately",
+      "immediateWarning": "The service will be terminated immediately",
+      "noRefund": "No refund will be issued",
+      "service": "Service",
+      "title": "Terminate service",
+      "type": "Termination type"
+    },
+    "terminate": {
+      "confirmLabel": "I confirm the termination",
+      "error": "Termination error",
+      "reason": "Reason",
+      "reasons": {
+        "missingFeatures": "Missing features",
+        "notNeeded": "No longer needed",
+        "other": "Other",
+        "switchingProvider": "Switching provider",
+        "technicalIssues": "Technical issues",
+        "tooExpensive": "Too expensive"
+      },
+      "selectReason": "Select a reason",
+      "service": "Service",
+      "terminationDate": "Termination date",
+      "title": "Terminate service",
+      "type": "Type",
+      "warning": "This action is irreversible"
+    }
+  }
+}

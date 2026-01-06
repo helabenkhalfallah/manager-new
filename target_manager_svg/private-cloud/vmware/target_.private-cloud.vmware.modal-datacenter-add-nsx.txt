@@ -1,0 +1,42 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-datacenter-add-nsx.svg
+Route:   /private-cloud/vmware/{serviceName}/datacenter/{dc}/nsx/add
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Page de commande de noeuds NSX Edge supplémentaires pour un datacenter.
+Permet de sélectionner la taille des NSX Edge à ajouter.
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Hosted Private Cloud actif)
+2. NAV2 - VMware actif
+3. LEFT PANEL
+   - Recherche
+   - Service sélectionné
+4. RIGHT PANEL
+   - Lien retour
+   - Titre "Ajouter des noeuds NSX Edge"
+   - Description tarification
+   - Cartes de sélection taille (Medium, Large)
+   - Boutons action
+
+# CARTES NSX EDGE
+| Taille | vCPU | RAM | Disk | Usage |
+|--------|------|-----|------|-------|
+| Medium | 4 | 8 Go | 200 Go | L2-L4, < 2 Gbits/s |
+| Large | 8 | 32 Go | 200 Go | L7, 2-10 Gbits/s |
+| Extra Large | 16 | 64 Go | 200 Go | BGP avancé |
+
+# INTERACTIONS
+- Clic carte → Sélection taille
+- Clic "Commander" → POST API + redirection
+- Clic "Annuler" → Retour page précédente
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge/sizes → tailles disponibles
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → commander noeuds
+
+================================================================================

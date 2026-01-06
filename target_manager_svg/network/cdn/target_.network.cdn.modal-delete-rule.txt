@@ -1,0 +1,41 @@
+# Cahier des Charges : network/cdn - Modal delete rule de cache
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation destructive
+- **Contexte** : Page rules de cache CDN
+- **Objectif** : Delete définitivement une rule de cache
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 400px |
+| Modal hauteur | 160px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Message warning
+- **OdsButton** : Cancel, Delete
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Delete la rule de cache" |
+| Fond | Rouge (#FEE2E2) |
+| Couleur texte | Rouge (#DC2626) |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+| Élément | Description |
+|---------|-------------|
+| Message | "Êtes-vous sûr de vouloir delete cette rule ?" (rouge, gras) |
+| Rule | ".jpg, .png, .gif" |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Farm modal |
+| Delete | Danger (rouge) | Supprime la rule |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cdn/{serviceName}/domains/{domain}/cacheRules/{ruleId} - Delete rule
+

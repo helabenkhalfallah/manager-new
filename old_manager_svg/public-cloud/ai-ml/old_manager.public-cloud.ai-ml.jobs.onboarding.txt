@@ -1,0 +1,58 @@
+# Cahier des Charges : public-cloud/ai-jobs - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Page d'accueil AI Training (état vide)
+- **Type** : Onboarding centré
+- **Objectif** : Présenter AI Training et guider vers la création
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar
+- Contenu centré
+- Illustration
+- Description
+- Mention légale
+- CTA
+- 3 cartes guides
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre, description
+- **OdsButton** : CTA principal
+- **OdsCard** : Cartes guides
+- **OdsLink** : Liens documentation
+
+## 4. ILLUSTRATION
+- Placeholder bleu clair (#E8F0FE)
+- Emoji 🧠 centré
+
+## 5. TITRE
+"AI Training"
+
+## 6. DESCRIPTION
+"Entraîner des algorithmes de machine learning depuis des conteneurs Docker n'a jamais été aussi simple.
+
+Fournissez les données à utiliser et l'image Docker à démarrer. Puis indiquez la quantité de ressources désirée (RAM, CPU, GPU).
+
+Nous planifions alors automatiquement le job sur le matériel approprié et nous nous occupons de tout."
+
+## 7. MENTION LÉGALE
+"En poursuivant, vous autorisez le service AI Training d'OVHcloud à accéder au contenu de vos conteneurs d'objets au sein de votre Project."
+
+## 8. BOUTON CTA
+- **Label** : "Créer mon premier job"
+- **Style** : Primary bleu
+
+## 9. CARTES GUIDES
+| Carte | Titre | Sous-titre | Description |
+|-------|-------|------------|-------------|
+| 1 | Guides | Documentation complète AI Training | Retrouvez toute la documentation d'AI Training. |
+| 2 | Tutoriels | Caractéristiques, capacités et limites | Découvrez ce qu'est AI Training chez OVHcloud. |
+| 3 | Tutoriels | Démarrer avec AI Training | Apprenez comment démarrer votre Job rapidement. |
+
+## 10. LIEN GUIDES
+- Position : Haut droite
+- Label : "📖 Guides"
+
+## 11. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/ai/job
+  - Vérifie si jobs existent

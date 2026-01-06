@@ -1,25 +1,51 @@
 # Ignorer tout par défaut
 *
 
+# Débloquer les dossiers parents
+!aiapp/
+!aiapp/frontend/
+!aiapp/frontend/src/
+!aiapp/frontend/src/**
+!aiapp/frontend/public/
+!aiapp/frontend/public/**
+!aiapp/static/
+!aiapp/static/**
+!aiapp/scripts/
+!aiapp/scripts/D[1-3]*
 
-# Autoriser uniquement les fichiers projet
+# Fichiers config frontend
+!aiapp/frontend/index.html
+!aiapp/frontend/package.json
+!aiapp/frontend/package-lock.json
+!aiapp/frontend/vite.config.ts
+!aiapp/frontend/tsconfig.json
+!aiapp/frontend/tsconfig.node.json
+!aiapp/frontend/tailwind.config.js
+!aiapp/frontend/postcss.config.js
+
+# Dossiers action-*
+!action-*/
+!action-*/CLAUDE.md
+
+# Dossiers SVG
+!new_manager_svg/
+!new_manager_svg/**
+!old_manager_svg/
+!old_manager_svg/**
+!target_manager_svg/
+!target_manager_svg/**
+
+# Fichiers racine
 !prompt*.txt
 !*.sh
 !*.py
 !gre
-!aiapp/static
-!aiapp/frontend/public
-!aiapp/frontend/scripts
-!aiapp/frontend/src
-!/aiapp/scripts/D[1-3]*
-!new_manager_svg
-!old_manager_svg
-!target_manager_svg
 !mapping_nav.json
-!action-*/CLAUDE.md
+!.gitignore
 
-# Mais ignorer les backups
+# Ré-ignorer les backups et temporaires
 *2026*
 *.bak
 *.save
 *.nano*
+*-oles*

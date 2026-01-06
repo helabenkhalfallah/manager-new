@@ -1,0 +1,21 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-backup.svg
+Route:   /private-cloud/vmware?id={sn}&dc={dc}&tab=backup
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Page backup d'un datacenter VMware avec Veeam Backup.
+
+# STRUCTURE
+- 3 tiles: Offre actuelle, Prochaine sauvegarde, Dernière exécution
+- Table des VMs sauvegardées avec points de restauration
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/backup → config backup
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/backup/vm → liste VMs
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/backup/vm/{id}/restore → restauration
+
+================================================================================

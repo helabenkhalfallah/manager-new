@@ -1,0 +1,53 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.detail.svg
+Check Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: PARTIAL CONFORMITY
+
+================================================================================
+EXPECTED FULL-PAGE LAYOUT:
+--------------------------------------------------------------------------------
+| Criteria                    | Expected        | Actual          | Status    |
+|-----------------------------|-----------------|-----------------|-----------|
+| viewBox                     | 0 0 1440 900    | 0 0 1440 900    | OK        |
+| width                       | 1440            | 1440            | OK        |
+| height                      | 900             | 900             | OK        |
+| NAV1 y=0 height=50px        | Yes             | No (h=60)       | FAIL      |
+| NAV2 y=50 height=40px       | Yes             | No              | FAIL      |
+| Content y=105               | Yes             | No (y=80)       | FAIL      |
+| LEFT PANEL x=24 w=280       | Yes             | No (x=0 w=240)  | FAIL      |
+| RIGHT PANEL x=320 w=1096    | Yes             | No (x=280)      | FAIL      |
+================================================================================
+
+ISSUES DETECTED:
+1. Canvas size correct (1440x900)
+2. NAV1 header is 60px instead of 50px
+3. No NAV2 subheader present
+4. LEFT PANEL (sidebar) at x=0 with width 240px
+5. Content area at x=280 instead of x=320
+6. Content starts at y=80 (breadcrumb)
+
+DESIGN ELEMENTS PRESENT:
+- OVHcloud header with Network active
+- Sidebar with IP selected
+- Breadcrumb navigation
+- IP title with badges (Failover, OK)
+- Action buttons (Deplacer, Configurer)
+- Three info tiles:
+  - Informations generales (IP, Type, Pays, Reverse DNS)
+  - Service associe (Service, Type, Datacenter, Date)
+  - Securite (Firewall, Mitigation, Anti-DDoS, MAC virtuelle)
+- Quick actions bar
+
+RECOMMENDATIONS:
+- Adjust NAV1 height to 50px
+- Add NAV2 (40px white subheader)
+- Move LEFT PANEL to x=24 with w=280px
+- Move RIGHT PANEL to x=320 with w=1096px
+- Adjust content start to y=105
+
+VERDICT: PARTIAL (Good content structure, needs layout adjustments)
+================================================================================

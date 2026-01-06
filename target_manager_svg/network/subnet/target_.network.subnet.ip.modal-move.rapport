@@ -1,0 +1,88 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.modal-move.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: CONFORME (MODAL WITH BACKGROUND)
+
+================================================================================
+STRUCTURAL ANALYSIS
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+   Expected: viewBox="0 0 1440 900" (full page modal)
+   Found:    viewBox="0 0 1440 900" width="1440" height="900"
+   Status:   OK - Correct canvas size
+
+2. BACKGROUND ELEMENTS
+   - Page background: #F9FAFB
+   - Header: #000E9C (60px height)
+   - Sidebar: #FFFFFF (240px width)
+   - Overlay: rgba(0,0,0,0.5)
+   Status:   OK - Proper background context
+
+3. MODAL STRUCTURE
+   - Container: 600x480 at position (420, 180)
+   - Header: Title "Deplacer l'IP" with close button
+   - Separator line below header
+   - Content area with form
+   - Footer with action buttons
+   Status:   OK - Standard modal structure
+
+4. FORM CONTENT
+   - Warning box: #FEF3C7 with #F59E0B stroke
+   - IP to move field: Read-only (#F3F4F6 background)
+   - Current service field: Read-only
+   - Target service select: Dropdown with options shown
+   Status:   OK - Proper form layout
+
+5. DROPDOWN STATE
+   - Select field with open dropdown
+   - Selected item highlighted (#E8F0FE)
+   - Multiple options visible
+   Status:   OK - Shows interactive state
+
+6. WARNING IMPLEMENTATION
+   - Yellow background (#FEF3C7)
+   - Orange border (#F59E0B)
+   - Warning icon and text about service interruption
+   Status:   OK - Proper warning UX
+
+7. TYPOGRAPHY
+   - Font family: Source Sans Pro
+   - Title: 20px, font-weight 600
+   - Body: 14px
+   - Labels: font-weight 500
+   Status:   OK - Follows design system
+
+8. COLORS
+   - Primary: #0050D7
+   - Warning: #FEF3C7 / #92400E
+   - Text colors: Standard tokens
+   Status:   OK - Follows color tokens
+
+9. BUTTON STYLING
+   - Cancel: Outline style (white bg, border)
+   - Deplacer: Primary blue (#0050D7)
+   Status:   OK - Standard button styles
+
+================================================================================
+ISSUES SUMMARY
+================================================================================
+
+No critical issues found.
+
+Minor Notes:
+- Modal shadow properly applied
+- Dropdown open state demonstrates interaction
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+This modal SVG is CONFORME to design specifications.
+No changes required.
+
+================================================================================

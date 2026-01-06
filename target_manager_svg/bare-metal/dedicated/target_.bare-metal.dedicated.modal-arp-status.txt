@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-arp-status.svg
+Route: /bare-metal/ip/{ip}/arp (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| Blocked                        | GET /ip/{ip}/arp → state                      |
+| 2026-01-02 11:22:08            | → blockedSince                                |
+| 1h 30min                       | → timeRemaining (calculated)                  |
+| Incident logs                  | → logs (array)                                |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "ARP Status" + close button
+- Body:
+  - Status badge: Blocked (red)
+  - Blocked Since: datetime
+  - Time Remaining: duration
+  - Incident Logs section:
+    - Monospace log display
+    - Scrollable if many logs
+- Footer: Unblock IP (outline) / Close (primary) buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Close → Close modal
+- Click Unblock IP → POST unblock, refresh status
+
+# STATUS BADGES
+| Status   | Color  |
+|----------|--------|
+| Blocked  | Red    |
+| Clear    | Green  |
+
+# API ENDPOINTS
+GET /ip/{ip}/arp
+  - Get ARP status for IP
+  - Response: state, blockedSince, time, logs
+
+PUT /ip/{ip}/arp/{ipBlocked}
+  - Unblock IP from ARP protection
+
+================================================================================

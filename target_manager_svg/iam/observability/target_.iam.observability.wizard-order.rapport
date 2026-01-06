@@ -1,0 +1,17 @@
+CONFORME
+
+Fichier: target_.iam.observability.wizard-order.svg
+
+Criteres verifies:
+- viewBox: "0 0 1440 900" - CONFORME
+- NAV1 height: 50px - CONFORME
+- NAV2 y: 50 - CONFORME
+- LEFT PANEL: N/A (page wizard full-width)
+- RIGHT PANEL: N/A (page wizard full-width)
+
+Notes:
+- Structure wizard full-width avec main card x=24 w=1392
+- Content area y=105 (apres NAV1+NAV2+gap)
+- NAV1 avec tous les univers OVH
+- NAV2 avec items IAM
+- Design system respecte

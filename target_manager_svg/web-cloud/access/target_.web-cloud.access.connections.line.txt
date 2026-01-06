@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.line.svg
+Route:   /web-cloud/access/connections/{id}/line
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| CONNECTÉ                 | GET /access/connections/{id}/line → status       |
+| Depuis 127 jours         | → connectedSince (calculé)                       |
+| 29/12/2025 à 03:15       | → lastSync                                       |
+| ↓ 1 Gbps ↑ 500 Mbps      | → downSpeed, upSpeed                             |
+| 2.1 dB                   | → attenuation                                    |
+| 12.5 dB                  | → snrMargin                                      |
+| 0                        | → crcErrors, fecErrors                           |
+| 91.121.xxx.xxx           | → ipv4                                           |
+| 2001:41d0:xxx::1         | → ipv6                                           |
+| PAR75-FTTH-01            | → nro                                            |
+| FTTH GPON                | → lineType                                       |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Section (Access actif)
+3. LEFT PANEL - Liste connexions
+4. RIGHT PANEL
+   - Header: Nom connexion
+   - NAV3: 7 tabs (Line actif)
+   - NAV4: 4 sous-tabs (Statut actif)
+     - Statut (défaut)
+     - Diagnostic
+     - Statistics
+     - Alertes
+   - Contenu Tab Statut:
+     - Bloc statut principal (vert/rouge) avec actions
+     - DÉBIT SYNCHRONISATION (down/up + max théorique)
+     - QUALITÉ LIGNE (atténuation, marge bruit, errors, barre qualité)
+     - ADRESSES IP (IPv4, IPv6, Gateway, DNS avec copie)
+     - INSTALLATION (adresse, NRO, distance, type)
+     - Bannière diagnostic
+
+# INTERACTIONS
+- Clic "Resynchroniser" → POST /line/resync
+- Clic "Réinitialiser" → POST /line/reset
+- Clic "Lancer diagnostic" → Navigation vers tab Diagnostic
+- Clic 📋 → Copie dans presse-papier
+
+# API ENDPOINTS
+GET  /access/connections/{id}/line        - Statut line
+POST /access/connections/{id}/line/resync - Resynchroniser
+POST /access/connections/{id}/line/reset  - Réinitialiser port
+
+================================================================================

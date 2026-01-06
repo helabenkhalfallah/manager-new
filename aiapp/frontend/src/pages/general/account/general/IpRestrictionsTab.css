@@ -1,0 +1,16 @@
+/* GENERAL / ACCOUNT / SECURITY / ACCESS / IP RESTRICTIONS - Styles */
+.ip-restrictions-tab { padding: 0; }
+.ip-restrictions-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.restrictions-list { border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 24px; }
+.restriction-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+.restriction-item:last-child { border-bottom: none; }
+.restriction-ip { font-family: monospace; font-weight: 500; }
+.rule-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; }
+.rule-badge.accept { background: #d4edda; color: #155724; }
+.rule-badge.deny { background: #f8d7da; color: #721c24; }
+.btn-delete { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+.add-form { background: #f5f5f5; padding: 16px; border-radius: 8px; display: flex; gap: 12px; align-items: flex-end; }
+.form-group { flex: 1; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 4px; }
+.form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; }
+.btn-primary { background: #0050d3; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }

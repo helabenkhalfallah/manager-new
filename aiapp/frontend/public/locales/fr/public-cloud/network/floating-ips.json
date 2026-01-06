@@ -1,0 +1,39 @@
+{
+  "title": "IPs flottantes",
+  "description": "Gérez vos IPs flottantes.",
+  "loading": "Chargement...",
+  "empty": "Aucune IP flottante",
+  "allocate": "Allouer une IP",
+  "columns": {
+    "ip": "Adresse IP",
+    "region": "Région",
+    "associatedTo": "Associée à",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "down": "Inactive"
+  },
+  "actions": {
+    "associate": "Associer",
+    "dissociate": "Dissocier",
+    "release": "Libérer"
+  },
+  "modal": {
+    "allocate": {
+      "title": "Allouer une IP flottante",
+      "region": "Région",
+      "submit": "Allouer"
+    },
+    "associate": {
+      "title": "Associer l'IP",
+      "instance": "Instance",
+      "submit": "Associer"
+    },
+    "release": {
+      "title": "Libérer l'IP",
+      "confirm": "Voulez-vous vraiment libérer cette IP ?"
+    }
+  }
+}

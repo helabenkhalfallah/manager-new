@@ -1,0 +1,32 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-kms-edit.svg
+Type: Component (Modal Wizard) - 700x380
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal wizard avec overlay
+[OK] Dimensions: 700x380
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal: Border-radius rx="8"
+[OK] Stepper 2 etapes
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Modifier le serveur KMS"
+- Stepper etape 1
+- Formulaire:
+  - Description (optionnel)
+  - SSL Thumbprint (required)
+- Boutons Annuler / Suivant
+
+================================================================================

@@ -1,0 +1,6 @@
+DEVIATION: Canvas height=900 OK, but layout non-standard
+- NAV1: height=60px (expected 50px), fill=#000E9C OK
+- NAV2: MISSING (no secondary navigation bar at y=50)
+- LEFT PANEL: x=0 width=240px (expected x=24, width=280px)
+- Modal overlay present (acceptable for modal page)
+- Modal centered at x=470, y=280 with dimensions 500x220

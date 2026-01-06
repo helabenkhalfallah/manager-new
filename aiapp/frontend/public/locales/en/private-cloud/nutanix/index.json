@@ -1,0 +1,15 @@
+{
+  "loading": "Loading...",
+  "noService": {
+    "title": "Select a Nutanix cluster"
+  },
+  "error": {
+    "retry": "Retry"
+  },
+  "tabs": {
+    "general": "General",
+    "nodes": "Nodes",
+    "ips": "IPs",
+    "tasks": "Tasks"
+  }
+}

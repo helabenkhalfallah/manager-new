@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-delete-member.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/pool/{poolId}/member/{memberId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| member-web-01            | GET /cloud/.../member/{id} → name             |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 160px
+- Border radius: 8px
+
+# MODAL HEADER
+- Warning icon: yellow circle (#FEF3C7) with ⚠ symbol
+- Title: "Delete un membre"
+- Separator line below
+
+# MODAL BODY
+- Confirmation text: "Delete \"member-web-01\" ?"
+- Member name in quotes
+
+# BUTTONS
+| Button | Type   | Position | Color   |
+|--------|--------|----------|---------|
+| Cancel | Ghost  | Left     | Gray    |
+| Delete | Danger | Right    | #DC2626 |
+
+# BUTTON STYLES
+- Cancel: transparent background, gray border and text (#6B7280)
+- Delete: red background (#DC2626), white text
+
+# INTERACTIONS
+- Click "Cancel" → Close modal without action
+- Click "Delete" → Remove member from pool
+
+# API ENDPOINTS
+DELETE /cloud/project/{serviceName}/loadbalancer/{lbId}/pool/{poolId}/member/{memberId}
+
+================================================================================

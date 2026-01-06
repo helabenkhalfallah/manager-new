@@ -1,0 +1,7 @@
+/* ============================================================
+   WEB-CLOUD HOSTING EXPERT OVHCONFIGTAB - Tab styles
+   ============================================================ */
+
+.ovh-config-tab { padding: 0; }
+.ovh-config-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.ovh-config-tab .info-text { color: #666; }

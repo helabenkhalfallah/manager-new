@@ -1,0 +1,82 @@
+# Cahier des Charges : network/ip - Edge Network Firewall
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion des rules Edge Firewall
+- **URL** : /network/ip/{ip}/firewall
+- **Objectif** : Configurer les rules firewall en périphérie
+
+## 2. STRUCTURE PAGE
+- Sidebar Network
+- Lien retour
+- Breadcrumb
+- Titre + description
+- Barre d'action avec toggle
+- Datagrid des rules
+
+## 3. COMPOSANTS UI
+- **OdsLink** : "← Retour à \"IP\""
+- **OdsBreadcrumb** : {IP} › Gérer des rules de Edge Network Firewall
+- **OdsText** : Titre et descriptions
+- **OdsButton** : "Add une rule" (outline)
+- **OdsToggle** : Activer le Edge Network Firewall
+- **OdsDatagrid** : Liste des rules
+- **OdsBadge** : Mode et statut
+- **OdsActionMenu** : Actions par rule
+
+## 4. DESCRIPTION
+| Ligne | Contenu |
+|-------|---------|
+| L1 | "Configurez la protection Edge de votre address IP. Vos rules de firewall seront appliquées" |
+| L2 | "en périphérie du network OVHcloud, afin de prévenir la saturation des liens vers votre service" |
+| L3 | "en filtrant le trafic entrant." |
+| Note 1 | "Cette fonction doit être utilisée en adéquation avec le firewall network sur votre server." |
+| Note 2 | "Un maximum de 20 rules par IP peuvent être définies." |
+| Note 3 | "Veuillez noter que \"l'état des sessions TCP\" fait référence à des indicateurs de protocole TCP." |
+
+## 5. BARRE D'ACTION
+| Élément | Position | Description |
+|---------|----------|-------------|
+| Bouton "Add une rule" | Gauche | Outline, 140x36px |
+| Toggle "Activer le Edge Network Firewall" | Droite | Label + Toggle ON |
+
+## 6. COLONNES DATAGRID
+| Colonne | Type | Tri | Description |
+|---------|------|-----|-------------|
+| Priorité | Number | ✓ | 0-19 |
+| Mode | Badge | ✓ | Autoriser/Refuser |
+| Protocole | Text | ✓ | TCP/UDP/IPv4/ICMP |
+| IP source | Text | ✓ | "tous" ou CIDR |
+| Port source | Text | ✓ | "tous" ou numéro |
+| Port dest. | Text | ✓ | "tous" ou numéro |
+| État TCP | Text | ✓ | established/Aucun |
+| Statut | Badge | ✓ | Active |
+| Actions | Menu ⋮ | - | Edit/Delete |
+
+## 7. MODES RÈGLE
+| Mode | Badge | Description |
+|------|-------|-------------|
+| Autoriser | Vert (success) | Trafic autorisé |
+| Refuser | Jaune (warning) | Trafic bloqué |
+
+## 8. DONNÉES EXEMPLE
+| Priorité | Mode | Proto | IP src | Port src | Port dest | TCP | Statut |
+|----------|------|-------|--------|----------|-----------|-----|--------|
+| 0 | Autoriser | TCP | tous | tous | 22 | established | Active |
+| 1 | Autoriser | TCP | tous | tous | 80, 443 | Aucun | Active |
+| 19 | Refuser | IPv4 | tous | tous | tous | Aucun | Active |
+
+## 9. ACTION MENU (ouvert)
+| Action | Style |
+|--------|-------|
+| Edit | Normal |
+| --- | Séparateur |
+| Delete | Danger (rouge) |
+
+## 10. APIS & ENDPOINTS
+- GET /ip/{ip}/firewall/{ipOnFirewall}/rule - Liste rules
+- GET /ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence} - Details rule
+- POST /ip/{ip}/firewall/{ipOnFirewall}/rule - Create rule
+- PUT /ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence} - Edit rule
+- DELETE /ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence} - Delete rule
+
+

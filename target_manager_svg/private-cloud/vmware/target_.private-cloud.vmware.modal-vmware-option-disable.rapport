@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-vmware-option-disable.svg
+Type: Component (Modal) - 900x450
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal standalone
+[OK] Dimensions: 900x450
+[OK] Background: #F9FAFB
+[OK] Design system colors: Correct
+[OK] Table avec header
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Desactiver l'option VMware"
+- Message impact facturation
+- Tableau comparatif prix:
+  - host-01: 920EUR -> 890EUR
+  - host-02: 0,28EUR/h -> 0,25EUR/h
+  - host-03: 780EUR -> 750EUR
+- Warning: "La desactivation sera effective immediatement"
+- Boutons Annuler / Desactiver (rouge #DC2626)
+
+================================================================================

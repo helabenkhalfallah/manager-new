@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dnssec-save.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions libres)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 550 380"
+- width: 550
+- height: 380
+
+CONFORMITE MODAL: CONFORME
+- Structure modal correcte de configuration
+- Radio buttons pour activer/desactiver
+- Info banner explicatif
+- Boutons Annuler/Confirmer
+
+STRUCTURE DETECTEE:
+- Header "Configurer DNSSEC"
+- Texte explicatif avec nom de domaine
+- Radio "Activer DNSSEC" (selectionne)
+- Radio "Desactiver DNSSEC"
+- Info alert sur le protocole DNSSEC
+- Footer avec boutons
+
+DESIGN SYSTEM:
+- [OK] Police Source Sans Pro
+- [OK] Background blanc #FFFFFF
+- [OK] Bordures #E5E7EB
+- [OK] Radio selected #0050D7
+- [OK] Info banner #E8F0FE avec stroke #0050D7
+- [OK] Bouton primary #0050D7
+
+NOTE: SVG modal - dimensions libres acceptees
+================================================================================
+STATUT: CONFORME
+================================================================================

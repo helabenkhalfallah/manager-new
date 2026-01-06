@@ -1,0 +1,59 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-sqlserver.svg
+Route: /license/order/sqlserver
+Version: v1 (2026-01-04)
+================================================================================
+
+# SQL Server license order wizard page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 4-step order form
+   - Product image display
+
+# FORM STEPS
+1. Choose an IP address
+   - IP Block dropdown
+   - IP Address dropdown
+2. Choose your options
+   - SQL Server Version dropdown (required)
+   - Edition dropdown (required)
+   - Number of cores dropdown (required)
+3. Choose a duration
+   - Radio buttons: 1 month / 12 months
+4. Validation
+   - Generate purchase order button
+
+# SQL SERVER VERSIONS
+- SQL Server 2016
+- SQL Server 2017
+- SQL Server 2019
+- SQL Server 2022
+
+# SQL SERVER EDITIONS
+- Web Edition
+- Standard Edition
+- Enterprise Edition
+
+# CORE OPTIONS
+- 4 cores
+- 8 cores
+- 16 cores
+- 24 cores
+- 32 cores
+
+# API ENDPOINTS
+GET /ip - List IP blocks
+GET /ip/{ip}/license/sqlserver/available - Check license availability
+GET /license/sqlserver/orderableVersions - Get available versions
+GET /order/cart/{cartId}/sqlserver/options - Get pricing
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/sqlserver - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

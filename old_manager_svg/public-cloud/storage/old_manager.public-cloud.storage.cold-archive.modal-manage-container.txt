@@ -1,0 +1,57 @@
+# Cahier des Charges : public-cloud/cold-archive - Modal Gérer via CLI
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Cold Archive - Modal informations CLI
+- **Type** : Modal informative
+- **Objectif** : Afficher les informations de connexion CLI/S3
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal 700x450px centrée
+- Header avec titre et bouton fermer
+- Lien documentation
+- Description utilisation CLI
+- Champs copyable (Endpoint, Région)
+- Footer avec bouton fermer
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur principal (700x450px)
+- **OdsLink** : "Premiers pas, configurer votre CLI ↗"
+- **OdsText** : Description
+- **OdsClipboard** : Endpoint (copiable)
+- **OdsClipboard** : Région (copiable)
+- **OdsButton** : Fermer (outline)
+
+## 4. TITRE
+"Monitorer vos conteneurs depuis l'espace client"
+
+## 5. LIEN DOCUMENTATION
+"Premiers pas, configurer votre CLI ↗" (bleu, souligné)
+
+## 6. DESCRIPTION
+"Vos opérations d'archivage, comme le téléchargement, la restauration ou la suppression de vos données, se font par ligne de Orders."
+
+"Par exemple, pour télécharger des données, telles que des photos, des vidéos et d'autres documents, vous devez utiliser la CLI, le SDK ou l'API compatible S3."
+
+## 7. CHAMPS COPYABLE
+
+### Endpoint
+- Label: "Endpoint" (bold)
+- Valeur: "https://s3.rbx-archive.cloud.ovh.net" (monospace)
+- Fond: Gris (#F3F4F6)
+- Bouton: 📋 (copier)
+
+### Région
+- Label: "Région" (bold)
+- Valeur: "rbx-archive" (monospace)
+- Fond: Gris (#F3F4F6)
+- Bouton: 📋 (copier)
+
+## 8. BOUTONS
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Fermer | Outline | Droite |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/region
+  - Récupérer les endpoints S3 par région

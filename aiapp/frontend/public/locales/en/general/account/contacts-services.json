@@ -1,0 +1,41 @@
+{
+  "title": "Contacts by service",
+  "description": "Manage contacts associated with your services",
+  "loading": "Loading...",
+  "errors": {
+    "loadError": "Error loading",
+    "changeError": "Error changing contact"
+  },
+  "empty": "No services found",
+  "count": "{{count}} service(s)",
+  "columns": {
+    "service": "Service",
+    "type": "Type",
+    "admin": "Administrator",
+    "tech": "Technical",
+    "billing": "Billing",
+    "actions": "Actions"
+  },
+  "actions": {
+    "changeContact": "Change contact"
+  },
+  "contactTypes": {
+    "admin": "Administrator",
+    "tech": "Technical",
+    "billing": "Billing"
+  },
+  "modal": {
+    "title": "Change contact",
+    "description": "Change the contact for this service",
+    "success": "Change request sent",
+    "contactTypeLabel": "Contact type",
+    "currentContact": "Current contact",
+    "newNicLabel": "New identifier",
+    "newNicPlaceholder": "e.g., ab12345-ovh",
+    "newNicHint": "The OVHcloud identifier of the new contact",
+    "submitButton": "Send request"
+  },
+  "search": "Search for a service",
+  "filter": "Filter",
+  "allTypes": "All types"
+}

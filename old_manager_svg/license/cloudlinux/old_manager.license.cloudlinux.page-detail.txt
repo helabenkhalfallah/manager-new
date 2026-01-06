@@ -1,0 +1,105 @@
+# Cahier des Charges : licence/cloudlinux - Page Detail
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page détail licence CloudLinux
+- **Contexte** : Licences
+- **Objectif** : Afficher et gérer une licence CloudLinux spécifique
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1100px |
+| Page hauteur | 550px |
+| Background | #F9FAFB |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et labels
+- **OdsLink** : Retour navigation
+- **OdsBadge** : Statut
+- **OdsCard** : Cartes info
+- **OdsButton** : Actions
+
+## 4. NAVIGATION
+| Propriété | Valeur |
+|-----------|--------|
+| Lien retour | "← Retour aux licences CloudLinux" |
+
+## 5. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "CloudLinux 8" |
+| Sous-titre | ID licence (monospace) |
+| Badge | Statut Active/Expirée |
+
+### Boutons header
+| Bouton | Style |
+|--------|-------|
+| Modifier | Outline #E5E7EB |
+| Renouveler | Primary #0050D7 |
+
+## 6. CARTE INFORMATIONS GÉNÉRALES
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 520px |
+| Hauteur | 200px |
+| Titre | "Informations générales" |
+
+### Champs
+| Champ | Description |
+|-------|-------------|
+| Serveur associé | Nom du serveur |
+| Adresse IP | IP masquée (monospace) |
+| Panel | cPanel/Plesk/DirectAdmin |
+| Date de création | Date |
+| Expiration | Date |
+| Coût mensuel | Prix HT |
+
+## 7. CARTE FONCTIONNALITÉS CLOUDLINUX
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 500px |
+| Hauteur | 200px |
+| Titre | "Fonctionnalités CloudLinux" |
+
+### Liste fonctionnalités (✓ vert)
+- LVE Manager (Limits)
+- CageFS (Isolation)
+- MySQL Governor
+- PHP Selector
+- Mod_lsapi
+- KernelCare
+
+### Info kernel
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Kernel version:" |
+| Valeur | Version complète |
+
+## 8. CARTE ACTIVATION
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1040px |
+| Hauteur | 190px |
+| Titre | "Activation" |
+
+### Order d'activation
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | #1F2937 |
+| Order | yum install cln && clnreg_ks --force |
+| Bouton | "Copier" (#374151) |
+
+### Synchronisation
+| Propriété | Valeur |
+|-----------|--------|
+| Info | "Dernière synchronisation: Il y a X heures" |
+| Bouton | "🔄 Synchroniser" outline |
+
+## 9. APIS & ENDPOINTS
+- GET /licence/cloudLinux/{id} - Détail licence
+- PUT /licence/cloudLinux/{id} - Modifier licence
+- PUT /licence/cloudLinux/{id}/ip - Changer IP
+- POST /licence/cloudLinux/{id}/renew - Renouveler
+- POST /licence/cloudLinux/{id}/sync - Synchroniser
+
+

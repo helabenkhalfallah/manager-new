@@ -1,0 +1,39 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.access.overthebox.warning-notActivated.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 600 180" - NON-CONFORMANT
+       Expected: "0 0 1440 900"
+       Found: "0 0 600 180"
+
+[FAIL] width: 600 - NON-CONFORMANT
+       Expected: 1440
+       Found: 600
+
+[FAIL] height: 180 - NON-CONFORMANT
+       Expected: 900
+       Found: 180
+
+[FAIL] NAV1: NOT PRESENT
+       Expected: rect height=50px at y=0 with bg-header
+
+[FAIL] NAV2: NOT PRESENT
+       Expected: rect height=40px at y=50
+
+[FAIL] Content structure: NON-CONFORMANT
+       Expected: LEFT PANEL x=24 width=280px, RIGHT PANEL x=320 width=1096px
+       Found: Component/modal view (600x180px)
+
+OVERALL STATUS: NON-CONFORMANT
+================================================================================
+Notes:
+- This appears to be a standalone alert component, not a full page
+- Should be embedded in a full 1440x900 page layout
+- Consider redesigning as full page or modal overlay
+================================================================================

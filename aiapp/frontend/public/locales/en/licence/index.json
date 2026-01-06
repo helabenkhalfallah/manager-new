@@ -1,0 +1,40 @@
+{
+  "title": "Licenses",
+  "description": "Manage your software licenses.",
+  "dashboard": {
+    "title": "Licenses Dashboard",
+    "description": "Overview of your software licenses"
+  },
+  "loading": "Loading...",
+  "empty": "No licenses",
+  "tabs": {
+    "all": "All",
+    "cpanel": "cPanel",
+    "plesk": "Plesk",
+    "windows": "Windows",
+    "sqlserver": "SQL Server",
+    "cloudlinux": "CloudLinux",
+    "virtuozzo": "Virtuozzo",
+    "directadmin": "DirectAdmin",
+    "office": "Office"
+  },
+  "columns": {
+    "name": "Name",
+    "type": "Type",
+    "ip": "IP",
+    "status": "Status",
+    "expiration": "Expiration",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expired",
+    "suspended": "Suspended"
+  },
+  "actions": {
+    "manage": "Manage",
+    "renew": "Renew",
+    "terminate": "Terminate",
+    "changeIp": "Change IP"
+  }
+}

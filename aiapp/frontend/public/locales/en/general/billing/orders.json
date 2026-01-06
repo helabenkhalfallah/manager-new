@@ -1,0 +1,114 @@
+{
+  "loading": "Loading orders...",
+  "errors": {
+    "loadError": "Loading error"
+  },
+  "months": {
+    "short": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
+    "full": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "nav": {
+    "previous": "Previous period",
+    "next": "Next period",
+    "reset": "Reset to initial period"
+  },
+  "export": {
+    "csv": "Export to CSV",
+    "pdf": "Export to PDF"
+  },
+  "count": "{{count}} order(s)",
+  "columns": {
+    "id": "Order #",
+    "reference": "Reference",
+    "date": "Date",
+    "amountHT": "Amount excl. tax",
+    "amountTTC": "Amount incl. tax",
+    "tax": "VAT",
+    "expiration": "Expiration",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "viewOnline": "View online"
+  },
+  "empty": {
+    "title": "No orders",
+    "description": "You have no recent orders."
+  },
+  "invoices": {
+    "months": {
+      "short": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
+      "full": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    },
+    "nav": {
+      "previous": "Previous period",
+      "next": "Next period",
+      "reset": "Reset to initial period"
+    },
+    "export": {
+      "csv": "Export to CSV",
+      "pdf": "Export to PDF"
+    },
+    "total": "Total",
+    "currency": "Currency",
+    "generatedOn": "Generated on",
+    "fromManager": "from OVHcloud Manager"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "viewOnline": "View online",
+    "pay": "Pay",
+    "paying": "Paying..."
+  },
+  "detail": {
+    "amountHT": "Amount excl. tax",
+    "amountTTC": "Amount incl. tax",
+    "amounts": "Amounts",
+    "back": "Back to list",
+    "date": "Date",
+    "downloadPDF": "Download PDF",
+    "expiration": "Expiration",
+    "followUp": "Follow up",
+    "information": "Information",
+    "loading": "Loading...",
+    "notFound": "Order not found",
+    "orderId": "Order #",
+    "payOrder": "Pay order",
+    "retractOrder": "Retract order",
+    "retraction": "Retraction",
+    "tax": "VAT",
+    "title": "Order details"
+  },
+  "modal": {
+    "pay": {
+      "amount": "Amount",
+      "default": "Default",
+      "error": "Payment error",
+      "loadError": "Loading error",
+      "loading": "Loading...",
+      "noMethods": "No payment methods",
+      "orderId": "Order #",
+      "selectMethod": "Select a payment method",
+      "title": "Pay order"
+    }
+  },
+  "orders": {
+    "count": "{{count}} order(s)",
+    "countProgress": "{{loaded}}/{{total}} order(s)",
+    "exportFilename": "orders",
+    "pdfTitle": "Order history",
+    "orderUnit": "order(s)",
+    "status": {
+      "delivered": "Delivered",
+      "delivering": "In progress",
+      "checking": "Checking",
+      "cancelled": "Cancelled",
+      "notPaid": "Not paid"
+    },
+    "empty": {
+      "title": "No orders",
+      "description": "You have no recent orders."
+    }
+  }
+}

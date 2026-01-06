@@ -1,0 +1,71 @@
+#!/bin/bash
+# old_manager.telecom.pack.modem.txt
+# Page principale modem du pack
+# Source: OVH Manager Telecom - Pack Modem
+
+OUTPUT_SVG="old_manager.telecom.pack.modem.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Modem
+
+DESCRIPTION:
+Page principale de gestion du modem avec informations et actions rapides.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack > {packName} > Modem                 │
+├─────────────────────────────────────────────────────────────────┤
+│ [Général*] [DHCP] [WiFi] [NAT/PAT] [DNS]                        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📡 Modem - {modemModel}                                        │
+│                                                                 │
+│  ┌─────────────────────────┐ ┌─────────────────────────┐        │
+│  │ Informations            │ │ État                    │        │
+│  │                         │ │                         │        │
+│  │ Modèle: Zyxel VMG8825   │ │ Status: 🟢 Connecté     │        │
+│  │ MAC: AA:BB:CC:DD:EE:FF  │ │ Uptime: 15j 4h 32m     │        │
+│  │ Firmware: V5.50         │ │ Sync: 🟢 Synchronisé   │        │
+│  │ Serial: SXXXXXXXXXX     │ │ IP WAN: 86.XX.XX.XX    │        │
+│  └─────────────────────────┘ └─────────────────────────┘        │
+│                                                                 │
+│  Actions rapides:                                               │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ [🔄 Redémarrer]  [⚙️ Reset config]  [📥 Mise à jour FW]     ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Configuration Network:                                          │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ Mode:        [Routeur ▼]                                    ││
+│  │ MTU:         [1492     ]                                    ││
+│  │ IP LAN:      [192.168.1.1    ]                              ││
+│  │ DMZ:         [Désactivé ▼]  IP: [             ]             ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Accès interface modem:                                         │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ URL: http://192.168.1.1                                     ││
+│  │ Login: admin  |  Mot de passe: [Afficher]                   ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  [Annuler]                                   [Enregistrer]      │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /xdsl/{serviceName}/modem
+PUT /xdsl/{serviceName}/modem
+POST /xdsl/{serviceName}/modem/reboot
+POST /xdsl/{serviceName}/modem/reset
+POST /xdsl/{serviceName}/modem/firmware
+
+COMPONENTS:
+- oui-tile (informations, état)
+- oui-status (indicateurs)
+- oui-button (actions rapides)
+- oui-select (mode, DMZ)
+- oui-field (configuration)
+- oui-clipboard (accès interface)
+
+STATE: pack-modem
+EOF

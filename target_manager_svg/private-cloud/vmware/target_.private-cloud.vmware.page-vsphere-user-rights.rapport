@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-vsphere-user-rights.svg
+Type: Page (1200x450)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Header: #000E9C (60px)
+[OK] Design system colors: Correct
+[!] Dimensions: 1200x450 (non standard)
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Gestion des droits par datacenter"
+- Utilisateur: admin-user
+- Lien retour
+- Datagrid droits:
+  - Colonnes: Datacenter, Acces vSphere, Ajout ressource, VM Network, V(x)Lans, Actions
+  - 3 datacenters: Paris, Roubaix, Strasbourg
+  - Badges: Lecture/Ecriture (vert), Lecture seule (bleu/orange), Aucun (rouge/gris)
+- Menu action ouvert: "Modifier les droits"
+- Pagination: "3 datacenters"
+
+================================================================================

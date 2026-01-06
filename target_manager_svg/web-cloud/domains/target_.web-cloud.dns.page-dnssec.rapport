@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns.page-dnssec.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1100 550" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 1100x550 (expected: 1440x900)
+[FAIL] NAV1 Header: NOT PRESENT (expected: height=50px at y=0, fill=#000E9C)
+[FAIL] NAV2 Sub-header: NOT PRESENT (expected: height=40px at y=50)
+[FAIL] Content area: Starts at y=30 (expected: y=105)
+[FAIL] LEFT PANEL: NOT PRESENT (expected: x=24, width=280px)
+[FAIL] RIGHT PANEL: NOT PRESENT (expected: x=320, width=1096px)
+
+ANALYSIS
+================================================================================
+Type: PARTIAL PAGE / CONTENT-ONLY SVG
+Description: DNSSEC management page content without full layout shell.
+The SVG shows content only:
+- Back link "Retour a example.com"
+- Page title "DNSSEC" with subtitle
+- Status card with green border (DNSSEC ACTIVE)
+- Disable DNSSEC button
+- Keys info section with two cards:
+  - Key Signing Key (KSK) - details and DS Record
+  - Zone Signing Key (ZSK) - details and DNSKEY
+- Copy buttons for records
+
+Missing standard layout elements:
+- No NAV1 header
+- No NAV2 sub-header
+- No left panel navigation
+- No right panel structure
+
+RECOMMENDATION
+================================================================================
+Needs adjustment to include full page layout:
+1. Change viewBox to "0 0 1440 900"
+2. Add NAV1 header at y=0 with height=50px, fill=#000E9C
+3. Add NAV2 at y=50 with height=40px
+4. Add LEFT PANEL at x=24 with width=280px
+5. Add RIGHT PANEL at x=320 with width=1096px
+6. Move content to start at y=105 within RIGHT PANEL
+
+STATUS: NON-CONFORMANT
+================================================================================

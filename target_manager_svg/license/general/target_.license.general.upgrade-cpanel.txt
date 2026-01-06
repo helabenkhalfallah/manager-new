@@ -1,0 +1,39 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-cpanel.svg
+Route: /license/cpanel/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# cPanel license upgrade form page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - Two-column layout:
+     - Left: Current license summary
+     - Right: Upgrade form (3 steps)
+
+# CURRENT LICENSE SUMMARY
+- Version (Admin Cloud, Pro Cloud, etc.)
+- IP address
+- Service name
+
+# UPGRADE FORM STEPS
+1. Choose your options
+   - Version dropdown (Admin, Pro, Premier, etc.)
+2. Choose a duration
+   - Duration dropdown (1/6/12 months)
+3. Validation
+   - Generate purchase order button
+
+# API ENDPOINTS
+GET /license/cpanel/{serviceName} - Get current license info
+GET /license/cpanel/{serviceName}/upgrade - Get available upgrades
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/upgrade - Add upgrade to cart
+
+================================================================================

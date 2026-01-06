@@ -1,0 +1,69 @@
+# Cahier des Charges : network/load-balancer - Home
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Dashboard principal avec tiles
+**Fonction:** Afficher l'état général du Load Balancer
+**Contexte:** Page d'accueil d'un Load Balancer
+
+## 2. NAVIGATION
+
+### Breadcrumb
+"Load Balancer › loadbalancer-abc123"
+
+### Onglets
+| Onglet | État |
+|--------|------|
+| Accueil | Actif (#0050D7) |
+| Frontends | Inactif |
+| Fermes de serveurs | Inactif |
+| Certificats SSL | Inactif |
+| Tasks | Inactif |
+| Logs | Inactif |
+
+## 3. LAYOUT
+
+- 2 rangées de 3 tiles
+- Grid: 3 colonnes 360px
+- Gap: 20px
+
+## 4. TILES ROW 1
+
+### Tile Statut (360x220px)
+
+| Élément | Badge | Menu |
+|---------|-------|------|
+| Frontends | 4 OK (#DEF7EC) | ⋮ |
+| Fermes de serveurs | 3 OK (#DEF7EC) | ⋮ |
+| Serveurs | 8 OK, 2 Warning | - |
+| Certificats SSL | 2 OK (#DEF7EC) | - |
+
+### Tile Utilisation (360x220px)
+- Barres de progression par zone
+- Zone GRA: 60% (1.2 TB / 2 TB)
+- Zone FRA: 30% (600 GB / 2 TB)
+
+### Tile Graphique (360x220px)
+- Sélecteur métrique (Connexions)
+- Graphique ligne temporel
+
+## 5. APIS & ENDPOINTS
+
+```
+# Informations LB
+GET /ipLoadbalancing/{serviceName}
+
+# Statut
+GET /ipLoadbalancing/{serviceName}/status
+
+# Métriques
+GET /ipLoadbalancing/{serviceName}/quota
+```
+
+## 6. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| tab_home | Accueil |
+| tile_status | Statut |
+| tile_usage | Utilisation |

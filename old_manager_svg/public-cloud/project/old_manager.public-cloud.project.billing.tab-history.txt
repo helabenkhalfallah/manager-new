@@ -1,0 +1,57 @@
+# Cahier des Charges : public-cloud/billing - Onglet Historique
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Billing Control - Historique
+- **Type** : Page historique facturation
+- **Objectif** : Consulter l'historique des invoices
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec Billing Control actif
+- Titre "Billing Control"
+- Onglets (Historique actif)
+- Tableau historique des invoices
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : 3 onglets
+- **OdsTable** : Historique invoices
+- **OdsBadge** : Statut Payment
+- **OdsLink** : Téléchargement PDF
+
+## 4. TITRE
+"Billing Control"
+
+## 5. ONGLETS
+| Onglet | État |
+|--------|------|
+| Ma consommation actuelle | Inactif |
+| Estimation | Inactif |
+| Historique | Actif (souligné bleu) |
+
+## 6. TABLEAU HISTORIQUE
+### Colonnes
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Période | Texte | Mois et année |
+| Montant HT | Montant | Prix hors taxe |
+| Montant TTC | Montant | Prix TTC |
+| Statut | Badge | Payé (vert) |
+| Invoice | Lien | Téléchargement PDF |
+
+### Données exemple
+| Période | Montant HT | Montant TTC | Statut | Invoice |
+|---------|-----------|-------------|--------|---------|
+| Novembre 2024 | 142.80 € | 171.36 € | Payé | 📄 PDF |
+| Octobre 2024 | 138.50 € | 166.20 € | Payé | 📄 PDF |
+
+### Badge statut
+- "Payé" : Fond vert (#DEF7EC), texte vert (#03543F)
+
+## 7. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/bill
+  - Liste des invoices historiques
+- GET /cloud/project/{projectId}/bill/{billId}
+  - Détail d'une Invoice
+- GET /cloud/project/{projectId}/bill/{billId}/download
+  - Téléchargement PDF

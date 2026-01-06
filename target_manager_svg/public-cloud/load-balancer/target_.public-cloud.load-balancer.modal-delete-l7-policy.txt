@@ -1,0 +1,36 @@
+# Cahier des Charges : public-cloud/load-balancer - Modal Delete L7 Policy
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete une L7 policy
+- **Type** : Modal warning avec confirmation
+- **Objectif** : Delete une politique L7
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 400x180px
+- Header avec icône warning + titre
+- Question de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container compact
+- **OdsIcon** : Warning (⚠) orange
+- **OdsText** : Question
+- **OdsButton** : Cancel, Delete
+
+## 4. HEADER
+- Icône ⚠ orange dans cercle jaune
+- Titre : "Delete une L7 policy"
+
+## 5. QUESTION
+"Delete la policy "policy-redirect-https" ?"
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline gris | Gauche | Close modal |
+| Delete | Danger rouge | Droite | DELETE L7 policy |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/region/{regionName}/loadbalancing/l7Policy/{l7PolicyId}
+  - Delete la L7 policy

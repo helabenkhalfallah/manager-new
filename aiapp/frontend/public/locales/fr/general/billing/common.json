@@ -1,0 +1,60 @@
+{
+  "loading": "Chargement...",
+  "error": "Erreur",
+  "noData": "Aucune donnée",
+  "search": "Rechercher...",
+  "filters": {
+    "all": "Tous",
+    "period": "Période",
+    "status": "Statut",
+    "type": "Type"
+  },
+  "pagination": {
+    "showing": "Affichage {{start}} - {{end}} sur {{total}}",
+    "page": "Page {{current}} / {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "actions": {
+    "download": "Télécharger",
+    "downloadPdf": "Télécharger PDF",
+    "view": "Voir",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "ok": "OK",
+    "deleting": "Suppression..."
+  },
+  "status": {
+    "paid": "Payé",
+    "unpaid": "Impayé",
+    "pending": "En attente",
+    "cancelled": "Annulé",
+    "refunded": "Remboursé"
+  },
+  "currency": {
+    "eur": "EUR",
+    "usd": "USD",
+    "gbp": "GBP"
+  },
+  "date": {
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "thisMonth": "Ce mois",
+    "lastMonth": "Mois dernier",
+    "thisYear": "Cette année"
+  },
+  "modal": {
+    "delete": {
+      "title": "Supprimer l'élément",
+      "warning": "Cette action est irréversible.",
+      "confirm": "Êtes-vous sûr de vouloir supprimer cet élément ?",
+      "item": "Élément",
+      "name": "Nom",
+      "typeToConfirm": "Tapez le nom pour confirmer",
+      "error": "Erreur lors de la suppression"
+    },
+    "warnNic": {
+      "title": "Attention : vérification NIC requise"
+    }
+  }
+}

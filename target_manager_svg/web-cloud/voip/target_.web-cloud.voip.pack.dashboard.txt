@@ -1,0 +1,63 @@
+#!/bin/bash
+# old_manager.telecom.pack.dashboard.txt
+# Dashboard Pack xDSL
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.dashboard.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Dashboard
+
+DESCRIPTION:
+Tableau de bord principal d'un pack xDSL avec vue d'ensemble des services inclus.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack xDSL > {packName}                    │
+├─────────────────────────────────────────────────────────────────┤
+│ [Dashboard*] [Accès xDSL] [Modem] [Tasks] [Résiliation]        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📦 Pack xDSL - {packName}                                      │
+│                                                                 │
+│  ┌─────────────────────────┐ ┌─────────────────────────┐        │
+│  │ 📡 Accès Internet       │ │ 📞 Ligne VoIP           │        │
+│  │                         │ │                         │        │
+│  │ Type: VDSL2             │ │ Numéro: 09 XX XX XX XX  │        │
+│  │ Débit: ↓70M / ↑20M      │ │ Status: 🟢 Actif        │        │
+│  │ Status: 🟢 Synchronisé  │ │                         │        │
+│  │                         │ │ [Gérer la ligne]        │        │
+│  │ [Voir détails]          │ │                         │        │
+│  └─────────────────────────┘ └─────────────────────────┘        │
+│                                                                 │
+│  ┌─────────────────────────┐ ┌─────────────────────────┐        │
+│  │ 📧 Emails               │ │ 🌐 Nom de Domain       │        │
+│  │                         │ │                         │        │
+│  │ Comptes: 5/10           │ │ Domain.ovh             │        │
+│  │ Espace: 2.5 GB / 5 GB   │ │ Status: 🟢 Actif        │        │
+│  │                         │ │                         │        │
+│  │ [Gérer emails]          │ │ [Gérer Domain]         │        │
+│  └─────────────────────────┘ └─────────────────────────┘        │
+│                                                                 │
+│  Informations pack:                                             │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ Offre: Pack xDSL Pro     │ Engagement: Sans         │       ││
+│  │ Création: 15/01/2023     │ Renewal: 15/01/26 │       ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /pack/xdsl/{packName}
+GET /pack/xdsl/{packName}/services
+GET /pack/xdsl/{packName}/xdslAccess
+GET /pack/xdsl/{packName}/voipLine
+
+COMPONENTS:
+- oui-tile (tuiles services)
+- oui-status (indicateurs état)
+- oui-button (actions)
+- Info panel (informations pack)
+
+STATE: pack-dashboard
+EOF

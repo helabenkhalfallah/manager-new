@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.contacts-update.svg
+Route:   /general/account/profile/identity/owner
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| Individual            | GET /me → legalform             |
+| Jean                  | GET /me → firstname             |
+| DUPONT                | GET /me → name                  |
+| Mr.                   | GET /me → sex                   |
+| 1985-06-15            | GET /me → birthDay              |
+| France                | GET /me → nationality           |
+| 123 rue...            | GET /me → address               |
+| 75001                 | GET /me → zip                   |
+| Paris                 | GET /me → city                  |
+| France                | GET /me → country               |
+| +33 1 23...           | GET /me → phone                 |
+| jean.dupont@...       | GET /me → email                 |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: Identite selected
+4. RIGHT PANEL
+   - Header: Owner contact details
+   - Form 2 columns: Legal form, Name, Address, etc.
+   - Link: Change owner
+   - Footer: Cancel / Save
+
+INTERACTIONS
+- Cancel → Reset form
+- Save → PUT /me
+- Change owner → External process
+
+API ENDPOINTS
+- GET /me - Get owner details
+- PUT /me - Update owner details
+
+================================================================================

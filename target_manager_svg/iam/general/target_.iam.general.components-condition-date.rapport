@@ -1,0 +1,49 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.components.condition-date.svg
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+CRITERES VERIFIES
+================================================================================
+
+1. viewBox="0 0 1440 900"
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status:  OK
+
+2. NAV1 height=50px
+   Attendu: height="50"
+   Trouve:  height="50" (bg-header #000E9C)
+   Status:  OK
+
+3. NAV2 y=50
+   Attendu: y="50" pour NAV2
+   Trouve:  y="50" width="1440" height="40" (bg-white)
+   Status:  OK
+
+4. LEFT PANEL x=24 w=280
+   Attendu: x="24" width="280"
+   Trouve:  N/A - Modal overlay (masque le fond)
+   Status:  NON APPLICABLE - Modal superpose
+
+5. RIGHT PANEL x=320 w=1096
+   Attendu: x="320" width="1096"
+   Trouve:  N/A - Modal overlay
+   Status:  NON APPLICABLE - Modal superpose
+
+================================================================================
+DETAILS STRUCTURE
+================================================================================
+- NAV1: height=50px, bg=#000E9C, "IAM / Securite" actif
+- NAV2: y=50, height=40px
+- Modal overlay: rgba(0,0,0,0.5)
+- Modal: 600x500px, condition date picker avec calendrier
+
+================================================================================
+STRUCTURE CONFORME AU DESIGN SYSTEM TARGET
+================================================================================

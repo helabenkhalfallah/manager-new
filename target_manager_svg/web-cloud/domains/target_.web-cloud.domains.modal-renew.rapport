@@ -1,0 +1,60 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.domains.modal-renew.svg
+Date: 2026-01-05
+================================================================================
+
+ANALYSE STRUCTURE SVG
+================================================================================
+
+1. CANVAS
+   - viewBox attendu: "0 0 1440 900"
+   - viewBox trouve: "0 0 1440 900"
+   - Statut: CONFORME
+
+   Note: Ce fichier utilise le format full-page avec overlay modal.
+
+2. TYPE DE FICHIER
+   - Type: MODAL (overlay sur page complete)
+   - Dimensions: 1440x900 (format standard)
+   - Modal centree: x=320 y=100 w=800 h=650
+
+3. STRUCTURE MODAL
+   - Overlay: OK (rect 1440x900 class="bg-overlay")
+   - Modal box: OK (rect x=320 y=100 w=800 h=650 rx=8)
+   - Header: OK (avec titre "Renouveler vos domains")
+   - Close button: OK (x symbole)
+   - Warning banner: OK (#FEF3C7)
+   - Table: OK (domains avec dates)
+   - Pricing summary: OK
+   - Footer: OK (boutons Cancel + Renouveler)
+
+4. COULEURS (via CSS classes)
+   - .bg-overlay: rgba(0,0,0,0.5) (conforme)
+   - .bg-white: #FFFFFF (conforme)
+   - .bg-muted: #F9FAFB (conforme)
+   - .bg-primary: #0050D7 (conforme)
+   - .bg-warning: #FEF3C7 (conforme)
+   - .bg-table-header: #F3F4F6 (conforme)
+   - .text-body: #1F2937 (conforme)
+   - .text-muted: #6B7280 (conforme)
+   - .text-warning: #92400E (conforme)
+   - .border: #E5E7EB (conforme)
+
+5. TYPOGRAPHIE
+   - Font family: 'Source Sans Pro', sans-serif (CONFORME)
+   - Tailles appropriees (14px body, 20px heading)
+
+6. ELEMENTS UI
+   - Warning banner: OK
+   - Table avec header/rows: OK
+   - Pricing box: OK
+   - Boutons primary/secondary: OK
+
+================================================================================
+VERDICT: CONFORME
+================================================================================
+Ce SVG respecte toutes les specifications du design system.
+Format full-page 1440x900 avec modal centree.
+================================================================================

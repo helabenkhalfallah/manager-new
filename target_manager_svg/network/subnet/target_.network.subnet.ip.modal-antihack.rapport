@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.modal-antihack.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900" (full page) or modal dimensions
+   Actual:   viewBox="0 0 500 400"
+   Status:   [N/A] Modal component - uses custom dimensions
+
+2. MODAL TYPE
+   This is a MODAL component, not a full page layout.
+   Modal dimensions: 500x400px
+   Status:   [MODAL] Layout checks not applicable
+
+3. MODAL STRUCTURE
+   - Overlay: Present (rgba(0,0,0,0.5))
+   - Modal container: Present (450x350 at position 25,25)
+   - Header: Present (OVH blue #000E9C)
+   - Content area: Present with status info
+   - Close button: Present
+   - Action button: Present (Debloquer l IP)
+   Status:   [PASS] Modal structure is correct
+
+4. DESIGN TOKENS
+   - Header background: #000E9C [PASS]
+   - Primary button: #0050D7 [PASS]
+   - Danger badge: #FEE2E2 [PASS]
+   - Danger text: #DC2626 [PASS]
+   - Code block background: #1F2937 [PASS]
+   - Border color: #E5E7EB [PASS]
+   Status:   [PASS] Design tokens are correct
+
+5. CONTENT ELEMENTS
+   - Status badge (Bloquee)
+   - Blocked since timestamp
+   - Remaining time display
+   - Log viewer with monospace text
+   - Unblock action button
+   Status:   [PASS] Content properly structured
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog
+Purpose: Anti-hack IP Status and Unblock Action
+
+CONFORMITY: COMPLIANT (Modal Component)
+
+NOTES:
+- This is a modal overlay component for anti-hack status
+- Standard page layout checks (NAV1, NAV2, panels) do not apply
+- Modal follows OVH design system for dialogs
+- Includes log viewer for security events
+- Unblock button for taking action
+================================================================================

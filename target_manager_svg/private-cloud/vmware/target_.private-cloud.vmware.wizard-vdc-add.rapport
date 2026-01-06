@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-vdc-add.svg
+Type: Wizard ajout datacenter virtuel
+Dimensions: 900x550
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #0050D7 (primary), #F9FAFB (bg), #EFF6FF (info)
+- Typographie: system-ui - acceptable
+- Cards: rx="8" - OK
+
+STRUCTURE:
+- Header titre + description: OK
+- Stepper vertical:
+  - Step 1 actif (bleu): OK
+  - Step 2 inactif (gris): OK
+  - Ligne connecteur: OK
+- 3 cards type VDC:
+  - Standard: OK
+  - NSX (selectionne avec checkmark): OK
+  - SDDC: OK
+- Info banner NSX: OK
+- Boutons Cancel/Suivant: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Stepper vertical
+[OK] Cards selection
+[OK] Info banner contextuel
+
+================================================================================

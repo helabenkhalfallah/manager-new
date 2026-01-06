@@ -1,0 +1,55 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.volume-backup.modal-restore.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Modal)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Type de fichier
+    - Type    : Modal overlay dialog (restore confirmation)
+    - Canvas  : 1440x900
+    - Statut  : ✅ OK - modal exempt des specs page layout
+
+[2] Structure Modal
+    - Overlay sombre sur page entière ✅
+    - Warning bar orange en haut ✅
+    - Header avec titre + bouton close ✅
+    - Body avec message de confirmation ✅
+    - Warning banner inclus ✅
+    - Footer avec boutons Annuler/Restaurer ✅
+
+[3] Dimensions Modal
+    - Width: 700px ✅
+    - Height: 320px ✅
+    - Position: centrée à x=370, y=260 ✅
+
+[4] Design System
+    - Background: #FFFFFF ✅
+    - Warning bar: #F59E0B ✅
+    - Warning banner: #FEF3C7 ✅
+    - Primary button: #0050D7 ✅
+    - Text colors conformes ✅
+
+--------------------------------------------------------------------------------
+NOTES :
+--------------------------------------------------------------------------------
+Modal de confirmation de restauration avec barre orange (warning).
+Inclut un avertissement sur le remplacement des données actuelles.
+Design warning approprié pour action irréversible.
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG     : target_.public-cloud.volume-backup.modal-restore.svg
+- TXT     : (présent: NON)
+- RAPPORT : (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

@@ -1,0 +1,73 @@
+# Cahier des Charges : public-cloud/object-storage - Onglet Users
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Conteneur Object Storage - Onglet Users
+- **Type** : Page liste des Users S3 du conteneur
+- **Objectif** : Gérer les accès Users au conteneur
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar
+- Breadcrumb
+- Header conteneur (nom, résumé)
+- Onglets (General, Objets, Users actif)
+- Titre section avec compteur
+- Bouton créer
+- Tableau Users
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Titre, résumé
+- **OdsTabs** : General | Objets | Users
+- **OdsChip** : Compteur Users (2)
+- **OdsButton** : "Créer un User" (primary)
+- **OdsDatagrid** : Liste Users
+- **OdsBadge** : Permissions (readwrite vert, readonly bleu)
+- **OdsButton** : "Credentials" par ligne (outline)
+
+## 4. HEADER CONTENEUR
+- **Titre** : "assets-production"
+- **Résumé** : "GRA | S3 | 1,234 objets | 45.2 GB"
+
+## 5. ONGLETS
+| Onglet | Actif |
+|--------|-------|
+| General | - |
+| Objets | - |
+| Users | ✅ (souligné bleu) |
+
+## 6. HEADER SECTION
+- **Titre** : "Users S3"
+- **Compteur** : (2) dans chip bleu
+- **Action** : "Créer un User" (primary)
+
+## 7. TABLEAU USERS
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Nom User |
+| Access Key | Clé d'accès (monospace) |
+| Permissions | Badge rôle |
+| Créé le | Date création |
+| Actions | Bouton Credentials |
+
+### Données exemple
+| Nom | Access Key | Permissions | Créé le | Actions |
+|-----|------------|-------------|---------|---------|
+| app-backend | AKIAIOSFODNN7EXAMPLE | readwrite (vert) | 15/12/2024 | [Credentials] |
+| cdn-readonly | AKIAI44QH8DHBEXAMPLE | readonly (bleu) | 20/12/2024 | [Credentials] |
+
+### Badges permissions
+| Permission | Couleur |
+|------------|---------|
+| readwrite | Vert |
+| readonly | Bleu |
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/storage/{containerId}/user
+  - Liste des Users du conteneur
+- POST /cloud/project/{projectId}/storage/{containerId}/user
+  - Crée un User avec accès au conteneur
+- GET /cloud/project/{projectId}/storage/{containerId}/user/{userId}/credentials
+  - Affiche les credentials

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #03543F; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="230" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="390" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="490" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="580" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="660" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1350" y="29" class="text-white" font-size="12" text-anchor="middle">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon account</text>
+  <text x="210" y="75" class="text-primary" font-size="14" font-weight="600">Invoicing</text>
+  <rect x="205" y="86" width="70" height="3" fill="#0050D7"/>
+  <text x="300" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- Modal -->
+  <rect x="420" y="280" width="600" height="280" rx="8" class="bg-white"/>
+
+  <!-- Header -->
+  <rect x="420" y="280" width="600" height="50" rx="8" fill="#F9FAFB"/>
+  <text x="450" y="312" class="text-dark" font-size="16" font-weight="600">Exporter les factures</text>
+  <text x="990" y="312" class="text-muted" font-size="18">x</text>
+
+  <!-- Success banner -->
+  <rect x="450" y="350" width="540" height="100" rx="6" class="bg-success" stroke="#03543F"/>
+  <text x="470" y="380" class="text-success" font-size="14" font-weight="600">Export en cours</text>
+  <text x="470" y="405" class="text-dark" font-size="13">Nous allons vous envoyer un email contenant un lien de</text>
+  <text x="470" y="425" class="text-dark" font-size="13">telechargement pour recuperer vos factures au format CSV.</text>
+  <text x="470" y="445" class="text-muted" font-size="12">Cela peut prendre quelques minutes selon le nombre de factures.</text>
+
+  <!-- Buttons -->
+  <line x1="450" y1="470" x2="990" y2="470" stroke="#E5E7EB"/>
+  <rect x="870" y="490" width="120" height="36" rx="4" class="bg-primary"/>
+  <text x="930" y="514" class="text-white" font-size="14" text-anchor="middle">Fermer</text>
+</svg>

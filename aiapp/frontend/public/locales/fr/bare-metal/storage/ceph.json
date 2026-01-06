@@ -1,0 +1,21 @@
+{
+  "title": "Ceph Storage",
+  "description": "Gérez vos clusters Ceph.",
+  "loading": "Chargement...",
+  "empty": "Aucun cluster Ceph",
+  "noService": {
+    "title": "Aucun service Ceph sélectionné"
+  },
+  "error": {
+    "loading": "Erreur lors du chargement"
+  },
+  "tabs": {
+    "general": "Informations générales",
+    "pools": "Pools",
+    "users": "Utilisateurs",
+    "ips": "Adresses IP",
+    "space": "Espace",
+    "health": "Santé",
+    "tasks": "Tâches"
+  }
+}

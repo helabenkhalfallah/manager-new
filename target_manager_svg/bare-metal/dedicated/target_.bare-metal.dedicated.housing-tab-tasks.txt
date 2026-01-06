@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.dedicated.housing-tab-tasks.svg
+Route:   /bare-metal/dedicated/housing/{serviceName}/tasks
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                                      |
+|-----------------------|-------------------------------------------------|
+| #12345678             | GET /dedicated/housing/{sn}/task → taskId       |
+| backupFTP/password    | task.function                                   |
+| 04/01/2026 14:32      | task.startDate                                  |
+| Terminée              | task.status (done, doing, todo, error)          |
+| Reset mot de passe    | task.comment                                    |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal Cloud actif)
+2. NAV2 - Section (Dedicated actif)
+3. LEFT PANEL: Navigation services
+4. RIGHT PANEL:
+   - Header: serviceName + location + status
+   - NAV4: [Dashboard] [Backup] [Tasks*]
+   - Toolbar: Refresh, Search
+   - Table: ID, Type, Date, Statut, Commentaire
+   - Pagination
+
+INTERACTIONS
+- Clic refresh → Recharge liste tâches
+- Clic ligne → Détail tâche (optionnel)
+- Pagination → Navigation pages
+
+API ENDPOINTS
+GET /dedicated/housing/{serviceName}/task
+GET /dedicated/housing/{serviceName}/task/{taskId}
+
+================================================================================

@@ -1,0 +1,57 @@
+# Cahier des Charges : web-cloud/access/pack-xdsl - Access (Line)
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Onglet Line d'un access xDSL
+- **Objectif** : Afficher details techniques et statistics de la line
+- **Contexte** : Onglet par défaut du dashboard xDSL
+
+## 2. LAYOUT & STRUCTURE
+- 2 colonnes : Details line | Informations techniques
+- Section pleine largeur : Statistics (graphiques)
+
+## 3. COMPOSANTS UI
+- **OdsCard** : 3 cartes (details, infos tech, stats)
+- **OdsBadge** : Statut (Active, IPv6 Active)
+- **OdsToggle** : Monitoring on/off
+- **OdsButton** : Diagnostic, Résilier
+- **OdsLink** : Voir details, Edit, Guide
+- **OdsSelect** : Période graphiques
+- Graphiques : Synchronisation, Trafic
+
+## 4. DONNÉES - Details line
+| Champ | Description |
+|-------|-------------|
+| Statut | Active (badge vert) + lien details |
+| Diagnostic | Bouton "Lancer un diagnostic" |
+| Envoi de mail | Désactivé + lien Edit |
+| LNS | lns-th2-105 |
+| Monitoring | Toggle on/off |
+
+## 5. DONNÉES - Informations techniques
+| Champ | Exemple |
+|-------|---------|
+| Type d'access | FTTH |
+| Adresse | 12 rue de la Paix, 75001 Paris |
+| Opérateur de collecte | Orange |
+| Login PPP | fti/abc123@fti |
+| Bloc IP | 91.134.xxx.0/29 |
+| IPv6 | Active (badge vert) |
+| NRA/NRO | PAR01 |
+| Fin d'engagement | 15/03/2025 |
+
+## 6. STATISTIQUES
+### Graphique Synchronisation
+- Sélecteur période (Dernières 24h)
+- Courbes Download/Upload
+
+### Graphique Trafic
+- Sélecteur période (Dernière semaine)
+- Courbes Download/Upload
+
+## 7. ACTIONS
+- Bouton "Résilier" → Modal résiliation
+
+## 8. APIS & ENDPOINTS
+- GET /xdsl/{serviceName} : Infos line
+- GET /xdsl/{serviceName}/statistics : Statistics
+- PUT /xdsl/{serviceName}/monitoring : Toggle monitoring

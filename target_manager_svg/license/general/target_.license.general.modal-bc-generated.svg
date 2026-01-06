@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="800" y="32" class="text-white" font-size="14" font-weight="600">Licenses</text>
+  <rect x="795" y="46" width="65" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+
+  <!-- Overlay -->
+  <rect x="0" y="90" width="1440" height="810" class="bg-overlay"/>
+
+  <!-- Modal -->
+  <g transform="translate(420, 250)">
+    <rect x="0" y="0" width="600" height="340" rx="8" class="bg-white" filter="url(#shadow)"/>
+
+    <!-- Header success -->
+    <rect x="0" y="0" width="600" height="60" rx="8" class="bg-success"/>
+    <rect x="0" y="50" width="600" height="10" class="bg-success"/>
+    <text x="24" y="38" class="text-success" font-size="16" font-weight="600">Purchase Order Generated</text>
+    <text x="560" y="38" class="text-success" font-size="18" cursor="pointer">×</text>
+
+    <!-- Content -->
+    <g transform="translate(24, 80)">
+      <!-- Success icon -->
+      <circle cx="275" cy="30" r="30" fill="#DEF7EC"/>
+      <text x="263" y="42" class="text-success" font-size="28">✓</text>
+
+      <text x="275" y="90" class="text-dark" font-size="14" font-weight="600" text-anchor="middle">Your purchase order has been successfully generated!</text>
+
+      <text x="275" y="130" class="text-muted" font-size="12" text-anchor="middle">Reference: BC-2025-987654321</text>
+
+      <text x="275" y="170" class="text-muted" font-size="12" text-anchor="middle">Click the button below to proceed with payment.</text>
+      <text x="275" y="190" class="text-muted" font-size="12" text-anchor="middle">The order will also be available in your billing section.</text>
+    </g>
+
+    <!-- Footer buttons -->
+    <g transform="translate(24, 280)">
+      <rect x="0" y="0" width="160" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="50" y="26" class="text-dark" font-size="13">Later</text>
+
+      <rect x="392" y="0" width="160" height="40" rx="4" class="bg-primary"/>
+      <text x="450" y="26" class="text-white" font-size="13">Pay Now</text>
+    </g>
+  </g>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="16" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+</svg>

@@ -1,0 +1,84 @@
+# Cahier des Charges : web - Modal Ajout Multisite
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Ajouter un Domain multisite
+- **Type** : Formulaire création
+- **Objectif** : AtTaskr un Domain à l'hébergement
+
+## 2. STRUCTURE MODAL
+- Dimensions : 600x600px
+- Header avec titre
+- Bannière info
+- Formulaire avec radio/select/input
+- Checkboxes options
+- Footer boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsMessage** : Bannière info
+- **OdsRadio** : Type de Domain
+- **OdsSelect** : Sélection Domain
+- **OdsInput** : Sous-Domain, Dossier racine
+- **OdsCheckbox** : Options SSL, Firewall
+- **OdsButton** : Annuler, Ajouter
+
+## 4. HEADER
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Ajouter un Domain" |
+| Fond | Gris clair |
+| Bouton fermer | ✕ |
+
+## 5. BANNIÈRE INFO
+| Propriété | Valeur |
+|-----------|--------|
+| Style | Info (bleu) |
+| Icône | ℹ️ |
+| Texte 1 | "AtTaskz un Domain ou sous-Domain à votre hébergement" |
+| Texte 2 | "pour publier un site web supplémentaire." |
+
+## 6. CHAMPS FORMULAIRE
+### Type de Domain (Radio)
+| Option | Sélectionné | Description |
+|--------|-------------|-------------|
+| Domain enregistré chez OVHcloud | ✓ | Domain du compte |
+| Domain externe | | Domain autre registrar |
+
+### Domain (Select)
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Domain *" |
+| Placeholder | "Sélectionner un Domain" |
+| Obligatoire | Oui |
+
+### Sous-Domain (Input)
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Sous-Domain (optionnel)" |
+| Placeholder | "Ex: blog, shop, api..." |
+| Obligatoire | Non |
+
+### Dossier racine (Input)
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Dossier racine *" |
+| Valeur défaut | "/www" |
+| Obligatoire | Oui |
+
+## 7. OPTIONS (Checkboxes)
+| Option | Coché | Description |
+|--------|-------|-------------|
+| Activer SSL (Let's Encrypt) | ✓ | Certificat SSL gratuit |
+| Activer le firewall applicatif | ☐ | Protection WAF |
+
+## 8. FOOTER
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline | Gauche |
+| Ajouter | Primary | Droite |
+
+## 9. APIS & ENDPOINTS
+- GET /domain - Liste Domains du compte
+- POST /hosting/web/{serviceName}/atTaskdDomain - Créer multisite
+- POST /hosting/web/{serviceName}/atTaskdDomain/{domain}/regenerateSsl - Activer SSL
+

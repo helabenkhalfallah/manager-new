@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-backup-offers-picker.svg
+Type:    Composant (Picker avec Radio)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Picker de sélection d'offre Veeam Backup avec radio buttons.
+Version full-width pour modal de changement d'offre.
+
+# DIMENSIONS
+- Largeur: 1056px (width du RIGHT PANEL content)
+- Hauteur: 400px
+
+# OFFRES
+
+| Offre | Prix | Rétention | Radio State |
+|-------|------|-----------|-------------|
+| Standard | 5€/VM | 14 points | Unchecked + "Offre actuelle" |
+| Advanced | 10€/VM | 28 points | Checked (selected) |
+| Premium | 20€/VM | 28+ points | Unchecked |
+
+# INTERACTIONS
+- Clic sur card → Sélectionne l'offre (radio checked)
+- Border bleue #0050D7 pour offre sélectionnée
+
+# USAGE
+Modal de changement d'offre Veeam Backup.
+
+================================================================================

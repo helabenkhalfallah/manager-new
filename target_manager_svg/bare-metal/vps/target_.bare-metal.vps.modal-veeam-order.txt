@@ -1,0 +1,91 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.modal-veeam-order.svg
+Route: /bare-metal/vps/{serviceName}/backup/order
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Order page for the Veeam Automated Backup option. This is a full-page view
+(not a modal) with a stepper workflow to order the daily backup service.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| 2.00 € excl. VAT/month       | GET /order/cart/{cartId}/vps/automatedBackup  |
+|                              | → prices.withoutTax.text                      |
+| General Terms and Conditions | GET /order/cart/{cartId}/contracts            |
+|                              | → contracts[].name, url                       |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list (greyed out during order)
+4. RIGHT PANEL (1096px)
+   - Back button (← Back)
+   - Page title: "Order Automated Backup"
+   - Info banner (blue background):
+     - Feature description
+     - 7-day restore window
+     - Configurable backup time
+   - Pricing section:
+     - Monthly price display
+     - Duration info (monthly, auto-renewable)
+   - Contracts section:
+     - Checkbox for terms acceptance
+     - Link to General Terms and Conditions
+   - Order button (primary, with external link icon)
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| ← Back           | Return to backup tab                                |
+| Terms checkbox   | Toggle acceptance state                             |
+| Terms link       | Open PDF in new tab                                 |
+| Order button     | Submit order (enabled only if checkbox checked)     |
+
+================================================================================
+
+API ENDPOINTS
+POST /order/cart
+- Create new cart for order
+
+POST /order/cart/{cartId}/vps/options
+- Add automated backup option to cart
+
+GET /order/cart/{cartId}/contracts
+- Get contracts requiring acceptance
+
+POST /order/cart/{cartId}/checkout
+- Finalize order, generate purchase order
+
+================================================================================
+
+STATES
+| State            | Visual                                              |
+|------------------|-----------------------------------------------------|
+| Default          | Order button disabled, checkbox unchecked           |
+| Terms accepted   | Order button enabled (primary blue)                 |
+| Ordering         | Order button shows spinner                          |
+| Success          | Redirect to order confirmation                      |
+
+================================================================================
+
+NOTES
+- Order button requires checkbox to be checked
+- Price shown excludes VAT
+- Service is monthly with automatic renewal
+- After order, backup time can be configured in settings
+- First backup runs at next scheduled time after activation
+
+================================================================================

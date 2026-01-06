@@ -1,0 +1,47 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-zerto.svg
+Route:   /private-cloud/vmware?id={sn}&tab=zerto
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Page de gestion Zerto Disaster Recovery pour VMware.
+Liste des sites Zerto et aperçu des VPGs (Virtual Protection Groups).
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: Zerto Disaster Recovery
+   - NAV4: Zerto tab actif
+   - Toolbar: Refresh, Search, "+ Ajouter un site"
+   - Table des sites Zerto
+   - Section VPG Overview
+
+# COLONNES TABLE SITES
+| Colonne | Width | Source |
+|---------|-------|--------|
+| Label | 180px | zertoSite.label |
+| État | 120px | zertoSite.state |
+| IP publique | 160px | zertoSite.publicIp |
+| VRA Datacenter | 180px | zertoSite.vraDatacenter |
+| IP ZVM | 160px | zertoSite.zvmIp |
+| VPGs | 100px | zertoSite.vpgCount |
+| Actions | 50px | ⋮ menu |
+
+# INTERACTIONS
+- Clic "+ Ajouter un site" → Modal ajout site
+- Clic ⋮ → Menu (Modifier, Supprimer)
+- Clic "Voir tous les VPGs" → Liste VPGs
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/zerto → config Zerto
+- GET /dedicatedCloud/{sn}/zerto/site → liste sites
+- POST /dedicatedCloud/{sn}/zerto/site → ajouter site
+- DELETE ...site/{id} → supprimer site
+- GET /dedicatedCloud/{sn}/zerto/vpg → liste VPGs
+
+================================================================================

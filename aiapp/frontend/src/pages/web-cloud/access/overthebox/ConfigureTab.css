@@ -1,0 +1,7 @@
+/* ============================================================
+   WEB-CLOUD ACCESS OVERTHEBOX CONFIGURETAB - Tab styles
+   ============================================================ */
+
+.configure-tab { padding: 0; }
+.configure-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.configure-tab .info-text { color: #666; }

@@ -1,0 +1,66 @@
+# Cahier des Charges : public-cloud/gateway - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gateway - Empty state / Onboarding
+- **Type** : Page d'accueil vide avec CTA
+- **Objectif** : Présenter le service Gateway et inciter à la création
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud avec navigation complète
+- Sidebar avec menu NETWORK (Gateway actif)
+- Breadcrumb : Mon Project Public Cloud / Gateway
+- Contenu centré avec icône, titre, description
+- Bouton CTA principal
+- Section tutoriels en bas
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation hiérarchique
+- **OdsIcon** : Icône globe (🌐) dans cercle gris
+- **OdsText** : Titre, descriptions
+- **OdsButton** : Créer une Gateway
+- **OdsCard** : Cartes tutoriels (3 cartes)
+
+## 4. NAVIGATION HEADER
+- Bare Metal Cloud
+- Hosted Private Cloud
+- **Public Cloud** (actif)
+- Web Cloud
+
+## 5. SIDEBAR NETWORK
+- Gateway (actif, surligné bleu)
+- Private Network
+- Public IPs
+- Load Balancer
+
+## 6. CONTENU PRINCIPAL
+
+### Icône
+- Cercle gris 120x120px avec icône globe 🌐
+
+### Titre
+"Gateway"
+
+### Description
+Paragraphe 1 :
+"Une instance entièrement dédiée installée dans un Network privé peut nécessiter l'accès à des ressources internet. Gateway est un moyen de connexion sécurisé, sans exposition directe de l'instance à Internet."
+
+Paragraphe 2 :
+"Une application web exposée à Internet doit posséder une adresse IP. Pour cela, une Floating IP constitue la meilleure solution."
+
+### Bouton CTA
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Créer une Gateway | Primary bleu | Navigation vers wizard création |
+
+## 7. SECTION TUTORIELS
+Titre : "Tutoriels"
+
+| Carte | Type | Titre |
+|-------|------|-------|
+| Carte 1 | Tutoriel | Créer un Network privé avec Gateway depuis l'espace client |
+| Carte 2 | Tutoriel | Associer une Floating IP Public Cloud à une instance |
+| Carte 3 | Tutoriel | Créer un Load Balancer HTTP/HTTPS |
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/gateway
+  - Si liste vide → afficher onboarding

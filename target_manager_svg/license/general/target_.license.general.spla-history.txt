@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.spla-history.svg
+Route: /license/spla/{serviceName}/history
+Version: v1 (2026-01-04)
+================================================================================
+
+# SPLA license declarations history page with monthly billing records.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - SPLA info box (license ID and service)
+   - History data grid
+
+# INFO BOX
+- SPLA License ID
+- Associated service name
+
+# DATA GRID COLUMNS
+- Period (month/year)
+- Product (Windows Server version)
+- Declared Quantity (number of licenses)
+- Declaration Date
+- Amount (excl. VAT)
+
+# PAGINATION
+- Results count
+- Page indicator
+
+# API ENDPOINTS
+GET /license/spla/{serviceName} - Get SPLA license details
+GET /license/spla/{serviceName}/history - Get declarations history
+
+================================================================================

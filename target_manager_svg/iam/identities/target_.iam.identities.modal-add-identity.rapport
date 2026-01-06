@@ -1,0 +1,48 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.identities.modal-add-identity.svg
+Date: 2026-01-04
+================================================================================
+
+RESULTAT: CONFORME
+
+================================================================================
+ANALYSE DES SPECS:
+================================================================================
+
+1. viewBox et dimensions
+   - Attendu: viewBox="0 0 1440 900"
+   - Trouve: viewBox="0 0 1440 900" width="1440" height="900"
+   - Status: CONFORME
+
+2. NAV1 (Header OVH)
+   - Attendu: height=50px, y=0
+   - Trouve: height=50px (ligne 22: <rect width="1440" height="50" class="bg-header"/>)
+   - Status: CONFORME
+
+3. NAV2 (Sous-header)
+   - Attendu: y=50, height=40px
+   - Trouve: y=50, height=40px (lignes 27-28)
+   - Status: CONFORME
+
+4. Type de page
+   - Type: Modal sur fond de page
+   - Modal overlay present
+   - Modal centree a x=370, y=120
+
+5. Structure modale
+   - Overlay: Present (rect class="modal-overlay")
+   - Modal card: Present (700x580)
+   - Header, contenu, footer: Presents
+   - Status: CONFORME
+
+================================================================================
+NOTES:
+================================================================================
+- Modal conforme avec contexte page complet 1440x900
+- NAV1 de 50px correcte
+- NAV2 de 40px a y=50 correcte
+- Bonne structure de modal avec overlay
+
+================================================================================

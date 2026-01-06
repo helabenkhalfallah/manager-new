@@ -1,0 +1,44 @@
+{
+  "title": "IAM - Access Management",
+  "description": "Manage identities, policies and access.",
+  "loading": "Loading...",
+  "tabs": {
+    "identities": "Identities",
+    "policies": "Policies",
+    "keys": "API Keys",
+    "secrets": "Secrets",
+    "observability": "Observability",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "IAM Dashboard",
+    "users": "Users",
+    "groups": "Groups",
+    "policies": "Policies",
+    "serviceAccounts": "Service accounts"
+  },
+  "actions": {
+    "create": "Create",
+    "delete": "Delete",
+    "edit": "Edit",
+    "manage": "Manage"
+  },
+  "kpi": {
+    "users": "Users",
+    "users_detail": "Total users in your organization",
+    "groups": "Groups",
+    "groups_detail": "User groups created",
+    "policies": "Policies",
+    "policies_detail": "Active policies",
+    "api_keys": "API Keys",
+    "api_keys_detail": "Active API keys"
+  },
+  "logins": {
+    "title": "Recent logins",
+    "empty": "No recent logins"
+  },
+  "alerts": {
+    "title": "Security alerts",
+    "empty": "No alerts"
+  }
+}

@@ -1,0 +1,296 @@
+# PROMPT: CODE REACT VERIFICATION (Build + i18n)
+# Version: v2.0 - Multi-instance safe
+
+---
+
+## MULTI-INSTANCE (8 instances paralleles max)
+
+**Ce script supporte l'execution parallele** a condition que chaque instance ait un NAV1 different.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-code/code-C.{NAV1}.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Exemple d'execution parallele
+
+```bash
+# Terminal 1               # Terminal 2                  # Terminal 3
+NAV1=web-cloud             NAV1=public-cloud             NAV1=bare-metal
+# → code-C.web-cloud.lock  # → code-C.public-cloud.lock  # → code-C.bare-metal.lock
+```
+
+---
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+# Version: 1.0
+# Mode: BATCH PROCESSING (2 lots de 5 fichiers, puis verification)
+# Sequence: C (s'execute APRES prompt_code_create-B.txt)
+
+---
+
+## PHASE 0: VERIFICATION ET LOCK
+
+### 0.1 Verifier qu'aucun process ne traite ce NAV1
+
+```bash
+LOCK_FILE="/home/ubuntu/action-code/code-C.${NAV1}.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process traite deja NAV1=${NAV1}"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+```
+
+### 0.2 Creer le fichier lock
+
+```bash
+mkdir -p /home/ubuntu/action-code
+echo "PID=$$ NAV1=${NAV1} NAV2=${NAV2} START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+```
+
+### 0.3 Trap pour nettoyage
+
+```bash
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+---
+
+## PREREQUIS OBLIGATOIRE
+
+**CE SCRIPT S'EXECUTE APRES LES SCRIPTS A ET B.**
+
+```
+prompt_code_create-A.txt  →  prompt_code_create-B.txt  →  prompt_code_create-C.txt
+      (Preparation)              (Execution)                 (Verification)
+```
+
+Avant de lancer C, verifier que B est termine:
+- [ ] Fichiers React generes dans aiapp/frontend/src/pages/
+- [ ] todo_NAV1_NAV2.txt mis a jour avec [DONE]/[ERROR]
+- [ ] Strategie validee
+
+**SI B N'EST PAS TERMINE → STOP. Executer B d'abord.**
+
+---
+
+## PHASE C: VERIFICATION
+
+### C1. Generation par lots (2 x 5 fichiers)
+
+**REGLE**: Executer 2 lots de 5 fichiers, puis verifier.
+
+```
+LOT 1: 5 fichiers disperses → generer
+LOT 2: 5 fichiers disperses → generer
+       ↓
+    VERIFICATION
+       ↓
+LOT 3: 5 fichiers disperses → generer
+LOT 4: 5 fichiers disperses → generer
+       ↓
+    VERIFICATION
+       ...
+```
+
+### C2. Apres chaque 2 lots: Verification Build
+
+```bash
+cd /home/ubuntu/aiapp/frontend && npm run build:dev
+```
+
+**IMPORTANT: JAMAIS `npm run build:prod`** - toujours `build:dev`
+
+#### Si erreurs de build:
+
+```
+POUR chaque erreur:
+    1. Analyser le message d'erreur
+    2. Identifier le fichier concerne
+    3. Corriger le fichier
+    4. Re-run build:dev
+JUSQU'A 0 erreurs
+```
+
+#### Si build OK → passer a C3
+
+---
+
+### C3. Deploiement + Verification i18n
+
+**Etape 3a: Build et deploiement**
+```bash
+/home/ubuntu/aiapp/scripts/D1-build_frontend_dev.sh
+```
+
+**Etape 3b: Verification traductions (executer dans l'ordre)**
+```bash
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n.cjs
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n-full.cjs
+node /home/ubuntu/aiapp/frontend/scripts/compare-fr-en.cjs
+node /home/ubuntu/aiapp/frontend/scripts/generate-i18n-patches.cjs
+```
+
+#### Si erreurs i18n:
+
+```
+Fichiers de traduction: aiapp/public/locales/XX/
+
+Structure:
+├── aiapp/public/locales/
+│   ├── fr/
+│   │   └── translation.json
+│   └── en/
+│       └── translation.json
+
+POUR chaque erreur i18n:
+    1. Identifier la cle manquante/incorrecte
+    2. Modifier le fichier JSON correspondant
+    3. Re-run les scripts de verification
+JUSQU'A 0 erreurs
+```
+
+#### Si tout OK → C4
+
+---
+
+### C4. Succes
+
+```
+╔═══════════════════════════════════════╗
+║            BRAVO !                    ║
+║   Build OK + Traductions OK           ║
+╚═══════════════════════════════════════╝
+```
+
+Mettre a jour le rapport final:
+```
+# todo_NAV1_NAV2.txt
+...
+STATS: X/Y OK, Z errors
+BUILD: OK
+I18N: OK
+STATUS: COMPLETE
+```
+
+---
+
+### C5. Regarder le resultat
+
+Verifier visuellement sur le navigateur:
+- https://manager.di2amp.com
+
+Comparer avec le SVG target:
+- Le rendu correspond-il EXACTEMENT au SVG ?
+- Les interactions fonctionnent-elles ?
+- Les appels API retournent-ils des donnees ?
+
+---
+
+## BOUCLE D'EXECUTION AUTONOME
+
+```
+REPETER:
+    1. Generer LOT N (5 fichiers)
+    2. Generer LOT N+1 (5 fichiers)
+    3. npm run build:dev
+    4. SI erreurs → corriger → GOTO 3
+    5. SI OK et fichiers restants → GOTO 1
+    6. SI OK et plus de fichiers → GOTO verification i18n
+
+VERIFICATION I18N:
+    1. D1-build_frontend_dev.sh
+    2. check-i18n.cjs
+    3. check-i18n-full.cjs
+    4. compare-fr-en.cjs
+    5. generate-i18n-patches.cjs
+    6. SI erreurs → corriger locales/XX/ → GOTO 2
+    7. SI OK → BRAVO !
+```
+
+---
+
+## REGLES D'EXECUTION AUTONOME
+
+1. **2 LOTS PUIS VERIF**: Generer 10 fichiers max avant de verifier le build
+2. **BUILD:DEV UNIQUEMENT**: Jamais build:prod
+3. **CORRIGER AVANT CONTINUER**: Ne pas accumuler les erreurs
+4. **I18N EN DERNIER**: Seulement quand le build passe
+5. **LOCALES = FR + EN**: Toujours verifier les deux langues
+6. **ZERO ERREUR**: Ne pas terminer avec des erreurs
+
+---
+
+## STRUCTURE INTERDITE
+
+**NE JAMAIS UTILISER ces patterns de repertoires:**
+
+```
+INTERDIT:
+├── tabs/           # PAS de sous-repertoire tabs/
+│   └── ...
+├── Modal/          # PAS de sous-repertoire Modal/
+│   └── ...
+├── modals/         # PAS de sous-repertoire modals/
+│   └── ...
+```
+
+**STRUCTURE CORRECTE:**
+
+```
+aiapp/frontend/src/pages/{NAV1}/{NAV2}/
+├── index.tsx
+├── {NAV2}.types.ts
+├── {NAV2}Page.css
+└── {nav3}/
+    └── {Nav4}Tab/           # Répertoire NAV4 avec suffixe "Tab" (PascalCase)
+        ├── {Nav4}Tab.tsx
+        ├── {Nav4}Tab.service.ts
+        └── {Nav4}Tab.css
+```
+
+**Convention nommage répertoire NAV4:**
+- Le répertoire NAV4 DOIT être nommé `{Nav4}Tab/` (PascalCase + suffixe "Tab")
+- Exemples: `GeneralTab/`, `TasksTab/`, `EndpointsTab/`, `BackupsTab/`
+- INTERDIT: `general/`, `tasks/`, `endpoints/` (minuscule sans suffixe)
+
+Les modals sont DANS le fichier {Nav4}Tab.tsx, pas dans un repertoire separe.
+
+---
+
+## COMMANDES RESUME
+
+```bash
+# Build (apres chaque 2 lots)
+cd /home/ubuntu/aiapp/frontend && npm run build:dev
+
+# Deploiement (quand build OK)
+/home/ubuntu/aiapp/scripts/D1-build_frontend_dev.sh
+
+# i18n (apres deploiement)
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n.cjs
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n-full.cjs
+node /home/ubuntu/aiapp/frontend/scripts/compare-fr-en.cjs
+node /home/ubuntu/aiapp/frontend/scripts/generate-i18n-patches.cjs
+```
+
+---
+
+## FIN : SUPPRESSION DU LOCK
+
+```bash
+rm -f "/home/ubuntu/action-code/code-C.${NAV1}.lock"
+echo "[LOCK] Supprime - NAV1=${NAV1} Phase C terminee"
+```

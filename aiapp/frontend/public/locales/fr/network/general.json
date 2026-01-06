@@ -1,0 +1,59 @@
+{
+  "title": "Réseau",
+  "description": "Gérez vos services réseau.",
+  "loading": "Chargement...",
+  "subtitle": "Gérez tous vos services réseau",
+  "tabs": {
+    "ip": "IP",
+    "vrack": "vRack",
+    "loadBalancer": "Load Balancer",
+    "cdn": "CDN",
+    "antiDdos": "Anti-DDoS",
+    "vpn": "VPN"
+  },
+  "common": {
+    "ip": "Adresse IP",
+    "subnet": "Sous-réseau",
+    "gateway": "Passerelle",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente"
+  },
+  "cards": {
+    "ips": {
+      "title": "Adresses IP",
+      "description": "Gérez vos adresses IP publiques et failover."
+    },
+    "vrack": {
+      "title": "vRack",
+      "description": "Réseau privé connectant vos services OVHcloud."
+    },
+    "loadBalancers": {
+      "title": "Load Balancers",
+      "description": "Répartissez le trafic entre plusieurs serveurs."
+    },
+    "cdn": {
+      "title": "CDN",
+      "description": "Réseau de diffusion de contenu pour un contenu plus rapide."
+    },
+    "ovhcloudConnect": {
+      "title": "OVHcloud Connect",
+      "description": "Connexion dédiée vers l'infrastructure OVHcloud."
+    },
+    "antiDdos": {
+      "title": "Anti-DDoS",
+      "description": "Protection DDoS pour vos services."
+    }
+  },
+  "quicklinks": {
+    "title": "Liens rapides",
+    "ips": "Adresses IP",
+    "vrack": "vRack",
+    "loadBalancer": "Load Balancer",
+    "cdn": "CDN"
+  }
+}

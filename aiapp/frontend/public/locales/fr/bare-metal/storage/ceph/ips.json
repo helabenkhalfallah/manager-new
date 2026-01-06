@@ -1,0 +1,30 @@
+{
+  "title": "Adresses IP",
+  "description": "Gérez les adresses IP autorisées.",
+  "loading": "Chargement des IPs...",
+  "empty": "Aucune IP configurée",
+  "add": "Ajouter une IP",
+  "columns": {
+    "ip": "Adresse IP",
+    "type": "Type",
+    "actions": "Actions"
+  },
+  "type": {
+    "ipv4": "IPv4",
+    "ipv6": "IPv6"
+  },
+  "actions": {
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "add": {
+      "title": "Ajouter une IP",
+      "ip": "Adresse IP ou CIDR",
+      "submit": "Ajouter"
+    },
+    "delete": {
+      "title": "Supprimer l'IP",
+      "confirm": "Voulez-vous vraiment supprimer cette IP ?"
+    }
+  }
+}

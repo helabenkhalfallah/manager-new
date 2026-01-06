@@ -1,0 +1,52 @@
+{
+  "title": "Demandes de changement",
+  "description": "Gérez les demandes de changement de contact",
+  "loading": "Chargement...",
+  "errors": {
+    "authRequired": "Authentification requise",
+    "loadError": "Erreur lors du chargement",
+    "acceptError": "Erreur lors de l'acceptation",
+    "refuseError": "Erreur lors du refus"
+  },
+  "status": {
+    "todo": "À traiter",
+    "doing": "En cours",
+    "done": "Terminé",
+    "refused": "Refusé",
+    "validating": "Validation en cours"
+  },
+  "contactTypes": {
+    "admin": "Administrateur",
+    "tech": "Technique",
+    "billing": "Facturation"
+  },
+  "filters": {
+    "pending": "En attente",
+    "all": "Toutes"
+  },
+  "empty": {
+    "pending": "Aucune demande en attente",
+    "all": "Aucune demande"
+  },
+  "columns": {
+    "service": "Service",
+    "contactType": "Type de contact",
+    "from": "De",
+    "to": "Vers",
+    "date": "Date",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "actions": {
+    "accept": "Accepter",
+    "refuse": "Refuser"
+  },
+  "modal": {
+    "acceptTitle": "Accepter la demande",
+    "refuseTitle": "Refuser la demande",
+    "description": "Confirmez cette action",
+    "tokenLabel": "Code de validation",
+    "tokenPlaceholder": "Entrez le code reçu par email",
+    "tokenHint": "Un code vous a été envoyé par email"
+  }
+}

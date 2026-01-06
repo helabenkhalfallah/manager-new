@@ -1,0 +1,72 @@
+# Cahier des Charges : public-cloud/databases - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Databases - Empty state
+- **Type** : Page onboarding
+- **Objectif** : Présenter les bases de données managées
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec Databases actif
+- Breadcrumb
+- Zone hero avec illustration
+- Titre et description
+- CTA
+- Section moteurs disponibles
+- Section ressources
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsIcon** : Illustration 🗄️ (bleu, 54px)
+- **OdsText** : Titre (28px, bold)
+- **OdsText** : Description (16px)
+- **OdsButton** : "Créer une base de données managée" (primaire)
+- **OdsCard** : Cartes moteurs (4)
+- **OdsCard** : Cartes ressources (3)
+
+## 4. TITRE
+"Bases de données managées"
+
+## 5. HERO SECTION
+### Illustration
+- Zone bleue claire (#E8F0FE)
+- Icône: 🗄️ (54px, bleu)
+
+### Description
+"Concentrez-vous sur vos applications, nous gérons l'infrastructure et l'administration."
+
+### CTA
+- Bouton "Créer une base de données managée" (primaire, 400x44px)
+
+## 6. MOTEURS DISPONIBLES
+### Titre section
+"Moteurs disponibles"
+
+### Cartes (4)
+| Icône | Nom | Description |
+|-------|-----|-------------|
+| 🐘 | PostgreSQL | Base relationnelle et objet |
+| 🐬 | MySQL | Base relationnelle |
+| 🍃 | MongoDB | Base orientée documents |
+| 🔴 | Redis | Storage clé-valeur |
+
+## 7. SECTION RESSOURCES
+### Titre section
+"Ressources"
+
+### Cartes (3)
+| Icône | Titre | Description |
+|-------|-------|-------------|
+| 📚 | Guides | Retrouvez tous les guides et tutoriels de nos bases de données managées |
+| 🚀 | Quick-Start | Déployez votre première base de données en quelques minutes |
+| 🎁 | Free Tier | Essayez MongoDB gratuit - Cluster 100% gratuit à vie |
+
+### Badge Free Tier
+- Header vert (#DEF7EC)
+- Texte: "🎁 Free Tier" (#03543F)
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/service
+  - Vérifier si des services existent (pour afficher onboarding)
+- GET /cloud/project/{projectId}/database/availability
+  - Disponibilité des engines par région

@@ -1,0 +1,69 @@
+{
+  "title": "Projects",
+  "searchPlaceholder": "Search for a project...",
+  "selectProject": "Select a project",
+  "noDescription": "No description",
+  "tabs": {
+    "general": "General",
+    "resources": "Resources",
+    "quota": "Quota",
+    "iam": "IAM",
+    "kms": "KMS",
+    "observability": "Observability",
+    "invoicing": "Invoicing"
+  },
+  "general": {
+    "title": "General information",
+    "edit": "Edit",
+    "delete": "Delete",
+    "projectId": "Project ID",
+    "projectName": "Project name",
+    "description": "Description",
+    "status": "Status",
+    "creationDate": "Creation date"
+  },
+  "resources": {
+    "title": "Resources",
+    "usage": "Usage",
+    "empty": "No resources"
+  },
+  "quota": {
+    "title": "Quotas",
+    "description": "Resource usage by region",
+    "request": "Request increase",
+    "empty": "No quota"
+  },
+  "iam": {
+    "title": "Access management",
+    "addUser": "Add user",
+    "delete": "Delete",
+    "empty": "No users",
+    "confirmDelete": "Do you really want to remove this user from the project?"
+  },
+  "kms": {
+    "title": "Key Management Service",
+    "createKey": "Create key",
+    "empty": "No keys",
+    "details": "Key details",
+    "delete": "Delete key",
+    "confirmDelete": "Do you really want to delete this key?"
+  },
+  "obs": {
+    "title": "Observability",
+    "metrics": "Metrics",
+    "logs": "Logs",
+    "alerts": "Alerts",
+    "noAlerts": "No alerts",
+    "enableMetrics": "Enable metrics"
+  },
+  "billing": {
+    "title": "Billing",
+    "currentUsage": "Current usage",
+    "forecast": "End of month forecast",
+    "details": "Usage details",
+    "type": "Type",
+    "region": "Region",
+    "quantity": "Quantity",
+    "price": "Price"
+  }
+}

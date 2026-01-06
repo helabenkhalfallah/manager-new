@@ -1,0 +1,31 @@
+{
+  "title": "Private Networks",
+  "description": "Manage your private networks.",
+  "loading": "Loading...",
+  "empty": "No private networks",
+  "create": "Create a private network",
+  "columns": {
+    "name": "Name",
+    "vlanId": "VLAN ID",
+    "regions": "Regions",
+    "subnets": "Subnets",
+    "actions": "Actions"
+  },
+  "actions": {
+    "addSubnet": "Add a subnet",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a private network",
+      "name": "Network name",
+      "vlanId": "VLAN ID",
+      "regions": "Regions",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete network",
+      "confirm": "Do you really want to delete this network?"
+    }
+  }
+}

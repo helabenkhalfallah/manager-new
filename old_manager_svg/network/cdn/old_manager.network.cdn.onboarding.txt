@@ -1,0 +1,45 @@
+# Cahier des Charges : bare-metal/cdn - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state CDN
+- **Type** : Onboarding page
+- **Objectif** : Guider vers la Order d'un CDN
+
+## 2. STRUCTURE PAGE
+- Layout centré
+- Icône/illustration (emoji rocket)
+- Titre et description
+- Liste avantages
+- Boutons CTA
+
+## 3. COMPOSANTS UI
+- **OdsCard** : Carte onboarding
+- **OdsText** : Titre, description
+- **OdsButton** : Orderr, Documentation
+
+## 4. CONTENU
+| Élément | Valeur |
+|---------|--------|
+| Icône | 🚀 (cercle bleu) |
+| Titre | Accélérez vos contenus avec CDN |
+| Sous-titre | Vous n'avez pas encore de CDN. |
+| Description | Orderz votre premier CDN pour accélérer la diffusion de vos contenus. |
+
+## 5. AVANTAGES
+- Distribution mondiale de vos contenus statiques
+- Réduction de la latence pour vos Users
+- Protection contre les pics de trafic
+- Certificats SSL gratuits inclus
+- Règles de cache personnalisables
+- Statistiques en temps réel
+
+## 6. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Orderr un CDN | Primary | Redirige vers Order |
+| Documentation | Outline | Ouvre la doc |
+
+## 7. APIS & ENDPOINTS
+- GET /cdn/dedicated
+  - Vérifier si CDN existant
+

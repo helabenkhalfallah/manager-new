@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK NETAPP SNAPSHOTSTAB - Tab styles
+   ============================================================ */
+
+.snapshots-tab { padding: 0; }
+.snapshots-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.snapshots-tab .info-text { color: #666; }

@@ -1,0 +1,89 @@
+# Cahier des Charges : web-cloud/zimbra - Modal suppression organisation
+
+## 1. RESUME EXECUTIF
+
+### Perimetre
+Modal de confirmation de suppression d'une organisation Zimbra.
+
+### Objectif fonctionnel
+- Confirmer la suppression de l'organisation
+- Verifier qu'aucun Domain n'est associe
+- Bloquer si Domains existants
+
+---
+
+## 2. LAYOUT
+
+### Structure modale avec header danger + contenu + footer
+
+---
+
+## 3. COMPOSANTS UI
+
+### Modal header
+| Element | Description |
+|---------|-------------|
+| Icone | Warning rouge |
+| Titre | Supprimer l'organisation |
+| Bouton fermer | X |
+
+### Contenu
+| Element | Description |
+|---------|-------------|
+| Question | Etes-vous sur(e) de vouloir supprimer l'organisation {name} ? |
+
+### Message erreur (si Domains associes)
+| Element | Description |
+|---------|-------------|
+| Type | Danger (rouge) |
+| Titre | Au moins un Domain est encore associe a cette organisation |
+| Texte | Veuillez supprimer les Domains associes avant de supprimer votre organisation |
+
+### Footer
+| Element | Description |
+|---------|-------------|
+| Bouton annuler | Secondary |
+| Bouton supprimer | Danger (disabled si Domains) |
+
+---
+
+## 4. APIS & DONNEES
+
+### Endpoints
+```
+GET /zimbra/platform/{platformId}/organization/{orgId}/domain
+DELETE /zimbra/platform/{platformId}/organization/{orgId}
+```
+
+### Modele
+```typescript
+interface OrganizationDeleteCheck {
+  canDelete: boolean;
+  associatedDomains: number;
+  blockingReason?: string;
+}
+```
+
+---
+
+## 5. TRADUCTIONS (i18n)
+
+```json
+{
+  "zimbra_org_delete_title": "Supprimer l'organisation",
+  "zimbra_org_delete_confirm": "Etes-vous sur(e) de vouloir supprimer l'organisation {name} ?",
+  "zimbra_org_delete_blocked": "Au moins un Domain est encore associe a cette organisation",
+  "zimbra_org_delete_action": "Veuillez supprimer les Domains associes avant de supprimer votre organisation",
+  "zimbra_org_delete_cancel": "Annuler",
+  "zimbra_org_delete_submit": "Supprimer"
+}
+```
+
+---
+
+## 6. REGLES METIER
+
+- Impossible de supprimer si Domains associes
+- Cascade: organisation → Domains → comptes
+- Bouton disabled si blocage
+- Derniere organisation non supprimable

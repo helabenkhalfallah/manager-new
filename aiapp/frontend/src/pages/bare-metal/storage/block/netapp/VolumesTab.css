@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK NETAPP VOLUMESTAB - Tab styles
+   ============================================================ */
+
+.volumes-tab { padding: 0; }
+.volumes-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.volumes-tab .info-text { color: #666; }

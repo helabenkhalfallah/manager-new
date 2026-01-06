@@ -1,0 +1,48 @@
+{
+  "toolbar": {
+    "addModule": "Ajouter un module",
+    "search": "Rechercher..."
+  },
+  "table": {
+    "module": "Module",
+    "version": "Version",
+    "path": "Chemin",
+    "adminLogin": "Login admin",
+    "database": "Base de données",
+    "installation": "Installation",
+    "status": "État",
+    "actions": "Actions",
+    "noResults": "Aucun résultat",
+    "noModules": "Aucun module installé"
+  },
+  "badge": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "actions": {
+    "openSite": "Accéder au site",
+    "openAdmin": "Accéder à l'admin",
+    "changePassword": "Changer le mot de passe",
+    "delete": "Supprimer"
+  },
+  "pagination": {
+    "showing": "Affichage",
+    "of": "sur",
+    "perPage": "Par page :"
+  },
+  "available": {
+    "title": "Modules disponibles"
+  },
+  "modals": {
+    "delete": {
+      "title": "Supprimer le module",
+      "confirm": "Voulez-vous vraiment supprimer le module {{name}} ?",
+      "warning": "Cette action supprimera egalement les fichiers et la base de donnees associee.",
+      "deleting": "Suppression..."
+    }
+  },
+  "common": {
+    "cancel": "Annuler",
+    "delete": "Supprimer"
+  }
+}

@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.onboarding.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: STANDALONE PAGE (not standard manager layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 1100 600"
+- Status: NON-CONFORMANT - Custom onboarding page size
+
+LAYOUT ANALYSIS:
+- Missing NAV1 (header bleu OVH y=0, h=50px)
+- Missing NAV2 (sous-header blanc y=50, h=40px)
+- Missing LEFT PANEL (x=24, w=280px)
+- Missing RIGHT PANEL (x=320, w=1096px)
+
+STRUCTURE (Onboarding specific):
+- Title: "Hosted Private Cloud VMware"
+- Subtitle: "Infrastructure dediee VMware managee"
+- Central card with:
+  - Cloud icon
+  - "Aucune infrastructure" message
+  - "Order Private Cloud" CTA button
+- Features bar at bottom:
+  - vSphere 7/8, NSX inclus, vSAN HCI
+  - SecNumCloud, Backup Veeam, Support 24/7
+
+RECOMMENDATION: 
+This is an onboarding/empty state page. While it doesn't follow
+the standard manager layout, this is acceptable for empty states.
+Consider adding NAV1/NAV2 for consistency with rest of manager.
+
+CONFORMITY: PARTIAL (acceptable for onboarding)
+================================================================================

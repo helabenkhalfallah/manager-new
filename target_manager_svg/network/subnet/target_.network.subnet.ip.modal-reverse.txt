@@ -1,0 +1,59 @@
+# Cahier des Charges : network/ip - Modal Reverse
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal édition reverse DNS
+- **Contexte** : Gestion IP
+- **Objectif** : Modifier le reverse DNS (PTR) d'une IP
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal | 600x400px |
+| Background | Blanc |
+| Overlay | Noir 50% opacité |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsMessage** : Info reverse DNS
+- **OdsInput** : Champs IP (readonly) et reverse
+- **OdsButton** : Actions
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Modifier le reverse DNS" |
+| Bouton fermer | ✕ |
+
+## 5. INFO BOX
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | #E8F0FE |
+| Bordure | #0050D7 |
+| Message | Explication reverse DNS / PTR |
+
+## 6. CHAMPS FORMULAIRE
+| Champ | Type | État |
+|-------|------|------|
+| Adresse IP | Input | Readonly (#F3F4F6) |
+| Reverse DNS | Input | Éditable, focus #0050D7 |
+
+## 7. STYLE INPUT FOCUS
+| Propriété | Valeur |
+|-----------|--------|
+| Bordure | #0050D7, 2px |
+
+## 8. NOTE VALIDATION
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "Le nom de Domain doit pointer vers cette IP" |
+| Style | 12px #6B7280 |
+
+## 9. BOUTONS FOOTER
+| Bouton | Style |
+|--------|-------|
+| Annuler | Outline |
+| Confirmer | Primary |
+
+## 10. APIS & ENDPOINTS
+- GET /ip/{ip}/reverse - Reverse actuel
+- PUT /ip/{ip}/reverse - Modifier reverse

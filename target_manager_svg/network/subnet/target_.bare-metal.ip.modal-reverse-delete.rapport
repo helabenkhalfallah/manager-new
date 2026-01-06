@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.bare-metal.ip.modal-reverse-delete.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 550 280     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 550x280px
+- Modal container: 450x220px
+- Header: Red/Error style #FEE2E2 (destructive action)
+- Close button: Present (x) in red
+- Content: Delete reverse delegation confirmation
+- Warning banner: Present (yellow #FEF3C7)
+- Action buttons: Cancel + Supprimer (red #DC2626)
+
+DESIGN NOTES:
+- Uses system-ui font instead of Source Sans Pro
+- Correctly uses red/error styling for destructive action
+- Warning message clearly identifies the affected block
+
+VERDICT: CONFORME (Modal type - Destructive action)
+- This is a deletion confirmation modal
+- Proper use of error/warning colors for destructive action
+- Red header and red action button correctly indicate danger
+- Minor: Should use Source Sans Pro font
+
+================================================================================

@@ -1,0 +1,62 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-reset.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (dangerous action confirmation dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS zone reset confirmation modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 130)
+[OK] Modal dimensions: 600x640px with rx="8" border radius
+[OK] Warning icon at top (circle with exclamation)
+[OK] Modal footer with action buttons present
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Warning icon: red circle (#FEE2E2) with exclamation mark
+- Title: "Reinitialiser la zone DNS" (centered, large font)
+- Warning banner: "Action irreversible" (bg-error)
+- Reset type options (radio buttons):
+  * Minimal reset (selected)
+  * Normal reset
+  * Reset with MX
+- Confirmation text input requiring "REINITIALISER"
+- Domain info display
+- Footer: Cancel + Reinitialiser (btn-danger) buttons
+
+RADIO BUTTON STATES:
+--------------------------------------------------------------------------------
+[OK] Selected: radio-selected class with inner white circle
+[OK] Unselected: radio class (empty)
+[OK] Each option with description text
+
+CONFIRMATION PATTERN:
+--------------------------------------------------------------------------------
+[OK] Text input requiring exact phrase
+[OK] Clear instruction about what to type
+[OK] Domain affected clearly shown
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-danger (#DC2626), btn-outline
+[OK] Error banner: bg-error (#FEE2E2), text-error (#DC2626)
+[OK] Radio styles: radio, radio-selected
+[OK] Text colors: text-dark, text-muted, text-error
+
+VERDICT: CONFORME (Modal/Dangerous action confirmation type)
+================================================================================

@@ -1,0 +1,63 @@
+# Cahier des Charges : home/billing - Activer renewal automatique
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de confirmation
+- **URL** : /billing/autorenew/enable
+- **Objectif** : Activer le renewal automatique d'un service
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 550px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Mon account / Invoicing / Renewal
+- **OdsLink** : Retour
+- **OdsMessage** : Info moyen de payment
+- **OdsCard** : Informations service
+- **OdsButton** : Cancel, Activer
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Lien retour | "← Activer le renewal automatique" |
+
+## 5. MESSAGE INFO
+| Type | Contenu |
+|------|---------|
+| Info (bleu) | "ℹ️ Activation du renewal automatique" |
+| | "Le moyen de payment utilisé sera : Carte bancaire - Visa •••• 4242" |
+| | "Il s'agit de votre moyen de payment par défaut." |
+| | "Le prélèvement sera effectué automatiquement selon la fréquence de renewal du service." |
+
+## 6. CARD SERVICE
+| Élément | Description |
+|---------|-------------|
+| Titre | "1 service sélectionné" |
+| Description | "Le renewal automatique sera activé pour ce service :" |
+
+### Details service
+| Champ | Valeur exemple |
+|-------|----------------|
+| Nom | ns1234567.ip-123-45-67.eu |
+| Type | Serveur dédié |
+| Expiration | Expire le 15/02/2025 |
+
+## 7. MESSAGE SUCCÈS
+| Type | Contenu |
+|------|---------|
+| Success (vert) | "✓ Ce service sera renouvelé automatiquement" |
+
+## 8. ACTIONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Retour liste |
+| Activer | Primary | Active le renewal |
+
+## 9. APIS & ENDPOINTS
+- PUT /services/{serviceId}/autoRenew - Activer renewal
+- GET /services/{serviceId} - Informations service
+- GET /me/paymentMean/default - Moyen de payment par défaut
+

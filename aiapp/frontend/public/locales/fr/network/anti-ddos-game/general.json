@@ -1,0 +1,31 @@
+{
+  "title": "Informations générales",
+  "selectIp": "Sélectionnez une adresse IP",
+  "fields": {
+    "serviceName": "Nom du service",
+    "ip": "IP protégée",
+    "status": "Statut",
+    "gameType": "Type de jeu",
+    "protocol": "Protocole"
+  },
+  "status": {
+    "active": "Actif",
+    "underAttack": "Sous attaque",
+    "mitigating": "Mitigation en cours"
+  },
+  "actions": {
+    "configure": "Configurer",
+    "disable": "Désactiver"
+  },
+  "protection": {
+    "title": "État de la protection",
+    "status": "Statut",
+    "active": "Actif",
+    "ip": "IP protégée"
+  },
+  "filtering": {
+    "title": "Filtrage du trafic",
+    "mode": "Mode de filtrage",
+    "threshold": "Seuil"
+  }
+}

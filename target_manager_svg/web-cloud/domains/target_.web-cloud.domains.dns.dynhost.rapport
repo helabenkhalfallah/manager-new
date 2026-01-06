@@ -1,0 +1,29 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.dynhost.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CONFORME
+[PASS] width/height: 1440x900 - CONFORME
+[PASS] NAV1: height=50px at y=0, background=#000E9C - CONFORME
+[PASS] NAV2: y=50, height=40px, background=#FFFFFF - CONFORME
+[PASS] Content: starts at y=105 (translate(0, 105)) - CONFORME
+[PASS] LEFT PANEL: x=24, width=280px - CONFORME
+[PASS] RIGHT PANEL: x=320, width=1096px - CONFORME
+
+STRUCTURE ANALYSIS
+================================================================================
+- NAV1: Header OVH with Web Cloud active
+- NAV2: Domains et DNS active with indicator at y=85
+- NAV3: Groupement tabs (General, DNS active, Expert)
+- NAV4: DNS tabs with DynHost active
+- NAV5: Sub-tabs (Entrees DynHost active, Access/Logins)
+- Content: Table with DynHost entries
+
+VERDICT: CONFORME
+================================================================================

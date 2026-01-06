@@ -1,0 +1,74 @@
+# Cahier des Charges : public-cloud/public-ip - Liste
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Public IPs
+- **Type** : Page liste avec onglets
+- **Objectif** : Gérer les adresses IP publiques du Project
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Public IPs actif sous Network)
+- Breadcrumb
+- Titre et description
+- Onglets (Floating IPs actif, Additional IPs)
+- Bouton Orderr
+- Tableau des IPs
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : Floating IPs | Additional IPs (Failover)
+- **OdsButton** : "+ Orderr une IP" (outline primary)
+- **OdsDatagrid** : Liste des IPs
+- **OdsBadge** : Statuts (Associée/Disponible)
+- **OdsLink** : Lien vers instance
+- **OdsActionMenu** : Actions (⋮)
+
+## 4. HEADER
+- **Titre** : "Public IPs"
+- **Description** : "Gérez vos adresses IP publiques pour vos instances et services."
+
+## 5. ONGLETS
+- **Floating IPs** (actif)
+- **Additional IPs (Failover)**
+
+## 6. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Adresse IP | IP publique |
+| Région | Code région |
+| Instance associée | Lien ou "Non associée" |
+| Statut | Badge couleur |
+| Facturation | Prix horaire |
+| Actions | Menu ⋮ |
+
+### Données exemple
+| IP | Région | Instance | Statut | Prix |
+|----|--------|----------|--------|------|
+| 57.128.42.123 | GRA11 | web-server-prod | 🟢 Associée | 0,007 €/h |
+| 57.128.42.124 | SBG5 | Non associée | 🟡 Disponible | 0,007 €/h |
+| 57.128.42.125 | WAW1 | api-gateway | 🟢 Associée | 0,007 €/h |
+
+### Statuts
+| Statut | Couleur |
+|--------|---------|
+| Associée | Vert |
+| Disponible | Jaune |
+
+## 7. ACTION MENU
+Options (menu ouvert) :
+- Modifier l'instance
+- ---
+- Résilier (rouge)
+
+## 8. PAGINATION
+"3 résultats" | "Page 1 sur 1"
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/ip/floating
+  - Liste des Floating IPs
+- GET /cloud/project/{projectId}/ip/failover
+  - Liste des Additional IPs
+- DELETE /cloud/project/{projectId}/ip/floating/{ipId}
+  - Résilie une IP

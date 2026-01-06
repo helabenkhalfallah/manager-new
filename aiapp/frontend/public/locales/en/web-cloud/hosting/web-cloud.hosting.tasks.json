@@ -1,0 +1,19 @@
+{
+  "toolbar": {
+    "refresh": "Refresh",
+    "search": "Search..."
+  },
+  "table": {
+    "task": "Task",
+    "status": "Status",
+    "startDate": "Creation date",
+    "doneDate": "End date",
+    "noResults": "No results",
+    "noTasks": "No tasks"
+  },
+  "pagination": {
+    "showing": "Showing",
+    "of": "of",
+    "perPage": "Per page:"
+  }
+}

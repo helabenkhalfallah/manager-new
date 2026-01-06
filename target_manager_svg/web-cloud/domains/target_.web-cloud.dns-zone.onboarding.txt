@@ -1,0 +1,47 @@
+# Cahier des Charges : web-cloud/dns-zone - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state / Page d'accueil Zone DNS
+- **Type** : Onboarding avec CTA
+- **Objectif** : Présenter le service et inciter à créer une zone
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec menu
+- Zone centrale : Icône, titre, description, bouton CTA
+- 3 cartes fonctionnalités en bas
+
+## 3. COMPOSANTS UI
+- **OdsIcon** : 🌐 (globe) dans cercle bleu
+- **OdsText** : Titre et description
+- **OdsButton** : "Créer une zone DNS" (primaire)
+- **OdsCard** : 3 cartes fonctionnalités
+
+## 4. ICÔNE CENTRALE
+- Cercle bleu clair (#E8F0FE)
+- Emoji 🌐 (globe)
+
+## 5. TITRE
+"Zone DNS"
+
+## 6. DESCRIPTION
+- "Gérez les enregistrements DNS de vos Domains."
+- "Configurez vos entrées A, AAAA, CNAME, MX, TXT"
+- "et bien plus encore."
+
+## 7. BOUTON CTA
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Créer une zone DNS | Primaire bleu (300x44) | Ouvre modal création |
+
+## 8. CARTES FONCTIONNALITÉS
+| Carte | Titre | Description | Prix |
+|-------|-------|-------------|------|
+| 1 | Gestion complète | Tous types d'enregistrements A, AAAA, CNAME, MX, TXT, SRV... | Inclus |
+| 2 | DNSSEC | Sécurisez votre zone avec la signature cryptographique | Gratuit |
+| 3 | Anycast DNS | Résolution ultra-rapide partout dans le monde | Haute disponibilité |
+
+## 9. APIS & ENDPOINTS
+- GET /domain/zone : Lister les zones existantes
+- POST /domain/zone : Créer une nouvelle zone
+

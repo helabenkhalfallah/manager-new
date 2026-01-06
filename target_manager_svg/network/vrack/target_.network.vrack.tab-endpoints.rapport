@@ -1,0 +1,7 @@
+DEVIATION: Structure issues
+- viewBox="0 0 1440 900" OK
+- NAV1: height=60px (expected: 50px)
+- NAV2: Missing (no y=50 40px subheader)
+- LEFT PANEL: x=0 width=240px (expected: x=24 width=280px)
+- RIGHT PANEL: Starts at x=280 (expected: x=320)
+- Content area: Starts at y=80 (expected: y=105)

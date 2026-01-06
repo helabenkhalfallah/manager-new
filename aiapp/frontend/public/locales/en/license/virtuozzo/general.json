@@ -1,0 +1,17 @@
+{
+  "title": "General Information",
+  "fields": {
+    "id": "ID",
+    "ip": "IP Address",
+    "version": "Version",
+    "containerNumber": "Container Count",
+    "containers": "Containers",
+    "status": "Status",
+    "created": "Creation Date"
+  },
+  "actions": {
+    "title": "Actions",
+    "changeIp": "Change IP",
+    "terminate": "Terminate"
+  }
+}

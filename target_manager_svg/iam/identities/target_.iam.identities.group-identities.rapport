@@ -1,0 +1,48 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.identities.group-identities.svg
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE DES SPECS
+================================================================================
+
+1. VIEWBOX
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status:  OK
+
+2. NAV1 - HEADER
+   Attendu: height=50px, y=0, fill=#000E9C
+   Trouve:  height=50px (ligne 24: <rect width="1440" height="50" class="bg-header"/>)
+   Status:  OK
+
+3. NAV2 - SOUS-HEADER
+   Attendu: y=50, height=40px
+   Trouve:  y=50, height=40px (lignes 29-30)
+   Status:  OK
+
+4. LEFT PANEL
+   Attendu: x=24, width=280px
+   Trouve:  translate(24,0), width=280px (lignes 37-38)
+   Status:  OK
+
+5. RIGHT PANEL
+   Attendu: x=320, width=1096px
+   Trouve:  translate(320, 0), width=1096px (lignes 41-44)
+   Status:  OK
+
+================================================================================
+STRUCTURE CONFORME
+================================================================================
+- NAV1: 50px header bleu OVH
+- NAV2: 40px sous-header blanc y=50
+- Content y=105
+- LEFT PANEL: x=24 w=280
+- RIGHT PANEL: x=320 w=1096
+
+================================================================================

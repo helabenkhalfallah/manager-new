@@ -1,0 +1,64 @@
+# Cahier des Charges : bare-metal/dedicated - Modal Orderr IP
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Orderr des IP supplémentaires
+- **Type** : Modal Order avec options
+- **Objectif** : Orderr des IPs pour le serveur
+
+## 2. STRUCTURE MODAL
+- Modal blanche (700x680px)
+- Header avec titre + bouton fermer
+- Sélection type IP (3 options)
+- Quantité
+- Pays géolocalisation
+- Summary prix
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsTile** : Types IP (3)
+- **OdsInput** : Quantité avec +/-
+- **OdsSelect** : Pays
+- **OdsCard** : Summary
+- **OdsButton** : Annuler (outline), Orderr (primary)
+
+## 4. HEADER
+- **Titre** : "Orderr des IP supplémentaires"
+- **Bouton fermer** : ×
+
+## 5. TYPE D'IP
+| Type | Description | Prix |
+|------|-------------|------|
+| IP Failover | IP unique basculable | 2,00 € HT/mois ✅ Sélectionné |
+| Bloc IP /28 | 16 IPs (13 utilisables) | 24,00 € HT/mois |
+| Bloc RIPE | Bloc IP personnalisé | Sur devis |
+
+## 6. QUANTITÉ
+- **Input numérique** avec boutons +/-
+- **Valeur** : 4
+- **Label** : "IP Failover disponibles"
+
+## 7. PAYS GÉOLOCALISATION
+- **Label** : "Pays de géolocalisation"
+- **Description** : "Les IPs seront géolocalisées dans ce pays"
+- **Select** : 🇫🇷 France ▼
+- **Largeur** : 300px
+
+## 8. SUMMARY
+Fond gris :
+| Ligne | Valeur |
+|-------|--------|
+| Détail | 4 × IP Failover (France) |
+| Sous-total | 8,00 € HT/mois |
+| **Total mensuel** | **8,00 € HT** |
+
+## 9. BOUTONS
+- **Annuler** : Outline, ferme la modal
+- **Orderr** : Primary, passe Order
+
+## 10. APIS & ENDPOINTS
+- GET /order/catalog/formatted/ip
+  - Liste des options IP disponibles
+- POST /order/dedicated/server/{serviceName}/ip
+  - Body: { type, quantity, country }
+  - Order les IPs

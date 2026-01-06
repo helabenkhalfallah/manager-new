@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-ssl-delete.svg
+Route:   /web-cloud/hosting/{serviceName}/ssl (modal delete)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Type certificate              | GET /hosting/web/{sn}/ssl → provider          |
+| Domains couverts            | GET /hosting/web/{sn}/ssl → domains           |
+| Date expiration              | GET /hosting/web/{sn}/ssl → expirationDate    |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Header rouge avec titre
+2. Icone cadenas
+3. Details du certificate
+4. Warning consequences
+5. Checkbox confirmation
+6. Footer avec boutons
+
+INTERACTIONS
+- Clic checkbox → Active bouton Delete
+- Clic Cancel → Close sans action
+- Clic Delete → Delete le certificate SSL
+
+API ENDPOINTS
+GET /hosting/web/{sn}/ssl                          → Details SSL
+DELETE /hosting/web/{sn}/ssl                       → Delete SSL
+
+================================================================================

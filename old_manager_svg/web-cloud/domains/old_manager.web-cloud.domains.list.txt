@@ -1,0 +1,76 @@
+# Cahier des Charges : web-cloud/domains - Liste des Domains
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste des noms de Domain
+- **Type** : Page liste avec tableau
+- **Objectif** : Gérer tous les Domains du compte
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar avec navigation
+- Titre "Noms de Domain"
+- Barre de recherche
+- Boutons actions groupées
+- Tableau des Domains
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsInput** : Recherche Domain
+- **OdsButton** : Actions groupées (Renouveler, DNSSEC, Export, Propriétaire)
+- **OdsDatagrid** : Tableau Domains
+- **OdsCheckbox** : Sélection multiple
+- **OdsBadge** : États (Configurable, Activé, Désactivé, Non supporté)
+- **OdsActionMenu** : Menu actions par ligne
+- **OdsPagination** : Navigation pages
+
+## 4. SIDEBAR NAVIGATION
+| Item | État |
+|------|------|
+| Tous mes Domains | Actif (sélectionné) |
+| Opérations en cours | Normal |
+
+## 5. BOUTONS ACTIONS GROUPÉES
+| Bouton | Action |
+|--------|--------|
+| Renouveler | Renewal en lot |
+| DNSSEC | Configuration DNSSEC en lot |
+| Exporter en CSV | Export liste Domains |
+| Changer le propriétaire | Lien externe ↗ |
+
+## 6. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| ☐ | Checkbox | Sélection multiple |
+| Nom | Link | Nom du Domain (cliquable) |
+| Expiration | Date | Date d'expiration |
+| WHOIS | Badge | Configurable / Non supporté |
+| DNSSEC | Badge | Activé / Désactivé |
+| DNS Anycast | Badge | Activé / Désactivé / Non dispo. |
+| Actions | ActionMenu | Menu ⋮ |
+
+## 7. BADGES ÉTATS
+| État | Couleur |
+|------|---------|
+| Configurable | Vert |
+| Activé | Vert |
+| Désactivé | Rouge |
+| Non supporté | Orange |
+| Non dispo. | Orange |
+
+## 8. ACTIONMENU (⋮)
+| Action | Description |
+|--------|-------------|
+| Renouveler | Renouveler le Domain |
+| Configurer WHOIS | Modifier infos WHOIS |
+| Activer DNSSEC | Activer/désactiver DNSSEC |
+
+## 9. PAGINATION
+| Élément | Description |
+|---------|-------------|
+| Info | Affichage de X à Y sur Z Domains |
+| Boutons | ‹ 1 2 3 › |
+
+## 10. APIS & ENDPOINTS
+- GET /domain - Liste des Domains
+- GET /domain/{serviceName} - Détails Domain
+

@@ -1,0 +1,11 @@
+{
+  "title": "Carbon Footprint",
+  "subtitle": "Measure and track the environmental impact of your OVHcloud services.",
+  "loading": "Loading carbon data...",
+  "history": {
+    "title": "History"
+  },
+  "breakdown": {
+    "title": "Breakdown"
+  }
+}

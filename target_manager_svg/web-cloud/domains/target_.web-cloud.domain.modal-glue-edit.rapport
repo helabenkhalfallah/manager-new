@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-glue-edit.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions libres)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 550 420"
+- width: 550
+- height: 420
+
+CONFORMITE MODAL: CONFORME
+- Structure modal correcte d'edition
+- Formulaire avec champs requis
+- Boutons Annuler/Modifier
+
+STRUCTURE DETECTEE:
+- Header "Modifier l'enregistrement GLUE"
+- Description de l'action
+- Champ nom hote (disabled/readonly)
+- Champ IP(s) de destination avec required marker
+- Notes explicatives sur format IPs
+- Footer avec boutons
+
+DESIGN SYSTEM:
+- [OK] Police Source Sans Pro
+- [OK] Background blanc #FFFFFF
+- [OK] Bordures #E5E7EB
+- [OK] Input disabled #F3F4F6
+- [OK] Input field #FFFFFF avec bordure #D1D5DB
+- [OK] Required marker #DC2626
+- [OK] Texte muted #6B7280
+- [OK] Bouton primary #0050D7
+
+NOTE: SVG modal - dimensions libres acceptees
+================================================================================
+STATUT: CONFORME
+================================================================================

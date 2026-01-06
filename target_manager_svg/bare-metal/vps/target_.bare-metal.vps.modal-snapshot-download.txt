@@ -1,0 +1,64 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-snapshot-download.svg
+Route:   /bare-metal/vps/{serviceName}/snapshot (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| vps-abc123.ovh.net       | GET /vps/{sn}/snapshot → serviceName          |
+| 2025-12-15 14:30:00      | → creationDate                                |
+| 2025-12-22 14:30:00      | → downloadUrlExpiration                       |
+| 25.6 GB                  | → size                                        |
+| curl -o snapshot...      | POST /vps/{sn}/snapshot/export → url          |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+Generate and download VPS snapshot.
+
+1. Header: "Download Snapshot"
+2. Close button (×)
+3. Body:
+   - Information card (service, dates, size)
+   - Progress info banner
+   - Generate button
+   - CURL command with copy button
+   - Usage instructions
+
+# INFORMATION CARD
+
+| Field                   | Description                    |
+|-------------------------|--------------------------------|
+| Service name            | VPS identifier                 |
+| Snapshot creation date  | When snapshot was created      |
+| Link expiration date    | Download link validity         |
+| Size                    | Snapshot file size             |
+
+# DOWNLOAD PROCESS
+
+1. Click "Generate Download Link"
+2. Wait for URL generation
+3. Copy CURL command
+4. Execute in terminal
+
+# INTERACTIONS
+
+- Click Generate → Request download URL
+- Click 📋 → Copy CURL command
+- Execute CURL → Download snapshot file
+
+# API ENDPOINTS
+
+GET /vps/{serviceName}/snapshot
+  → Get snapshot information
+
+POST /vps/{serviceName}/snapshot/export
+  → Generate download URL
+  Response: { "url": "https://..." }
+
+================================================================================

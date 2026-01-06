@@ -1,0 +1,55 @@
+{
+  "title": "Licence Virtuozzo",
+  "description": "Gérez votre licence Virtuozzo.",
+  "loading": "Chargement...",
+  "fields": {
+    "version": "Version",
+    "containers": "Conteneurs",
+    "vms": "Machines virtuelles"
+  },
+  "tabs": {
+    "general": "Informations"
+  },
+  "types": {
+    "vps": "VPS",
+    "infrastructure": "Infrastructure"
+  },
+  "orderModal": {
+    "title": "Commander une licence Virtuozzo",
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "containerNumber": "Nombre de conteneurs"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "submit": "Commander"
+  },
+  "order": {
+    "title": "Commander une licence Virtuozzo",
+    "description": "Obtenez une licence Virtuozzo pour votre serveur.",
+    "durations": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel"
+    },
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide"
+    },
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "confirm": {
+      "title": "Confirmer la commande",
+      "terms": "J'accepte les conditions générales"
+    },
+    "actions": {
+      "confirm": "Confirmer la commande"
+    }
+  }
+}

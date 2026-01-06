@@ -1,0 +1,48 @@
+{
+  "toolbar": {
+    "addModule": "Add module",
+    "search": "Search..."
+  },
+  "table": {
+    "module": "Module",
+    "version": "Version",
+    "path": "Path",
+    "adminLogin": "Admin login",
+    "database": "Database",
+    "installation": "Installation",
+    "status": "Status",
+    "actions": "Actions",
+    "noResults": "No results",
+    "noModules": "No module installed"
+  },
+  "badge": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "openSite": "Open site",
+    "openAdmin": "Open admin",
+    "changePassword": "Change password",
+    "delete": "Delete"
+  },
+  "pagination": {
+    "showing": "Showing",
+    "of": "of",
+    "perPage": "Per page:"
+  },
+  "available": {
+    "title": "Available modules"
+  },
+  "modals": {
+    "delete": {
+      "title": "Delete module",
+      "confirm": "Do you really want to delete module {{name}}?",
+      "warning": "This action will also delete the associated files and database.",
+      "deleting": "Deleting..."
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete"
+  }
+}

@@ -1,0 +1,73 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-create-l7-policy.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/listener/{listenerId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| (user input)             | User provided values                          |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 500px, Height: 480px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Add une L7 policy"
+
+# FORM FIELDS
+
+## Name Field
+- Label: "Nom"
+- Input: text field (full width)
+
+## Position Field
+- Label: "Position"
+- Input: dropdown/number field
+- Description: Order of policy evaluation
+
+## Action Field
+- Label: "Action"
+- Input: dropdown
+- Options: REDIRECT_TO_URL, REDIRECT_TO_POOL, REJECT
+
+## Redirect URL Field (conditional)
+- Label: "URL de redirection"
+- Input: text field
+- Visible when action = REDIRECT_TO_URL
+
+## Redirect Code Field (conditional)
+- Label: "Code de redirection"
+- Input: dropdown
+- Options: 301, 302, 303, 307, 308
+- Visible when action = REDIRECT_TO_URL
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Add    | Primary   | Right    |
+
+# L7 POLICY ACTIONS
+| Action           | Description                    |
+|------------------|--------------------------------|
+| REDIRECT_TO_URL  | Redirect to external URL       |
+| REDIRECT_TO_POOL | Forward to specific pool       |
+| REJECT           | Return error response          |
+
+# INTERACTIONS
+- Select action → Show/hide action-specific fields
+- Click "Cancel" → Close modal
+- Click "Add" → Create L7 policy
+
+# API ENDPOINTS
+POST /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}/l7Policy
+
+================================================================================

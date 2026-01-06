@@ -1,0 +1,91 @@
+{
+  "loading": "Chargement des paiements...",
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "months": {
+    "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+    "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+  },
+  "nav": {
+    "previous": "Période précédente",
+    "next": "Période suivante",
+    "reset": "Retour à la période initiale"
+  },
+  "export": {
+    "csv": "Exporter en CSV"
+  },
+  "count": "{{count}} paiement(s)",
+  "columns": {
+    "id": "N° Paiement",
+    "reference": "Référence",
+    "date": "Date",
+    "amount": "Montant",
+    "type": "Type",
+    "status": "Statut",
+    "bill": "Facture",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Télécharger PDF",
+    "viewOnline": "Voir en ligne"
+  },
+  "empty": {
+    "title": "Aucun paiement",
+    "description": "Aucun paiement enregistré sur cette période."
+  },
+  "invoices": {
+    "months": {
+      "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+      "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+    },
+    "nav": {
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "reset": "Retour à la période initiale"
+    },
+    "export": {
+      "csv": "Exporter en CSV",
+      "pdf": "Exporter en PDF"
+    }
+  },
+  "history": {
+    "back": "Retour",
+    "balanced": {
+      "description": "Tous vos paiements sont à jour",
+      "title": "Compte équilibré"
+    },
+    "currentStatus": "Statut actuel",
+    "dueAmount": "Montant dû",
+    "loading": "Chargement...",
+    "payNow": "Payer maintenant",
+    "pendingAmount": "Montant en attente",
+    "title": "Historique des paiements",
+    "todoAmount": "À payer",
+    "unmaturedAmount": "Montant non échu",
+    "warning": {
+      "description": "Vous avez des paiements en retard",
+      "title": "Paiements en retard"
+    }
+  },
+  "payments": {
+    "method": "Moyen",
+    "countProgress": "{{loaded}}/{{total}} paiement(s)",
+    "exportFilename": "paiements",
+    "pdfTitle": "Historique des paiements",
+    "paymentUnit": "paiement(s)",
+    "methods": {
+      "creditCard": "Carte",
+      "withdrawal": "Prélèvement",
+      "bankAccount": "Virement",
+      "paypal": "PayPal",
+      "fidelityAccount": "Points fidélité",
+      "ovhAccount": "Compte OVH",
+      "voucher": "Bon d'achat"
+    },
+    "empty": {
+      "title": "Aucun paiement",
+      "description": "Aucun paiement enregistré sur cette période."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Advanced settings",
+  "description": "Advanced account configuration",
+  "loading": "Loading...",
+  "errors": {
+    "loadError": "Error loading preferences",
+    "saveFailed": "Error saving"
+  },
+  "success": {
+    "preferencesSaved": "Preferences saved",
+    "devModeEnabled": "Developer mode enabled",
+    "devModeDisabled": "Developer mode disabled",
+    "savedLocally": "Saved locally"
+  },
+  "beta": {
+    "title": "Beta Features",
+    "enableLabel": "Enable beta features"
+  },
+  "developer": {
+    "title": "Developer Mode",
+    "modeLabel": "Enable developer mode",
+    "saving": "Saving...",
+    "joinUs": "Join us",
+    "features": {
+      "openSource": "Access to open source projects",
+      "components": "Development components",
+      "apiConsole": "API Console"
+    }
+  },
+  "deleteAccount": "Delete account",
+  "deleteWarning": "This action is irreversible",
+  "confirmDelete": "Confirm deletion",
+  "exportData": "Export my data",
+  "exportDescription": "Download a copy of your personal data",
+  "apiAccess": "API access",
+  "apiDescription": "Manage your API keys"
+}

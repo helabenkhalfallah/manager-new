@@ -1,0 +1,16 @@
+CONFORME
+
+Fichier: target_.iam.observability.modal-alias-add.svg
+
+Criteres verifies:
+- viewBox: "0 0 1440 900" - CONFORME
+- NAV1 height: 50px - CONFORME
+- NAV2 y: 50 - CONFORME
+- LEFT PANEL: N/A (page avec modal overlay)
+- RIGHT PANEL: N/A (page avec modal overlay)
+
+Notes:
+- Modal overlay sur page avec NAV1+NAV2 corrects
+- Overlay semi-transparent commence a y=90
+- Modal centree avec form fields
+- Design system respecte

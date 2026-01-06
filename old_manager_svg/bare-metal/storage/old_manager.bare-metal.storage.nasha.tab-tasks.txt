@@ -1,0 +1,70 @@
+# Cahier des Charges : bare-metal/nasha - Onglet Tasks
+
+## 1. VUE D'ENSEMBLE
+- **Onglet** : Tasks
+- **Type** : Page historique Tasks
+- **Objectif** : Afficher l'historique des opérations
+
+## 2. STRUCTURE PAGE
+- Breadcrumb
+- Titre NAS (ID)
+- Onglets navigation
+- Section titre + description
+- Tableau des Tasks
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : 3 onglets
+- **OdsText** : Titre, description
+- **OdsDatagrid** : Tableau Tasks
+- **OdsBadge** : Statut (Terminée, En cours)
+
+## 4. ONGLETS
+| Onglet | État |
+|--------|------|
+| Informations générales | - |
+| Partitions | - |
+| Tasks | ✅ Actif |
+
+## 5. SECTION TASKS
+| Élément | Valeur |
+|---------|--------|
+| Titre | Tasks |
+| Description | Historique des opérations sur votre NAS-HA. |
+
+## 6. COLONNES TABLEAU
+| Colonne | Largeur | Type |
+|---------|---------|------|
+| ID | 100px | Text |
+| Type | 230px | Text |
+| Partition | 200px | Text |
+| Status | 150px | Badge |
+| Date | 250px | DateTime |
+
+## 7. TYPES DE TASKS
+| Type |
+|------|
+| createPartition |
+| addAccess |
+| createSnapshot |
+| deletePartition |
+| removeAccess |
+| deleteSnapshot |
+
+## 8. STATUTS
+| Statut | Badge |
+|--------|-------|
+| Terminée | Success (vert) |
+| En cours... | Primary (bleu) |
+
+## 9. DONNÉES EXEMPLE
+| ID | Type | Partition | Status | Date |
+|----|------|-----------|--------|------|
+| #5847 | createPartition | partition-backup | Terminée ✅ | 26/12/2024 15:30 |
+| #5846 | addAccess | partition-web | Terminée ✅ | 26/12/2024 14:15 |
+| #5845 | createSnapshot | partition-data | En cours... 🔵 | 26/12/2024 14:00 |
+
+## 10. APIS & ENDPOINTS
+- GET /dedicated/nasha/{serviceName}/task
+  - Liste des Tasks
+- GET /dedicated/nasha/{serviceName}/task/{taskId}
+  - Détails d'une Task

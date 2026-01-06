@@ -1,0 +1,55 @@
+{
+  "title": "Identities",
+  "description": "Manage users and service accounts",
+  "loading": "Loading...",
+  "errors": {
+    "notAuthenticated": "Authentication required",
+    "loadError": "Error loading"
+  },
+  "count": "{{count}} identity(ies)",
+  "addButton": "Add identity",
+  "empty": {
+    "title": "No identities",
+    "description": "Add your first identity to get started"
+  },
+  "columns": {
+    "login": "Login",
+    "email": "Email",
+    "group": "Group",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "disabled": "Disabled",
+    "pending": "Pending",
+    "passwordChange": "Password change required"
+  },
+  "tabs": {
+    "users": "Users",
+    "serviceAccounts": "Service accounts"
+  },
+  "field": {
+    "login": "Login",
+    "email": "Email",
+    "status": "Status",
+    "group": "Group",
+    "lastLogin": "Last login",
+    "createdAt": "Creation date",
+    "description": "Description"
+  },
+  "action": {
+    "add": "Add",
+    "addUser": "Add user",
+    "addServiceAccount": "Add service account",
+    "edit": "Edit",
+    "delete": "Delete",
+    "enable": "Enable",
+    "disable": "Disable",
+    "resetPassword": "Reset password"
+  },
+  "confirm": {
+    "delete": "Do you really want to delete this identity?"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "title": "General information",
+  "selectIp": "Select an IP address",
+  "fields": {
+    "serviceName": "Service name",
+    "ip": "Protected IP",
+    "status": "Status",
+    "gameType": "Game type",
+    "protocol": "Protocol"
+  },
+  "status": {
+    "active": "Active",
+    "underAttack": "Under attack",
+    "mitigating": "Mitigating"
+  },
+  "actions": {
+    "configure": "Configure",
+    "disable": "Disable"
+  },
+  "protection": {
+    "title": "Protection status",
+    "status": "Status",
+    "active": "Active",
+    "ip": "Protected IP"
+  },
+  "filtering": {
+    "title": "Traffic filtering",
+    "mode": "Filtering mode",
+    "threshold": "Threshold"
+  }
+}

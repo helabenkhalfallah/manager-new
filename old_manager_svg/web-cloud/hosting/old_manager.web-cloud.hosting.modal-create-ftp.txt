@@ -1,0 +1,73 @@
+# Cahier des Charges : web - Modal Création FTP
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Créer un User FTP
+- **Type** : Formulaire création
+- **Objectif** : Ajouter un compte FTP/SSH
+
+## 2. STRUCTURE MODAL
+- Dimensions : 600x520px
+- Header avec titre
+- Formulaire 4 champs
+- Checkbox option SSH
+- Footer boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom, Mot de passe, Dossier
+- **OdsPassword** : Champ mot de passe
+- **OdsCheckbox** : Option SSH
+- **OdsButton** : Annuler, Créer
+
+## 4. HEADER
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Créer un User FTP" |
+| Fond | Gris clair |
+| Bouton fermer | ✕ |
+
+## 5. CHAMPS FORMULAIRE
+### Nom d'User
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Nom d'User *" |
+| Placeholder | "Ex: developpeur, backup..." |
+| Note | "Le préfixe 'monsitefr' sera ajouté automatiquement" |
+| Obligatoire | Oui |
+
+### Mot de passe
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Mot de passe *" |
+| Type | Password avec toggle 👁 |
+| Placeholder | "••••••••••••" |
+| Obligatoire | Oui |
+
+### Dossier racine
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Dossier racine *" |
+| Valeur défaut | "/www" |
+| Note | "L'User aura accès à ce dossier et ses sous-dossiers" |
+| Obligatoire | Oui |
+
+## 6. OPTIONS
+| Option | Coché | Description |
+|--------|-------|-------------|
+| Activer l'accès SSH | ☐ | Permet la connexion en ligne de Order (SFTP inclus) |
+
+## 7. FOOTER
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline | Gauche |
+| Créer | Primary | Droite |
+
+## 8. VALIDATION
+- Nom d'User obligatoire (alphanumérique)
+- Mot de passe obligatoire (règles complexité)
+- Dossier racine obligatoire (commence par /)
+
+## 9. APIS & ENDPOINTS
+- POST /hosting/web/{serviceName}/user - Créer User
+- Body: { login, password, home, sshState }
+

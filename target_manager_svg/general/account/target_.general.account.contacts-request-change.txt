@@ -1,0 +1,41 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.contacts-request-change.svg
+Route:   /general/account/contacts/request-change (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| example.com           | Context: service name           |
+| aa12345-ovh           | GET /me/task/contactChange → from |
+| Admin contact         | GET /me/task/contactChange → roles |
+| Technical contact     | GET /me/task/contactChange → roles |
+| Billing contact       | GET /me/task/contactChange → roles |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal overlay
+4. Modal wizard (600x450)
+   - Header: Contact change request
+   - Step indicator: 1/2
+   - Service name
+   - Roles list
+   - Token input
+   - Footer: Cancel / Validate
+
+INTERACTIONS
+- Cancel → Close modal
+- Validate → Submit token, proceed to step 2 if valid
+
+API ENDPOINTS
+- GET /me/task/contactChange - Get pending requests
+- POST /me/task/contactChange/{id}/accept - Accept with token
+- POST /me/task/contactChange/{id}/refuse - Refuse request
+
+================================================================================

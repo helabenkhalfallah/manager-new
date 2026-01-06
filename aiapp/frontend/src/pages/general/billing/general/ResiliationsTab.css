@@ -1,0 +1,50 @@
+/* ============================================================
+   RESILIATIONS TAB - Services résiliés ou en cours de résiliation
+   Préfixe OBLIGATOIRE : .resiliations-
+   ============================================================ */
+
+.resiliations-content { padding: 0; }
+
+.resiliations-header { margin-bottom: 1.5rem; }
+.resiliations-header h2 { font-size: 1.25rem; font-weight: 600; color: var(--ods-color-text, #333); margin: 0 0 0.25rem 0; }
+.resiliations-header p { color: var(--ods-color-text-secondary, #666); margin: 0; font-size: 0.875rem; }
+
+/* Loading */
+.resiliations-loading { display: flex; flex-direction: column; align-items: center; padding: 3rem; color: var(--ods-color-text-secondary, #666); }
+.resiliations-spinner { width: 32px; height: 32px; border: 3px solid var(--ods-color-border, #e5e5e5); border-top-color: var(--ods-color-primary, #0050d7); border-radius: 50%; animation: resil-spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes resil-spin { to { transform: rotate(360deg); } }
+
+/* Error */
+.resiliations-error { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.875rem; margin-bottom: 1rem; }
+.resiliations-error button { background: none; border: none; color: #dc2626; font-size: 1.25rem; cursor: pointer; }
+
+/* Empty */
+.resiliations-empty { text-align: center; padding: 3rem; background: var(--ods-color-surface-alt, #f9f9f9); border-radius: 8px; }
+.resiliations-empty p { margin: 0; color: var(--ods-color-text, #333); }
+
+/* Table */
+.resiliations-list { background: var(--ods-color-surface, #fff); border: 1px solid var(--ods-color-border, #e5e5e5); border-radius: 8px; overflow: hidden; }
+.resiliations-table { width: 100%; border-collapse: collapse; }
+.resiliations-table th, .resiliations-table td { padding: 0.875rem 1rem; text-align: left; border-bottom: 1px solid var(--ods-color-border, #e5e5e5); }
+.resiliations-table th { background: var(--ods-color-surface-alt, #f9f9f9); font-size: 0.75rem; font-weight: 600; color: var(--ods-color-text-secondary, #666); text-transform: uppercase; }
+.resiliations-table td { font-size: 0.875rem; color: var(--ods-color-text, #333); }
+.resiliations-table tbody tr:last-child td { border-bottom: none; }
+.resiliations-table tbody tr:hover { background: var(--ods-color-surface-alt, #f9f9f9); }
+
+.resiliations-name { font-weight: 500; }
+.resiliations-id { font-size: 0.75rem; color: var(--ods-color-text-secondary, #666); }
+
+/* Status Badge */
+.resiliations-status { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+.resiliations-status-ok { background: #dcfce7; color: #166534; }
+.resiliations-status-pending { background: #fef3c7; color: #92400e; }
+.resiliations-status-cancelled { background: #f3f4f6; color: #6b7280; }
+
+/* Button */
+.resiliations-btn-undo { padding: 0.375rem 0.75rem; background: transparent; border: 1px solid var(--ods-color-primary, #0050d7); border-radius: 4px; color: var(--ods-color-primary, #0050d7); font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+.resiliations-btn-undo:hover { background: var(--ods-color-primary, #0050d7); color: white; }
+
+/* Info */
+.resiliations-info { margin-top: 1.5rem; padding: 1rem; background: var(--ods-color-surface-alt, #f9f9f9); border-radius: 8px; }
+.resiliations-info h4 { font-size: 0.875rem; font-weight: 600; margin: 0 0 0.5rem 0; color: var(--ods-color-text, #333); }
+.resiliations-info p { font-size: 0.875rem; color: var(--ods-color-text-secondary, #666); margin: 0; }

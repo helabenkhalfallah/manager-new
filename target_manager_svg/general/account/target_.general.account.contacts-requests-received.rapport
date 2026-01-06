@@ -1,0 +1,80 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITE
+================================================================================
+Fichier analyse : target_.general.account.contacts-requests-received.svg
+Date d'analyse  : 2026-01-04
+--------------------------------------------------------------------------------
+
+RESULTAT GLOBAL : CONFORME
+
+--------------------------------------------------------------------------------
+VERIFICATIONS EFFECTUEES :
+--------------------------------------------------------------------------------
+
+[1] Dimensions
+    - Attendu  : viewBox="0 0 1440 900" width="1440" height="900"
+    - Trouve   : viewBox="0 0 1440 900" width="1440" height="900"
+    - Statut   : OK
+
+[2] Positionnement NAV1
+    - Attendu  : y=0, height=50px, fill=#000E9C
+    - Trouve   : y=0, height=50, fill=#000E9C
+    - Statut   : OK
+
+[3] Positionnement NAV2
+    - Attendu  : y=50, height=40px, fill=#FFFFFF
+    - Trouve   : y=50, height=40, fill=#FFFFFF
+    - Statut   : OK
+
+[4] Positionnement LEFT PANEL
+    - Attendu  : x=24, width=280px
+    - Trouve   : transform="translate(24, 105)", width=280
+    - Statut   : OK
+
+[5] Positionnement RIGHT PANEL
+    - Attendu  : x=320 (24+280+16), width=1096px
+    - Trouve   : transform="translate(296, 0)" = x_absolu=320, width=1096
+    - Statut   : OK
+
+[6] NAV3a (Profil/Securite)
+    - Attendu  : Profil actif (car Contacts est sous Profil)
+    - Trouve   : Profil (actif), Securite (inactif)
+    - Statut   : OK
+
+[7] NAV3b (Sous-sections)
+    - Attendu  : Contacts actif
+    - Trouve   : Identite, Documents, Contacts (actif), Communications, Expert
+    - Statut   : OK
+
+[8] NAV4 (Tabs RIGHT PANEL)
+    - Attendu  : My services, Received requests (actif), Sent requests
+    - Trouve   : My services, Received requests (actif), Sent requests
+    - Statut   : OK
+
+[9] Contenu
+    - Table avec colonnes : Service, Contact type, Requester, Date, Status, Actions
+    - Badges status : Pending (warning), Accepted (success), Refused (error)
+    - Actions : Accept/Refuse buttons pour Pending
+    - Statut   : OK
+
+[10] Design System
+    - Conformite : OK
+    - Details    : Couleurs, typographie, badges conformes
+
+--------------------------------------------------------------------------------
+ACTIONS EFFECTUEES :
+--------------------------------------------------------------------------------
+
+[X] Aucune correction necessaire
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIES :
+--------------------------------------------------------------------------------
+- SVG     : target_.general.account.contacts-requests-received.svg
+- TXT     : (non verifie)
+- SS      : (non verifie)
+- RAPPORT : target_.general.account.contacts-requests-received.rapport (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

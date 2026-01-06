@@ -1,0 +1,16 @@
+{
+  "title": "Compute",
+  "subtitle": "Public Cloud compute resources",
+  "description": "Compute resources.",
+  "loading": "Loading...",
+  "tabs": {
+    "general": "Overview",
+    "instances": "Instances",
+    "sshkeys": "SSH Keys",
+    "quotas": "Quotas"
+  },
+  "noProject": {
+    "title": "No project selected",
+    "description": "Select a project to view compute resources."
+  }
+}

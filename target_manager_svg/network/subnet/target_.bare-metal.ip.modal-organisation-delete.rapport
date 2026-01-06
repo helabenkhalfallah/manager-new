@@ -1,0 +1,60 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-organisation-delete.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900" (full page) or modal dimensions
+   Actual:   viewBox="0 0 550 280"
+   Status:   [N/A] Modal component - uses custom dimensions
+
+2. MODAL TYPE
+   This is a MODAL component (delete confirmation dialog).
+   Modal dimensions: 550x280px
+   Status:   [MODAL] Layout checks not applicable
+
+3. MODAL STRUCTURE
+   - Overlay: Present (black with 0.5 opacity)
+   - Modal container: Present (450x220 at x=50, y=30)
+   - Header: Present (danger style #FEE2E2)
+   - Close button: Present (x mark)
+   - Content area: Present with warning
+   - Action buttons: Present (Annuler, Supprimer)
+   Status:   [PASS] Modal structure is correct
+
+4. DESIGN TOKENS
+   - Danger header: #FEE2E2 [PASS]
+   - Danger text: #DC2626 [PASS]
+   - Danger button: #DC2626 [PASS]
+   - Cancel button: white with border [PASS]
+   - Border color: #E5E7EB [PASS]
+   - Border radius: rx="8" modal, rx="4" buttons [PASS]
+   Status:   [PASS] Design tokens are correct
+
+5. CONTENT ELEMENTS
+   - Warning icon/message
+   - Organization identifier display (ORG-EXAMPLE-RIPE)
+   - Confirmation text
+   - Cancel and Delete action buttons
+   Status:   [PASS] Content properly structured
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog (Destructive Action Confirmation)
+Purpose: Delete RIPE Organization Confirmation
+
+CONFORMITY: COMPLIANT (Modal Component)
+
+NOTES:
+- This is a modal overlay component for delete confirmation
+- Standard page layout checks (NAV1, NAV2, panels) do not apply
+- Modal follows OVH design system for destructive action dialogs
+- Uses danger/error color scheme appropriately
+- Clear confirmation message with organization identifier
+================================================================================

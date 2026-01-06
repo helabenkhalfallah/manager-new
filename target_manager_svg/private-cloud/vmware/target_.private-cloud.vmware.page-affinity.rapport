@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-affinity.svg
+Type: Page (1100x500)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Page autonome
+[OK] Dimensions: 1100x500
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Regles d'affinite"
+- Description: configuration placement VMs
+- Bouton "+ Ajouter regle"
+- Datagrid regles:
+  - Colonnes: Nom, Type, VMs, Etat, Actions
+  - 2 regles:
+    - keep-db-together: Affinite (vert), db-master + db-replica-01
+    - separate-web-servers: Anti-affinite (rouge), 3 web-servers
+  - Badges: Actif (vert)
+  - Menu actions (3 points)
+
+================================================================================

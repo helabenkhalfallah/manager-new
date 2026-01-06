@@ -1,0 +1,85 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-create-health-monitor.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/pool/{poolId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| HTTP                     | User selection (HTTP/HTTPS/TCP/PING)          |
+| /health                  | User input                                    |
+| 200                      | User input                                    |
+| 5 (periodicite)          | User input (seconds)                          |
+| 5 (timeout)              | User input (seconds)                          |
+| 3 (max tentatives)       | User input                                    |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 600px, Height: 540px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Add un health monitor"
+- Description: "Le health monitor determine l'integrite des membres"
+
+# FORM FIELDS
+
+## Name Field
+- Label: "Nom"
+- Input: text field (full width)
+
+## Type Field
+- Label: "Type"
+- Input: dropdown
+- Options: HTTP, HTTPS, TCP, PING
+
+## URL Path Field (HTTP/HTTPS only)
+- Label: "URL Path"
+- Input: text field
+- Default: "/health"
+
+## Expected Code Field (HTTP/HTTPS only)
+- Label: "Code attendu"
+- Input: text field (half width)
+- Default: "200"
+
+## Periodicity Field
+- Label: "Periodicite"
+- Input: number field (half width)
+- Default: 5 (seconds)
+
+## Timeout Field
+- Label: "Timeout"
+- Input: number field (half width)
+- Default: 5 (seconds)
+
+## Max Retries Field
+- Label: "Max tentatives"
+- Input: number field (half width)
+- Default: 3
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Add    | Primary   | Right    |
+
+# FORM LAYOUT
+- Two-column layout for smaller fields
+- Full width for name, type, URL path
+
+# INTERACTIONS
+- Select type → Show/hide type-specific fields
+- Click "Cancel" → Close modal
+- Click "Add" → Create health monitor
+
+# API ENDPOINTS
+POST /cloud/project/{serviceName}/loadbalancer/{lbId}/pool/{poolId}/healthMonitor
+
+================================================================================

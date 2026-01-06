@@ -1,0 +1,20 @@
+{
+  "title": "General information",
+  "fields": {
+    "serviceName": "Service name",
+    "status": "Status",
+    "region": "Region",
+    "version": "Ceph version",
+    "crushTunables": "CRUSH Tunables",
+    "label": "Label"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "degraded": "Degraded"
+  },
+  "actions": {
+    "rename": "Rename",
+    "editLabel": "Edit label"
+  }
+}

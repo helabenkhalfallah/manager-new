@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-byoip-disclaimer.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 600 420" (modal standalone)
+- Dimensions: 600x420px
+- Type: Modal disclaimer/conditions
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond bleu clair (#EFF6FF)
+[OK] Bouton fermeture (x)
+[OK] Zone contenu avec liste conditions
+[OK] Warning box
+[OK] Boutons action (Cancel / Confirm)
+
+CONTENU FONCTIONNEL:
+- Titre: "Bring Your Own IP"
+- Introduction conditions d'utilisation
+- Liste 3 conditions avec puces bleues:
+  1. Proprietaire legitime des blocs IP
+  2. Blocs enregistres aupres RIR
+  3. Responsable configuration BGP
+- Warning sur delai activation (48h)
+- Actions: Cancel, Confirm
+
+ELEMENTS UI:
+[OK] Liste a puces avec cercles bleus
+[OK] Texte conditions clair
+[OK] Warning box jaune (#FEF3C7)
+[OK] Titre warning en gras
+[OK] Texte warning orange (#92400E)
+[OK] Bouton primaire bleu
+
+VERDICT: CONFORME (modal disclaimer standalone)
+================================================================================

@@ -1,0 +1,97 @@
+# Cahier des Charges : web-cloud/hosting - Indy (Sites indépendants)
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page listing avec tableau
+**Fonction:** Gérer les sites indépendants de l'hébergement
+**Contexte:** Hébergement Web
+
+## 2. DIMENSIONS
+
+- Page: 1440x900px
+- Background: #F9FAFB
+- Table: 1120x400px
+
+## 3. NAVIGATION
+
+### Breadcrumb
+- Hébergements › monsite.example.com › Sites indépendants
+
+### Titre page
+- "Sites indépendants" (18px, font-weight: 600)
+
+### Onglets
+| Onglet | État |
+|--------|------|
+| Informations générales | Inactif |
+| Multisite | Inactif |
+| FTP - SSH | Inactif |
+| Bases de données | Inactif |
+| **Sites indépendants** | Actif (fond #0050D7) |
+
+## 4. BANNIÈRE INFO
+
+- Background: #E8F0FE
+- Icône: ℹ️
+- Texte ligne 1: "Les sites indépendants sont des hébergements liés à votre offre principale."
+- Texte ligne 2: "Ils partagent les ressources mais disposent de leur propre espace FTP et configuration."
+
+## 5. DATAGRID
+
+### Colonnes
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Nom du site | 250px | site-indy-1 |
+| Chemin racine | 250px | /www/indy1 |
+| État | 150px | Badge Actif/Suspendu |
+| Domain associé | 370px | indy1.example.com (lien) |
+| Actions | 100px | Menu ⋮ |
+
+### Badges État
+| État | Fond | Texte |
+|------|------|-------|
+| Actif | #DEF7EC | #03543F |
+| Suspendu | #FEF3C7 | #92400E |
+
+### Menu Actions (⋮)
+- Accéder au FTP
+- Modifier la configuration
+- Supprimer (texte rouge #991B1B)
+
+### Alternance lignes
+- Pair: #FFFFFF
+- Impair: #F9FAFB
+
+## 6. PAGINATION
+
+- "Affichage 1-3 sur 3 résultats"
+
+## 7. APIS & ENDPOINTS
+
+```
+GET /hosting/web/{serviceName}/indy
+POST /hosting/web/{serviceName}/indy
+PUT /hosting/web/{serviceName}/indy/{id}
+DELETE /hosting/web/{serviceName}/indy/{id}
+```
+
+## 8. TRADUCTIONS (i18n)
+
+```json
+{
+  "independent_sites": "Sites indépendants",
+  "site_name": "Nom du site",
+  "root_path": "Chemin racine",
+  "status": "État",
+  "associated_domain": "Domain associé",
+  "actions": "Actions",
+  "active": "Actif",
+  "suspended": "Suspendu",
+  "access_ftp": "Accéder au FTP",
+  "modify_configuration": "Modifier la configuration",
+  "delete": "Supprimer",
+  "indy_info_line1": "Les sites indépendants sont des hébergements liés à votre offre principale.",
+  "indy_info_line2": "Ils partagent les ressources mais disposent de leur propre espace FTP et configuration.",
+  "display_results": "Affichage {from}-{to} sur {total} résultats"
+}
+```

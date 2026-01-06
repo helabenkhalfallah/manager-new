@@ -1,0 +1,27 @@
+{
+  "title": "OverTheBox",
+  "description": "Gérez vos boîtiers OverTheBox et accès distants.",
+  "serviceUnit": "service(s)",
+  "noResults": "Aucun service trouvé",
+  "noSelection": {
+    "title": "Sélectionnez une OverTheBox",
+    "message": "Choisissez un service OverTheBox dans la liste pour voir ses détails."
+  },
+  "loading": "Chargement...",
+  "error": "Erreur",
+  "empty": {
+    "title": "Sélectionnez un service",
+    "description": "Choisissez un service OverTheBox."
+  },
+  "tabs": {
+    "general": "Général",
+    "remotes": "Accès distants",
+    "configure": "Configuration",
+    "logs": "Journaux",
+    "tasks": "Tâches"
+  },
+  "actions": {
+    "reboot": "Redémarrer",
+    "logs": "Journaux"
+  }
+}

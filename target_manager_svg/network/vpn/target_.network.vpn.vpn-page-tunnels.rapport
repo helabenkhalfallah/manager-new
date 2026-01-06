@@ -1,0 +1,15 @@
+RAPPORT SVG VERIFICATION
+========================
+File: target_.network.vpn.page-tunnels.svg
+
+DEVIATIONS:
+- Canvas: FAIL - viewBox="0 0 1100 550" (expected: 0 0 1440 900)
+- Canvas: FAIL - width=1100 height=550 (expected: 1440x900)
+- NAV1: FAIL - Missing standard OVH header (y=0, height=50px, fill=#000E9C)
+- NAV2: FAIL - Missing standard sub-header (y=50, height=40px)
+- Content: FAIL - Starts at y=30 instead of y=105
+- LEFT PANEL: FAIL - Missing (x=24, width=280px)
+- RIGHT PANEL: FAIL - Missing (x=320, width=1096px)
+- Structure: Non-standard layout - content only panel design
+
+STATUS: FAIL

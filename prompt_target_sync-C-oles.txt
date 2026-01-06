@@ -1,0 +1,22 @@
+C) creer les TODO: syncroniser / changer l'arbo de repertoires du new_manager avec l'arbo NAV1.NAV2.NAV3.NAV4 sur l'arbo de prompt_target.NAV1.NAV2.txt
+   5) a) - comparer action-code/todo/sync-arbo-global-target.txt et action-code/todo/sync-arbo-global-current.txt
+           pour créer une TODO d'execution par NAV1.NAV2.NAV3.NAV4 pour syncroniser new_manager sur target pour le react et les traductions:
+         - faisant mention de prompts qui ont été créés et utilisés notament prompt_target.NAV1.NAV2.txt
+           qui decrit STRICTEMENT ce qu'on doit avoir comme le resultat. il est TRES IMPORTANT d'être syncro avec son prompt_target.NAV1.NAV2.txt
+         - puis decrire les actions qu'il faut realiser pour faire cette syncronisation:
+           - mkdir de "repertoire target" d'une NAV1.NAV2.NAV3.NAV4
+           - mv de fichier "repertoire current" vers "repertoire target" NAV1.NAV2.NAV3.NAV4
+             analyse s'il faut changer le nom du fichier pour mieux se syncroniser avec prompt_target.NAV1.NAV2.txt
+           - rmdir de repertoire vide (JAMAIS effacer les fichiers dans les repertoires, ONLY mv) NAV1.NAV2.NAV3.NAV4
+           - la liste de fichiers où il faut changer les repertoires import entre eux avec les nouveaux repertoires
+           - editer et modifier tous les repertoires import de fichiers pour NAV1.NAV2.NAV3.NAV4
+         - s'il y a des choses à modifier on cree action-code/todo/sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt
+           avec NAV1 NAV2 NAV3 NAV4 specifique.
+      finir la tache 5) ENTIEREMENT avant de passer à la tache 6)
+   6) en utilisant le process de 5)
+       créer une TODO d'execution pour NAV1.NAV2.NAV3 sans NAV4      et write action-code/todo/sync-arbo-todo.NAV1.NAV2.NAV3.txt
+       créer une TODO d'execution pour NAV1.NAV2 sans NAV3 NAV4      et write action-code/todo/sync-arbo-todo.NAV1.NAV2.txt
+       créer une TODO d'execution pour NAV1 sans NAV2 NAV3 NAV4      et write action-code/todo/sync-arbo-todo.NAV1.txt
+       finir la tache 6) ENTIEREMENT avant de passer à la tache 7)
+    AUCUN SCRIPT BASH PYTHON NE EST PAS AUTORISE. tout doit se faire avec l'aide de LLM.
+    AUCUNE HALUCINATION !

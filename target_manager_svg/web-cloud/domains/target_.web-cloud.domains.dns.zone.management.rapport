@@ -1,0 +1,95 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.zone.management.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: PAGE (full interface with NAV1/NAV2/Panels)
+--------------------------------------------------------------------------------
+
+NAV1 HEADER (y=0, height=50px):
+--------------------------------------------------------------------------------
+[OK] Background: #000E9C (bg-header)
+[OK] Height: 50px (rect height="50")
+[OK] Position: y=0
+[OK] Web Cloud active with white underline indicator
+[OK] User badge present at right
+
+NAV2 SUBHEADER (y=50, height=40px):
+--------------------------------------------------------------------------------
+[OK] Background: #FFFFFF (bg-white)
+[OK] Height: 40px (y=50 to y=89)
+[OK] Position: y=50
+[OK] Border at y=89
+[OK] "Domains et DNS" active with #0050D7 indicator
+
+CONTENT AREA (y=105):
+--------------------------------------------------------------------------------
+[OK] Content starts at y=105 (transform translate(0, 105))
+
+LEFT PANEL:
+--------------------------------------------------------------------------------
+[OK] Position: x=24 (transform translate(24, 0))
+[OK] Width: 280px
+[OK] Height: 765px
+[OK] NAV3 Groupement: General | DNS (active) | Expert
+[OK] Search field below NAV3
+[OK] Service list with selected item
+
+RIGHT PANEL:
+--------------------------------------------------------------------------------
+[OK] Position: x=320 (transform translate(320, 0))
+[OK] Width: 1096px
+[OK] Height: 765px
+[OK] Service title: "example.com"
+[OK] NAV4 tabs with Zone DNS active
+[OK] NAV5 sub-tabs: Gestion Zone (active) | History
+
+PAGE CONTENT:
+--------------------------------------------------------------------------------
+- Title: "Gestion de la Zone DNS"
+- Info banner about DNS propagation time (bg-info)
+- Toolbar with actions:
+  * Add entree (primary button)
+  * Import, Export, Reset, TTL (outline buttons)
+  * Search/filter field
+- DNS records table:
+  * Headers: SOUS-DOMAINE, TYPE, TTL, CIBLE, ACTIONS
+  * Type badges with color coding:
+    - A: blue (#DBEAFE)
+    - CNAME: green (#D1FAE5)
+    - MX: yellow (#FEF3C7)
+    - TXT: purple (#E0E7FF)
+- Context menu showing:
+  * Edit l'entree
+  * Copier la valeur
+  * Delete (text-error)
+- Pagination at bottom
+
+TABLE STYLING:
+--------------------------------------------------------------------------------
+[OK] Header row with table-header background
+[OK] Alternating row separators
+[OK] Type badges with appropriate colors
+[OK] Actions column with menu trigger
+[OK] Context menu with shadow effect
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] All colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary, btn-outline
+[OK] Table with proper header/row styling
+[OK] Pagination present
+[OK] Info banner styling correct
+
+VERDICT: CONFORME (Full page type)
+================================================================================

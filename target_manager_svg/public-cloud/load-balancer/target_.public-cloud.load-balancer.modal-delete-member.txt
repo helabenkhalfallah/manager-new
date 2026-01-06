@@ -1,0 +1,36 @@
+# Cahier des Charges : public-cloud/load-balancer - Modal Delete Membre
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete un membre
+- **Type** : Modal warning avec confirmation
+- **Objectif** : Delete un membre d'un pool
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 400x160px
+- Header avec icône warning + titre
+- Question de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container compact
+- **OdsIcon** : Warning (⚠) orange
+- **OdsText** : Question
+- **OdsButton** : Cancel, Delete
+
+## 4. HEADER
+- Icône ⚠ orange dans cercle jaune
+- Titre : "Delete un membre"
+
+## 5. QUESTION
+"Delete "member-web-01" ?"
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline gris | Gauche | Close modal |
+| Delete | Danger rouge | Droite | DELETE membre |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/region/{regionName}/loadbalancing/pool/{poolId}/member/{memberId}
+  - Delete le membre

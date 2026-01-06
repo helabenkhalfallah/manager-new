@@ -1,0 +1,58 @@
+#!/bin/bash
+# old_manager.telecom.orders.alias.txt
+# Page Order numéros alias
+# Source: OVH Manager Telecom - Orders
+
+OUTPUT_SVG="old_manager.telecom.orders.alias.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Orders > Alias (Numéros)
+
+DESCRIPTION:
+Order de numéros alias (numéros géographiques, spéciaux, portabilité).
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Orders > Alias                         │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📞 Orderr des numéros                                       │
+│                                                                 │
+│  Groupe de facturation: [Sélectionner un groupe ▼]              │
+│                                                                 │
+│  Type de numéro:                                                │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ○ Numéro géographique (01, 02, 03, 04, 05)                 ││
+│  │ ○ Numéro non-géographique (09)                             ││
+│  │ ○ Numéro spécial (08)                                      ││
+│  │ ○ Portabilité (conserver votre numéro)                     ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Zone géographique: [Paris (01) ▼]                              │
+│  Quantité: [1 ▼]                                                │
+│                                                                 │
+│  Numéros disponibles:                                           │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ ☐ 01 84 XX XX 01    ☐ 01 84 XX XX 02    ☐ 01 84 XX XX 03  ││
+│  │ ☐ 01 84 XX XX 10    ☐ 01 84 XX XX 11    ☐ 01 84 XX XX 12  ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Prix: 1.00€ HT/mois/numéro                                     │
+│                                                      [Orderr] │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /telephony/{billingAccount}/number
+GET /order/telephony/{billingAccount}/numberGeographic
+GET /order/telephony/{billingAccount}/numberNogeographic
+GET /order/telephony/{billingAccount}/numberSpecial
+
+COMPONENTS:
+- oui-select (groupe, zone)
+- oui-radio-toggle-group (type numéro)
+- oui-checkbox (sélection numéros)
+- oui-button (Orderr)
+
+STATE: orders-alias
+EOF

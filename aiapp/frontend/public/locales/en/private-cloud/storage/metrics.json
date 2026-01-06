@@ -1,0 +1,27 @@
+{
+  "title": "Metrics",
+  "description": "View your NAS metrics.",
+  "loading": "Loading...",
+  "period": {
+    "hour": "1 hour",
+    "day": "24 hours",
+    "week": "7 days",
+    "month": "30 days"
+  },
+  "metrics": {
+    "iops": "IOPS",
+    "iopsDesc": "Input/output operations per second",
+    "throughput": "Throughput",
+    "throughputDesc": "Data transfer rate in MB/s",
+    "latency": "Latency",
+    "latencyDesc": "Response time in milliseconds",
+    "spaceUsage": "Space usage",
+    "connections": "Connections",
+    "connectionsDesc": "Number of active connections"
+  },
+  "charts": {
+    "iops": "IOPS (read/write)",
+    "throughput": "Throughput (MB/s)",
+    "latency": "Latency (ms)"
+  }
+}

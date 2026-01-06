@@ -1,0 +1,42 @@
+{
+  "modal": {
+    "add": {
+      "title": "Add payment method",
+      "description": "Select the type of payment method you want to add.",
+      "type": "Payment type",
+      "creditCard": "Credit/Debit Card",
+      "bankAccount": "Bank Account (SEPA)",
+      "paypal": "PayPal",
+      "descriptionLabel": "Description (optional)",
+      "descriptionPlaceholder": "e.g., Personal card",
+      "descriptionHint": "A label to help identify this payment method",
+      "setDefault": "Set as default payment method",
+      "info": "You will be redirected to complete the payment method registration.",
+      "error": "Failed to add payment method"
+    },
+    "default": {
+      "title": "Set as default",
+      "description": "This payment method will be used for all automatic renewals and future purchases.",
+      "method": "Payment method",
+      "info": "You can change your default payment method at any time.",
+      "error": "Failed to set default payment method"
+    },
+    "delete": {
+      "title": "Delete payment method",
+      "description": "Are you sure you want to delete this payment method?",
+      "warning": "This action cannot be undone.",
+      "isDefaultWarning": "This is your default payment method. Please set another method as default before deleting.",
+      "method": "Payment method",
+      "error": "Failed to delete payment method"
+    }
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "adding": "Adding...",
+    "setting": "Setting...",
+    "setDefault": "Set as default",
+    "deleting": "Deleting...",
+    "delete": "Delete"
+  }
+}

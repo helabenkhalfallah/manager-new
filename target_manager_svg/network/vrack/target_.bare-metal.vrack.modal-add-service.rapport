@@ -1,0 +1,8 @@
+DEVIATION:
+- Canvas: viewBox="0 0 1440 750" (expected 1440x900)
+- NAV1: MISSING (only overlay background)
+- NAV2: MISSING
+- Content: Modal centered on page
+- LEFT PANEL: N/A (modal)
+- RIGHT PANEL: N/A (modal)
+- Note: This is a modal overlay but uses non-standard canvas size

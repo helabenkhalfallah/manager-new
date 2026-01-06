@@ -1,0 +1,54 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.redirection-edit.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (edit form dialog)
+--------------------------------------------------------------------------------
+This SVG represents an edit form modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(370, 120)
+[OK] Modal dimensions: 700x660px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Edit la redirection" (line 37)
+- Source subdomain (disabled/readonly with input-disabled class)
+- Destination URL (editable)
+- Redirection type radio buttons (301/302/iframe)
+- Optional iframe settings (title, keywords, description)
+- Current configuration display
+- Footer: Cancel + Save buttons
+
+FORM FIELD STATES:
+--------------------------------------------------------------------------------
+[OK] Disabled fields properly styled (input-disabled class)
+[OK] Editable fields with input-border class
+[OK] Radio buttons with proper checked/unchecked states
+[OK] Required field indicators (text-error asterisk)
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Input styles: input-border, input-addon, input-disabled
+[OK] Text colors: text-dark, text-muted, text-primary, text-error
+
+VERDICT: CONFORME (Modal/Edit form type)
+================================================================================

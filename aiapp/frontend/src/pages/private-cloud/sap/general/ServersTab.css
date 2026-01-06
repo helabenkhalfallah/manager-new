@@ -1,0 +1,7 @@
+/* ============================================================
+   PRIVATE-CLOUD SAP GENERAL SERVERSTAB - Tab styles
+   ============================================================ */
+
+.servers-tab { padding: 0; }
+.servers-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.servers-tab .info-text { color: #666; }

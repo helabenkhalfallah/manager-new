@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-dc-service-pack-upgrade.svg
+Type: Wizard (1000x700)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Wizard autonome
+[OK] Dimensions: 1000x700
+[OK] Header: #000E9C (60px)
+[OK] Stepper 3 etapes horizontal
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Upgrade Service Pack"
+- Lien retour dashboard
+- Banniere info: NSX requis pour offre Premier
+- Etape 1/3: Selection du pack
+- Options Service Pack:
+  - Standard (actuel)
+  - Premier (selectionne, +150 EUR/mois)
+  - Enterprise (+350 EUR/mois)
+- Radio buttons pour selection
+- Boutons Annuler / Suivant
+
+================================================================================

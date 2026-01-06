@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.listing-loading.svg
+Route: /license (state: loading)
+Version: v1 (2026-01-04)
+================================================================================
+
+# License listing page showing loading state with skeleton placeholders.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title and action buttons
+   - Search field
+   - Loading indicator with animated spinner
+   - Table header (real content)
+   - Skeleton rows (placeholder content)
+   - Skeleton pagination
+
+# SKELETON ELEMENTS
+- Rectangular placeholders with rounded corners
+- Two shades: .skeleton (#E5E7EB) and .skeleton-light (#F3F4F6)
+- Varying widths to simulate realistic data
+- Animated loading indicator (pulsing circle)
+
+# LOADING TEXT
+"Loading licenses..." with animated spinner
+
+# USE CASE
+Displayed while:
+- Initial page load
+- Applying filters
+- Search in progress
+- Refreshing data
+
+================================================================================

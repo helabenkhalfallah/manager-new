@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.listing-filter.svg
+Route: /license (state: filter panel open)
+Version: v1 (2026-01-04)
+================================================================================
+
+# License listing page with filter dropdown panel open.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title and action buttons
+   - Search field + Filter button
+   - Open filter panel with dropdowns
+   - Data table with licenses
+   - Pagination
+
+# FILTER OPTIONS
+- License Type dropdown (All types)
+- Status dropdown (All statuses)
+- Apply button
+
+# TABLE DATA
+Shows 4 licenses including one with "Expiring soon" warning badge.
+
+# API ENDPOINTS
+GET /license?type={type}&status={status}
+
+================================================================================

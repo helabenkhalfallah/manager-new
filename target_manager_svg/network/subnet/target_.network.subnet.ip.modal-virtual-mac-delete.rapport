@@ -1,0 +1,41 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-virtual-mac-delete.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 550 300     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 550x300px
+- Modal container: 500x250px
+- Header: Blue #000E9C (OVH style) - CORRECT
+- Close button: Present (x)
+- Stepper: 2-step indicator (Step 1 active)
+- Content: Delete virtual MAC confirmation
+- Text color: Red/danger for confirmation message
+- Action buttons: Cancel + Supprimer (red #DC2626)
+
+DESIGN NOTES:
+- Uses Source Sans Pro font - CORRECT
+- Header uses OVH blue #000E9C - CORRECT
+- Proper red styling for destructive action button
+- Stepper progress indicator present
+
+VERDICT: CONFORME (Modal type - Destructive action)
+- This is a deletion confirmation modal
+- Follows OVH design patterns correctly
+- Proper header with OVH blue
+- Red action button for destructive action
+- Source Sans Pro font used correctly
+
+================================================================================

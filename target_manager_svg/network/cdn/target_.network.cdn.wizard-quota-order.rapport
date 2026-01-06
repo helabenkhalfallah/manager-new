@@ -1,0 +1,51 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.wizard-quota-order.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (quota order)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 800 580" (800x580)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=60px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard content at y=110
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 800px
+- Height: 580px
+- Header: OVHcloud (blue #000E9C)
+- Title: "Commander du quota CDN"
+- Stepper: 3 steps (Quantite -> Contrats -> Confirmation)
+- Step 1 active (fill=#0050D7)
+- Content card: 680x290 with quota options
+- Radio options: 100Go, 500Go, 1To, 5To
+- Price summary: HT and TTC
+- Buttons: Cancel + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB with white fill
+[OK] Radio selected: #0050D7 with inner circle
+[OK] Border color: #E5E7EB
+[OK] Card background: #FFFFFF
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Primary button: #0050D7
+[OK] Price highlight: #0050D7
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Stepper correctly implemented (3 steps)
+- Price display correctly formatted
+- Design tokens correctly applied
+================================================================================

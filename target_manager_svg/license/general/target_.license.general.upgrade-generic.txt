@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-generic.svg
+Route: /license/{type}/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# Generic license upgrade form page (used for various license types).
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - Two-column layout:
+     - Left: Current license summary (extended)
+     - Right: Upgrade form with warning
+
+# CURRENT LICENSE SUMMARY (EXTENDED)
+- Type (cPanel, Plesk, etc.)
+- Version
+- Number of accounts/domains
+- IP address
+- Service name
+- Expiration date
+
+# UPGRADE FORM STEPS
+1. Choose your new options
+   - New version dropdown with account limits
+   - Warning banner about pro-rata billing
+2. Choose a duration
+   - Duration dropdown
+3. Validation
+   - Estimated amount display
+   - Generate purchase order button
+
+# WARNING BANNER
+- Pro-rata billing notice
+- Yellow background (#FEF3C7)
+
+# API ENDPOINTS
+GET /license/{type}/{serviceName} - Get current license info
+GET /license/{type}/{serviceName}/upgrade - Get available upgrades
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/upgrade - Add upgrade to cart
+
+================================================================================

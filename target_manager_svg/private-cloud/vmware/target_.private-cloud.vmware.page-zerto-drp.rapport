@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.page-zerto-drp.svg
+Type: Component (Page Content) - 1200x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant de contenu de page
+[OK] Dimensions: 1200x550
+[OK] Header OVH: height=60, background=#000E9C
+[OK] Breadcrumb: height=50
+[OK] Design system colors: Correct
+[OK] Radio cards avec selection visuelle
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Plan de reprise d'activite (PRA)"
+- Breadcrumb avec lien retour
+- Description du PRA
+- 2 cartes de choix:
+  - Entre deux Private Cloud OVH (selectionne)
+  - Entre votre infrastructure et un Private Cloud OVH
+- Schemas visuels pour chaque option
+- Bouton "Activer Zerto PRA"
+
+================================================================================

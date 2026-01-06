@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-game-firewall-toggle.svg
+Route: /bare-metal/ip/{ip}/game/firewall/policy (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| Current policy state           | GET /ip/{ip}/game/{ipOnGame} → firewallModeEnabled |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "Enable Default Policy"
+- Body:
+  - Explanation of default policy behavior
+  - Warning about traffic blocking
+  - Reminder to define rules first
+- Footer: Cancel / Confirm buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Cancel → Close modal
+- Click Confirm → Enable default policy
+
+# API ENDPOINTS
+PUT /ip/{ip}/game/{ipOnGame}
+  - Update firewall mode
+  - Body: { firewallModeEnabled: true/false }
+
+================================================================================

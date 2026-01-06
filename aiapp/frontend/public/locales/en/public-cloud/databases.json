@@ -1,0 +1,93 @@
+{
+  "title": "Databases",
+  "loading": "Loading...",
+  "noProject": {
+    "title": "No project selected",
+    "description": "Select a project to view your databases"
+  },
+  "noService": { "title": "Select a database" },
+  "error": { "retry": "Retry" },
+  "tabs": {
+    "general": "General",
+    "mysql": "MySQL",
+    "postgresql": "PostgreSQL",
+    "mongodb": "MongoDB",
+    "redis": "Redis",
+    "kafka": "Kafka",
+    "opensearch": "OpenSearch"
+  },
+  "general": {
+    "title": "General information",
+    "empty": "No information available",
+    "fields": { "engine": "Engine", "version": "Version", "plan": "Plan", "region": "Region", "nodes": "Nodes", "flavor": "Flavor" },
+    "actions": { "title": "Actions", "upgrade": "Upgrade", "resize": "Resize", "delete": "Delete" }
+  },
+  "mysql": {
+    "title": "MySQL",
+    "create": "Create MySQL instance",
+    "empty": "No MySQL instances",
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Do you really want to delete this MySQL instance?"
+  },
+  "postgresql": {
+    "title": "PostgreSQL",
+    "create": "Create PostgreSQL instance",
+    "empty": "No PostgreSQL instances",
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Do you really want to delete this PostgreSQL instance?"
+  },
+  "mongodb": {
+    "title": "MongoDB",
+    "create": "Create MongoDB instance",
+    "empty": "No MongoDB instances",
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Do you really want to delete this MongoDB instance?"
+  },
+  "redis": {
+    "title": "Redis",
+    "create": "Create Redis instance",
+    "empty": "No Redis instances",
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Do you really want to delete this Redis instance?"
+  },
+  "kafka": {
+    "title": "Kafka",
+    "create": "Create Kafka cluster",
+    "empty": "No Kafka clusters",
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Do you really want to delete this Kafka cluster?"
+  },
+  "opensearch": {
+    "title": "OpenSearch",
+    "create": "Create OpenSearch cluster",
+    "empty": "No OpenSearch clusters",
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Do you really want to delete this OpenSearch cluster?"
+  },
+  "users": {
+    "title": "Users",
+    "add": "Add user",
+    "columns": { "username": "Username", "status": "Status", "created": "Created", "actions": "Actions" },
+    "actions": { "resetPassword": "Reset password" },
+    "empty": { "title": "No users" }
+  },
+  "backups": {
+    "title": "Backups",
+    "create": "Create backup",
+    "columns": { "date": "Date", "size": "Size", "status": "Status", "actions": "Actions" },
+    "actions": { "restore": "Restore" },
+    "empty": { "title": "No backups" }
+  },
+  "metrics": {
+    "title": "Metrics",
+    "current": "Current metrics",
+    "fields": { "cpu": "CPU", "memory": "Memory", "storage": "Storage", "connections": "Connections" },
+    "graph": { "title": "History", "placeholder": "Graphs coming soon" }
+  }
+}

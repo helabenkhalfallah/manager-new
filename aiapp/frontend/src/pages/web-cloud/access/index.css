@@ -1,0 +1,301 @@
+/* ============================================================
+   ACCESS PAGE - Styles unifiés Left Panel + Right Panel
+   Aligné sur hosting/domains (prompt_target_sidecar_left.txt)
+   ============================================================ */
+
+/* ============ PAGE LAYOUT ============ */
+
+.access-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F6F6F9;
+}
+
+.access-content {
+  display: flex;
+  flex: 1;
+  gap: 16px;                          /* Gap target spec */
+  padding: 15px 24px 24px 24px;       /* Padding target spec */
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ============ LEFT PANEL ============ */
+
+.access-left-panel {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;          /* Border complète (card style) */
+  border-radius: 8px;                  /* Coins arrondis */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Search */
+.access-search {
+  padding: 12px;  /* Aligné sur hosting (12px) */
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.access-search input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #F9FAFB;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.access-search input:focus {
+  outline: none;
+  border-color: #0050D7;
+  background: #FFFFFF;
+}
+
+.access-search input::placeholder {
+  color: #9CA3AF;
+}
+
+/* NAV3 Selector - AU-DESSUS de la recherche (prompt_target_sidecar_left.txt section 3.5) */
+.access-nav3-selector {
+  display: flex;
+  gap: 4px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.access-nav3-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 11px;  /* Spec: prompt_target.txt NAV3 tabs = 11px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.access-nav3-btn:hover {
+  background: #F3F4F6;
+  color: #374151;
+  border-color: #D1D5DB;
+}
+
+.access-nav3-btn.active {
+  background: #0050D7;
+  color: #FFFFFF;
+  border-color: #0050D7;
+}
+
+/* Filter Row (search result count) */
+.access-filter-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 8px 12px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 11px;
+  color: #6B7280;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+/* List */
+.access-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* ============ SERVICE ITEMS ============ */
+
+.access-item {
+  padding: 12px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid #F3F4F6;  /* Aligné sur hosting */
+}
+
+.access-item:hover {
+  background: #F9FAFB;  /* Aligné sur hosting */
+}
+
+.access-item.selected {
+  background: #EFF6FF;  /* Aligné sur hosting (EFF6FF au lieu de E8F0FE) */
+  border-left: 3px solid #0050D7;
+}
+
+.access-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.access-item-icon {
+  font-size: 16px;
+}
+
+.access-item-name {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1F2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.access-item-type {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 12px;
+  color: #6B7280;
+  margin-bottom: 6px;
+}
+
+.access-item-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 12px;
+  color: #1F2937;
+  margin-bottom: 4px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.remote-count {
+  color: #6B7280;
+}
+
+.access-item-speed {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 11px;
+  color: #6B7280;
+  margin-bottom: 4px;
+}
+
+.access-item-modem {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 11px;
+  color: #6B7280;
+}
+
+/* ============ RIGHT PANEL ============ */
+
+.access-right-panel {
+  flex: 1;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;          /* Border complète (card style) */
+  border-radius: 8px;                  /* Coins arrondis */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============ STATES ============ */
+
+.access-loading,
+.access-error,
+.access-no-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 48px;
+}
+
+.access-loading p,
+.access-error p,
+.access-no-selection p {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  color: #6B7280;
+  margin: 16px 0 0 0;
+}
+
+.access-error button {
+  margin-top: 16px;
+  padding: 8px 16px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #FFFFFF;
+  background: #0050D7;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.access-error button:hover {
+  background: #0041B3;
+}
+
+.access-empty {
+  padding: 24px;
+  text-align: center;
+}
+
+.access-empty p {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  color: #6B7280;
+  margin: 0 0 12px 0;
+}
+
+.access-order-link {
+  display: inline-block;
+  padding: 8px 16px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #FFFFFF;
+  background: #0050D7;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.access-order-link:hover {
+  background: #0041B3;
+}
+
+/* ============ SPINNER ============ */
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #E5E7EB;
+  border-top-color: #0050D7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

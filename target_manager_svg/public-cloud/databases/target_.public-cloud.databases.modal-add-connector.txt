@@ -1,0 +1,85 @@
+# Cahier des Charges : public-cloud/databases - Modal Add connector (Kafka)
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Add un connector
+- **Type** : Modal formulaire avec éditeur JSON
+- **Objectif** : Create un nouveau Kafka connector
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 650x600px
+- Header avec titre et bouton close
+- Sélecteur de type de connector
+- Champ nom
+- Info box bleue
+- Éditeur de code JSON
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsSelect** : Type de connector
+- **OdsInput** : Nom du connector
+- **OdsMessage** : Info box bleue
+- **OdsCodeEditor** : Éditeur JSON avec coloration syntaxique
+- **OdsButton** : Cancel, Create
+
+## 4. TITRE
+"Add un connector"
+
+## 5. CHAMPS DU FORMULAIRE
+| Champ | Type | Placeholder | Requis |
+|-------|------|-------------|--------|
+| Connector | Select | io.confluent.connect.jdbc.JdbcSinkConnector | Oui |
+| Nom | Input | Entrez le nom de votre connector | Oui |
+
+### Types de connectors disponibles
+- JdbcSinkConnector (PostgreSQL, MySQL)
+- JdbcSourceConnector
+- ElasticsearchSinkConnector
+- DebeziumMySQLConnector
+- S3SinkConnector
+- etc.
+
+## 6. INFO BOX
+- Fond: Bleu clair (#DBEAFE)
+- Contenu:
+  - "Utilisez l'éditeur ci-dessous pour add la configuration JSON de votre connecteur."
+  - "• Utilisez Ctrl + espace pour afficher les suggestions d'autocomplétion"
+  - "• Survolez les propriétés pour afficher des descriptions detaillées"
+
+## 7. ÉDITEUR JSON
+### Structure
+- Fond: Noir (#1F2937)
+- Numéros de ligne: Gris
+- Coloration syntaxique:
+  - Keys: Bleu (#60A5FA)
+  - Valeurs string: Violet (#A78BFA)
+  - Valeurs booléennes: Vert (#34D399)
+
+### Exemple de configuration
+```json
+{
+  "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+  "topics": "my-topic",
+  "connection.url": "jdbc:postgresql://...",
+  "auto.create": true
+}
+```
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Create | Primary | Droite | POST connector |
+
+## 9. VALIDATION
+- Nom requis et unique
+- Configuration JSON valide
+- Classe de connector valide
+
+## 10. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/kafka/{serviceId}/capabilities/connector
+  - Liste des types de connectors disponibles
+- POST /cloud/project/{projectId}/database/kafka/{serviceId}/connector
+  - Body: { name, configuration }
+  - Create un connector

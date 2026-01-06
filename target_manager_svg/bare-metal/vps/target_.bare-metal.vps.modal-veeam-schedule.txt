@@ -1,0 +1,90 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.modal-veeam-schedule.svg
+Route: /bare-metal/vps/{serviceName}/backup/schedule
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Modal dialog to configure the daily automated backup time. Users can select
+the hour and minute (UTC timezone) when the backup should run each day.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| 03 (hours)                   | GET /vps/{serviceName}/automatedBackup        |
+|                              | → schedule.hour                               |
+| 00 (minutes)                 | GET /vps/{serviceName}/automatedBackup        |
+|                              | → schedule.minute                             |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. Modal Overlay (rgba(0,0,0,0.5))
+4. Modal Container (600x380px, centered)
+   - Header: "Configure Automated Backup Time" title
+   - Content:
+     - Description text (UTC timezone mention)
+     - Timepicker component:
+       - Hours dropdown (00-23)
+       - Separator (:)
+       - Minutes dropdown (00, 15, 30, 45)
+     - Info text: daily backup confirmation
+   - Footer: Cancel / Confirm buttons
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| × Close          | Close modal, discard changes                        |
+| Hours dropdown   | Open selector, select hour (00-23)                  |
+| Minutes dropdown | Open selector, select minute (00/15/30/45)          |
+| Cancel           | Close modal without saving                          |
+| Confirm          | Save schedule, close modal, show success toast      |
+
+================================================================================
+
+API ENDPOINTS
+PUT /vps/{serviceName}/automatedBackup
+- Body: { schedule: { hour: number, minute: number } }
+- Updates the daily backup schedule
+- Returns: updated automatedBackup object
+
+GET /vps/{serviceName}/automatedBackup
+- Get current backup configuration including schedule
+
+================================================================================
+
+STATES
+| State            | Visual                                              |
+|------------------|-----------------------------------------------------|
+| Default          | Current schedule values shown                       |
+| Modified         | Confirm button enabled                              |
+| Saving           | Confirm shows spinner                               |
+| Success          | Modal closes, success toast                         |
+| Error            | Error toast, modal stays open                       |
+
+================================================================================
+
+TIMEPICKER OPTIONS
+| Field   | Values                                                    |
+|---------|-----------------------------------------------------------|
+| Hours   | 00, 01, 02, ... 23 (24-hour format)                       |
+| Minutes | 00, 15, 30, 45 (15-minute intervals)                      |
+
+================================================================================
+
+NOTES
+- All times are in UTC timezone
+- Backup runs every day at the configured time
+- Changes take effect from the next scheduled run
+- Recommended: choose off-peak hours for minimal impact
+- Default schedule is typically 03:00 UTC
+
+================================================================================

@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.ssl.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                   | Source API                                    |
+|-------------------------------|-----------------------------------------------|
+| {nicHandle}                   | Session user                                  |
+| monsite.cluster.ovh.net       | GET /hosting/wordpress/{id}/ssl → domain      |
+| 28/03/2026                    | GET /hosting/wordpress/{id}/ssl → expiresAt   |
+| Forcer HTTPS                  | GET /hosting/wordpress/{id}/ssl → forceHttps  |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 450x380
+- Header: Titre + bouton close
+- Banniere succes (verte): Statut certificate
+- Champs:
+  - Domain (readonly, fond gris)
+  - Date expiration
+  - Checkbox Forcer HTTPS
+- Footer: Regenerer + Save
+
+# INFORMATIONS SSL
+| Champ        | Description                    |
+|--------------|--------------------------------|
+| Domain      | FQDN du certificate             |
+| Expire le    | Date expiration certificate     |
+| Forcer HTTPS | Redirection automatique HTTP→HTTPS |
+
+# STATUTS SSL
+| Statut              | Couleur | Description            |
+|---------------------|---------|------------------------|
+| Active               | Vert    | Certificate valide      |
+| Expiring soon       | Jaune   | Expire dans < 30j      |
+| Expired             | Rouge   | Certificate expire      |
+
+# INTERACTIONS
+- Toggle Forcer HTTPS → Change configuration
+- Clic Regenerer → POST API regenerate cert
+- Clic Save → PUT API update SSL config
+- Clic X → Ferme modal
+
+# API ENDPOINTS
+GET /hosting/wordpress/{serviceName}/website/{id}/ssl - Get SSL info
+PUT /hosting/wordpress/{serviceName}/website/{id}/ssl - Update config
+POST /hosting/wordpress/{serviceName}/website/{id}/ssl/regenerate - Regenerate
+
+================================================================================

@@ -1,0 +1,75 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.ssh-keys.modal-add.svg
+Route:   /public-cloud/compute/ssh-keys (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| macbook-pro-dev          | User input (key name)                         |
+| ssh-rsa AAAAB3Nza...     | User input (public key content)               |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 700px, Height: 500px
+- Border radius: 12px
+- Drop shadow
+
+# MODAL HEADER
+- Title: "Add une key SSH"
+- Close button (×) top right
+- Separator line below
+
+# FORM FIELDS
+
+## Key Name Field
+- Label: "Nom de la key *"
+- Input: text field
+- Placeholder: "Ex: macbook-pro-dev"
+- Width: 636px
+- Required: yes
+
+## Public Key Field
+- Label: "Key publique SSH *"
+- Input: textarea (multiline)
+- Placeholder: "Collez ici le contenu de votre fichier .pub"
+- Example content: "ssh-rsa AAAAB3NzaC1yc2E..."
+- Width: 636px, Height: 180px
+- Required: yes
+
+# HELP TEXT
+- "Generalement situé dans ~/.ssh/id_rsa.pub ou ~/.ssh/id_ed25519.pub"
+- Color: muted gray
+- Font size: 12px
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Add    | Primary   | Right    |
+
+# VALIDATION
+- Name: required, alphanumeric with dashes
+- Public key: required, valid SSH public key format
+
+# INTERACTIONS
+- Click × → Close modal
+- Type name → Update input value
+- Paste key → Update textarea value
+- Click "Cancel" → Close modal without action
+- Click "Add" → Validate and add SSH key
+
+# API ENDPOINTS
+POST /cloud/project/{serviceName}/sshkey
+Body: { name, publicKey }
+
+================================================================================

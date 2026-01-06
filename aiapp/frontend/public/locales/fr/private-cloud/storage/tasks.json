@@ -1,0 +1,27 @@
+{
+  "title": "Tâches",
+  "description": "Historique des opérations.",
+  "loading": "Chargement...",
+  "empty": "Aucune tâche",
+  "columns": {
+    "id": "ID",
+    "type": "Type",
+    "operation": "Opération",
+    "status": "Statut",
+    "createdAt": "Date",
+    "date": "Date",
+    "completedAt": "Terminé"
+  },
+  "status": {
+    "pending": "En attente",
+    "running": "En cours",
+    "completed": "Terminé",
+    "failed": "Échoué"
+  },
+  "type": {
+    "createPartition": "Création partition",
+    "deletePartition": "Suppression partition",
+    "resize": "Redimensionnement",
+    "snapshot": "Snapshot"
+  }
+}

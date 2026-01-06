@@ -1,0 +1,48 @@
+# Cahier des Charges : web/hosting - Modal supprimer Task CRON
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de confirmation avec détails
+- **Contexte** : Hébergement web - Tasks planifiées
+- **Objectif** : Supprimer une Task CRON
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 550px |
+| Hauteur | 350px |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre, question, labels
+- **OdsCard** : Détails de la Task
+- **OdsButton** : Annuler, Supprimer
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Supprimer la Task planifiée" |
+
+## 5. QUESTION DE CONFIRMATION
+| Texte |
+|-------|
+| "Voulez-vous supprimer cette Task CRON ?" |
+
+## 6. CARTE DÉTAILS
+
+### Informations affichées
+| Champ | Exemple |
+|-------|---------|
+| Order | /www/scripts/backup.php |
+| Langage | PHP 8.1 |
+| Fréquence | 0 2 * * * (Tous les jours à 2h) |
+| Email | admin@example.com |
+| Description | Sauvegarde quotidienne |
+
+## 7. FOOTER
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Retour |
+| Supprimer | Danger (rouge) | Supprime la Task |
+
+## 8. APIS & ENDPOINTS
+- DELETE /hosting/web/{serviceName}/cron/{id} - Supprimer Task CRON
+

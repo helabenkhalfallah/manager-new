@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domain.dashboard.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" (correct)
+[FAIL] Canvas height used: Only ~600px of content visible
+[FAIL] NAV1 Header: height=60px at y=0 (expected: height=50px)
+[PASS] NAV1 Background: #000E9C (correct)
+[FAIL] NAV2 Sub-header: NOT PRESENT as standard structure
+[FAIL] LEFT PANEL: width=240px at x=0 (expected: width=280px at x=24)
+[FAIL] RIGHT PANEL: Non-standard layout (expected: x=320, width=1096px)
+
+ANALYSIS
+================================================================================
+Type: DASHBOARD PAGE
+Description: Domain dashboard/general information page.
+Layout issues:
+- NAV1 header height is 60px instead of 50px
+- Left sidebar at x=0 with width=240px
+- No proper NAV2 structure
+- No standard LEFT/RIGHT panel structure
+- Main content at transform translate(280, 80)
+
+Content structure:
+- OVHcloud logo header
+- Left sidebar with domain list
+- Breadcrumb and domain title with Actif badge
+- Info tiles grid:
+  - Informations generales (Statut, Serveurs DNS, dates, Protection, DNSSEC)
+  - Securite (Protection, DNSSEC, Code AUTH, WHOIS, Anti-spam)
+  - Hebergement Web et e-mail
+  - Resume des options (DNS Anycast)
+
+RECOMMENDATION
+================================================================================
+Needs adjustment to match standard layout:
+1. Reduce NAV1 height to 50px
+2. Add NAV2 at y=50 with height=40px
+3. Move LEFT PANEL to x=24 with width=280px
+4. Add RIGHT PANEL at x=320 with width=1096px
+5. Content should start at y=105
+
+STATUS: NON-CONFORMANT
+================================================================================

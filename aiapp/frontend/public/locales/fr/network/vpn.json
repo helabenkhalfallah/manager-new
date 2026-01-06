@@ -1,0 +1,26 @@
+{
+  "title": "VPN",
+  "description": "Gérez vos services VPN.",
+  "loading": "Chargement...",
+  "empty": "Aucun service VPN",
+  "tabs": {
+    "general": "Informations",
+    "tunnels": "Tunnels",
+    "logs": "Logs"
+  },
+  "modals": {
+    "createTunnel": {
+      "title": "Créer un tunnel",
+      "name": "Nom du tunnel",
+      "remoteGateway": "Passerelle distante",
+      "localSubnet": "Sous-réseau local",
+      "remoteSubnet": "Sous-réseau distant",
+      "psk": "Clé pré-partagée"
+    }
+  },
+  "common": {
+    "cancel": "Annuler",
+    "creating": "Création en cours...",
+    "create": "Créer"
+  }
+}

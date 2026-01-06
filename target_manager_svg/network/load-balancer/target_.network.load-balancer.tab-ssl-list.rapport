@@ -1,0 +1,66 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.load-balancer.tab-ssl-list.svg
+Date: 2026-01-04
+================================================================================
+
+## ANALYSE CONFORMITE
+
+### Dimensions Canvas
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| viewBox | 0 0 1440 900 | 0 0 1100 500 | ERREUR |
+| width | 1440 | 1100 | ERREUR |
+| height | 900 | 500 | ERREUR |
+
+### NAV1 - Header OVH
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y | 0 | N/A | ERREUR |
+| height | 50px | N/A | ERREUR |
+| background | #000E9C | N/A | ERREUR |
+
+### NAV2 - Sous-header
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y | 50 | N/A | ERREUR |
+| height | 40px | N/A | ERREUR |
+
+### Content Area
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y start | 105 | N/A | ERREUR |
+
+### LEFT PANEL
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| x | 24 | N/A | ERREUR |
+| width | 280px | N/A | ERREUR |
+
+### RIGHT PANEL
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| x | 320 | N/A | ERREUR |
+| width | 1096px | N/A | ERREUR |
+
+## RESUME
+- Total criteres: 12
+- OK: 0
+- ERREUR: 12
+- Conformite: 0%
+
+## NOTE
+Ce SVG represente une Card/Tile de contenu sans le layout complet.
+Contient uniquement le tableau des certificats SSL.
+Devrait etre integre dans le RIGHT PANEL d'une page complete.
+
+## CORRECTIONS REQUISES
+1. Integrer dans le layout standard 1440x900
+2. Ajouter NAV1 header OVH a y=0, height=50px
+3. Ajouter NAV2 a y=50, height=40px
+4. Ajouter LEFT PANEL a x=24, width=280px
+5. Placer ce contenu dans RIGHT PANEL a x=320, width=1096px
+6. Ajouter les tabs NAV4 (Accueil, Frontends, Farms, SSL, Tasks)
+
+================================================================================

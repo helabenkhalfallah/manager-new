@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" width="1440" height="500">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #EFF6FF; }
+      .bg-muted { fill: #F9FAFB; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Overlay -->
+  <rect width="1440" height="500" fill="#000000" opacity="0.5"/>
+
+  <!-- Modal -->
+  <rect x="420" y="60" width="600" height="380" rx="8" class="bg-white"/>
+
+  <!-- Header -->
+  <rect x="420" y="60" width="600" height="60" rx="8" class="bg-muted"/>
+  <text x="460" y="98" class="text-dark" font-size="18" font-weight="600">Programmation de la mise à jour</text>
+  <text x="990" y="98" class="text-muted" font-size="20">×</text>
+
+  <!-- Content -->
+  <g transform="translate(460, 140)">
+    <text x="0" y="15" class="text-muted" font-size="12">Version actuelle</text>
+    <text x="240" y="15" class="text-dark" font-size="14" font-weight="500">vSphere 7.0 Update 2</text>
+
+    <text x="0" y="55" class="text-muted" font-size="12">Version cible</text>
+    <text x="240" y="55" class="text-dark" font-size="14" font-weight="500">vSphere 7.0 Update 3</text>
+
+    <text x="0" y="105" class="text-dark" font-size="14">Cette opération rendra l'accès à l'administration de votre</text>
+    <text x="0" y="125" class="text-dark" font-size="14">plateforme vSphere indisponible pendant environ 2 heures.</text>
+
+    <!-- Info Banner -->
+    <rect x="0" y="155" width="520" height="60" rx="4" class="bg-info" stroke="#BFDBFE"/>
+    <circle cx="25" cy="185" r="10" class="bg-primary"/>
+    <text x="21" y="190" class="text-white" font-size="12">i</text>
+    <text x="50" y="180" class="text-info" font-size="12">La date de mise à jour vous sera communiquée par email.</text>
+    <text x="50" y="200" class="text-info" font-size="12">Vous pouvez la modifier à tout moment avant son échéance.</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="420" y1="380" x2="1020" y2="380" stroke="#E5E7EB"/>
+
+  <g transform="translate(700, 395)">
+    <rect x="0" y="0" width="100" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="28" y="23" class="text-dark" font-size="13">Annuler</text>
+
+    <rect x="120" y="0" width="180" height="36" rx="4" class="bg-primary"/>
+    <text x="135" y="23" class="text-white" font-size="13">Programmer la mise à jour</text>
+  </g>
+</svg>

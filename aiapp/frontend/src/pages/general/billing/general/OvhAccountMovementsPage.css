@@ -1,0 +1,181 @@
+/* ============================================================
+   OVH ACCOUNT MOVEMENTS PAGE STYLES - Préfixe .ovh-movements-
+   ============================================================ */
+
+.ovh-movements-page {
+  padding: 0;
+}
+
+/* --- Loading & Error States --- */
+.ovh-movements-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-neutral-500);
+}
+
+.ovh-movements-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-500);
+  border-radius: 50%;
+  animation: ovh-movements-spin 0.8s linear infinite;
+}
+
+@keyframes ovh-movements-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ovh-movements-error {
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Header --- */
+.ovh-movements-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ovh-movements-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-neutral-700);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ovh-movements-back-btn:hover {
+  background: var(--color-neutral-100);
+}
+
+.ovh-movements-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+/* --- Empty State --- */
+.ovh-movements-empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-neutral-600);
+}
+
+.ovh-movements-empty svg {
+  color: var(--color-neutral-400);
+  margin-bottom: 1rem;
+}
+
+.ovh-movements-empty h3 {
+  margin: 0 0 0.5rem;
+  font-size: 16px;
+  color: var(--color-neutral-700);
+}
+
+.ovh-movements-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* --- Table --- */
+.ovh-movements-table-container {
+  overflow-x: auto;
+}
+
+.ovh-movements-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ovh-movements-table th,
+.ovh-movements-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.ovh-movements-table th {
+  font-weight: 600;
+  color: var(--color-neutral-700);
+  background: var(--color-neutral-050);
+}
+
+.ovh-movements-table tbody tr:hover {
+  background: var(--color-neutral-050);
+}
+
+/* --- Badge --- */
+.ovh-movements-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ovh-movements-badge-credit {
+  background: #D1FAE5;
+  color: #10B981;
+}
+
+.ovh-movements-badge-debit {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+/* --- Amount --- */
+.ovh-movements-amount {
+  font-weight: 600;
+}
+
+.ovh-movements-amount-credit {
+  color: #10B981;
+}
+
+.ovh-movements-amount-debit {
+  color: #DC2626;
+}
+
+/* --- Buttons --- */
+.ovh-movements-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ovh-movements-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.ovh-movements-btn-secondary:hover {
+  background: var(--color-neutral-100);
+}

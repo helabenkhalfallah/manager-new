@@ -1,0 +1,97 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.monitoring.svg
+Route: /bare-metal/vps/{serviceName}/monitoring
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+VPS monitoring dashboard displaying real-time metrics including CPU, RAM, disk
+usage, network traffic graphs, and configurable alerting thresholds.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123.vps.ovh.net       | GET /vps/{serviceName} → displayName          |
+| 30% (CPU)                    | GET /vps/{serviceName}/monitoring → cpu       |
+| 50% (RAM)                    | GET /vps/{serviceName}/monitoring → ram       |
+| 40% (Disk)                   | GET /vps/{serviceName}/monitoring → disk      |
+| Started                      | GET /vps/{serviceName} → state                |
+| 12d 5h (Uptime)              | GET /vps/{serviceName} → uptime               |
+| admin@mydomain.com           | GET /vps/{serviceName}/monitoring/alertEmail  |
+| 80% (CPU Threshold)          | GET /vps/{serviceName}/monitoring → cpuThreshold|
+| 85% (RAM Threshold)          | GET /vps/{serviceName}/monitoring → ramThreshold|
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list with selected item highlighted
+4. RIGHT PANEL (1096px)
+   - Header: VPS name as title
+   - NAV4 tabs: General, Snapshots, Automated Backup, Reinstall, Monitoring (active)
+   - Metrics cards row (CPU, RAM, Disk, Status)
+   - CPU Usage graph (24h)
+   - Network Traffic graph (24h with In/Out legend)
+   - Monitoring Alerts configuration section
+
+================================================================================
+
+METRICS CARDS
+| Card    | Value Display | Progress Bar | Color Logic                    |
+|---------|---------------|--------------|--------------------------------|
+| CPU     | XX%           | 0-100%       | Blue <70%, Yellow 70-85%, Red >85%|
+| RAM     | XX%           | 0-100%       | Blue <70%, Yellow 70-85%, Red >85%|
+| Disk    | XX%           | 0-100%       | Blue <70%, Yellow 70-85%, Red >85%|
+| Status  | Badge         | N/A          | Green=Started, Red=Stopped     |
+
+================================================================================
+
+GRAPHS
+| Graph           | Data Points | Legend                              |
+|-----------------|-------------|-------------------------------------|
+| CPU Usage       | 24h history | Single line (blue)                  |
+| Network Traffic | 24h history | Two lines: In (green), Out (red)    |
+
+================================================================================
+
+INTERACTIONS
+| Element             | Action                                         |
+|---------------------|------------------------------------------------|
+| Time period dropdown| Change graph time range (1h, 6h, 24h, 7d, 30d) |
+| Configure alerts →  | Open alert configuration modal                 |
+| NAV4 tabs           | Navigate between VPS sections                  |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}
+- Returns VPS details including state and uptime
+
+GET /vps/{serviceName}/monitoring
+- Returns current monitoring metrics (CPU, RAM, disk percentages)
+
+GET /vps/{serviceName}/monitoring/history
+- Parameters: period (hour, day, week, month)
+- Returns historical data for graphs
+
+PUT /vps/{serviceName}/monitoring
+- Update alert thresholds and notification email
+
+================================================================================
+
+NOTES
+- Metrics refresh automatically every 60 seconds
+- Warning color (yellow) indicates approaching threshold
+- Uptime displayed in days/hours format
+- Network traffic shows both inbound and outbound
+- Alert configuration allows email and threshold customization
+
+================================================================================

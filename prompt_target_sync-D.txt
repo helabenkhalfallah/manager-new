@@ -1,0 +1,317 @@
+# =============================================================================
+# PROMPT: SYNC-D - Exécution des TODOs de Synchronisation
+# =============================================================================
+#
+# OBJECTIF: Exécuter les TODOs créés par SYNC-C pour synchroniser
+#           l'arborescence new_manager avec la structure cible
+#
+# PREREQUIS:
+#   - SYNC-A terminé (arbo cible définie)
+#   - SYNC-B terminé (arbo actuelle extraite)
+#   - SYNC-C terminé (TODOs créés dans action-code/todo/sync-arbo-todo.*.txt)
+#
+# MODE D'EXECUTION: Automatique, 1 TODO à la fois, sans intervention humaine
+# DUREE ESTIMEE: Plusieurs heures (exécution progressive et sécurisée)
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# PROMPTS PRECEDENTS
+# -----------------------------------------------------------------------------
+#
+# SYNC-A: /home/ubuntu/prompt_target_sync-A.txt
+#   - Tâches 0-3: Extraction arbo cible depuis prompt_target.*.txt
+#   - Output: sync-arbo.global.target.txt
+#
+# SYNC-B: /home/ubuntu/prompt_target_sync-B.txt
+#   - Tâche 4: Extraction arbo actuelle depuis aiapp/frontend/
+#   - Output: sync-arbo-global-current.txt, sync-arbo-global-current-files.txt
+#
+# SYNC-C: /home/ubuntu/prompt_target_sync-C.txt
+#   - Tâches 5-6: Création des TODOs de synchronisation
+#   - Output: sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt (et consolidés)
+#
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# REGLES ABSOLUES
+# -----------------------------------------------------------------------------
+
+INTERDIT:
+  - Scripts Bash ou Python (tout doit être fait par le LLM)
+  - Hallucinations (ne rien inventer, tout doit venir des fichiers TODO)
+  - Sauter des TODOs (exécuter dans l'ordre strict)
+  - SUPPRIMER des fichiers (rm) - UNIQUEMENT mv et rmdir sur répertoires VIDES
+  - Exécuter plusieurs TODOs en parallèle
+
+OBLIGATOIRE:
+  - Exécuter 1 TODO à la fois (pas de parallélisme)
+  - Ordre: NAV4 → NAV3 → NAV2 → NAV1 (du plus granulaire au plus global)
+  - Renommer -todo en -done après exécution complète
+  - Vérifier le build après chaque TODO terminé
+
+# -----------------------------------------------------------------------------
+# CHEMINS DE REFERENCE
+# -----------------------------------------------------------------------------
+
+INPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo-todo.*.txt    # TODOs à exécuter
+
+OUTPUT:
+  - /home/ubuntu/action-code/todo/sync-arbo-done.*.txt    # TODOs terminés
+
+REFERENCE:
+  - /home/ubuntu/prompt_target.NAV1.NAV2.txt              # Specs de référence
+
+# =============================================================================
+# TACHE 7: EXECUTION DES TODOS
+# =============================================================================
+
+## SOUS-TACHE 7a: Lister et ordonner les TODOs
+# -----------------------------------------------------------------------------
+
+ACTION:
+  1. Lister tous les fichiers sync-arbo-todo.*.txt
+  2. Grouper par NAV1
+  3. Pour chaque NAV1, trier par niveau de granularité:
+     - Niveau 1 (plus haut): sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt
+     - Niveau 2: sync-arbo-todo.NAV1.NAV2.NAV3.txt
+     - Niveau 3: sync-arbo-todo.NAV1.NAV2.txt
+     - Niveau 4 (plus bas): sync-arbo-todo.NAV1.txt
+
+  4. Créer la liste d'exécution ordonnée:
+     ```
+     # Liste d'exécution SYNC-D
+     # Ordre: NAV4 → NAV3 → NAV2 → NAV1
+
+     ## NAV1: bare-metal
+     1. sync-arbo-todo.bare-metal.dedicated.general.dashboard.txt
+     2. sync-arbo-todo.bare-metal.dedicated.general.settings.txt
+     3. sync-arbo-todo.bare-metal.dedicated.general.txt
+     4. sync-arbo-todo.bare-metal.dedicated.network.interfaces.txt
+     ...
+     N. sync-arbo-todo.bare-metal.txt
+
+     ## NAV1: general
+     ...
+     ```
+
+VALIDATION:
+  - Liste complète de tous les TODOs
+  - Ordre correct (NAV4 en premier, NAV1 en dernier)
+
+## SOUS-TACHE 7b: Exécution d'UN TODO
+# -----------------------------------------------------------------------------
+
+BOUCLE PRINCIPALE (répéter pour chaque TODO):
+
+  1. SELECTIONNER le prochain TODO non traité (sync-arbo-todo.*.txt)
+
+  2. LIRE le contenu du TODO:
+     - Section MKDIR
+     - Section MV
+     - Section IMPORTS
+     - Section EDIT
+     - Section RMDIR
+
+  3. EXECUTER dans l'ordre STRICT:
+
+     ### ETAPE 1: MKDIR (créer répertoires)
+     ```
+     Pour chaque mkdir dans le TODO:
+       - Vérifier que le parent existe
+       - Créer le répertoire avec mkdir -p
+       - Confirmer: "MKDIR OK: chemin/..."
+     ```
+
+     ### ETAPE 2: MV (déplacer fichiers)
+     ```
+     Pour chaque mv dans le TODO:
+       - Vérifier que le fichier source existe
+       - Vérifier que le répertoire cible existe
+       - Déplacer avec mv (renommer si indiqué)
+       - Confirmer: "MV OK: source → destination"
+     ```
+
+     ### ETAPE 3: EDIT IMPORTS (modifier les imports)
+     ```
+     Pour chaque fichier listés dans IMPORTS:
+       - Lire le fichier
+       - Appliquer les modifications OLD → NEW
+       - Sauvegarder le fichier
+       - Confirmer: "EDIT OK: fichier (N imports modifiés)"
+     ```
+
+     ### ETAPE 4: RMDIR (supprimer répertoires vides)
+     ```
+     Pour chaque rmdir dans le TODO:
+       - Vérifier que le répertoire est VIDE
+       - SI VIDE: rmdir et confirmer "RMDIR OK: chemin/..."
+       - SI NON VIDE: ignorer et noter "RMDIR SKIP: chemin/... (non vide)"
+     ```
+
+     ### ETAPE 5: VERIFICATION
+     ```
+     - Vérifier que tous les fichiers sont à leur place cible
+     - Vérifier que les imports compilent (pas d'erreur de syntaxe)
+     - Noter les éventuels problèmes
+     ```
+
+  4. SI TOUT OK:
+     - Afficher "TODO COMPLETE: sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt"
+     - PASSER à 7c (renommer en done)
+
+  5. SI ERREUR:
+     - Afficher "TODO ERROR: sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt"
+     - Lister les erreurs
+     - NE PAS renommer en done
+     - STOPPER et attendre intervention (ou tenter de corriger)
+
+## SOUS-TACHE 7c: Marquer le TODO comme terminé
+# -----------------------------------------------------------------------------
+
+ACTION:
+  ```
+  mv action-code/todo/sync-arbo-todo.NAV1.NAV2.NAV3.NAV4.txt \
+     action-code/todo/sync-arbo-done.NAV1.NAV2.NAV3.NAV4.txt
+  ```
+
+AFFICHAGE:
+  - "DONE: sync-arbo-done.NAV1.NAV2.NAV3.NAV4.txt"
+  - "Progression: X/Y TODOs terminés"
+  - "Prochain: sync-arbo-todo.NAV1.NAV2.NAV3.NAV5.txt" (ou niveau suivant)
+
+CONTINUER:
+  - RETOURNER à 7b pour le TODO suivant
+  - JUSQU'A ce que tous les TODOs soient traités
+
+## SOUS-TACHE 7d: Vérification par NAV1
+# -----------------------------------------------------------------------------
+
+APRES chaque NAV1 complètement traité (tous ses NAV2/NAV3/NAV4):
+
+  1. VERIFICATION BUILD:
+     ```
+     cd aiapp/frontend
+     npm run build 2>&1 | head -50
+     ```
+
+  2. SI BUILD OK:
+     - Afficher "BUILD OK pour NAV1: {nav1}"
+     - Continuer avec le NAV1 suivant
+
+  3. SI BUILD FAIL:
+     - Afficher les erreurs
+     - Identifier les imports cassés
+     - Corriger les imports manquants
+     - Relancer le build
+     - Si toujours en erreur: STOPPER et documenter
+
+## SOUS-TACHE 7e: Fin de la tâche 7
+# -----------------------------------------------------------------------------
+
+QUAND tous les TODOs sont traités:
+
+  1. LISTER les résultats:
+     ```
+     # Résultat SYNC-D
+
+     ## TODOs terminés (done)
+     - sync-arbo-done.bare-metal.dedicated.general.dashboard.txt
+     - sync-arbo-done.bare-metal.dedicated.general.settings.txt
+     ...
+
+     ## TODOs en erreur (todo restants)
+     - sync-arbo-todo.XXX.txt (raison: ...)
+
+     ## Statistiques
+     - Terminés: N / M
+     - Répertoires créés: X
+     - Fichiers déplacés: Y
+     - Imports modifiés: Z
+     - Répertoires supprimés: W
+     ```
+
+  2. VERIFICATION FINALE:
+     ```
+     cd aiapp/frontend
+     npm run build
+     npm run lint (si disponible)
+     ```
+
+  3. SI TOUT OK:
+     - Afficher "=== TACHE 7 TERMINEE ==="
+     - Afficher "=== SYNC-D TERMINE ==="
+     - Afficher "Synchronisation arborescence complète"
+
+# =============================================================================
+# RESUME DU WORKFLOW
+# =============================================================================
+#
+#   PREREQUIS: SYNC-A + SYNC-B + SYNC-C terminés
+#       │
+#       ▼
+#   TACHE 7: Exécution des TODOs
+#       │
+#       ├─► 7a: Lister et ordonner tous les TODOs
+#       │       (NAV4 → NAV3 → NAV2 → NAV1)
+#       │
+#       ├─► 7b: Exécuter UN TODO (BOUCLE)
+#       │       │
+#       │       ├── MKDIR (créer répertoires)
+#       │       ├── MV (déplacer fichiers)
+#       │       ├── EDIT (modifier imports)
+#       │       ├── RMDIR (supprimer vides)
+#       │       └── VERIFY (vérifier)
+#       │       │
+#       │       ▼
+#       ├─► 7c: Renommer -todo → -done
+#       │       │
+#       │       └──► Retour 7b (TODO suivant)
+#       │
+#       ├─► 7d: Build après chaque NAV1 complet
+#       │
+#       └─► 7e: Vérification finale
+#       │
+#       ▼
+#   SYNC-D TERMINE
+#
+# =============================================================================
+# ORDRE D'EXECUTION DES ACTIONS DANS UN TODO
+# =============================================================================
+#
+#   1. MKDIR   → Créer les répertoires cibles
+#   2. MV      → Déplacer (et renommer) les fichiers
+#   3. EDIT    → Modifier les imports dans les fichiers
+#   4. RMDIR   → Supprimer les répertoires vides
+#   5. VERIFY  → Vérifier la cohérence
+#
+# IMPORTANT: Ne JAMAIS changer cet ordre !
+#
+# =============================================================================
+# GESTION DES ERREURS
+# =============================================================================
+#
+# SI fichier source n'existe pas:
+#   → Vérifier si déjà déplacé par un TODO précédent
+#   → Si oui: ignorer et continuer
+#   → Si non: ERREUR, documenter et stopper
+#
+# SI import cassé après MV:
+#   → Vérifier le chemin relatif
+#   → Corriger le chemin dans EDIT
+#   → Relancer la vérification
+#
+# SI rmdir échoue (non vide):
+#   → Lister le contenu
+#   → Si fichiers restants: NE PAS supprimer, documenter
+#   → Continuer avec le TODO suivant
+#
+# SI build échoue:
+#   → Analyser l'erreur
+#   → Si import manquant: corriger
+#   → Si autre erreur: documenter et stopper
+#
+# =============================================================================
+# FIN DU PROMPT
+# =============================================================================

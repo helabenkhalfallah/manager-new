@@ -1,0 +1,72 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.wizard-order-ipv4-step2.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard page (step 2)
+
+CONFORMITY CHECK:
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Found:    viewBox="0 0 1440 900"
+   Status:   CONFORME
+
+2. CANVAS DIMENSIONS
+   Expected: width="1440" height="900"
+   Found:    Pas de width/height explicite (viewBox only)
+   Status:   CONFORME (viewBox suffit)
+
+3. NAV1 (Header OVH)
+   Expected: y=0, height=50px, fill=#000E9C
+   Found:    y=0, height=50px, fill=#000E9C
+   Status:   CONFORME
+
+4. NAV2 (Sous-header)
+   Expected: y=50, height=40px
+   Found:    y=50, height=40px (avec border a y=89)
+   Status:   CONFORME
+
+5. CONTENT AREA (Wizard full-width)
+   Expected: y=105 avec panels
+   Found:    Wizard layout sans LEFT PANEL (acceptable)
+   Status:   N/A (Wizard layout)
+
+6. LEFT PANEL
+   Expected: x=24, width=280px
+   Found:    ABSENT (Wizard full-width)
+   Status:   N/A (Wizard)
+
+7. RIGHT PANEL
+   Expected: x=320, width=1096px
+   Found:    ABSENT (Wizard full-width)
+   Status:   N/A (Wizard)
+
+================================================================================
+WIZARD STRUCTURE ANALYSIS:
+================================================================================
+
+Layout (Wizard specific):
+- NAV1: OVHcloud | Web Cloud | Bare Metal Cloud | Network (active)
+- NAV2: IP (active) | vRack
+- Back link: "← Gerer les IPs"
+- Title: "Orderr des Additional IP"
+- Stepper: 4 steps (Service [done], Offre [active], Localisation, Organisation)
+- Content Card:
+  * Selected service summary (info banner)
+  * Offer selection: Additional IP vs Bloc Additional IP
+  * Quantity selector with +/- controls
+  * Price display
+- Navigation Buttons: Precedent + Suivant
+
+================================================================================
+VERDICT: CONFORME (Wizard layout)
+================================================================================
+Note: Ce SVG est un wizard de commande (step 2/4).
+Le layout wizard full-width est acceptable.
+NAV1 et NAV2 conformes.
+Stepper bien structure avec etapes et progression.
+================================================================================

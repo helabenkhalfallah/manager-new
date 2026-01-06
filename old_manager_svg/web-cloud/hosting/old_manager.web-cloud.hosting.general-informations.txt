@@ -1,0 +1,133 @@
+# Cahier des Charges : web-cloud/hosting - General Informations
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page dashboard avec tiles
+**Fonction:** Afficher les informations générales de l'hébergement
+**Contexte:** Hébergement Web
+
+## 2. DIMENSIONS
+
+- Page: 1440x1100px
+- Background: #F9FAFB
+- Tiles: 360x380px / 360x200px
+
+## 3. NAVIGATION
+
+### NAV1
+- Bare Metal Cloud, Hosted Private Cloud, **Web Cloud** (actif), Public Cloud
+
+### Breadcrumb
+- Web Cloud › Hébergements › monsite.example.com
+
+### Titre page
+- "monsite.example.com" (24px, font-weight: 600)
+
+### Onglets
+- **Informations générales** (actif, fond #0050D7)
+- Multisite
+- FTP - SSH
+- Bases de données
+- SSL
+
+## 4. TILES (Grid 3 colonnes)
+
+### Tile 1: Informations générales (360x380px)
+| Champ | Valeur |
+|-------|--------|
+| État du service | Badge Actif |
+| IPv4 | 213.186.33.5 |
+| IPv6 | 2001:41d0:1:1b00:... |
+| Espace Disk | Progress bar 3,5 Go / 10 Go (35%) |
+| Datacenter | Gravelines (gra3) |
+| Cluster | cluster027.hosting.ovh.net |
+
+### Tile 2: Configuration (360x380px)
+| Champ | Valeur | Action |
+|-------|--------|--------|
+| Version PHP | 8.2 (point vert) | Menu ⋮ |
+| Certificat SSL | Let's Encrypt - Actif | Menu ⋮ |
+| Offre email | Active | Menu ⋮ |
+| CDN | Oui - CDN Basic | - |
+
+**Menu SSL ouvert:**
+- Orderr un certificat
+- Regénérer le certificat
+- Supprimer le certificat
+
+### Tile 3: Abonnement (360x380px)
+| Champ | Valeur | Action |
+|-------|--------|--------|
+| Offre | Performance 1 | Menu ⋮ |
+| Renewal | Automatique - 15/01/2026 | - |
+| Boost | Désactivé | - |
+| Contacts | Admin: ab12345-ovh | - |
+|  | Technique: ab12345-ovh | - |
+|  | Facturation: ab12345-ovh | - |
+| Date de création | 15 janvier 2023 | - |
+
+### Tile 4: Liens utiles (360x200px)
+- › Statistiques de visites
+- › Accès HTTP au cluster
+- › Versions des langages disponibles
+
+### Tile 5: Aperçu du site (360x200px)
+- Placeholder gris avec texte "Aperçu du site"
+
+## 5. COMPOSANTS UI
+
+### Progress bar
+- Background: #E5E7EB
+- Barre: #10B981
+- Format: "3,5 Go / 10 Go (35%)"
+
+### Badge Actif
+- Fond: #DEF7EC
+- Texte: #03543F
+
+### Action Menu
+- Fond: #FFFFFF
+- Border: #E5E7EB
+- Shadow: drop-shadow
+
+## 6. APIS & ENDPOINTS
+
+```
+GET /hosting/web/{serviceName}
+GET /hosting/web/{serviceName}/serviceInfos
+GET /hosting/web/{serviceName}/ssl
+PUT /hosting/web/{serviceName}
+```
+
+## 7. TRADUCTIONS (i18n)
+
+```json
+{
+  "general_information": "Informations générales",
+  "service_status": "État du service",
+  "active": "Actif",
+  "disk_space": "Espace Disk",
+  "datacenter": "Datacenter",
+  "cluster": "Cluster",
+  "configuration": "Configuration",
+  "php_version": "Version PHP",
+  "ssl_certificate": "Certificat SSL",
+  "email_offer": "Offre email",
+  "cdn": "CDN",
+  "subscription": "Abonnement",
+  "offer": "Offre",
+  "renewal": "Renewal",
+  "boost": "Boost",
+  "disabled": "Désactivé",
+  "contacts": "Contacts",
+  "creation_date": "Date de création",
+  "useful_links": "Liens utiles",
+  "visit_statistics": "Statistiques de visites",
+  "http_cluster_access": "Accès HTTP au cluster",
+  "language_versions": "Versions des langages disponibles",
+  "site_preview": "Aperçu du site",
+  "order_certificate": "Orderr un certificat",
+  "regenerate_certificate": "Regénérer le certificat",
+  "delete_certificate": "Supprimer le certificat"
+}
+```

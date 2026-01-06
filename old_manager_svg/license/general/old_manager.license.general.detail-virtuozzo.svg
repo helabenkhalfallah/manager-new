@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="600" viewBox="0 0 1100 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Licence - Detail Virtuozzo (General View)</title>
+  <rect width="1100" height="600" fill="#F9FAFB"/>
+  <g transform="translate(30, 30)">
+    <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">&#x2190; Retour aux licences</text>
+  </g>
+  <g transform="translate(30, 60)">
+    <text x="0" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="22" font-weight="600">Licence Virtuozzo</text>
+  </g>
+  <g transform="translate(30, 100)">
+    <rect x="0" y="0" width="100" height="100" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <rect x="20" y="20" width="60" height="60" rx="30" fill="#E53935"/>
+    <text x="35" y="60" fill="white" font-family="system-ui, sans-serif" font-size="24" font-weight="600">Vz</text>
+  </g>
+  <g transform="translate(150, 110)">
+    <text x="0" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Virtuozzo Containers 4 pour Linux</text>
+    <text x="0" y="25" fill="#6B7280" font-family="monospace" font-size="13">vz-54321</text>
+    <rect x="110" y="10" width="60" height="22" rx="4" fill="#DEF7EC"/><text x="125" y="26" fill="#059669" font-family="system-ui, sans-serif" font-size="10">Active</text>
+    <text x="0" y="55" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">30 containers (2 CPU) &#x2022; 51.210.xxx.xxx</text>
+  </g>
+  <g transform="translate(850, 105)"><rect x="0" y="0" width="100" height="36" rx="4" fill="white" stroke="#E5E7EB"/><text x="25" y="24" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Migrer IP</text><rect x="120" y="0" width="100" height="36" rx="4" fill="#0050D7"/><text x="125" y="24" fill="white" font-family="system-ui, sans-serif" font-size="13">Renouveler</text></g>
+  <g transform="translate(30, 220)">
+    <rect x="0" y="0" width="520" height="180" rx="8" fill="white" stroke="#E5E7EB"/>
+    <text x="20" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Informations de la licence</text>
+    <g transform="translate(20, 55)">
+      <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Adresse IP</text>
+      <text x="0" y="20" fill="#1F2937" font-family="monospace" font-size="13">51.210.xxx.xxx</text>
+    </g>
+    <g transform="translate(180, 55)">
+      <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Service</text>
+      <text x="0" y="20" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">vps-prod-01</text>
+    </g>
+    <g transform="translate(350, 55)">
+      <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Date d'expiration</text>
+      <text x="0" y="20" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">15 jan. 2025</text>
+    </g>
+    <g transform="translate(20, 105)">
+      <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Version</text>
+      <text x="0" y="20" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">Virtuozzo Containers 4</text>
+    </g>
+    <g transform="translate(180, 105)">
+      <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Containers</text>
+      <text x="0" y="20" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">30 (2 CPU)</text>
+    </g>
+    <g transform="translate(350, 105)">
+      <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Resiliation a expiration</text>
+      <text x="0" y="20" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">Desactivee</text>
+    </g>
+  </g>
+  <g transform="translate(570, 220)">
+    <rect x="0" y="0" width="500" height="180" rx="8" fill="white" stroke="#E5E7EB"/>
+    <text x="20" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Cle de licence</text>
+    <rect x="20" y="50" width="460" height="60" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+    <text x="35" y="75" fill="#1F2937" font-family="monospace" font-size="11">VZ4-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</text>
+    <text x="35" y="95" fill="#6B7280" font-family="monospace" font-size="10">Serial: VZ-2024-54321-PROD-LINUX</text>
+    <g transform="translate(20, 130)"><rect x="0" y="0" width="140" height="28" rx="4" fill="white" stroke="#E5E7EB"/><text x="20" y="19" fill="#6B7280" font-family="system-ui, sans-serif" font-size="11">Selectionner tout</text></g>
+  </g>
+  <g transform="translate(30, 420)">
+    <rect x="0" y="0" width="1040" height="160" rx="8" fill="white" stroke="#E5E7EB"/>
+    <text x="20" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Actions disponibles</text>
+    <g transform="translate(20, 55)"><rect x="0" y="0" width="180" height="85" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/><text x="15" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Migrer l'adresse IP</text><text x="15" y="50" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">Deplacer la licence</text><text x="15" y="65" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">vers un autre serveur</text></g>
+    <g transform="translate(220, 55)"><rect x="0" y="0" width="180" height="85" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/><text x="15" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Changer de formule</text><text x="15" y="50" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">Modifier le nombre</text><text x="15" y="65" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">de containers</text></g>
+    <g transform="translate(420, 55)"><rect x="0" y="0" width="180" height="85" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/><text x="15" y="30" fill="#1F2937" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Resilier la licence</text><text x="15" y="50" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">Resilier a la date</text><text x="15" y="65" fill="#6B7280" font-family="system-ui, sans-serif" font-size="10">d'expiration</text></g>
+  </g>
+</svg>

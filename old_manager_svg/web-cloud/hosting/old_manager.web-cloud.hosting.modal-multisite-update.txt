@@ -1,0 +1,58 @@
+# Cahier des Charges : web-cloud/hosting - Modal Modifier Domain multisite
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal wizard 2 étapes
+- **URL** : N/A (composant modal)
+- **Objectif** : Modifier la configuration d'un Domain multisite
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 650px |
+| Hauteur | 560px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsStepper** : Navigation 2 étapes
+- **OdsInput** : Dossier racine (disabled pour nom Domain)
+- **OdsCheckbox** : SSL, CDN, Firewall, IP géolocalisée, Logs séparés, www
+- **OdsSelect** : Domain logs
+- **OdsButton** : Navigation wizard
+
+## 4. STEPPER
+| Étape | Nom | État |
+|-------|-----|------|
+| 1 | Configuration | Active (bleu) |
+| 2 | Summary | Inactive |
+
+## 5. FORMULAIRE
+| Champ | Type | Requis | Modifiable |
+|-------|------|--------|------------|
+| Nom de Domain | Input (disabled) | - | Non |
+| Dossier racine | Input text | Oui | Oui |
+
+## 6. OPTIONS CHECKBOXES
+| Option | État par défaut |
+|--------|-----------------|
+| SSL | Coché (✓) |
+| CDN | Coché (✓) |
+| Firewall | Non coché |
+| IP géolocalisée | Non coché |
+| Logs séparés | Coché (✓) |
+| Ajouter www | Non coché |
+
+## 7. LOGS SÉPARÉS (si activé)
+| Champ | Type |
+|-------|------|
+| Domain des logs | Select dropdown |
+
+## 8. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Fermer modal |
+| Suivant | Primary | Passer au Summary |
+
+## 9. APIS & ENDPOINTS
+- GET /hosting/web/{serviceName}/atTaskdDomain/{domain} - Obtenir config
+- PUT /hosting/web/{serviceName}/atTaskdDomain/{domain} - Modifier config
+

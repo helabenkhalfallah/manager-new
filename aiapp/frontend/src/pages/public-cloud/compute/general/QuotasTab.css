@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD COMPUTE GENERAL QUOTASTAB - Tab styles
+   ============================================================ */
+
+.quotas-tab { padding: 0; }
+.quotas-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.quotas-tab .info-text { color: #666; }

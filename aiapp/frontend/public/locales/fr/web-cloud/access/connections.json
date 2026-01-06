@@ -1,0 +1,688 @@
+{
+  "loading": "Chargement...",
+  "error": "Erreur",
+  "noSelection": {
+    "title": "Sélectionnez une connexion",
+    "message": "Choisissez une connexion dans la liste pour voir ses détails."
+  },
+  "tabs": {
+    "general": "Général",
+    "line": "Ligne",
+    "modem": "Modem",
+    "services": "Services",
+    "voip": "VoIP",
+    "options": "Options",
+    "tasks": "Tâches"
+  },
+  "actions": {
+    "move": "Déménager",
+    "migrate": "Migrer"
+  },
+  "general": {
+    "connection": {
+      "title": "Connexion",
+      "status": "Statut",
+      "since": "Depuis",
+      "offer": "Offre",
+      "tech": "Technologie",
+      "address": "Adresse",
+      "type": "Type",
+      "speed": "Débit",
+      "nro": "NRO",
+      "gtr": "GTR"
+    },
+    "status": {
+      "connected": "Connecté",
+      "disconnected": "Déconnecté",
+      "syncing": "Synchronisation"
+    },
+    "modem": {
+      "title": "Modem",
+      "type": "Type",
+      "model": "Modèle",
+      "empty": "Aucun modem enregistré",
+      "add": "Ajouter un modem",
+      "managed": "Modem OVH",
+      "custom": "Modem perso",
+      "configure": "Configurer",
+      "none": "Aucun modem",
+      "declare": "Déclarer un modem"
+    },
+    "services": {
+      "title": "Services",
+      "empty": "Aucun service",
+      "seeAll": "Voir tout",
+      "manage": "Gérer",
+      "none": "Aucun service"
+    },
+    "options": {
+      "title": "Options",
+      "empty": "Aucune option activée",
+      "add": "Ajouter",
+      "none": "Aucune option"
+    },
+    "billing": {
+      "title": "Abonnement",
+      "nextBilling": "Prochaine facturation",
+      "engagement": "Engagement jusqu'au"
+    },
+    "subscription": {
+      "title": "Abonnement",
+      "amount": "Montant",
+      "month": "/mois",
+      "year": "/an",
+      "nextBilling": "Prochaine facturation",
+      "engagement": "Engagement jusqu'au"
+    },
+    "actions": {
+      "rename": "Renommer",
+      "contacts": "Contacts",
+      "cancel": "Résilier"
+    }
+  },
+  "line": {
+    "tabs": {
+      "status": "Statut",
+      "diagnostic": "Diagnostic",
+      "stats": "Statistiques",
+      "alerts": "Alertes"
+    },
+    "status": {
+      "connected": "Connecté",
+      "disconnected": "Déconnecté",
+      "syncing": "Synchronisation",
+      "since": "Depuis",
+      "lastSync": "Dernière synchro"
+    },
+    "speed": {
+      "title": "Débit",
+      "down": "Téléchargement",
+      "up": "Envoi",
+      "max": "Max"
+    },
+    "quality": {
+      "title": "Qualité",
+      "attenuation": "Atténuation",
+      "noiseMargin": "Marge de bruit",
+      "crcErrors": "Erreurs CRC",
+      "fecErrors": "Erreurs FEC",
+      "excellent": "Excellent",
+      "good": "Bon",
+      "average": "Moyen",
+      "poor": "Mauvais"
+    },
+    "ip": {
+      "title": "Adresses IP"
+    },
+    "installation": {
+      "title": "Installation",
+      "distance": "Distance",
+      "type": "Type"
+    },
+    "diagnostic": {
+      "title": "Diagnostic",
+      "run": "Lancer le diagnostic",
+      "empty": "Aucun diagnostic disponible",
+      "bannerTitle": "Problèmes de connexion ?",
+      "bannerText": "Lancez un diagnostic pour identifier la cause.",
+      "runShort": "Diagnostiquer",
+      "cards": {
+        "ovhIncident": "Incident OVH",
+        "connection": "Connexion",
+        "lns": "Serveur LNS",
+        "ping": "Ping Internet",
+        "sync": "Synchronisation",
+        "quality": "Qualité de ligne"
+      },
+      "noIncident": "Pas d'incident en cours",
+      "equipmentConnected": "Équipement connecté",
+      "lnsActive": "Serveur LNS actif",
+      "syncOk": "Synchronisation OK",
+      "qualityOk": "Qualité de ligne OK",
+      "problems": {
+        "slow": "Connexion lente",
+        "disconnect": "Déconnexions fréquentes",
+        "noconnect": "Impossible de se connecter",
+        "intermittent": "Connexion intermittente"
+      },
+      "lastRun": "Dernier diagnostic",
+      "running": "Diagnostic en cours...",
+      "detailsTitle": "Détails",
+      "profile": "Profil",
+      "downSpeed": "Débit descendant",
+      "upSpeed": "Débit montant",
+      "latency": "Latence",
+      "packetLoss": "Perte de paquets",
+      "assistantTitle": "Assistant de dépannage",
+      "assistantDescription": "L'assistant vous guide pas à pas pour résoudre les problèmes courants.",
+      "launchAssistant": "Lancer l'assistant",
+      "viewHistory": "Voir l'historique",
+      "runFirst": "Lancez un diagnostic pour obtenir des informations"
+    },
+    "stats": {
+      "title": "Statistiques",
+      "days": "jours",
+      "chartPlaceholder": "Graphique des statistiques",
+      "periods": {
+        "24h": "24 heures",
+        "7d": "7 jours",
+        "30d": "30 jours",
+        "3m": "3 mois",
+        "1y": "1 an"
+      },
+      "export": "Exporter",
+      "bandwidthTitle": "Débit",
+      "download": "Téléchargement",
+      "upload": "Envoi",
+      "uptimeTitle": "Disponibilité",
+      "availability": "Disponibilité",
+      "availableDuration": "Durée disponible",
+      "unavailableDuration": "Durée indisponible",
+      "connectionsTitle": "Connexions",
+      "resyncs": "Resynchronisations",
+      "disconnects": "Déconnexions",
+      "connectedDays": "Jours connectés",
+      "historyTitle": "Historique des événements",
+      "historyDate": "Date",
+      "historyEvent": "Événement",
+      "historyDuration": "Durée",
+      "noEvents": "Aucun événement",
+      "noData": "Aucune donnée disponible"
+    },
+    "alerts": {
+      "title": "Alertes",
+      "add": "Ajouter une alerte",
+      "empty": "Aucune alerte configurée",
+      "events": {
+        "disconnect": "Déconnexion",
+        "resync": "Resynchronisation",
+        "quality": "Baisse de qualité",
+        "incident": "Incident",
+        "ipChange": "Changement d'IP"
+      },
+      "status": {
+        "active": "Active",
+        "paused": "En pause",
+        "disabled": "Désactivée"
+      },
+      "alert": "alerte",
+      "alertsCount": "alertes",
+      "infoBanner": "Recevez des notifications en temps réel sur l'état de votre ligne.",
+      "infoEmail": "Les alertes email sont gratuites et illimitées.",
+      "infoSms": "Les alertes SMS consomment des crédits SMS.",
+      "columns": {
+        "type": "Type",
+        "channel": "Canal",
+        "recipient": "Destinataire",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "emptyHint": "Configurez des alertes pour être notifié en cas de problème.",
+      "smsEmpty": "Plus de crédits SMS",
+      "smsLow": "Crédits SMS faibles",
+      "smsCredits": "Crédits SMS",
+      "smsWillNotSend": "Les alertes SMS ne seront pas envoyées",
+      "reloadSms": "Recharger",
+      "smsBalance": "Solde SMS",
+      "smsUnit": "crédits"
+    },
+    "actions": {
+      "resync": "Resynchroniser",
+      "reset": "Réinitialiser",
+      "copy": "Copier"
+    }
+  },
+  "saving": "Enregistrement...",
+  "modem": {
+    "tabs": {
+      "dashboard": "Tableau de bord",
+      "wifi": "WiFi",
+      "dhcp": "DHCP",
+      "nat": "NAT/Ports",
+      "router": "Routeur",
+      "params": "Paramètres",
+      "guides": "Guides"
+    },
+    "dashboard": {
+      "firmware": "Firmware",
+      "upToDate": "À jour",
+      "uptime": "Temps de fonctionnement",
+      "security": "Sécurité",
+      "channel": "Canal",
+      "devices": "Appareils",
+      "configure": "Configurer",
+      "localNetwork": "Réseau local",
+      "dhcpRange": "Plage DHCP",
+      "activeLeases": "Baux actifs",
+      "viewLeases": "Voir les baux",
+      "mode": "Mode",
+      "currentMode": "Mode actuel",
+      "changeMode": "Changer le mode",
+      "portRules": "Règles de ports",
+      "addRule": "Ajouter une règle",
+      "connection": "Connexion",
+      "serial": "Numéro de série"
+    },
+    "actions": {
+      "reboot": "Redémarrer",
+      "reset": "Réinitialiser",
+      "update": "Mettre à jour"
+    },
+    "status": {
+      "title": "État",
+      "firmware": "Firmware",
+      "lastReboot": "Dernier redémarrage",
+      "uptime": "Temps d'activité"
+    },
+    "connection": {
+      "title": "Connexion"
+    },
+    "quickAccess": {
+      "title": "Accès rapide",
+      "wifi": "Paramètres WiFi",
+      "dhcp": "Paramètres DHCP",
+      "nat": "Redirection de ports"
+    },
+    "devices": {
+      "title": "Appareils",
+      "connected": "appareils connectés",
+      "empty": "Aucun appareil connecté"
+    },
+    "wifi": {
+      "title": "Configuration WiFi",
+      "ssid": "Nom du réseau (SSID)",
+      "password": "Mot de passe",
+      "channel": "Canal",
+      "warningDisconnect": "Modifier ces paramètres peut vous déconnecter.",
+      "generatePassword": "Générer un mot de passe",
+      "security": "Sécurité",
+      "connectedDevices": "Appareils connectés",
+      "viewList": "Voir la liste",
+      "apply": "Appliquer"
+    },
+    "dhcp": {
+      "title": "Configuration DHCP",
+      "server": "Serveur DHCP",
+      "rangeStart": "Début",
+      "rangeEnd": "Fin",
+      "leaseTime": "Durée du bail",
+      "hour": "heure",
+      "hours": "heures",
+      "staticLeases": "Baux statiques",
+      "addLease": "Ajouter un bail",
+      "name": "Nom",
+      "noLeases": "Aucun bail statique",
+      "serverConfig": "Configuration du serveur",
+      "routerIp": "IP du routeur",
+      "subnetMask": "Masque de sous-réseau",
+      "apply": "Appliquer",
+      "configUnavailable": "Configuration non disponible",
+      "activeLeases": "Baux actifs",
+      "addReservation": "Ajouter une réservation",
+      "device": "Appareil",
+      "ipAddress": "Adresse IP",
+      "macAddress": "Adresse MAC",
+      "expires": "Expire",
+      "type": "Type",
+      "unknownDevice": "Appareil inconnu",
+      "reserved": "Réservé",
+      "reserve": "Réserver",
+      "deleteReservation": "Supprimer la réservation",
+      "dnsServers": "Serveurs DNS",
+      "modify": "Modifier",
+      "primaryDns": "DNS primaire",
+      "secondaryDns": "DNS secondaire",
+      "quickPresets": "Préréglages rapides",
+      "dnsUnavailable": "DNS non disponible"
+    },
+    "nat": {
+      "title": "Redirection de ports",
+      "addRule": "Ajouter une règle",
+      "name": "Nom",
+      "protocol": "Protocole",
+      "externalPort": "Port ext.",
+      "internalIp": "IP interne",
+      "internalPort": "Port int.",
+      "status": "État",
+      "enabled": "Activé",
+      "disabled": "Désactivé",
+      "empty": "Aucune règle configurée",
+      "portForwarding": "Redirection de ports",
+      "edit": "Modifier",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette règle ?",
+      "delete": "Supprimer",
+      "noRules": "Aucune règle",
+      "noRulesHint": "Ajoutez des règles pour rediriger le trafic vers vos appareils.",
+      "commonPorts": "Ports courants",
+      "upnpDescription": "UPnP permet aux applications d'ouvrir automatiquement des ports.",
+      "openPorts": "Ports ouverts",
+      "lastDevice": "Dernier appareil",
+      "upnpWarning": "UPnP peut présenter des risques de sécurité.",
+      "dmzDescription": "La DMZ expose un appareil à Internet sans pare-feu.",
+      "dmzIp": "IP de la DMZ",
+      "notConfigured": "Non configuré",
+      "configureDmz": "Configurer la DMZ",
+      "dmzWarning": "La DMZ est déconseillée pour la plupart des utilisateurs."
+    },
+    "router": {
+      "title": "Paramètres routeur",
+      "primaryDns": "DNS primaire",
+      "secondaryDns": "DNS secondaire",
+      "mtuSize": "Taille MTU",
+      "mtuHint": "Défaut : 1500. Ne modifiez que si nécessaire.",
+      "firmware": "Firmware",
+      "currentVersion": "Version actuelle",
+      "checkUpdate": "Vérifier les mises à jour",
+      "firewallLow": "Faible",
+      "firewallMedium": "Moyen",
+      "firewallHigh": "Élevé",
+      "firewallCustom": "Personnalisé",
+      "operatingMode": "Mode de fonctionnement",
+      "routerMode": "Mode routeur",
+      "routerModeDesc": "Le modem gère le réseau local, le NAT et le pare-feu.",
+      "recommended": "Recommandé",
+      "bridgeMode": "Mode bridge",
+      "bridgeModeDesc": "Le modem transmet le trafic à votre propre routeur.",
+      "bridgeWarning": "En mode bridge, les fonctions WiFi et NAT sont désactivées.",
+      "firewall": "Pare-feu",
+      "enableFirewall": "Activer le pare-feu",
+      "protectionLevel": "Niveau de protection",
+      "activeRules": "Règles actives",
+      "dosProtection": "Protection DoS",
+      "pingWan": "Ping depuis WAN",
+      "apply": "Appliquer",
+      "firewallUnavailable": "Pare-feu non disponible",
+      "staticRoutes": "Routes statiques",
+      "addRoute": "Ajouter une route",
+      "destination": "Destination",
+      "netmask": "Masque réseau",
+      "gateway": "Passerelle",
+      "interface": "Interface",
+      "metric": "Métrique",
+      "edit": "Modifier",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette route ?",
+      "delete": "Supprimer",
+      "noRoutes": "Aucune route configurée"
+    },
+    "actions": {
+      "reboot": "Redémarrer",
+      "reset": "Réinitialiser",
+      "update": "Mettre à jour"
+    },
+    "confirmReset": "Êtes-vous sûr de vouloir réinitialiser le modem ? Toute la configuration sera perdue."
+  },
+  "modemParams": {
+    "show": "Afficher",
+    "hide": "Masquer",
+    "admin": {
+      "title": "ACCÈS ADMINISTRATION",
+      "url": "URL d'accès local",
+      "port": "Port admin",
+      "username": "Utilisateur",
+      "password": "Mot de passe",
+      "open": "Ouvrir",
+      "changePassword": "Changer MDP"
+    },
+    "firmware": {
+      "title": "FIRMWARE",
+      "version": "Version actuelle",
+      "upToDate": "À jour",
+      "needsUpdate": "Mise à jour disponible",
+      "lastUpdate": "Dernière MAJ",
+      "autoUpdate": "MAJ automatique",
+      "window": "Plage horaire",
+      "forceUpdate": "Forcer MAJ"
+    },
+    "backup": {
+      "title": "SAUVEGARDE CONFIGURATION",
+      "lastBackup": "Dernière sauvegarde",
+      "noBackup": "Aucune sauvegarde",
+      "size": "Taille",
+      "download": "Télécharger",
+      "create": "Sauvegarder",
+      "restore": "Restaurer config",
+      "reset": "Réinitialiser"
+    },
+    "maintenance": {
+      "title": "MAINTENANCE",
+      "uptime": "Uptime",
+      "lastReboot": "Dernier redémarrage",
+      "reboot": "Redémarrer"
+    },
+    "resetWarning": "La réinitialisation effacera tous les paramètres personnalisés et restaurera la configuration usine.",
+    "changePasswordModal": "Fonctionnalité à venir : changement de mot de passe",
+    "confirmForceUpdate": "Êtes-vous sûr de vouloir forcer la mise à jour du firmware ?",
+    "updateStarted": "Mise à jour du firmware lancée",
+    "backupCreated": "Sauvegarde créée avec succès",
+    "downloadStarted": "Téléchargement en cours...",
+    "restoreModal": "Fonctionnalité à venir : restauration de configuration",
+    "confirmReset": "Êtes-vous sûr de vouloir réinitialiser le modem aux paramètres usine ? Cette action est irréversible.",
+    "resetStarted": "Réinitialisation lancée",
+    "confirmReboot": "Êtes-vous sûr de vouloir redémarrer le modem ?",
+    "rebootStarted": "Redémarrage en cours..."
+  },
+  "modemGuides": {
+    "title": "GUIDES ET DOCUMENTATION",
+    "consult": "Consulter",
+    "cards": {
+      "setup": {
+        "title": "Configuration initiale du modem",
+        "description": "Découvrez comment configurer votre modem OVH lors de la première installation."
+      },
+      "wifi": {
+        "title": "Configuration WiFi avancée",
+        "description": "Optimisez votre réseau WiFi, configurez le canal, la sécurité et le réseau invité."
+      },
+      "nat": {
+        "title": "Redirection de ports (NAT)",
+        "description": "Configurez des redirections de ports pour accéder à vos services depuis Internet."
+      },
+      "custom": {
+        "title": "Utiliser son propre modem/routeur",
+        "description": "Guide complet pour remplacer le modem OVH par votre propre équipement."
+      },
+      "bridge": {
+        "title": "Configurer le mode Bridge",
+        "description": "Passez votre modem en mode bridge pour utiliser votre propre routeur/firewall."
+      },
+      "troubleshoot": {
+        "title": "Dépannage et diagnostic",
+        "description": "Résolvez les problèmes courants de connexion et effectuez des diagnostics avancés."
+      }
+    },
+    "quickLinks": {
+      "title": "LIENS RAPIDES",
+      "docs": "Documentation complète OVH Accès Internet",
+      "community": "Forum communautaire OVH",
+      "support": "Contacter le support technique"
+    }
+  },
+  "modemPerso": {
+    "tabs": {
+      "infos": "Informations",
+      "credentials": "Identifiants",
+      "vlan": "VLAN",
+      "guides": "Guides"
+    },
+    "warning": {
+      "title": "Support limité",
+      "description": "En utilisant votre propre modem, le support technique OVHcloud est limité. Vous êtes responsable de la configuration et du dépannage de votre équipement."
+    },
+    "infos": {
+      "title": "Votre modem",
+      "declaredModem": "Modem déclaré",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "noModem": "Aucun modem enregistré",
+      "noModemHint": "Déclarez votre modem personnel pour recevoir les paramètres de connexion.",
+      "declareModem": "Déclarer un modem",
+      "addModem": "Ajouter un modem",
+      "macAddress": "Adresse MAC",
+      "serialNumber": "Numéro de série",
+      "declarationDate": "Date de déclaration",
+      "requirements": "Prérequis",
+      "req1": "Modem compatible VDSL2/ADSL2+ ou fibre",
+      "req2": "Support PPPoE (authentification)",
+      "req3": "Support VLAN tagging 802.1Q",
+      "req4": "Configuration manuelle possible",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce modem ? Vous devrez le redéclarer si vous souhaitez l'utiliser à nouveau."
+    },
+    "credentials": {
+      "pppoe": "Connexion PPPoE",
+      "mode": "Mode d'authentification",
+      "username": "Identifiant",
+      "password": "Mot de passe",
+      "regenerate": "Régénérer le mot de passe",
+      "regenerating": "Régénération...",
+      "confirmRegenerate": "Êtes-vous sûr de vouloir régénérer le mot de passe ? Vous devrez reconfigurer votre modem.",
+      "dnsServers": "Serveurs DNS OVHcloud",
+      "primaryDns": "DNS primaire",
+      "secondaryDns": "DNS secondaire"
+    },
+    "vlan": {
+      "configuration": "Configuration VLAN",
+      "infoBanner": "Ces VLAN sont requis pour le bon fonctionnement de votre connexion fibre OVHcloud.",
+      "service": "Service",
+      "help": {
+        "title": "Aide",
+        "vlanId": "Identifiant du réseau virtuel à configurer sur votre modem",
+        "cos": "Priorité de trafic (Class of Service) pour la qualité de service"
+      }
+    },
+    "guides": {
+      "title": "Guides de configuration",
+      "description": "Sélectionnez la marque de votre modem pour accéder au guide de configuration détaillé.",
+      "notListed": "Votre modem n'est pas dans la liste ?",
+      "genericGuide": "Consulter le guide de configuration générique"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "total": "services",
+    "empty": "Aucun service inclus dans votre pack",
+    "discover": "Découvrir les services disponibles",
+    "manage": "Gérer",
+    "needMore": "Besoin de plus de services ?",
+    "addService": "Ajouter un service",
+    "types": {
+      "domain": "Domaines",
+      "email": "Emails",
+      "voip": "VoIP",
+      "hosting": "Hébergement"
+    }
+  },
+  "voip": {
+    "tabs": {
+      "lines": "Lignes",
+      "ecofax": "EcoFax"
+    },
+    "lines": {
+      "title": "Lignes VoIP",
+      "phoneLines": "Lignes téléphoniques",
+      "add": "Ajouter une ligne",
+      "order": "Commander une ligne",
+      "empty": "Aucune ligne VoIP",
+      "emptyHint": "Commandez une ligne VoIP pour passer et recevoir des appels.",
+      "number": "Numéro",
+      "description": "Description",
+      "type": "Type",
+      "status": "Statut",
+      "monthCalls": "Appels ce mois",
+      "configure": "Configurer",
+      "history": "Historique",
+      "line": "Ligne",
+      "fax": "Fax",
+      "manage": "Gérer",
+      "statuses": {
+        "online": "En ligne",
+        "offline": "Hors ligne",
+        "pending": "En cours"
+      }
+    },
+    "stats": {
+      "monthlyUsage": "Consommation ce mois",
+      "incomingCalls": "Appels entrants",
+      "outgoingCalls": "Appels sortants",
+      "totalDuration": "Durée totale",
+      "faxSentReceived": "Fax envoyés / reçus",
+      "viewDetails": "Voir les détails"
+    },
+    "fullManager": {
+      "title": "Manager VoIP complet",
+      "description": "Gérez vos files d'attente, SVI, renvois et messagerie vocale.",
+      "open": "Ouvrir le manager VoIP"
+    },
+    "ecofax": {
+      "title": "EcoFax",
+      "description": "Recevez vos fax par email",
+      "configuration": "Configuration",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "faxNumber": "Numéro de fax",
+      "emailReception": "Email de réception",
+      "format": "Format de réception",
+      "quality": "Qualité",
+      "standard": "Standard",
+      "high": "Haute",
+      "ultra": "Ultra",
+      "email": "Email",
+      "number": "Numéro de fax",
+      "edit": "Modifier",
+      "disable": "Désactiver",
+      "notEnabled": "EcoFax n'est pas activé",
+      "notEnabledDesc": "Activez EcoFax pour envoyer et recevoir des fax par email.",
+      "enable": "Activer EcoFax",
+      "sendFax": "Envoyer un fax",
+      "recipientNumber": "Numéro du destinataire",
+      "document": "Document",
+      "dropzone": "Glissez-déposez votre fichier PDF ou image ici",
+      "browse": "Parcourir",
+      "send": "Envoyer le fax",
+      "sending": "Envoi en cours...",
+      "history": "Historique des fax",
+      "date": "Date",
+      "type": "Type",
+      "correspondent": "Correspondant",
+      "pages": "Pages",
+      "status": "Statut",
+      "download": "Télécharger",
+      "resend": "Renvoyer",
+      "noHistory": "Aucun fax dans l'historique",
+      "statuses": {
+        "success": "Succès",
+        "error": "Échec",
+        "pending": "En attente",
+        "sending": "En cours"
+      }
+    },
+    "info": "Les lignes VoIP vous permettent de passer et recevoir des appels via internet."
+  },
+  "options": {
+    "active": {
+      "title": "Options actives",
+      "empty": "Aucune option active"
+    },
+    "available": {
+      "title": "Options disponibles",
+      "add": "Ajouter"
+    },
+    "confirmRemove": "Êtes-vous sûr de vouloir supprimer cette option ?",
+    "info": "Les options peuvent être ajoutées ou supprimées à tout moment. Les changements prennent effet immédiatement."
+  },
+  "tasks": {
+    "title": "Tâches",
+    "filters": {
+      "all": "Toutes",
+      "doing": "En cours",
+      "done": "Terminées",
+      "error": "Erreurs"
+    },
+    "created": "Créée",
+    "updated": "Mise à jour",
+    "empty": "Aucune tâche",
+    "refresh": "Actualiser"
+  },
+  "save": "Enregistrer"
+}

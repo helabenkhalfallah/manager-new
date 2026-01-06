@@ -1,0 +1,72 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.ddi.svg
+Route:   /web-cloud/voip/number/{serviceId}/ddi
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| 0033800123456            | GET /telephony/{ba}/number/{id} → serviceName |
+| SVI Menu principal       | GET /telephony/{ba}/ddi/{id} → defaultDestination |
+| 30 sec                   | GET /telephony/{ba}/ddi/{id} → timeout        |
+| 100                      | GET /telephony/{ba}/ddi/{id}/entries → extension |
+| Direction                | GET /telephony/{ba}/ddi/{id}/entries → description |
+| 0033912345678            | GET /telephony/{ba}/ddi/{id}/entries → destination |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+
+3. LEFT PANEL (280px)
+   - NAV3 Groupement: [Lines] [Numbers actif] [Fax] [SMS]
+   - Recherche: "Search un number..."
+   - Liste: Numbers avec type et statut
+
+4. RIGHT PANEL (1096px)
+   - Titre: "Number {number}" + badge statut
+   - Bouton: "+ Add redirection"
+   - NAV4 Fonction: [General] [Planificateur] [Sons] [Agents] [DDI actif] [SVI]
+   - Bannière info DDI
+   - Section: Comportement par défaut (destination, timeout, renvoi occupé)
+   - Table: Redirections configurées
+
+================================================================================
+
+INTERACTIONS
+
+- Dropdown "Destination par défaut" → Sélection SVI, line, file...
+- Dropdown "Timeout" → 10, 20, 30, 45, 60 secondes
+- Dropdown "Renvoi si occupé" → Email, number externe, autre line
+- Clic "+ Add redirection" → Modal creation extension
+- Clic ✎ → Edit redirection existante
+- Clic × → Delete redirection (confirmation)
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{billingAccount}/ddi/{serviceName}
+  → Configuration DDI (destination par défaut, timeouts)
+
+PUT /telephony/{billingAccount}/ddi/{serviceName}
+  → Edit configuration DDI
+
+GET /telephony/{billingAccount}/ddi/{serviceName}/entries
+  → Liste des redirections
+
+POST /telephony/{billingAccount}/ddi/{serviceName}/entries
+  → Create une redirection
+
+PUT /telephony/{billingAccount}/ddi/{serviceName}/entries/{id}
+  → Edit une redirection
+
+DELETE /telephony/{billingAccount}/ddi/{serviceName}/entries/{id}
+  → Delete une redirection
+
+================================================================================

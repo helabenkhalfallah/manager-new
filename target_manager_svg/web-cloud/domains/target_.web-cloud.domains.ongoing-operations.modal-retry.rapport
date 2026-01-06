@@ -1,0 +1,34 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.ongoing-operations.modal-retry.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (standalone component, not full page)
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status      |
+|----------------------------|-----------------|-----------------|-------------|
+| viewBox                    | 0 0 1440 900    | 0 0 500 280     | N/A (MODAL) |
+| Canvas width               | 1440            | 500             | N/A (MODAL) |
+| Canvas height              | 900             | 280             | N/A (MODAL) |
+| NAV1 (y=0, h=50)           | Required        | Not present     | N/A (MODAL) |
+| NAV2 (y=50, h=40)          | Required        | Not present     | N/A (MODAL) |
+| Content (y=105)            | Required        | Not present     | N/A (MODAL) |
+| LEFT PANEL (x=24, w=280)   | Required        | Not present     | N/A (MODAL) |
+| RIGHT PANEL (x=320, w=1096)| Required        | Not present     | N/A (MODAL) |
+--------------------------------------------------------------------------------
+
+VERDICT: CONFORME (Modal)
+--------------------------------------------------------------------------------
+Modal dialogs are standalone components with their own dimensions.
+This is a modal for retrying a failed operation with:
+- Modal dimensions: 400x220
+- Header "Relancer l'operation"
+- Info banner about failed operation
+- Operation details
+- Cancel/Retry buttons
+
+================================================================================

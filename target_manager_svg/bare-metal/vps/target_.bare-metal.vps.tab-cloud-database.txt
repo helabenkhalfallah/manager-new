@@ -1,0 +1,104 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.tab-cloud-database.svg
+Route: /bare-metal/vps/{serviceName}/cloud-database
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Cloud Database tab for VPS showing associated database services and managing
+VPS access permissions to Cloud Database instances.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-123456.ovh.net           | GET /vps/{serviceName} → displayName          |
+| VPS Elite 4-8-160            | GET /vps/{serviceName} → model                |
+| clouddb-prod-123             | GET /hosting/privateDatabase → serviceName    |
+| MySQL 8.0                    | GET /hosting/privateDatabase/{name} → version |
+| Started                      | → state                                       |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Search input
+   - VPS list with selected item (name + model)
+4. RIGHT PANEL (1096px)
+   - Title: "Cloud Database"
+   - Description: access management explanation
+   - Order button (+ Order a database)
+   - Databases table
+
+================================================================================
+
+DATABASES TABLE
+| Column          | Description                                      |
+|-----------------|--------------------------------------------------|
+| Name            | Cloud Database service name                      |
+| Version         | Database engine and version (MySQL 8.0, etc.)    |
+| VPS Authorized  | Check icon (green) or empty circle (grey)        |
+| Status          | Started (blue/green badge)                       |
+| Actions         | Overflow menu (⋮) for additional actions         |
+
+================================================================================
+
+AUTHORIZATION STATES
+| Visual           | Meaning                                          |
+|------------------|--------------------------------------------------|
+| Green checkmark  | VPS IP is authorized to connect                  |
+| Empty circle     | VPS IP not authorized, needs to be added         |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| + Order button   | Redirects to Cloud Database order page              |
+| Actions menu (⋮) | Opens dropdown: Authorize VPS, Remove access, View  |
+| Database name    | Link to Cloud Database management page              |
+
+================================================================================
+
+API ENDPOINTS
+GET /hosting/privateDatabase
+- Returns list of Cloud Database services for the account
+
+GET /hosting/privateDatabase/{serviceName}
+- Returns database details (version, state, etc.)
+
+GET /hosting/privateDatabase/{serviceName}/oom
+- Check if VPS IP is authorized
+
+POST /hosting/privateDatabase/{serviceName}/whitelist
+- Add VPS IP to authorized IPs
+- Body: { ip: string, service: boolean }
+
+DELETE /hosting/privateDatabase/{serviceName}/whitelist/{ip}
+- Remove VPS IP from authorized list
+
+================================================================================
+
+DATABASE TYPES
+| Engine      | Versions Available                                |
+|-------------|---------------------------------------------------|
+| MySQL       | 5.7, 8.0                                          |
+| MariaDB     | 10.4, 10.5, 10.6, 10.11                           |
+| PostgreSQL  | 13, 14, 15, 16                                    |
+
+================================================================================
+
+NOTES
+- Cloud Database is a separate paid service
+- VPS needs to be whitelisted to connect
+- Authorization is by IP address
+- Multiple VPS can access same database
+- Database connection uses private network when possible
+- Public IP authorization available for external access
+
+================================================================================

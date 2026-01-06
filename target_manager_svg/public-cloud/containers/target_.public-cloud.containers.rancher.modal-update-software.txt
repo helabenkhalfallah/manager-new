@@ -1,0 +1,67 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-update-software.svg
+Route:   /public-cloud/containers/rancher/{rancherId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| v2.8.4                   | GET /cloud/project/{serviceName}/rancher/{id} → currentVersion |
+| v2.8.5 (recommandée)     | GET /cloud/project/{serviceName}/capabilities/rancher/version |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 600px, Height: 420px
+- Border radius: 12px
+- Drop shadow
+
+# MODAL HEADER
+- Title: "Mettre à jour la version"
+- Close button (×) top right
+- Separator line below
+
+# DESCRIPTION
+- Text explaining to choose the new Rancher version
+
+# CURRENT VERSION
+- Label: "Version actuelle"
+- Value: current version (e.g., v2.8.4)
+
+# NEW VERSION SELECT
+- Label: "Nouvelle version"
+- Dropdown with available versions
+- Recommended version indicated
+
+# WARNING BOX
+- Background: warning yellow (#FEF3C7)
+- Icon: ⚠️
+- Text: Warns about service interruption during update
+- Recommendation to prepare downstream clusters
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button        | Type      | Position |
+|---------------|-----------|----------|
+| Cancel        | Secondary | Left     |
+| Mettre à jour | Primary   | Right    |
+
+# INTERACTIONS
+- Click × → Close modal
+- Select version → Update selection
+- Click "Cancel" → Close without action
+- Click "Mettre à jour" → Start version update
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/rancher/{rancherId}
+GET /cloud/project/{serviceName}/capabilities/rancher/version
+PUT /cloud/project/{serviceName}/rancher/{rancherId}
+
+================================================================================

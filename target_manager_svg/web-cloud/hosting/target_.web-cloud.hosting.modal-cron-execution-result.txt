@@ -1,0 +1,87 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-cron-execution-result.svg
+Route:   /web-cloud/hosting/{serviceName}/cron/{id}/execution/{execId} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Nom task                    | GET /hosting/web/{sn}/cron/{id}               |
+| Statut                       | execution → status                            |
+| Date exécution               | execution → startDate                         |
+| Durée                        | execution → duration                          |
+| Code retour                  | execution → exitCode                          |
+| Commande                     | cron → command                                |
+| Planning                     | cron → schedule                               |
+| Stdout                       | GET /hosting/web/{sn}/cron/{id}/exec/{e}/stdout|
+| Stderr                       | GET /hosting/web/{sn}/cron/{id}/exec/{e}/stderr|
+| Métriques                    | execution → metrics                           |
+
+================================================================================
+
+STRUCTURE MODAL (large)
+1. Header avec titre
+2. Section infos exécution
+3. Zone stdout (terminal)
+4. Zone stderr (terminal)
+5. Métriques (4 cartes)
+6. Boutons actions
+7. Footer
+
+INFOS EXECUTION
+| Champ       | Description                    |
+|-------------|--------------------------------|
+| Statut      | Success/Échec/Timeout           |
+| Task       | Nom de la task CRON           |
+| Exécution   | Date et heure                  |
+| Durée       | Temps total en secondes        |
+| Code retour | Exit code (0 = success)         |
+| Commande    | Commande exécutée              |
+| Planning    | Expression CRON                |
+
+STATUTS EXECUTION
+| Statut  | Code | Badge   | Couleur  |
+|---------|------|---------|----------|
+| Success  | 0    | success | Vert     |
+| Échec   | >0   | error   | Rouge    |
+| Timeout | -    | warning | Orange   |
+
+METRIQUES
+| Métrique     | Description                    |
+|--------------|--------------------------------|
+| Mémoire      | RAM utilisée vs limite         |
+| CPU          | Temps processeur               |
+| E/S Disque   | Volume lu/écrit                |
+| Réseau       | Nombre d'calls                |
+
+LOGS TERMINAL
+| Couleur | Signification           |
+|---------|-------------------------|
+| Vert    | Timestamps, success      |
+| Blanc   | Sortie normale          |
+| Bleu    | Notices, infos          |
+| Rouge   | Errors                 |
+
+ACTIONS
+| Bouton          | Action                     |
+|-----------------|----------------------------|
+| Copier les logs | Clipboard                  |
+| Télécharger     | Download fichier           |
+| Relancer        | POST run now               |
+
+INTERACTIONS
+- Clic Copier → Copie au clipboard
+- Clic Télécharger → Download
+- Clic Relancer → POST run
+
+API ENDPOINTS
+GET /hosting/web/{sn}/cron/{id}                  → Info task
+GET /hosting/web/{sn}/cron/{id}/execution/{execId}→ Detail exécution
+GET /hosting/web/{sn}/cron/{id}/exec/{e}/stdout  → Sortie standard
+GET /hosting/web/{sn}/cron/{id}/exec/{e}/stderr  → Errors
+POST /hosting/web/{sn}/cron/{id}/run             → Relancer
+
+================================================================================

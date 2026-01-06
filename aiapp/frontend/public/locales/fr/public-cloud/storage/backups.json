@@ -1,0 +1,36 @@
+{
+  "title": "Backups d'instances",
+  "description": "Sauvegardes de vos instances.",
+  "loading": "Chargement...",
+  "empty": "Aucun backup",
+  "create": "Créer un backup",
+  "columns": {
+    "name": "Nom",
+    "instance": "Instance",
+    "region": "Région",
+    "size": "Taille",
+    "createdAt": "Date",
+    "actions": "Actions"
+  },
+  "actions": {
+    "restore": "Restaurer",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un backup",
+      "instance": "Instance",
+      "name": "Nom du backup",
+      "submit": "Créer"
+    },
+    "restore": {
+      "title": "Restaurer le backup",
+      "confirm": "Voulez-vous restaurer ce backup ?",
+      "newInstance": "Créer une nouvelle instance"
+    },
+    "delete": {
+      "title": "Supprimer le backup",
+      "confirm": "Voulez-vous vraiment supprimer ce backup ?"
+    }
+  }
+}

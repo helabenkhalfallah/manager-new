@@ -1,0 +1,17 @@
+/* PUBLIC-CLOUD / PROJET / KMS - Styles */
+.kms-tab { padding: 0; }
+.kms-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.kms-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.btn-create-key { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.keys-list { display: flex; flex-direction: column; gap: 12px; }
+.key-item { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.key-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.key-name { font-weight: 600; font-size: 14px; }
+.key-state { padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.key-state.active { background: #d4edda; color: #155724; }
+.key-state.deactivated { background: #e0e0e0; color: #666; }
+.key-state.compromised { background: #f8d7da; color: #721c24; }
+.key-type { background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-family: monospace; }
+.key-meta { font-size: 12px; color: #666; margin-top: 8px; }
+.key-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-key-action { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }

@@ -1,0 +1,42 @@
+# Cahier des Charges : web-cloud/hosting - Modal Ajouter/Orderr Domain
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal choix initial
+- **URL** : N/A (composant modal)
+- **Objectif** : Choisir entre Orderr ou atTaskr un Domain
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 500px |
+| Hauteur | 320px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Question
+- **OdsCard** : Options radio (2 cartes)
+- **OdsRadio** : Sélection option
+- **OdsButton** : Actions
+
+## 4. CONTENU
+| Élément | Description |
+|---------|-------------|
+| Titre | "Ajouter un Domain" |
+| Question | "Que souhaitez-vous faire ?" |
+
+## 5. OPTIONS (RADIO CARDS)
+| Option | Sélection | Titre | Description |
+|--------|-----------|-------|-------------|
+| Orderr | Par défaut (●) | "Orderr un nouveau Domain" | "Enregistrez un nouveau nom de Domain et associez-le à cet hébergement" |
+| AtTaskr | ○ | "AtTaskr un Domain existant" | "Associez un Domain que vous possédez déjà à cet hébergement" |
+
+## 6. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Fermer modal |
+| Suivant | Primary | Passer à l'étape suivante |
+
+## 7. NAVIGATION
+- Si "Orderr" → Redirection vers page Order Domain
+- Si "AtTaskr" → Ouvre modal ajout Domain OVHcloud ou externe
+

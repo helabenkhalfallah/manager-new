@@ -1,0 +1,74 @@
+# Cahier des Charges : public-cloud/object-storage - Onglet Objets
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Conteneur Object Storage - Onglet Objets
+- **Type** : Explorateur de fichiers
+- **Objectif** : Naviguer et gérer les objets d'un conteneur
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar
+- Breadcrumb
+- Header conteneur (nom, résumé)
+- Onglets (General, Objets actif, Users)
+- Barre de chemin (path actuel)
+- Boutons actions (Upload, Nouveau dossier)
+- Tableau fichiers/dossiers
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Titre, résumé
+- **OdsTabs** : General | Objets | Users
+- **OdsInput** : Barre de chemin (fond gris, monospace)
+- **OdsButton** : "Upload" (primary), "Nouveau dossier" (outline)
+- **OdsDatagrid** : Liste fichiers
+- **OdsIcon** : Icônes fichiers (📁, 📄)
+- **OdsButton** : "Télécharger" par ligne (outline)
+
+## 4. HEADER CONTENEUR
+- **Titre** : "assets-production"
+- **Résumé** : "GRA | S3 | 1,234 objets | 45.2 GB"
+
+## 5. ONGLETS
+| Onglet | Actif |
+|--------|-------|
+| General | - |
+| Objets | ✅ (souligné bleu) |
+| Users | - |
+
+## 6. BARRE DE CHEMIN
+- **Path affiché** : `/images/products/` (fond gris, monospace)
+
+## 7. BOUTONS ACTIONS
+| Bouton | Type |
+|--------|------|
+| Upload | Primary |
+| Nouveau dossier | Outline |
+
+## 8. TABLEAU OBJETS
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Icône + nom |
+| Taille | Taille fichier |
+| Dernière modification | Date/heure |
+| Actions | Bouton télécharger |
+
+### Données exemple
+| Nom | Taille | Dernière modification | Actions |
+|-----|--------|-----------------------|---------|
+| 📁 thumbnails/ | - | 26/12/2024 14:30 | - |
+| 📄 product-001.jpg | 2.4 MB | 27/12/2024 10:15 | [Télécharger] |
+| 📄 product-002.png | 1.8 MB | 27/12/2024 09:45 | [Télécharger] |
+| 📄 banner-main.webp | 856 KB | 25/12/2024 16:20 | [Télécharger] |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/storage/{containerId}/object?prefix={path}
+  - Liste des objets avec préfixe
+- PUT /cloud/project/{projectId}/storage/{containerId}/object
+  - Upload objet
+- POST /cloud/project/{projectId}/storage/{containerId}/object/mkdir
+  - Crée un dossier virtuel
+- GET /cloud/project/{projectId}/storage/{containerId}/object/{objectKey}
+  - Télécharge objet

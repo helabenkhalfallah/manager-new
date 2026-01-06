@@ -1,0 +1,20 @@
+{
+  "title": "Network",
+  "description": "Manage your IP addresses, vRack and network services",
+  "tiles": {
+    "ip": "IP",
+    "ipDesc": "IP addresses and IP blocks",
+    "vrack": "vRack",
+    "vrackDesc": "Private network between your services",
+    "lb": "Load Balancer",
+    "lbDesc": "Traffic load balancing",
+    "cdn": "CDN",
+    "cdnDesc": "Content delivery network",
+    "cloudConnect": "OVHcloud Connect",
+    "cloudConnectDesc": "Private connection to OVHcloud",
+    "vrackServices": "vRack Services",
+    "vrackServicesDesc": "Additional vRack services",
+    "security": "Network Security",
+    "securityDesc": "DDoS protection and firewall"
+  }
+}

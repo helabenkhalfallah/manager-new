@@ -1,0 +1,75 @@
+{
+  "title": "DirectAdmin License",
+  "description": "Manage your DirectAdmin license.",
+  "loading": "Loading...",
+  "fields": {
+    "version": "Version",
+    "users": "Users",
+    "maxUsers": "Max users"
+  },
+  "tabs": {
+    "general": "Information",
+    "skins": "Skins"
+  },
+  "tiers": {
+    "lite": "Lite",
+    "standard": "Standard",
+    "pro": "Pro"
+  },
+  "skins": {
+    "title": "Available Skins",
+    "description": "Customize the appearance of your DirectAdmin panel.",
+    "empty": "No skins available",
+    "active": "Active",
+    "activate": "Activate",
+    "noDescription": "No description available"
+  },
+  "orderModal": {
+    "title": "Order DirectAdmin License",
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "tier": "Plan"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "submit": "Order"
+  },
+  "order": {
+    "title": "Order DirectAdmin License",
+    "description": "Get a DirectAdmin license for your server.",
+    "versions": {
+      "standard": "Standard",
+      "lite": "Lite",
+      "pro": "Pro"
+    },
+    "durations": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address"
+    },
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "duration": "Duration"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "info": "Select the version that best suits your needs.",
+    "priceLabel": "Price",
+    "month": "/month",
+    "submit": "Order",
+    "confirm": {
+      "title": "Confirm order",
+      "terms": "I accept the terms and conditions"
+    },
+    "actions": {
+      "confirm": "Confirm order"
+    }
+  }
+}

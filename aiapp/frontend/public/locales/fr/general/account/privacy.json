@@ -1,0 +1,72 @@
+{
+  "title": "Vie privée",
+  "description": "Gérez vos préférences de confidentialité",
+  "loading": "Chargement...",
+  "errors": {
+    "loadError": "Erreur lors du chargement",
+    "invalidCode": "Code invalide"
+  },
+  "status": {
+    "completed": "Terminé",
+    "inProgress": "En cours",
+    "cancelled": "Annulé",
+    "blocked": "Bloqué",
+    "pending": "En attente"
+  },
+  "rights": {
+    "title": "Vos droits",
+    "access": {
+      "title": "Droit d'accès",
+      "description": "Accédez à vos données personnelles"
+    },
+    "rectification": {
+      "title": "Droit de rectification",
+      "description": "Corrigez vos données personnelles"
+    },
+    "erasure": {
+      "title": "Droit à l'effacement",
+      "description": "Demandez la suppression de vos données"
+    },
+    "portability": {
+      "title": "Droit à la portabilité",
+      "description": "Exportez vos données dans un format standard"
+    }
+  },
+  "requests": {
+    "title": "Mes demandes",
+    "pending": "Demande en cours",
+    "resendEmail": "Renvoyer l'email",
+    "history": "Historique des demandes"
+  },
+  "erasure": {
+    "warning": "La suppression de vos données est irréversible",
+    "requestButton": "Demander la suppression",
+    "unavailable": "La suppression n'est pas disponible pour le moment"
+  },
+  "learnMore": {
+    "title": "En savoir plus",
+    "privacyPolicy": "Politique de confidentialité"
+  },
+  "modal": {
+    "confirmRequest": {
+      "title": "Confirmer la demande",
+      "description": "Un email de confirmation va vous être envoyé"
+    },
+    "enterCode": {
+      "title": "Entrez le code de validation",
+      "description": "Entrez le code reçu par email",
+      "placeholder": "Code à 6 chiffres"
+    },
+    "emailSent": "Email envoyé"
+  },
+  "dataUsage": "Utilisation des données",
+  "marketing": "Communications marketing",
+  "marketingDescription": "Recevoir des offres et actualités OVHcloud",
+  "analytics": "Analytiques",
+  "analyticsDescription": "Nous aider à améliorer nos services",
+  "thirdParty": "Partenaires tiers",
+  "thirdPartyDescription": "Partage de données avec nos partenaires",
+  "enabled": "Activé",
+  "disabled": "Désactivé",
+  "save": "Enregistrer"
+}

@@ -1,0 +1,30 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.iam.observability.modal-index-add.svg
+Date: 2026-01-04
+================================================================================
+
+RESULT: CONFORME
+
+================================================================================
+CRITERIA ANALYSIS:
+================================================================================
+
+[OK] viewBox: "0 0 1440 900" - CORRECT
+[OK] NAV1 height: 50px (rect width="1440" height="50") - CORRECT
+[OK] NAV2 y position: y="50" (rect x="0" y="50") - CORRECT
+[OK] LAYOUT: Modal overlay on background - ACCEPTABLE for modal pages
+
+================================================================================
+STRUCTURE VERIFIED:
+- NAV1: Header OVH with "IAM / Securite" active
+- NAV2: Sous-header with "Logs Data Platform" active
+- Overlay: Semi-transparent background
+- Modal: "Ajouter un index" dialog with form fields
+  - Name input
+  - Description textarea
+  - Shards number input
+  - Notification checkbox
+  - Cancel/Save buttons
+================================================================================

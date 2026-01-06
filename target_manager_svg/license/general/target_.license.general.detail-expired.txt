@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.detail-expired.svg
+Route: /license/{type}/{serviceName} (expired state)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Detail page for an expired license showing warning banner and renewal CTA.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Back link
+   - Title with "Expired" badge
+   - Red expiration alert banner with "Renew Now" CTA
+   - General Information section
+   - Billing section (showing expired date)
+   - Actions (Renew, Order New, Delete)
+   - Recent History table
+
+# VISUAL INDICATORS
+- Red "Expired" badge next to title
+- Large red alert banner at top
+- Expiration date in red with "(Expired)" suffix
+- "License expired" event in red in history
+
+# API ENDPOINTS
+GET /license/{type}/{serviceName}
+POST /license/{type}/{serviceName}/renew
+
+================================================================================

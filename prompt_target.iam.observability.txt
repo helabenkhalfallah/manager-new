@@ -1,0 +1,936 @@
+# ============================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# PROMPT TARGET - IAM / Observability
+# Version: 4.0 (2026-01-04)
+# NAV1: iam | NAV2: observability
+# ============================================================================
+
+## 0. SERVICE MAPPING (traçabilité OVH)
+
+| Élément UI | Service OVH | Chemin SVG source | API prefix |
+|------------|-------------|-------------------|------------|
+| Audit | (interne IAM) | old_manager_svg/iam/logs/ | /iam/logs |
+| Logs (LDP) | dbaas-log | TBD (à capturer) | /dbaas/logs/ |
+| Metrics | metric | TBD (à capturer) | /metrics/ |
+
+---
+
+## 1. VUE D'ENSEMBLE
+
+| Propriété    | Valeur                                    |
+|--------------|-------------------------------------------|
+| NAV1         | IAM / Sécurité                            |
+| NAV2         | Observability                             |
+| NAV3         | [Audit] / [Logs] / [Metrics]              |
+| NAV4         | Dépend du NAV3 sélectionné                |
+| Description  | Observability: Audit, Logs Data Platform, Metrics |
+| URL          | /iam/observability                        |
+
+---
+
+## 2. RÈGLE STRICTE: SIDECAR TYPE A AVEC NAV3 MULTIPLES
+
+**NAV2=Observability a un sidecar (Type A) avec sélecteur NAV3**
+
+Structure du sidecar (de haut en bas):
+1. **NAV3 dropdown** : [Audit] / [Logs] / [Metrics]
+2. **Region dropdown** : [🌍 Région: ALL ▼] (pour Logs et Metrics uniquement)
+3. **Recherche** : [🔍 Search...]
+4. **Filtres spécifiques** : Varient selon NAV3
+
+**NAV3=Audit : Pas de Region (logs globaux IAM)**
+**NAV3=Logs/Metrics : Avec Region (services multi-région)**
+
+---
+
+## 3. LAYOUT SIDECAR
+
+### NAV3=Audit (par défaut)
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                              NAV1: IAM / Sécurité (50px)                         │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys][Observability •][Settings] (40px) │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL (gap: 16px)                              │
+│ ┌───────────────────────┐ │                                                      │
+│ │ NAV3: [Audit •][Logs] │ │  PAGE PRINCIPALE                                     │
+│ │       [Metrics]       │ │  - Liste des audit logs avec NAV4 tabs               │
+│ └───────────────────────┘ │  - Détail d'un log si sélectionné                    │
+│ ┌───────────────────────┐ │                                                      │
+│ │ 🔍 Search logs...     │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│                           │                                                      │
+│ ● All logs                │                                                      │
+│ ──────────────────────    │                                                      │
+│ PERIOD                    │                                                      │
+│   ○ Last hour             │                                                      │
+│   ● Last 24 hours         │                                                      │
+│   ○ Last 7 days           │                                                      │
+│   ○ Last 30 days          │                                                      │
+│   ○ Custom                │                                                      │
+│ ──────────────────────    │                                                      │
+│ CATEGORY                  │                                                      │
+│   ☑ Authentication        │                                                      │
+│   ☑ Authorization         │                                                      │
+│   ☑ IAM Changes           │                                                      │
+│   ☑ Secret Access         │                                                      │
+│   ☑ Key Operations        │                                                      │
+│ ──────────────────────    │                                                      │
+│ 1,247 events /24h         │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### NAV3=Logs (Logs Data Platform)
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                              NAV1: IAM / Sécurité (50px)                         │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys][Observability •][Settings] (40px) │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL (gap: 16px)                              │
+│ ┌───────────────────────┐ │                                                      │
+│ │ NAV3: [Audit][Logs •] │ │  PAGE PRINCIPALE                                     │
+│ │       [Metrics]       │ │  - Dashboard LDP si "All" sélectionné                │
+│ └───────────────────────┘ │  - Détail stream si sélectionné                      │
+│ ┌───────────────────────┐ │                                                      │
+│ │ 🌍 Région: ALL      ▼ │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│ ┌───────────────────────┐ │                                                      │
+│ │ 🔍 Search streams...  │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│                           │                                                      │
+│ ● All Streams             │                                                      │
+│ ──────────────────────    │                                                      │
+│   prod-logs         GRA 🟢│                                                      │
+│   staging-logs      SBG 🟢│                                                      │
+│   infra-logs        BHS 🟢│                                                      │
+│ ──────────────────────    │                                                      │
+│ 3 streams                 │                                                      │
+│ 2.4 TB ingested /30d      │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### NAV3=Metrics
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                              NAV1: IAM / Sécurité (50px)                         │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys][Observability •][Settings] (40px) │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL (gap: 16px)                              │
+│ ┌───────────────────────┐ │                                                      │
+│ │ NAV3: [Audit][Logs]   │ │  PAGE PRINCIPALE                                     │
+│ │       [Metrics •]     │ │  - Dashboard Metrics si "All" sélectionné            │
+│ └───────────────────────┘ │  - Détail TSDB si sélectionné                        │
+│ ┌───────────────────────┐ │                                                      │
+│ │ 🌍 Région: ALL      ▼ │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│ ┌───────────────────────┐ │                                                      │
+│ │ 🔍 Search TSDB...     │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+│                           │                                                      │
+│ ● All Metrics             │                                                      │
+│ ──────────────────────    │                                                      │
+│   prod-metrics      GRA 🟢│                                                      │
+│   infra-metrics     SBG 🟢│                                                      │
+│ ──────────────────────    │                                                      │
+│ 2 TSDB                    │                                                      │
+│ 1.2M series               │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 4. NAV3: Groupements (LEFT PANEL)
+
+| NAV3 | Label | Description | Service OVH |
+|------|-------|-------------|-------------|
+| audit | Audit | Audit logs IAM | (interne) |
+| logs | Logs | Logs Data Platform | dbaas-log |
+| metrics | Metrics | Time Series DB | metric |
+
+**Comportement:** NAV3 sélectionne le type de service. La liste et les pages s'adaptent.
+
+---
+
+## 5. FILTRES PÉRIODE
+
+| Option | Description |
+|--------|-------------|
+| Last hour | Dernière heure |
+| Last 24 hours | Dernières 24h (défaut) |
+| Last 7 days | Derniers 7 jours |
+| Last 30 days | Derniers 30 jours |
+| Custom | Période personnalisée (date picker) |
+
+---
+
+## 6. FILTRES CATÉGORIE
+
+| Catégorie | Description |
+|-----------|-------------|
+| Authentication | Login, logout, session events |
+| Authorization | Permission checks, access denied |
+| IAM Changes | Users, groups, policies CRUD |
+| Secret Access | Secret read/write operations |
+| Key Operations | Encrypt, decrypt, sign, verify |
+
+---
+
+## 7. NAV4: Fonctions par NAV3 (RIGHT PANEL)
+
+### NAV3=Audit
+| NAV4 | Label | Description | Défaut |
+|------|-------|-------------|--------|
+| audit | Audit | Tous les événements audit | ● OUI |
+| access | Access | Logs d'accès aux ressources | |
+| security | Security | Événements de sécurité | |
+| system | System | Logs système | |
+
+### NAV3=Logs (LDP)
+#### Contexte: All Streams - Vue agrégée
+Pas de NAV4 tabs, affichage dashboard direct.
+
+#### Contexte: Stream sélectionné
+| NAV4 | Label | Description | Défaut |
+|------|-------|-------------|--------|
+| general | General | Informations du stream | ● OUI |
+| explore | Explore | Exploration des logs | |
+| dashboards | Dashboards | Tableaux de bord | |
+| alerts | Alerts | Règles d'alertes | |
+
+### NAV3=Metrics
+#### Contexte: All Metrics - Vue agrégée
+Pas de NAV4 tabs, affichage dashboard direct.
+
+#### Contexte: TSDB sélectionné
+| NAV4 | Label | Description | Défaut |
+|------|-------|-------------|--------|
+| general | General | Informations de la TSDB | ● OUI |
+| explore | Explore | Exploration des métriques | |
+| dashboards | Dashboards | Tableaux de bord Grafana | |
+| alerts | Alerts | Règles d'alertes | |
+
+---
+
+## 8. PAGES NAV3=AUDIT
+
+### 8.1 PAGE: Audit Logs (défaut)
+
+#### URL
+`/iam/observability` ou `/iam/observability/audit`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ┌────────┐                                                                       │
+│ │OVHcloud│ [Bare Metal][Hosted Private][Public Cloud][Web Cloud][Telecom]        │
+│ └────────┘ [IAM / Sécurité •][Network][Licences]               [🔔][❓][xx-ovh▼] │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies][Secrets][Keys][Observability •][Settings]        │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ 🔍 Search logs...     │ │ │ Audit Logs                           [📥 Export] │ │
+│ └───────────────────────┘ │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [Audit •][Access][Security][System]              │ │
+│ ● Tous les logs           │ ├──────────────────────────────────────────────────┤ │
+│ ──────────────────────    │ │                                                  │ │
+│ PERIOD                    │ │ [🔍 Search] [Type ▼] [User ▼] [24h ▼] [Filters]  │ │
+│   ○ Last hour             │ │                                                  │ │
+│   ● Last 24 hours         │ │ ┌──────────────────────────────────────────────┐ │ │
+│   ○ Last 7 days           │ │ │ Time     │ User       │ Action │ Resource   │ │ │
+│   ○ Last 30 days          │ │ ├──────────┼────────────┼────────┼────────────┤ │ │
+│   ○ Custom                │ │ │ 14:32:15 │ admin@co.. │ CREATE │ user/dev   │ │ │
+│ ──────────────────────    │ │ │ 14:25:48 │ admin@co.. │ UPDATE │ policy     │ │ │
+│ CATEGORY                  │ │ │ 14:20:33 │ dev@comp.. │ READ   │ secret     │ │ │
+│   ☑ Authentication        │ │ │ 14:15:12 │ api-svc    │ ENCRYPT│ key        │ │ │
+│   ☑ Authorization         │ │ │ 14:10:05 │ unknown    │ LOGIN  │ session ✗  │ │ │
+│   ☑ IAM Changes           │ │ │ 14:05:22 │ ci-cd      │ READ   │ secret     │ │ │
+│   ☑ Secret Access         │ │ │ 14:00:18 │ dev@comp.. │ WRITE  │ secret     │ │ │
+│   ☑ Key Operations        │ │ │ 13:55:40 │ system     │ ROTATE │ key        │ │ │
+│ ──────────────────────    │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ Showing 1-8 of 1,247 events      ‹ [1] 2 3... ›  │ │
+│ ───────────────────────── │ │                                                  │ │
+│ 1,247 events /24h         │ │ 🟢 1,198 success │ 🔴 49 failed                   │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### Composants
+
+#### Header
+- Titre "Audit Logs"
+- Bouton [📥 Export]
+
+#### NAV4 Tabs
+- [Audit •] [Access] [Security] [System]
+
+#### Filters Bar
+- Search input
+- Type dropdown
+- User dropdown
+- Period dropdown
+- More filters button
+
+#### Datagrid
+| Colonne | Description |
+|---------|-------------|
+| Time | Timestamp de l'événement |
+| User | Identité ayant effectué l'action |
+| Action | Type d'action (CREATE, READ, UPDATE, DELETE, etc.) |
+| Resource | Ressource concernée |
+| Status | ✓ Success / ✗ Failed / ⊘ Denied |
+
+#### Footer
+- Pagination
+- Stats rapides (success/failed count)
+
+---
+
+## 9. PAGE: Log Detail
+
+### URL
+`/iam/observability/audit/{event-id}`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Event Detail                          [← Back]   │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ EVENT INFORMATION                                │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Event ID    evt-a1b2c3d4-e5f6-7890           │ │ │
+│                           │ │ │ Time        02 jan 2026 14:32:15 UTC         │ │ │
+│                           │ │ │ Action      CREATE                           │ │ │
+│                           │ │ │ Status      ✓ Success                        │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ ACTOR                                            │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ User        admin@company.com                │ │ │
+│                           │ │ │ Type        User                             │ │ │
+│                           │ │ │ IP Address  192.168.1.100                    │ │ │
+│                           │ │ │ User Agent  Mozilla/5.0 (Windows NT...)      │ │ │
+│                           │ │ │ Session     sess-xyz123                      │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ RESOURCE                                         │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Type        User                             │ │ │
+│                           │ │ │ ID          user/dev@company.com             │ │ │
+│                           │ │ │ Region      Global                           │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ REQUEST PAYLOAD                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ {                                            │ │ │
+│                           │ │ │   "email": "dev@company.com",                │ │ │
+│                           │ │ │   "firstName": "Dev",                        │ │ │
+│                           │ │ │   "groups": ["Developers"]                   │ │ │
+│                           │ │ │ }                                            │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ [View User]  [View Related Events]               │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 10. PAGE: Access Logs Tab
+
+### URL
+`/iam/observability/audit/access`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Access Logs                          [📥 Export] │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [Audit][Access •][Security][System]              │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ [🔍 Search] [Resource ▼] [Identity ▼] [Filters]  │ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Time     │ Identity   │ Resource │ Permission│ │ │
+│                           │ │ ├──────────┼────────────┼──────────┼───────────┤ │ │
+│                           │ │ │ 14:20:33 │ dev@comp.. │ secret/..│ READ   ✓  │ │ │
+│                           │ │ │ 14:15:12 │ api-svc    │ key/..   │ ENCRYPT ✓ │ │ │
+│                           │ │ │ 14:05:22 │ ci-cd      │ secret/..│ READ   ✓  │ │ │
+│                           │ │ │ 14:00:18 │ dev@comp.. │ secret/..│ WRITE  ⊘  │ │ │
+│                           │ │ │ 13:45:10 │ ops@comp.. │ policy/..│ READ   ✓  │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ Showing 1-5 of 856 events       ‹ [1] 2 3... ›   │ │
+│                           │ │                                                  │ │
+│                           │ │ 🟢 844 allowed │ ⊘ 12 denied                     │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 11. PAGE: Security Logs Tab
+
+### URL
+`/iam/observability/audit/security`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Security Logs                        [📥 Export] │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [Audit][Access][Security •][System]              │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ ⚠️ 3 security alerts in the last 24 hours        │ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Time     │ Type       │ Details    │ Severity│ │ │
+│                           │ │ ├──────────┼────────────┼────────────┼─────────┤ │ │
+│                           │ │ │ 14:10:05 │ Failed login│ unknown   │ 🔴 High │ │ │
+│                           │ │ │ 12:30:22 │ MFA bypass │ dev@comp..│ 🟡 Med  │ │ │
+│                           │ │ │ 09:15:44 │ New IP     │ admin@co..│ 🔵 Low  │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ RECENT ALERTS                                    │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ 🔴 14:10 │ 3 failed login attempts           │ │ │
+│                           │ │ │ 🟡 12:30 │ MFA verification skipped          │ │ │
+│                           │ │ │ 🔵 09:15 │ Login from new IP address         │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 12. PAGE: Empty State
+
+### URL
+`/iam/observability/audit` (quand aucun log)
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ 🔍 Search logs...     │ │ │                                                  │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │                         📋                        │ │
+│   Tous les logs           │ │                                                  │ │
+│ ──────────────────────    │ │                    No Logs Yet                    │ │
+│ PERIOD                    │ │                                                  │ │
+│   ● Last 24 hours         │ │    Audit logs will appear here once you start    │ │
+│ ──────────────────────    │ │    using IAM services.                           │ │
+│ CATEGORY                  │ │                                                  │ │
+│   ☑ All                   │ │    Actions that will be logged:                  │ │
+│                           │ │    • User management                             │ │
+│                           │ │    • Policy changes                              │ │
+│                           │ │    • Secret access                               │ │
+│                           │ │    • Key operations                              │ │
+│                           │ │                                                  │ │
+│ ───────────────────────── │ │              📚 View Documentation               │ │
+│ 0 events                  │ │                                                  │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 13. MODALES
+
+### 13.1 Modal: Export Logs
+
+```
+┌────────────────────────────────────────────────────┐
+│ Export Logs                                  [✕]   │
+├────────────────────────────────────────────────────┤
+│                                                    │
+│ Export logs for the selected period and filters.   │
+│                                                    │
+│ Format *                                           │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ ○ CSV                                          │ │
+│ │ ● JSON                                         │ │
+│ │ ○ PDF                                          │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ Period                                             │
+│ ┌────────────────────────────────────────────────┐ │
+│ │ Last 24 hours (1,247 events)                   │ │
+│ └────────────────────────────────────────────────┘ │
+│                                                    │
+│ Include fields                                     │
+│ ☑ Event ID                                         │
+│ ☑ Timestamp                                        │
+│ ☑ User                                             │
+│ ☑ Action                                           │
+│ ☑ Resource                                         │
+│ ☑ Status                                           │
+│ ☐ Request payload                                  │
+│ ☐ IP Address                                       │
+│                                                    │
+├────────────────────────────────────────────────────┤
+│                   [Cancel]  [Export]               │
+└────────────────────────────────────────────────────┘
+```
+
+### 13.2 Modal: Filters Panel (Drawer)
+
+```
+┌──────────────────────────────────────────────────────────┐
+│ Advanced Filters                                    [✕]  │
+├──────────────────────────────────────────────────────────┤
+│                                                          │
+│ Period                                                   │
+│ ┌────────────────────────────────────────────────────┐   │
+│ │ From: [02/01/2026 00:00]  To: [02/01/2026 23:59]   │   │
+│ └────────────────────────────────────────────────────┘   │
+│                                                          │
+│ Action Type                                              │
+│ ┌────────────────────────────────────────────────────┐   │
+│ │ ☑ CREATE  ☑ READ  ☑ UPDATE  ☑ DELETE              │   │
+│ │ ☑ LOGIN   ☑ LOGOUT  ☑ ENCRYPT  ☑ DECRYPT          │   │
+│ └────────────────────────────────────────────────────┘   │
+│                                                          │
+│ User                                                     │
+│ ┌────────────────────────────────────────────────────┐   │
+│ │ [Select users...                               ▼]  │   │
+│ └────────────────────────────────────────────────────┘   │
+│                                                          │
+│ Resource Type                                            │
+│ ┌────────────────────────────────────────────────────┐   │
+│ │ ☑ User  ☑ Group  ☑ Policy  ☑ Secret  ☑ Key        │   │
+│ └────────────────────────────────────────────────────┘   │
+│                                                          │
+│ Status                                                   │
+│ ┌────────────────────────────────────────────────────┐   │
+│ │ ☑ Success  ☑ Failed  ☑ Denied                     │   │
+│ └────────────────────────────────────────────────────┘   │
+│                                                          │
+│ IP Address                                               │
+│ ┌────────────────────────────────────────────────────┐   │
+│ │                                                    │   │
+│ └────────────────────────────────────────────────────┘   │
+│                                                          │
+├──────────────────────────────────────────────────────────┤
+│          [Reset]  [Save as Filter]  [Apply Filters]      │
+└──────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 14. PAGES NAV3=LOGS (Logs Data Platform)
+
+### 14.1 PAGE: All Streams Dashboard
+
+#### URL
+`/iam/observability/logs`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [Audit][Logs •] │ │ │ Logs Data Platform                   [Order +]  │ │
+│ │       [Metrics]       │ │ ├──────────────────────────────────────────────────┤ │
+│ └───────────────────────┘ │ │                                                  │ │
+│ ┌───────────────────────┐ │ │ ┌──────────┐ ┌──────────┐ ┌──────────┐           │ │
+│ │ 🌍 Région: ALL      ▼ │ │ │ │ Streams  │ │ Ingested │ │ Retention│           │ │
+│ └───────────────────────┘ │ │ │     3    │ │  2.4 TB  │ │  45 days │           │ │
+│ ┌───────────────────────┐ │ │ │ 🟢 3     │ │  /30d    │ │  avg     │           │ │
+│ │ 🔍 Search streams...  │ │ │ └──────────┘ └──────────┘ └──────────┘           │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │ ALL STREAMS                                      │ │
+│ ● All Streams             │ │ ┌──────────────────────────────────────────────┐ │ │
+│ ──────────────────────    │ │ │ Name     │ Region│ Size  │ Status│ [⋮]      │ │ │
+│   prod-logs         GRA 🟢│ │ ├──────────┼───────┼───────┼───────┼──────────┤ │ │
+│   staging-logs      SBG 🟢│ │ │ prod-logs│ GRA   │ 1.8TB │  🟢   │ [⋮]      │ │ │
+│   infra-logs        BHS 🟢│ │ │ staging  │ SBG   │ 400GB │  🟢   │ [⋮]      │ │ │
+│ ──────────────────────    │ │ │ infra    │ BHS   │ 200GB │  🟢   │ [⋮]      │ │ │
+│ 3 streams                 │ │ └──────────────────────────────────────────────┘ │ │
+│ 2.4 TB ingested /30d      │ │                                                  │ │
+│                           │ │ INGESTION RATE (24h)                             │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ [Chart: line graph showing ingestion rate]   │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 14.2 PAGE: Stream Detail - General
+
+#### URL
+`/iam/observability/logs/{stream-id}`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ (même sidecar)            │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ prod-logs                                  [⋮]  │ │
+│ ● All Streams             │ │ 🟢 Active │ GRA │ 1.8 TB │ 45d retention       │ │
+│ ──────────────────────    │ ├──────────────────────────────────────────────────┤ │
+│ ▸ prod-logs       ✓ GRA 🟢│ │ [General •][Explore][Dashboards][Alerts]        │ │
+│   staging-logs      SBG 🟢│ ├──────────────────────────────────────────────────┤ │
+│   infra-logs        BHS 🟢│ │                                                  │ │
+│                           │ │ INFORMATIONS                                     │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Name           prod-logs                     │ │ │
+│                           │ │ │ ID             ldp-a1b2c3d4...               │ │ │
+│                           │ │ │ Region         GRA (Gravelines, FR)          │ │ │
+│                           │ │ │ Status         🟢 Active                     │ │ │
+│                           │ │ │ Created        01 nov 2025                   │ │ │
+│                           │ │ │ Storage        1.8 TB used                   │ │ │
+│                           │ │ │ Retention      45 days                       │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ INGESTION ENDPOINTS                              │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Graylog: gra1.logs.ovh.com:12201             │ │ │
+│                           │ │ │ TCP/TLS: gra1.logs.ovh.com:6514              │ │ │
+│                           │ │ │ HTTP:    https://gra1.logs.ovh.com/gelf      │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │      [View Graylog]  [Edit]  [Terminate]         │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 14.3 PAGE: Stream Onboarding (Empty State)
+
+#### URL
+`/iam/observability/logs` (quand aucun stream)
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [Audit][Logs •] │ │ │                                                  │ │
+│ │       [Metrics]       │ │ │                                                  │ │
+│ └───────────────────────┘ │ │                         📊                        │ │
+│ ┌───────────────────────┐ │ │                                                  │ │
+│ │ 🌍 Région: ALL      ▼ │ │ │           Logs Data Platform                    │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│ ┌───────────────────────┐ │ │    Centralize and analyze your logs              │ │
+│ │ 🔍 Search streams...  │ │ │    with Graylog-based LDP.                       │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │    ┌──────────────────────────────────────────┐  │ │
+│   All Streams             │ │    │          [Order First Stream]            │  │ │
+│ ──────────────────────    │ │    └──────────────────────────────────────────┘  │ │
+│                           │ │                                                  │ │
+│ No streams yet            │ │    Features:                                     │ │
+│                           │ │    • Graylog-powered search                      │ │
+│                           │ │    • Real-time log streaming                     │ │
+│ ───────────────────────── │ │    • Custom dashboards                           │ │
+│ 0 streams                 │ │    • Alert rules                                 │ │
+│                           │ │                                                  │ │
+│                           │ │              📚 View Documentation               │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 15. PAGES NAV3=METRICS
+
+### 15.1 PAGE: All Metrics Dashboard
+
+#### URL
+`/iam/observability/metrics`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [Audit][Logs]   │ │ │ Metrics                              [Order +]  │ │
+│ │       [Metrics •]     │ │ ├──────────────────────────────────────────────────┤ │
+│ └───────────────────────┘ │ │                                                  │ │
+│ ┌───────────────────────┐ │ │ ┌──────────┐ ┌──────────┐ ┌──────────┐           │ │
+│ │ 🌍 Région: ALL      ▼ │ │ │ │ TSDB     │ │ Series   │ │ Queries  │           │ │
+│ └───────────────────────┘ │ │ │     2    │ │  1.2M    │ │   45K    │           │ │
+│ ┌───────────────────────┐ │ │ │ 🟢 2     │ │  total   │ │  /24h    │           │ │
+│ │ 🔍 Search TSDB...     │ │ │ └──────────┘ └──────────┘ └──────────┘           │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │ ALL TSDB                                         │ │
+│ ● All Metrics             │ │ ┌──────────────────────────────────────────────┐ │ │
+│ ──────────────────────    │ │ │ Name     │ Region│ Series │ Status│ [⋮]     │ │ │
+│   prod-metrics      GRA 🟢│ │ ├──────────┼───────┼────────┼───────┼─────────┤ │ │
+│   infra-metrics     SBG 🟢│ │ │ prod-met │ GRA   │  800K  │  🟢   │ [⋮]     │ │ │
+│ ──────────────────────    │ │ │ infra-met│ SBG   │  400K  │  🟢   │ [⋮]     │ │ │
+│ 2 TSDB                    │ │ └──────────────────────────────────────────────┘ │ │
+│ 1.2M series               │ │                                                  │ │
+│                           │ │ QUERY RATE (24h)                                 │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ [Chart: line graph showing query rate]       │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 15.2 PAGE: TSDB Detail - General
+
+#### URL
+`/iam/observability/metrics/{tsdb-id}`
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ (même sidecar)            │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ prod-metrics                               [⋮]  │ │
+│ ● All Metrics             │ │ 🟢 Active │ GRA │ 800K series │ 15d retention   │ │
+│ ──────────────────────    │ ├──────────────────────────────────────────────────┤ │
+│ ▸ prod-metrics    ✓ GRA 🟢│ │ [General •][Explore][Dashboards][Alerts]        │ │
+│   infra-metrics     SBG 🟢│ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ INFORMATIONS                                     │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Name           prod-metrics                  │ │ │
+│                           │ │ │ ID             tsdb-a1b2c3d4...              │ │ │
+│                           │ │ │ Region         GRA (Gravelines, FR)          │ │ │
+│                           │ │ │ Status         🟢 Active                     │ │ │
+│                           │ │ │ Created        01 nov 2025                   │ │ │
+│                           │ │ │ Series         800,000                       │ │ │
+│                           │ │ │ Retention      15 days                       │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ ENDPOINTS                                        │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Write: https://gra1.metrics.ovh.com/write    │ │ │
+│                           │ │ │ Query: https://gra1.metrics.ovh.com/query    │ │ │
+│                           │ │ │ Grafana: https://gra1.metrics.ovh.com/grafana│ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │       [View Grafana]  [Edit]  [Terminate]        │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### 15.3 PAGE: Metrics Onboarding (Empty State)
+
+#### URL
+`/iam/observability/metrics` (quand aucun TSDB)
+
+#### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [Audit][Logs]   │ │ │                                                  │ │
+│ │       [Metrics •]     │ │ │                                                  │ │
+│ └───────────────────────┘ │ │                         📈                        │ │
+│ ┌───────────────────────┐ │ │                                                  │ │
+│ │ 🌍 Région: ALL      ▼ │ │ │           Time Series Database                  │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│ ┌───────────────────────┐ │ │    Store and query metrics at scale              │ │
+│ │ 🔍 Search TSDB...     │ │ │    with Grafana integration.                     │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │    ┌──────────────────────────────────────────┐  │ │
+│   All Metrics             │ │    │          [Order First TSDB]              │  │ │
+│ ──────────────────────    │ │    └──────────────────────────────────────────┘  │ │
+│                           │ │                                                  │ │
+│ No TSDB yet               │ │    Features:                                     │ │
+│                           │ │    • Prometheus-compatible                       │ │
+│                           │ │    • Grafana dashboards                          │ │
+│ ───────────────────────── │ │    • PromQL queries                              │ │
+│ 0 TSDB                    │ │    • Alert rules                                 │ │
+│                           │ │                                                  │ │
+│                           │ │              📚 View Documentation               │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 16. DIMENSIONS (TOLERANCE: 0px)
+
+| Element | Valeur |
+|---------|--------|
+| NAV1 height | 50px |
+| NAV2 height | 40px |
+| Gap NAV2->Content | 15px |
+| Sidebar width | 280px |
+| Gap panels | 16px |
+| Content width | calc(100% - 280px - 16px) |
+| Margins | 24px |
+| Border radius cards | 8px |
+| Datagrid row height | 40px |
+
+---
+
+## 17. APIs PRINCIPALES
+
+### NAV3=Audit (API interne IAM)
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| GET /iam/logs | GET | Liste les logs |
+| GET /iam/logs?period={period} | GET | Filtrer par période |
+| GET /iam/logs?category={cat} | GET | Filtrer par catégorie |
+| GET /iam/logs?action={action} | GET | Filtrer par action |
+| GET /iam/logs?user={user} | GET | Filtrer par utilisateur |
+| GET /iam/logs?status={status} | GET | Filtrer par statut |
+| GET /iam/logs/{id} | GET | Détail d'un événement |
+| POST /iam/logs/export | POST | Exporter les logs |
+| GET /iam/logs/stats | GET | Statistiques agrégées |
+
+### NAV3=Logs (API dbaas-log)
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| GET /dbaas/logs | GET | Liste les streams LDP |
+| GET /dbaas/logs?region={region} | GET | Filtrer par région |
+| GET /dbaas/logs/{id} | GET | Détail d'un stream |
+| POST /dbaas/logs | POST | Créer un stream |
+| DELETE /dbaas/logs/{id} | DELETE | Supprimer un stream |
+| GET /dbaas/logs/{id}/dashboards | GET | Dashboards Graylog |
+| GET /dbaas/logs/{id}/alerts | GET | Règles d'alertes |
+
+### NAV3=Metrics (API metric)
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| GET /metrics | GET | Liste les TSDB |
+| GET /metrics?region={region} | GET | Filtrer par région |
+| GET /metrics/{id} | GET | Détail d'une TSDB |
+| POST /metrics | POST | Créer une TSDB |
+| DELETE /metrics/{id} | DELETE | Supprimer une TSDB |
+| GET /metrics/{id}/dashboards | GET | Dashboards Grafana |
+| GET /metrics/{id}/alerts | GET | Règles d'alertes |
+
+---
+
+## 18. ÉTATS POSSIBLES
+
+| État | Description | Visuel |
+|------|-------------|--------|
+| Empty | Aucun log | Empty state page |
+| Loading | Chargement en cours | Skeleton loaders |
+| Normal | Données chargées | Datagrid avec données |
+| Error | Erreur API | Message d'erreur + retry |
+| Exporting | Export en cours | Spinner + progress |
+
+---
+
+## 19. LIENS ENTRE PAGES
+
+### NAV3=Audit
+| Depuis | Action | Vers |
+|--------|--------|------|
+| Dashboard IAM | Click KPI Observability | /iam/observability |
+| NAV3 | Click [Audit] | /iam/observability/audit |
+| Sidecar | Change period | Filtre la liste |
+| Sidecar | Change category | Filtre la liste |
+| NAV4 | Click tab | /iam/observability/audit/{tab} |
+| Datagrid | Click row | /iam/observability/audit/{event-id} |
+| Header | Click [📥 Export] | Modal export |
+| Detail | Click [View User] | /iam/identities/{user} |
+
+### NAV3=Logs
+| Depuis | Action | Vers |
+|--------|--------|------|
+| NAV3 | Click [Logs] | /iam/observability/logs |
+| Sidecar | Click stream | /iam/observability/logs/{stream-id} |
+| Stream detail | Click [View Graylog] | External Graylog URL |
+| Stream detail | Click [Dashboards] | /iam/observability/logs/{id}/dashboards |
+
+### NAV3=Metrics
+| Depuis | Action | Vers |
+|--------|--------|------|
+| NAV3 | Click [Metrics] | /iam/observability/metrics |
+| Sidecar | Click TSDB | /iam/observability/metrics/{tsdb-id} |
+| TSDB detail | Click [View Grafana] | External Grafana URL |
+| TSDB detail | Click [Dashboards] | /iam/observability/metrics/{id}/dashboards |
+
+---
+
+## 20. FICHIERS .ss ASSOCIÉS
+
+### NAV3=Audit
+| Fichier | Description |
+|---------|-------------|
+| target_.iam.observability.audit.ss | Liste logs (Audit tab) |
+| target_.iam.observability.audit.datagrid.ss | Datagrid avec checkboxes |
+| target_.iam.observability.audit.detail.ss | Détail événement |
+| target_.iam.observability.audit.filters-open.ss | Drawer filtres ouverts |
+| target_.iam.observability.audit.empty-state.ss | Empty state |
+
+### NAV3=Logs (LDP)
+| Fichier | Description |
+|---------|-------------|
+| target_.iam.observability.logs.ss | Dashboard LDP |
+| target_.iam.observability.logs.stream-detail.ss | Détail stream |
+| target_.iam.observability.logs.onboarding.ss | Empty state |
+
+### NAV3=Metrics
+| Fichier | Description |
+|---------|-------------|
+| target_.iam.observability.metrics.ss | Dashboard Metrics |
+| target_.iam.observability.metrics.tsdb-detail.ss | Détail TSDB |
+| target_.iam.observability.metrics.onboarding.ss | Empty state |
+
+Localisations:
+- `/home/ubuntu/target_manager_svg/iam/logs/` (audit)
+- `/home/ubuntu/target_manager_svg/iam/dbaas-log/` (LDP - TBD)
+- `/home/ubuntu/target_manager_svg/iam/metric/` (Metrics - TBD)
+
+---
+
+## 21. VOIR AUSSI
+
+- prompt_target.iam.txt (design system parent)
+- prompt_target.iam.general.txt (dashboard IAM avec KPI Observability)
+- prompt_target.iam.identities.txt
+- prompt_target.iam.policies.txt
+- prompt_target.iam.secrets.txt
+- prompt_target.iam.keys.txt
+- prompt_target.iam.settings.txt

@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-ttl.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (settings dialog)
+--------------------------------------------------------------------------------
+This SVG represents a TTL configuration modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 180)
+[OK] Modal dimensions: 600x540px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Edit le TTL par defaut" (line 36)
+- Info banner explaining TTL concept (bg-info)
+- Zone DNS display with record count
+- TTL options (radio buttons):
+  * 300s (5 minutes) - fast propagation
+  * 3600s (1 hour) - selected, recommended
+  * 86400s (1 day) - slow propagation
+  * Custom value with input field
+- Apply to all checkbox (checked)
+- Helper text about future records
+- Footer: Cancel + Appliquer buttons
+
+TTL OPTIONS:
+--------------------------------------------------------------------------------
+[OK] Selected option: E8F0FE background with #0050D7 border
+[OK] Unselected options: white background with gray border
+[OK] Radio button indicators with checked/unchecked states
+[OK] Description for each option explaining trade-offs
+[OK] Custom value option with embedded input field
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Selection highlight: E8F0FE with #0050D7 border
+[OK] Radio styles: radio-border, radio-checked
+[OK] Info banner: bg-info (#DBEAFE), text-info (#1E40AF)
+[OK] Text colors: text-dark, text-muted, text-white
+
+VERDICT: CONFORME (Modal/Settings type)
+================================================================================

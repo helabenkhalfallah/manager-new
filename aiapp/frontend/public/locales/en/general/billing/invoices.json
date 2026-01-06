@@ -1,0 +1,117 @@
+{
+  "loading": "Loading invoices...",
+  "errors": {
+    "loadError": "Loading error"
+  },
+  "months": {
+    "short": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
+    "full": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "nav": {
+    "previous": "Previous period",
+    "next": "Next period",
+    "reset": "Reset to initial period"
+  },
+  "export": {
+    "csv": "Export to CSV",
+    "pdf": "Export to PDF"
+  },
+  "count": "{{count}} invoice(s)",
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page"
+  },
+  "columns": {
+    "id": "Invoice #",
+    "reference": "Reference",
+    "date": "Date",
+    "amountHT": "Amount excl. tax",
+    "amountTTC": "Amount incl. tax",
+    "tax": "VAT",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "viewOnline": "View online",
+    "export": "Export",
+    "processing": "Processing..."
+  },
+  "empty": {
+    "title": "No invoices",
+    "description": "No invoices recorded for this period."
+  },
+  "detail": {
+    "amountHT": "Amount excl. tax",
+    "amountTTC": "Amount incl. tax",
+    "amounts": "Amounts",
+    "back": "Back to list",
+    "date": "Date",
+    "downloadPDF": "Download PDF",
+    "id": "Invoice #",
+    "information": "Information",
+    "loading": "Loading...",
+    "notFound": "Invoice not found",
+    "orderId": "Order #",
+    "paymentStatus": "Payment status",
+    "pending": "Pending",
+    "remaining": "Remaining due",
+    "tax": "VAT",
+    "title": "Invoice details",
+    "viewHTML": "View online"
+  },
+  "modal": {
+    "export": {
+      "columns": "Columns",
+      "comma": "Comma",
+      "description": "Export your invoices in CSV format",
+      "includeHeaders": "Include headers",
+      "semicolon": "Semicolon",
+      "separator": "Separator",
+      "title": "Export invoices"
+    },
+    "split": {
+      "description": "Pay your invoice in installments",
+      "error": "Installment payment error",
+      "info": "The first payment will be charged immediately",
+      "installments": "Number of installments",
+      "installmentsUnit": "installment(s)",
+      "invoiceId": "Invoice #",
+      "perInstallment": "Per installment",
+      "title": "Installment payment",
+      "totalAmount": "Total amount"
+    }
+  },
+  "invoices": {
+    "months": {
+      "short": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
+      "full": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    },
+    "nav": {
+      "previous": "Previous period",
+      "next": "Next period",
+      "reset": "Reset to initial period"
+    },
+    "export": {
+      "csv": "Export to CSV",
+      "pdf": "Export to PDF"
+    },
+    "countProgress": "{{loaded}}/{{total}} invoice(s)",
+    "exportFilename": "invoices",
+    "pdfTitle": "Invoice history",
+    "invoiceUnit": "invoice(s)",
+    "ht": "Excl. tax",
+    "vat": "VAT",
+    "ttc": "Incl. tax",
+    "totalHT": "Total excl. tax",
+    "totalTTC": "Total incl. tax",
+    "total": "Total",
+    "currency": "Currency",
+    "generatedOn": "Generated on",
+    "fromManager": "from OVHcloud Manager",
+    "empty": {
+      "title": "No invoices",
+      "description": "No invoices recorded for this period."
+    }
+  }
+}

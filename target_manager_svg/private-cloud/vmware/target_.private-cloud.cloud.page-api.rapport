@@ -1,0 +1,43 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.page-api.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: STANDALONE PAGE (not standard manager layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 1100 550"
+- Status: NON-CONFORMANT - Custom page size
+
+LAYOUT ANALYSIS:
+- Missing NAV1 (header bleu OVH y=0, h=50px)
+- Missing NAV2 (sous-header blanc y=50, h=40px)
+- Missing LEFT PANEL (x=24, w=280px)
+- Missing RIGHT PANEL (x=320, w=1096px)
+- Content starts at y=30 instead of y=105
+
+STRUCTURE (Current):
+- Title: "Acces API"
+- Subtitle: "Gerez l'acces programmatique a votre infrastructure."
+- Two API endpoint cards:
+  - vCenter API (with endpoint URL + copy button)
+  - NSX-T API (with endpoint URL + copy button)
+- API Tokens section:
+  - Create token button
+  - Tokens table with columns:
+    Name, Scope, Created, Expires, State, Actions
+  - Sample tokens displayed
+
+ISSUES:
+1. viewBox should be 1440x900
+2. Missing NAV1 header
+3. Missing NAV2 sub-header
+4. Missing LEFT PANEL with service list
+5. Missing RIGHT PANEL wrapper
+6. Content Y position incorrect
+
+CONFORMITY: NON-CONFORMANT
+================================================================================

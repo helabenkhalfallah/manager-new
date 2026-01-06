@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-history-restore.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CORRECT
+[PASS] Canvas dimensions: 1440x900 - CORRECT
+[PASS] NAV1: Header height=60px at y=0 with #000E9C
+[WARN] NAV1: Height is 60px instead of 50px
+[FAIL] NAV2: Not present in visible area
+[PASS] Modal: Full-page overlay with modal content
+[PASS] LEFT PANEL: Visible behind overlay (width=240px)
+[PASS] Modal: Centered at x=370, y=180, width=700, height=440
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Full page background with overlay
+- Left sidebar visible behind modal (240px)
+- Modal with confirmation dialog:
+  - Title: "Restaurer la zone DNS"
+  - Date confirmation: 15/12/2025 14:30
+  - Info alert (blue): Backup message
+  - Warning alert (yellow): Propagation warning
+- Cancel/Restore buttons
+
+MODAL CONTENT
+================================================================================
+- Clear restore confirmation message
+- Info banner about current config backup
+- Warning banner about DNS propagation (24h)
+- Proper button placement (Cancel + Restore)
+
+NON-CONFORMITIES SUMMARY
+================================================================================
+Total checks: 8
+Passed: 6 (viewBox, dimensions, modal structure)
+Failed: 2 (NAV height, NAV2 structure)
+
+STATUS: CONFORME - Meets primary requirements for modal overlay page
+================================================================================

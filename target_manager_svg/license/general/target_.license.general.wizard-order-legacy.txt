@@ -1,0 +1,46 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-legacy.svg
+Route: /bare-metal/licenses/order
+Version: v1 (2026-01-04)
+================================================================================
+
+# Legacy license order wizard for Bare Metal Cloud section.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Licenses active)
+3. Full-width content panel with:
+   - Page title
+   - 4-step order wizard
+
+# FORM STEPS
+1. Select a license type
+   - Visual card selector (cPanel, Plesk, Windows, SQL Server, DirectAdmin)
+   - Some cards may be disabled based on availability
+2. Select a version
+   - Version dropdown (varies by license type)
+3. Select a duration
+   - Radio buttons: 1 month / 12 months with pricing
+4. Validation
+   - Confirmation question
+   - Generate purchase order button
+
+# LICENSE TYPE CARDS
+- Selected state: blue border (#0050D7), blue background (#E8F0FE)
+- Unselected state: gray border (#E5E7EB), white background
+- Disabled state: opacity 0.4
+
+# DYNAMIC BEHAVIOR
+- Step 2 version options change based on selected license type
+- Pricing updates based on version and duration selections
+
+# API ENDPOINTS
+GET /license/orderableVersions/{type} - Get versions by type
+GET /order/cart/{cartId}/{type}/options - Get pricing
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/{type} - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

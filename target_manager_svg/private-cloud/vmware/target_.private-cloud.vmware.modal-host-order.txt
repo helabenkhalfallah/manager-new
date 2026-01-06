@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-host-order.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de commande d'un nouveau host pour un datacenter VMware.
+Affiche les différentes configurations disponibles avec leurs spécifications et tarifs.
+
+# STRUCTURE MODAL
+- Header: "Commander un host" + datacenter cible
+- Body: 4 cartes de sélection de host
+- Toggle mode facturation (Mensuel/Horaire)
+- Footer: Annuler / Commander
+
+# CONFIGURATIONS HOST
+| Modèle | RAM | CPU | Stockage | Réseau | Prix/mois |
+|--------|-----|-----|----------|--------|-----------|
+| HOST-128-L+ | 128 GB | 2x Intel Xeon E5-2697 | 2x 960GB SSD | 2x 10Gbps | 250 EUR |
+| HOST-256-L+ | 256 GB | 2x Intel Xeon Gold 6248 | 2x 1.92TB NVMe | 2x 25Gbps | 450 EUR |
+| HOST-512-L+ | 512 GB | 2x Intel Xeon Platinum 8280 | 4x 1.92TB NVMe | 4x 25Gbps | 850 EUR |
+| HOST-1024-L+ | 1 TB | 2x AMD EPYC 7742 | 6x 3.84TB NVMe | 4x 100Gbps | 1,500 EUR |
+
+# MODES FACTURATION
+- Mensuel: Engagement au mois, prix fixe
+- Horaire: Pay-as-you-go, flexible
+
+# INTERACTIONS
+- Clic carte → Sélection configuration
+- Toggle facturation → Changement mode
+- Clic "Commander" → POST API + fermeture modal
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/orderableHostProfiles → profils disponibles
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/host → commander host
+
+================================================================================

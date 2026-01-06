@@ -1,0 +1,177 @@
+# Cahier des Charges : Modal Update VAT Number
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modale de formulaire
+- **Parent** : Dashboard Invoicing (target_.general.billing.dashboard)
+- **Déclencheur** : Clic sur bouton "Update VAT number"
+- **Objectif** : Modifier le numéro de TVA du compte
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur modale | 480px |
+| Hauteur modale | 320px |
+| Padding body | 24px |
+| Border radius | 8px |
+
+## 3. COMPOSANTS UI
+- **Overlay** : Fond semi-transparent rgba(0,0,0,0.5)
+- **OdsModal** : Conteneur principal
+- **OdsInput** : Champ de saisie VAT
+- **OdsButton** : Cancel (outlined) + Save (primary)
+- **OdsMessage** : Affichage erreur (optionnel)
+
+## 4. STRUCTURE
+
+### Header (60px)
+| Élément | Description |
+|---------|-------------|
+| Titre | "Update VAT number" (18px, font-weight 600) |
+| Bouton fermer | × (24px, position absolute right) |
+| Séparateur | Ligne 1px #E5E7EB |
+
+### Body
+| Élément | Description |
+|---------|-------------|
+| Description | Texte explicatif (13px, #6B7280) |
+| Label | "VAT number" (12px, font-weight 500) |
+| Input | Champ texte (14px, height 44px) |
+| Hint | Format attendu (11px, #9CA3AF) |
+
+### Footer
+| Élément | Description |
+|---------|-------------|
+| Cancel | Bouton outlined, 90x40px |
+| Save | Bouton primary, 78x40px |
+| Gap | 12px entre boutons |
+| Alignement | flex-end (droite) |
+
+## 5. ÉTATS
+
+### État normal
+- Input avec bordure #E5E7EB
+- Boutons actifs
+
+### État focus
+- Input avec bordure #0050D7
+- Box-shadow: 0 0 0 3px rgba(0,80,215,0.1)
+
+### État erreur
+- Message erreur affiché (fond #FEE2E2, bordure #FECACA)
+- Icône alerte rouge
+- Texte erreur #991B1B
+
+### État loading
+- Bouton Save désactivé (gris #9CA3AF)
+- Texte "Saving..."
+
+## 6. VALIDATION
+
+### Format VAT
+```regex
+^[A-Z]{2}\s?\d{2,12}$
+```
+
+### Exemples valides
+- FR 12345678901
+- DE123456789
+- GB 123456789
+
+### Messages d'erreur
+| Code | Message EN | Message FR |
+|------|------------|------------|
+| invalidFormat | Invalid VAT format. Expected: XX 123456789 | Format de TVA invalide. Attendu : XX 123456789 |
+| updateError | Failed to update VAT number | Échec de la mise à jour du numéro de TVA |
+
+## 7. INTERACTIONS
+
+### Ouverture
+- Clic sur "Update VAT number" dans dashboard
+- Focus automatique sur input
+
+### Fermeture
+- Clic sur bouton × (header)
+- Clic sur overlay (backdrop)
+- Clic sur Cancel
+- Après succès Save
+
+### Soumission
+1. Clic Save
+2. Validation format côté client
+3. Si invalide → afficher erreur
+4. Si valide → appel API PUT /me
+5. Succès → fermer modale + refresh dashboard
+6. Erreur API → afficher message erreur
+
+## 8. APIS & ENDPOINTS
+
+### Lecture (pré-remplissage)
+| Méthode | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /me | Récupère le profil utilisateur (champ `vat`) |
+
+#### Réponse GET /me (extrait)
+```json
+{
+  "nichandle": "ab12345-ovh",
+  "vat": "FR 12 345678901",
+  "legalform": "corporation"
+}
+```
+
+### Écriture (mise à jour)
+| Méthode | Endpoint | Description |
+|---------|----------|-------------|
+| PUT | /me | Met à jour le numéro de TVA |
+
+#### Requête PUT /me
+```json
+{
+  "vat": "FR 12 345678901"
+}
+```
+
+#### Réponse PUT /me
+```json
+{}
+```
+*(Réponse vide en cas de succès, HTTP 200)*
+
+### Codes d'erreur possibles
+| HTTP | Code OVH | Description |
+|------|----------|-------------|
+| 400 | INVALID_VAT | Format de TVA invalide |
+| 403 | FORBIDDEN | Pas les droits pour modifier |
+| 500 | INTERNAL_ERROR | Erreur serveur |
+
+## 9. FICHIERS REACT
+
+### Composant
+```
+src/pages/general/billing/general/UpdateVatModal.tsx
+```
+
+### Service
+```
+src/pages/general/billing/general/GeneralTab.service.ts
+  └── updateVat(vatNumber: string): Promise<void>
+```
+
+### Styles
+```
+src/pages/general/billing/general/GeneralTab.css
+  └── .billing-general-modal-*
+```
+
+### Traductions
+```
+public/locales/en/general/billing/general.json → modal.vat.*
+public/locales/fr/general/billing/general.json → modal.vat.*
+```
+
+## 10. ACCESSIBILITÉ
+- Focus trap dans la modale
+- Escape ferme la modale
+- aria-labelledby sur le titre
+- aria-describedby sur la description
+- role="dialog" sur le conteneur

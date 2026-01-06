@@ -1,0 +1,35 @@
+{
+  "title": "Tâches",
+  "description": "Historique des opérations sur votre licence",
+  "loading": "Chargement...",
+  "error": "Erreur lors du chargement",
+  "empty": "Aucune tâche récente",
+  "columns": {
+    "id": "ID",
+    "action": "Action",
+    "status": "Statut",
+    "startDate": "Date de début",
+    "doneDate": "Date de fin"
+  },
+  "field": {
+    "id": "ID",
+    "type": "Type",
+    "state": "État",
+    "startDate": "Date de début",
+    "endDate": "Date de fin"
+  },
+  "state": {
+    "todo": "À faire",
+    "doing": "En cours",
+    "done": "Terminé",
+    "cancelled": "Annulé",
+    "error": "Erreur"
+  },
+  "type": {
+    "changeIp": "Changement d'IP",
+    "renewal": "Renouvellement"
+  },
+  "action": {
+    "refresh": "Actualiser"
+  }
+}

@@ -1,0 +1,52 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.dns-modify.svg
+Route:   /web-cloud/domain/{domainName}/zone (modal)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| www                   | /domain/zone/{z}/record/{id} → subDomain|
+| CNAME                 | /domain/zone/{z}/record/{id} → fieldType|
+| 3600                  | /domain/zone/{z}/record/{id} → ttl      |
+| example.com.          | /domain/zone/{z}/record/{id} → target   |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page de fond: Zone DNS avec table des enregistrements
+2. Overlay semi-transparent
+3. Modal "Edit l'entrée DNS"
+   - Header: Titre + bouton close (×)
+   - Formulaire:
+     - Sous-domain (input + hint .domain.tld)
+     - Type d'enregistrement (select dropdown)
+     - TTL (input + hint secondes)
+     - Cible (input selon type)
+   - Bannière info propagation DNS
+   - Boutons: Cancel, Save
+
+# INTERACTIONS
+- Clic "×" ou "Cancel" → Ferme modal
+- Clic "Save" → PUT API, ferme modal, refresh table
+- Sélection type → Adapte champs cible selon type
+- Focus input → Border bleue
+
+# TYPES D'ENREGISTREMENT
+- A: Cible = adresse IPv4
+- AAAA: Cible = adresse IPv6
+- CNAME: Cible = FQDN avec point final
+- MX: Priority + Cible
+- TXT: Cible = texte libre
+- NS: Cible = FQDN serveur DNS
+- SRV: Priority, Weight, Port, Target
+
+# API ENDPOINTS
+GET /domain/zone/{zone}/record/{id} - Details record
+PUT /domain/zone/{zone}/record/{id} - Edit record
+POST /domain/zone/{zone}/refresh - Rafraîchir zone après modif
+
+================================================================================

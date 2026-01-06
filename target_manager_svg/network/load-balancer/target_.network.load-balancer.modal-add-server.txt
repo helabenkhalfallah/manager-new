@@ -1,0 +1,99 @@
+# Cahier des Charges : network/load-balancer - Modal Add Server
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de creation
+- **Déclencheur** : Bouton "Add un server" dans une farm
+- **Objectif** : Add un server backend à une farm
+
+## 2. STRUCTURE MODAL
+- Overlay sombre (50% opacité)
+- Modal centrée (600x620px)
+- Header avec titre et bouton close
+- Info box farm destination
+- Formulaire avec champs
+- Footer avec boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsMessage** : Info farm destination
+- **OdsInput** : Champs texte/number
+- **OdsCheckbox** : Options
+- **OdsButton** : Cancel/Add
+
+## 4. HEADER MODAL
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Add un server" |
+| Bouton close | ✕ (coin droit) |
+| Séparateur | Ligne grise |
+
+## 5. INFO BOX FERME
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Message info (bleu) |
+| Fond | #E8F0FE |
+| Bordure | #0050D7 |
+| Label | "Farm de destination" |
+| Valeur | "farm-web-prod (HTTP:80 - GRA)" |
+
+## 6. CHAMPS DU FORMULAIRE
+
+### Nom du server (optionnel)
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input text |
+| Placeholder | web-server-03 |
+| Largeur | 540px |
+| Obligatoire | Non |
+
+### Address IP *
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input text |
+| Exemple | 10.0.0.13 |
+| Largeur | 350px |
+| Obligatoire | Oui |
+
+### Port
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input number |
+| Placeholder | 80 (défaut) |
+| Largeur | 170px |
+| Obligatoire | Non (hérite de la farm) |
+
+### Poids (weight)
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Input number |
+| Défaut | 1 |
+| Largeur | 170px |
+| Plage | 1 à 256 |
+
+## 7. OPTIONS (checkboxes)
+
+| Option | État défaut | Description |
+|--------|-------------|-------------|
+| Activer le server immédiatement | ☑ Coché | Server actif dès creation |
+| Server de backup | ☐ Non coché | Utilisé si tous les autres sont HS |
+| Utiliser une connection SSL | ☐ Non coché | Connection SSL vers le server |
+
+## 8. FOOTER MODAL
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Cancel | Outline (bordure grise) | Gauche |
+| Add | Primary (bleu) | Droite |
+
+## 9. VALIDATION
+| Champ | Rule |
+|-------|-------|
+| Address IP | Requis, format IPv4 ou IPv6 valide |
+| Port | Optionnel, 1-65535 |
+| Poids | 1-256 |
+
+## 10. APIS & ENDPOINTS
+- POST /ipLoadbalancing/{serviceName}/http/farm/{farmId}/server - Add server HTTP
+- POST /ipLoadbalancing/{serviceName}/tcp/farm/{farmId}/server - Add server TCP
+- POST /ipLoadbalancing/{serviceName}/udp/farm/{farmId}/server - Add server UDP
+
+

@@ -1,0 +1,37 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-datastore-order-legacy.svg
+Type: Wizard (1440x800)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Header: #000E9C (60px)
+[OK] Breadcrumb navigation
+[OK] Stepper 2 etapes
+[OK] Design system colors: Correct
+[!] Dimensions: 1440x800 (non standard height)
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Commander un datastore"
+- Breadcrumb: VMware > pcc > dc-paris-01 > Commander
+- Etape 1/2: Selection
+- Table profils storage:
+  - DS-SSD-3200: 120 EUR/mois (selected)
+  - DS-SSD-6400: 220 EUR/mois
+  - DS-HDD-8000: 80 EUR/mois
+  - DS-HDD-16000: 140 EUR/mois
+- Radio buttons pour selection
+- Selecteur quantite
+- Boutons Annuler / Suivant
+
+================================================================================

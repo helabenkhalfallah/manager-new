@@ -1,0 +1,245 @@
+# =============================================================================
+# Version: v2.0 - Single-instance (lock global)
+
+---
+
+## SINGLE-INSTANCE (1 seule execution a la fois)
+
+**Ce script traite TOUS les SVG globalement** - une seule instance autorisee.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-old-svg2txt/svg2txt.global.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Pourquoi un lock global ?
+
+Ce script n'a pas de parametre NAV1 - il traite l'ensemble de `old_manager_svg/`.
+Plusieurs instances simultanées causeraient des conflits sur les fichiers `lot-*.txt`.
+
+---
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+# PROMPT: GENERATION TXT POUR CHAQUE SVG MANQUANT
+# =============================================================================
+# Objectif: Vérifier que chaque SVG dans old_manager_svg a son fichier TXT
+#           correspondant. Si manquant, le générer via prompt_svg2txt.txt
+#
+# EXECUTION AUTONOME: Ce prompt tourne PLUSIEURS HEURES sans intervention.
+#                     Traitement par LOTS DE 5 FICHIERS pour progression visible.
+# =============================================================================
+
+---
+
+## PHASE 0: VERIFICATION LOCK GLOBAL
+
+### 0.0 Verifier qu'aucun autre process ne tourne
+
+```bash
+LOCK_FILE="/home/ubuntu/action-old-svg2txt/svg2txt.global.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process svg2txt est deja en cours"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+
+# Creer le lock
+mkdir -p /home/ubuntu/action-old-svg2txt
+echo "PID=$$ START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+
+# Trap pour nettoyage automatique
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+---
+
+## PHASE 0b: INITIALISATION (une seule fois)
+
+### 0.1 Créer le répertoire de travail
+```
+mkdir -p /home/ubuntu/action-old-svg2txt/todo
+```
+
+### 0.2 Générer les listes de référence
+```
+# Liste de tous les SVG
+find /home/ubuntu/old_manager_svg -name "*.svg" -type f | sort > /home/ubuntu/action-old-svg2txt/todo/all-svg.txt
+
+# Liste de tous les TXT existants
+find /home/ubuntu/old_manager_svg -name "*.txt" -type f | sort > /home/ubuntu/action-old-svg2txt/todo/all-txt.txt
+
+# Compter les fichiers
+wc -l /home/ubuntu/action-old-svg2txt/todo/all-svg.txt
+wc -l /home/ubuntu/action-old-svg2txt/todo/all-txt.txt
+```
+
+### 0.3 Identifier les SVG sans TXT correspondant
+Pour chaque fichier `.svg`, vérifier si le fichier `.txt` (même nom, extension différente) existe.
+Écrire la liste des SVG manquants dans:
+```
+/home/ubuntu/action-old-svg2txt/todo/svg-missing-txt.txt
+```
+
+### 0.4 Découper en lots de 5 fichiers
+Découper `svg-missing-txt.txt` en fichiers de 5 lignes:
+```
+/home/ubuntu/action-old-svg2txt/todo/lot-001.txt
+/home/ubuntu/action-old-svg2txt/todo/lot-002.txt
+/home/ubuntu/action-old-svg2txt/todo/lot-003.txt
+...
+```
+
+---
+
+## PHASE 1: TRAITEMENT AUTONOME PAR LOTS
+
+### BOUCLE PRINCIPALE (répéter jusqu'à épuisement des lots)
+
+```
+TANT QUE il existe des fichiers lot-*.txt dans action-old-svg2txt/todo/ FAIRE:
+
+    1. SELECTIONNER le premier lot disponible (lot-XXX.txt)
+
+    2. AFFICHER progression:
+       "=== TRAITEMENT LOT XXX === (X lots restants)"
+
+    3. POUR CHAQUE ligne (fichier SVG) du lot:
+
+       a) EXTRAIRE le chemin du SVG
+          Exemple: /home/ubuntu/old_manager_svg/web-cloud/hosting/page-ftp.svg
+
+       b) CALCULER le chemin TXT attendu
+          Exemple: /home/ubuntu/old_manager_svg/web-cloud/hosting/page-ftp.txt
+
+       c) VERIFIER si le TXT existe déjà
+          - SI existe: PASSER au suivant (log: "SKIP - TXT existe")
+          - SI n'existe pas: CONTINUER
+
+       d) IDENTIFIER la source Angular dans /home/ubuntu/manager/
+          - Chercher dans les archives TAR ou le code source
+          - Utiliser le nom du SVG pour déduire le composant
+
+       e) SI source trouvée:
+          - LIRE le prompt /home/ubuntu/action-old-svg2txt/prompt_svg2txt.txt
+          - ANALYSER le code Angular pour extraire les appels API
+          - GENERER le fichier TXT avec:
+            * Description de la page/composant
+            * Liste des appels API (GET, POST, PUT, DELETE)
+            * Paramètres et structures de données
+          - ECRIRE le fichier TXT
+          - LOG: "OK - TXT créé: [chemin]"
+
+       f) SI source NON trouvée:
+          - LOG: "WARN - Source non trouvée pour: [nom SVG]"
+          - AJOUTER à /home/ubuntu/action-old-svg2txt/todo/not-found.txt
+          - CONTINUER avec le fichier suivant
+
+    4. SUPPRIMER le fichier lot-XXX.txt traité
+
+    5. LOGGER dans /home/ubuntu/action-old-svg2txt/todo/progress.log:
+       "[TIMESTAMP] Lot XXX terminé - X TXT créés, Y non trouvés"
+
+    6. PASSER au lot suivant
+
+FIN BOUCLE
+```
+
+---
+
+## PHASE 2: RAPPORT FINAL
+
+Après traitement de tous les lots:
+
+```
+1. Régénérer la liste des TXT:
+   find /home/ubuntu/old_manager_svg -name "*.txt" -type f | sort > /home/ubuntu/action-old-svg2txt/todo/all-txt-final.txt
+
+2. Comparer avec la liste initiale des SVG:
+   - Nombre de SVG total
+   - Nombre de TXT générés
+   - Nombre de sources non trouvées
+
+3. Afficher le résumé:
+   === RAPPORT FINAL ===
+   SVG total:        XXX
+   TXT existants:    XXX
+   TXT générés:      XXX
+   Non trouvés:      XXX (voir not-found.txt)
+```
+
+---
+
+## REGLES CRITIQUES
+
+### INTERDICTIONS
+- NE PAS créer de script bash/python pour la décision
+- NE PAS traiter plus de 5 fichiers à la fois
+- NE PAS sauter la vérification d'existence du TXT
+- NE PAS inventer des appels API non présents dans le code source
+
+### OBLIGATIONS
+- TOUJOURS utiliser le LLM pour analyser chaque fichier
+- TOUJOURS logger la progression
+- TOUJOURS supprimer le lot traité avant de passer au suivant
+- TOUJOURS vérifier l'existence du TXT avant de le créer
+
+### REPRISE APRÈS INTERRUPTION
+Si le processus est interrompu:
+1. Les lots déjà traités sont supprimés
+2. Reprendre à partir du premier lot-XXX.txt restant
+3. Les TXT déjà générés ne seront pas recréés (vérification existence)
+
+---
+
+## STRUCTURE DES FICHIERS
+
+```
+/home/ubuntu/action-old-svg2txt/
+├── prompt_svg2txt.txt           # Prompt pour générer les TXT
+└── todo/
+    ├── all-svg.txt              # Liste complète des SVG
+    ├── all-txt.txt              # Liste des TXT (avant)
+    ├── all-txt-final.txt        # Liste des TXT (après)
+    ├── svg-missing-txt.txt      # SVG sans TXT correspondant
+    ├── lot-001.txt              # Lot de 5 fichiers à traiter
+    ├── lot-002.txt              # ...
+    ├── lot-XXX.txt              # ...
+    ├── not-found.txt            # SVG dont la source n'a pas été trouvée
+    └── progress.log             # Journal de progression
+```
+
+---
+
+## COMMANDE DE LANCEMENT
+
+```
+/check-gen
+```
+
+Cette commande lance le processus autonome qui:
+1. Initialise les listes (si pas déjà fait)
+2. Traite les lots un par un
+3. Continue jusqu'à épuisement des lots
+4. Génère le rapport final
+
+TEMPS ESTIMÉ: Plusieurs heures selon le nombre de SVG manquants.
+
+---
+
+## FIN : SUPPRESSION DU LOCK
+
+```bash
+rm -f "/home/ubuntu/action-old-svg2txt/svg2txt.global.lock"
+echo "[LOCK] Supprime - svg2txt termine"
+```

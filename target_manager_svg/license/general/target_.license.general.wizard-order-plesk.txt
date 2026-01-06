@@ -1,0 +1,54 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-plesk.svg
+Route: /license/order/plesk
+Version: v1 (2026-01-04)
+================================================================================
+
+# Plesk license order wizard page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 4-step order form
+   - Product image display
+
+# FORM STEPS
+1. Choose an IP address
+   - IP Block dropdown
+   - IP Address dropdown
+2. Choose your options
+   - Plesk Version dropdown (required)
+   - Number of domains dropdown (required)
+   - Language pack dropdown
+   - Antivirus dropdown
+   - Powerpack checkbox
+3. Choose a duration
+   - Radio buttons: 1 month / 12 months
+4. Validation
+   - Generate purchase order button
+
+# PLESK EDITIONS
+- Plesk Web Admin (10 domains)
+- Plesk Web Pro (30 domains)
+- Plesk Web Host (unlimited domains)
+
+# ADDITIONAL OPTIONS
+- Domain count: 10, 30, 100, Unlimited
+- Language pack: None, Unlimited
+- Antivirus: None, Kaspersky, Dr.Web
+- Powerpack: Advanced reseller features
+
+# API ENDPOINTS
+GET /ip - List IP blocks
+GET /ip/{ip}/license/plesk/available - Check license availability
+GET /license/plesk/orderableVersions - Get available versions
+GET /license/plesk/options - Get additional options
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/plesk - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

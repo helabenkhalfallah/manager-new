@@ -1,0 +1,47 @@
+{
+  "title": "Quantum Computing",
+  "description": "Quantum computing services.",
+  "loading": "Loading...",
+  "tabs": {
+    "general": "Overview",
+    "jobs": "Jobs",
+    "logs": "Logs",
+    "metrics": "Metrics",
+    "settings": "Settings"
+  },
+  "empty": "No quantum jobs",
+  "create": "Create a job",
+  "noProject": {
+    "title": "No project selected",
+    "description": "Select a project to access quantum computing."
+  },
+  "logs": {
+    "title": "Logs",
+    "filterAll": "All logs",
+    "empty": "No logs"
+  },
+  "metrics": {
+    "title": "Metrics",
+    "last24h": "Last 24 hours",
+    "last7d": "Last 7 days",
+    "last30d": "Last 30 days",
+    "creditsUsed": "Credits used",
+    "jobsExecuted": "Jobs executed",
+    "avgDuration": "Average duration",
+    "byProvider": "By provider"
+  },
+  "settings": {
+    "title": "Settings",
+    "saved": "Settings saved",
+    "general": "General",
+    "defaultProvider": "Default provider",
+    "automation": "Automation",
+    "autoShutdown": "Auto shutdown",
+    "autoShutdownDesc": "Automatically stop inactive jobs",
+    "shutdownAfter": "Shutdown after (minutes)",
+    "notifications": "Notifications",
+    "enableNotifications": "Enable notifications",
+    "creditAlert": "Credit alert",
+    "save": "Save"
+  }
+}

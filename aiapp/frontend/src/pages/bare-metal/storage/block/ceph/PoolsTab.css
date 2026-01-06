@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK CEPH POOLSTAB - Tab styles
+   ============================================================ */
+
+.pools-tab { padding: 0; }
+.pools-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.pools-tab .info-text { color: #666; }

@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-nsx-add.svg
+Type: Component (Modal) - 550x500
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal autonome
+[OK] Dimensions: 550x500
+[OK] Header: #F3F4F6
+[OK] Shadow filter applied
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Ajouter un NSX Edge"
+- Formulaire:
+  - Dropdown Datacenter
+  - Taille: Medium / Large (selected) / X-Large
+  - Radio buttons pour selection
+  - Services a activer: NAT (checked), Firewall (checked), VPN IPSec, Load Balancer
+  - Facturation: Horaire / Mensuel (selected, -20%)
+- Boutons Annuler / Ajouter
+
+================================================================================

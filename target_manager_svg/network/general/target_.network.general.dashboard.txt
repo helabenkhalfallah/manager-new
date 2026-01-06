@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.network.general.dashboard.svg
+Route:   /network/general (or /network)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example           | API Source                      |
+|-----------------------|---------------------------------|
+| 312 IPs               | GET /ip → count                 |
+| 24 blocks             | GET /ip → count(unique blocks)  |
+| 3 vRack               | GET /vrack → count              |
+| 24 services           | Aggregated from vRack services  |
+| 5 Load Balancers      | GET /ipLoadbalancing → count    |
+| 2 CDN services        | GET /cdn/dedicated → count      |
+| 1 OVHcloud Connect    | GET /ovhCloudConnect → count    |
+| 4 VPN tunnels         | GET /me/ovhAccount → count      |
+| Anti-DDoS Active      | GET /ip (VAC protection status) |
+| 2 Game protected IPs  | GET /ip/game → count            |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - Header OVH (Network active) - height: 50px
+2. NAV2 - Sub-header (General active) - height: 40px
+3. FULL WIDTH content (no sidebar) - width: 1392px
+
+SECTIONS
+- Page Header: Title + Region filter dropdown
+- Service Cards Grid: 8 cards (4x2) for each network service type
+  - Row 1: Subnet, vRack, Load Balancer, CDN
+  - Row 2: OVHcloud Connect, VPN, Anti-DDoS VAC, Anti-DDoS Game
+- Guides Section: Quick links to documentation
+
+INTERACTIONS
+- Click service card → Navigate to /network/{service}
+- Click region filter → Filter services by region
+- Click guide link → Open documentation
+
+API ENDPOINTS
+GET /ip - List IP addresses and blocks
+GET /vrack - List vRack private networks
+GET /ipLoadbalancing - List Load Balancer services
+GET /cdn/dedicated - List CDN services
+GET /ovhCloudConnect - List OVHcloud Connect services
+GET /ip/game - List Game DDoS protected IPs
+
+================================================================================

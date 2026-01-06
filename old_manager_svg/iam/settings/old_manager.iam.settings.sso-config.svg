@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">IAM</text>
+  <rect x="105" y="46" width="30" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Identites</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Policies</text>
+  <text x="190" y="75" class="text-muted" font-size="14">Cles API</text>
+  <text x="265" y="75" class="text-primary" font-size="14" font-weight="600">Parametres</text>
+  <rect x="260" y="85" width="75" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(20, 20)">
+      <text x="0" y="0" class="text-dark" font-size="18" font-weight="600">Configuration SSO</text>
+      <text x="0" y="25" class="text-muted" font-size="12">Authentification unique avec SAML 2.0</text>
+
+      <!-- Status badge -->
+      <rect x="0" y="45" width="70" height="24" rx="12" class="bg-success"/>
+      <text x="35" y="61" class="text-success" font-size="11" text-anchor="middle">Active</text>
+
+      <!-- Info banner -->
+      <g transform="translate(0, 90)">
+        <rect x="0" y="0" width="1352" height="60" rx="6" class="bg-info"/>
+        <text x="20" y="25" class="text-info" font-size="12">Votre compte OVHcloud (ab12345-ovh) est configure pour l'authentification SSO.</text>
+        <text x="20" y="45" class="text-info" font-size="12">Les utilisateurs peuvent se connecter via votre fournisseur d'identite.</text>
+      </g>
+
+      <!-- SSO Configuration details -->
+      <g transform="translate(0, 175)">
+        <rect x="0" y="0" width="680" height="300" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="20" y="30" class="text-dark" font-size="15" font-weight="700">Fournisseur d'identite</text>
+
+        <text x="20" y="70" class="text-muted" font-size="11">URL du service SSO</text>
+        <text x="20" y="90" class="text-primary" font-size="12">https://sso.company.com/saml2/idp</text>
+
+        <line x1="20" y1="110" x2="660" y2="110" class="divider"/>
+        <text x="20" y="135" class="text-muted" font-size="11">Date de creation</text>
+        <text x="20" y="155" class="text-dark" font-size="12">15/03/2024</text>
+
+        <line x1="20" y1="175" x2="660" y2="175" class="divider"/>
+        <text x="20" y="200" class="text-muted" font-size="11">Derniere mise a jour</text>
+        <text x="20" y="220" class="text-dark" font-size="12">20/12/2025</text>
+
+        <line x1="20" y1="240" x2="660" y2="240" class="divider"/>
+        <text x="20" y="265" class="text-muted" font-size="11">Certificat</text>
+        <text x="20" y="285" class="text-dark" font-size="12">Valide jusqu'au 15/03/2027</text>
+
+        <!-- OVHcloud SAML Endpoints -->
+        <rect x="700" y="0" width="652" height="300" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="720" y="30" class="text-dark" font-size="15" font-weight="700">Endpoints OVHcloud</text>
+
+        <text x="720" y="70" class="text-muted" font-size="11">Entity ID</text>
+        <text x="720" y="90" class="text-dark" font-size="11">https://www.ovh.com/auth/saml/metadata</text>
+
+        <line x1="720" y1="110" x2="1332" y2="110" class="divider"/>
+        <text x="720" y="135" class="text-muted" font-size="11">ACS URL</text>
+        <text x="720" y="155" class="text-dark" font-size="11">https://www.ovh.com/auth/saml/acs</text>
+
+        <line x1="720" y1="175" x2="1332" y2="175" class="divider"/>
+        <text x="720" y="200" class="text-muted" font-size="11">Single Logout URL</text>
+        <text x="720" y="220" class="text-dark" font-size="11">https://www.ovh.com/auth/saml/slo</text>
+
+        <line x1="720" y1="240" x2="1332" y2="240" class="divider"/>
+        <rect x="720" y="260" width="180" height="32" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="810" y="281" class="text-primary" font-size="12" text-anchor="middle">Telecharger metadata</text>
+      </g>
+
+      <!-- Actions -->
+      <g transform="translate(0, 500)">
+        <rect x="0" y="0" width="150" height="42" rx="4" class="bg-primary"/>
+        <text x="75" y="27" class="text-white" font-size="13" text-anchor="middle">Modifier</text>
+
+        <rect x="170" y="0" width="150" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="245" y="27" class="text-muted" font-size="13" text-anchor="middle">Voir details</text>
+
+        <rect x="340" y="0" width="150" height="42" rx="4" fill="#FFFFFF" stroke="#DC2626"/>
+        <text x="415" y="27" fill="#DC2626" font-family="'Source Sans Pro', sans-serif" font-size="13" text-anchor="middle">Supprimer</text>
+      </g>
+    </g>
+  </g>
+</svg>

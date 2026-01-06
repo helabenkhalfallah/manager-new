@@ -1,0 +1,48 @@
+# Cahier des Charges : web-cloud/domains - Informations Generales
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page details domain
+- **URL** : /domain/{domain}/information
+- **Objectif** : Afficher toutes les infos du domain
+
+## 2. STRUCTURE PAGE
+- Breadcrumb
+- Titre page
+- Carte informations
+
+## 3. SECTION INFORMATIONS DOMAINE
+### Colonne gauche
+| Champ | Valeur exemple |
+|-------|----------------|
+| Nom du domain | exemple.com |
+| Statut | Badge "Active" vert |
+| Date de creation | 15/03/2020 |
+| Date d'expiration | 15/03/2025 |
+| Registrar | OVH |
+
+### Colonne droite
+| Champ | Valeur exemple |
+|-------|----------------|
+| Extension | .com |
+| Verrouillage transfert | Badge "Verrouillé" vert |
+| DNS Zone | OVHcloud |
+| DNSSEC | Badge "Active" vert |
+| Renouvellement | Automatique |
+
+## 4. SECTION SERVEURS DNS
+| Colonne | Exemple |
+|---------|---------|
+| Serveur | dns1.ovh.net |
+| IP | 213.251.128.136 |
+
+## 5. BOUTONS ACTION
+| Bouton | Label |
+|--------|-------|
+| Secondary | "Edit les DNS" |
+| Secondary | "Changer le propriétaire" |
+| Secondary | "Renouveler" |
+
+## 6. APIS & ENDPOINTS
+- GET /domain/{domain} - Infos domain
+- GET /domain/{domain}/nameServer - Serveurs DNS
+- PUT /domain/{domain} - Edit domain

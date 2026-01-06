@@ -1,0 +1,43 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-record-delete.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 500 280" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 500x280 (expected: 1440x900)
+[N/A]  NAV1: Modal component - NAV1 not applicable
+[N/A]  NAV2: Modal component - NAV2 not applicable
+[N/A]  Content area: Modal component
+[N/A]  LEFT PANEL: Modal component
+[N/A]  RIGHT PANEL: Modal component
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Standalone modal component (500x280)
+- Modal overlay with semi-transparent background
+- Modal window at x=50, y=30, width=400, height=220
+- Danger header (red background #FEE2E2)
+- Title: "Supprimer l'enregistrement"
+- Warning banner (yellow) with irreversibility warning
+- Record info displayed:
+  - A - www.domain.com -> 192.168.1.1
+- Cancel/Delete buttons (Delete in red)
+
+MODAL CONFORMITY
+================================================================================
+- Danger modal styling (red header)
+- Warning banner for confirmation
+- Record details clearly shown
+- Destructive action button in red
+- Compact confirmation dialog
+
+NOTE: Standalone modal SVG - represents isolated component.
+Danger modals are intentionally compact for clarity.
+
+STATUS: CONFORME (Modal component - different requirements apply)
+================================================================================

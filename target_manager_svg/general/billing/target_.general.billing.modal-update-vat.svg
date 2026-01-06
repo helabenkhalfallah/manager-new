@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380">
+  <defs>
+    <style>
+      .bg-overlay { fill: rgba(0, 0, 0, 0.5); }
+      .bg-white { fill: #FFFFFF; }
+      .bg-input { fill: #FFFFFF; }
+      .bg-error { fill: #FEE2E2; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .border-input { stroke: #E5E7EB; stroke-width: 1; }
+      .border-focus { stroke: #0050D7; stroke-width: 2; }
+      .border-error { stroke: #FECACA; stroke-width: 1; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .btn-outline { stroke: #0050D7; stroke-width: 1; fill: #FFFFFF; }
+      .btn-primary { fill: #0050D7; }
+      .btn-disabled { fill: #9CA3AF; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-hint { fill: #9CA3AF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #991B1B; font-family: 'Source Sans Pro', sans-serif; }
+      .icon-error { fill: #DC2626; }
+      .icon-close { fill: #6B7280; }
+      .shadow { filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.1)); }
+    </style>
+  </defs>
+
+  <!-- Background overlay (semi-transparent) -->
+  <rect width="560" height="380" class="bg-overlay"/>
+
+  <!-- Modal Container (480px x 320px, centered) -->
+  <g transform="translate(40, 30)" class="shadow">
+    <rect x="0" y="0" width="480" height="320" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="480" height="320" rx="8" class="border"/>
+
+    <!-- Header -->
+    <rect x="0" y="0" width="480" height="60" rx="8" class="bg-white"/>
+    <text x="24" y="38" class="text-dark" font-size="18" font-weight="600">Update VAT number</text>
+
+    <!-- Close button -->
+    <g transform="translate(436, 18)">
+      <rect x="0" y="0" width="28" height="28" rx="4" fill="transparent"/>
+      <text x="14" y="20" class="icon-close" font-size="24" text-anchor="middle">×</text>
+    </g>
+
+    <line x1="0" y1="60" x2="480" y2="60" class="divider"/>
+
+    <!-- Body -->
+    <g transform="translate(24, 80)">
+      <!-- Description -->
+      <text x="0" y="0" class="text-muted" font-size="13">
+        <tspan x="0" dy="0">Enter your company VAT identification number.</tspan>
+        <tspan x="0" dy="18">This will be used for invoicing purposes.</tspan>
+      </text>
+
+      <!-- Label -->
+      <text x="0" y="55" class="text-dark" font-size="12" font-weight="500">VAT number</text>
+
+      <!-- Input field -->
+      <rect x="0" y="65" width="432" height="44" rx="6" class="bg-input border-input"/>
+      <text x="16" y="93" class="text-dark" font-size="14">FR 12 345678901</text>
+
+      <!-- Hint -->
+      <text x="0" y="128" class="text-hint" font-size="11">Format: Country code followed by numbers (e.g., FR 12345678901)</text>
+    </g>
+
+    <!-- Footer -->
+    <g transform="translate(24, 260)">
+      <!-- Cancel button -->
+      <rect x="276" y="0" width="90" height="40" rx="4" class="btn-outline"/>
+      <text x="321" y="26" class="text-primary" font-size="13" text-anchor="middle">Cancel</text>
+
+      <!-- Save button -->
+      <rect x="378" y="0" width="78" height="40" rx="4" class="btn-primary"/>
+      <text x="417" y="26" class="text-white" font-size="13" text-anchor="middle">Save</text>
+    </g>
+  </g>
+
+  <!-- ============ VARIANT: Error State (commented) ============ -->
+  <!--
+  <g transform="translate(24, 155)">
+    <rect x="0" y="0" width="432" height="44" rx="6" fill="#FEE2E2" stroke="#FECACA"/>
+    <g transform="translate(12, 12)">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="#DC2626" stroke-width="2"/>
+      <line x1="10" y1="6" x2="10" y2="11" stroke="#DC2626" stroke-width="2"/>
+      <circle cx="10" cy="14" r="1" fill="#DC2626"/>
+    </g>
+    <text x="40" y="27" class="text-error" font-size="12">Invalid VAT format. Expected: XX 123456789</text>
+  </g>
+  -->
+
+  <!-- ============ VARIANT: Loading State (commented) ============ -->
+  <!--
+  <rect x="378" y="260" width="78" height="40" rx="4" class="btn-disabled"/>
+  <text x="417" y="286" class="text-white" font-size="13" text-anchor="middle">Saving...</text>
+  -->
+
+</svg>

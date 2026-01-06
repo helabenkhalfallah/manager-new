@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-iam-activation.svg
+Route:   /public-cloud/containers/rancher/{rancherId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| (none - static content)  | N/A                                           |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 550px, Height: 500px
+- Border radius: 8px
+- Drop shadow
+
+# MODAL HEADER
+- Title: "Activer l'authentification via OVHcloud IAM"
+- Close button (×) top right
+
+# DESCRIPTION
+- Explains IAM authentication feature
+- Users connect via OVHcloud IAM SSO
+- External link: "Documentation OVHcloud IAM ↗"
+
+# BULLET POINTS
+- "Lors de l'activation de l'authentification OVHcloud IAM dans Rancher :"
+  - Les users locaux resteront toujours fonctionnels
+  - Vous pourrez continuer à vous connecter avec vos comptes Rancher habituels
+
+# WARNING BOX
+- Background: warning yellow (#FEF3C7)
+- Border: warning orange (#F59E0B)
+- Title: "Limitation connue :"
+- Content:
+  - Explains issue with admin password regeneration when IAM enabled
+  - Temporary loss of IAM root user login
+  - Solution: login with local "admin" user to fix
+
+# BUTTONS
+| Button  | Type    | Position |
+|---------|---------|----------|
+| Cancel  | Ghost   | Left     |
+| Activer | Primary | Right    |
+
+# INTERACTIONS
+- Click × → Close modal
+- Click documentation link → Open docs in new tab
+- Click "Cancel" → Close without action
+- Click "Activer" → Enable IAM authentication
+
+# API ENDPOINTS
+PUT /cloud/project/{serviceName}/rancher/{rancherId}/iam
+
+================================================================================

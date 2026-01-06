@@ -1,0 +1,66 @@
+# Cahier des Charges : bare-metal/dedicated - Modal Créer Intervention
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Créer une intervention
+- **Type** : Modal formulaire complet
+- **Objectif** : Demander une intervention datacenter
+
+## 2. STRUCTURE MODAL
+- Modal blanche (700x750px)
+- Header avec titre + bouton fermer
+- Warning banner
+- Sélection type intervention
+- Composant concerné
+- Description problème
+- Contact pour intervention
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsMessage** : Warning (fond jaune)
+- **OdsTile** : Types intervention (3)
+- **OdsSelect** : Composant concerné
+- **OdsTextarea** : Description problème
+- **OdsInput** : Email, Téléphone
+- **OdsButton** : Annuler (outline), Créer l'intervention (primary)
+
+## 4. HEADER
+- **Titre** : "Créer une intervention"
+- **Bouton fermer** : ×
+
+## 5. WARNING BANNER
+Fond jaune avec bordure orange :
+- "⚠️ Une intervention datacenter sera planifiée."
+- "Un technicien OVH interviendra sur votre serveur physique."
+
+## 6. TYPE D'INTERVENTION
+| Type | Description | État |
+|------|-------------|------|
+| 🔧 Matériel | Remplacement composant | ✅ Sélectionné |
+| 🖥️ KVM physique | Accès console sur site | - |
+| 📋 Autre | Demande spéciale | - |
+
+## 7. COMPOSANT CONCERNÉ
+- **Label** : "Composant concerné *"
+- **Select** : "Disk dur" ▼
+- **Largeur** : 300px
+
+## 8. DESCRIPTION
+- **Label** : "Description du problème *"
+- **Description** : "Décrivez précisément le problème rencontré"
+- **Textarea** (640x120px) : "Ex: Le Disk /dev/sda présente des erreurs SMART..."
+
+## 9. CONTACT
+| Champ | Valeur | Largeur |
+|-------|--------|---------|
+| Email | admin@example.com | 300px |
+| Téléphone | +33 6 12 34 56 78 | 310px |
+
+## 10. BOUTONS
+- **Annuler** : Outline, ferme la modal
+- **Créer l'intervention** : Primary, soumet la demande
+
+## 11. APIS & ENDPOINTS
+- POST /dedicated/server/{serviceName}/intervention
+  - Body: { type, component, description, email, phone }
+  - Crée une intervention datacenter

@@ -1,0 +1,83 @@
+# Cahier des Charges : public-cloud/databases - Onglet Users
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Databases - Onglet Users
+- **Type** : Page onglet listing
+- **Objectif** : Gérer les Users d'un service DB
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec Databases actif
+- Breadcrumb
+- Header service avec badges
+- Onglets (Users actif)
+- Bouton créer User
+- Tableau des Users
+- ActionMenu ouvert
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : Onglets avec Users actif
+- **OdsButton** : "+ Créer un User" (primaire)
+- **OdsTable** : Liste des Users
+- **OdsBadge** : Rôle (Superuser, Read/Write, Read Only)
+- **OdsBadge** : Statut (Actif)
+- **OdsActionMenu** : Actions par User
+
+## 4. TITRE
+"prod-postgresql"
+
+## 5. ONGLETS
+| Onglet | État |
+|--------|------|
+| Aperçu général | Inactif |
+| Users | Actif (souligné bleu) |
+| Bases de données | Inactif |
+| Répliques | Inactif |
+| Backups | Inactif |
+| Métriques | Inactif |
+| Logs | Inactif |
+
+## 6. TABLEAU USERS
+### Colonnes
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Nom d'User | Texte bold | Identifiant |
+| Rôle | Badge | Niveau d'accès |
+| Bases autorisées | Texte | Liste des bases |
+| Créé le | Date | Date création |
+| Statut | Badge pill | Actif/Inactif |
+| Actions | Menu ⋮ | ActionMenu |
+
+### Badges Rôle
+| Rôle | Style |
+|------|-------|
+| Superuser | Badge bleu (#DBEAFE, #1E40AF) |
+| Read/Write | Badge gris (#F3F4F6) |
+| Read Only | Badge gris (#F3F4F6) |
+
+### Données exemple
+| User | Rôle | Bases | Créé le | Statut |
+|-------------|------|-------|---------|--------|
+| admin | Superuser | Toutes | 15/12/2024 | Actif |
+| app_user | Read/Write | production, staging | 18/12/2024 | Actif |
+| readonly_user | Read Only | analytics | 20/12/2024 | Actif |
+
+## 7. ACTION MENU (ouvert)
+| Action | Type |
+|--------|------|
+| Modifier les droits | Standard |
+| Réinitialiser mot de passe | Standard |
+| Supprimer | Danger (rouge) |
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/service/{serviceId}/user
+  - Liste des Users
+- POST /cloud/project/{projectId}/database/service/{serviceId}/user
+  - Créer un User
+- PUT /cloud/project/{projectId}/database/service/{serviceId}/user/{userId}
+  - Modifier un User
+- DELETE /cloud/project/{projectId}/database/service/{serviceId}/user/{userId}
+  - Supprimer un User
+- POST /cloud/project/{projectId}/database/service/{serviceId}/user/{userId}/credentials/reset
+  - Réinitialiser mot de passe

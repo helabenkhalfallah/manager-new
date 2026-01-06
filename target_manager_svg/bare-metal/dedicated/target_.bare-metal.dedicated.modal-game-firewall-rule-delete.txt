@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-game-firewall-rule-delete.svg
+Route: /bare-metal/ip/{ip}/game/rule/{ruleId}/delete (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| UDP: 27015 - 27015             | GET /ip/{ip}/game/{ipOnGame}/rule/{id} → protocol, port.from, port.to |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "Delete Rule" (danger style - red accent)
+- Body:
+  - Confirmation question
+  - Rule details: Protocol + Port range
+- Footer: Cancel / Delete (red) buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Cancel → Close modal
+- Click Delete → Delete rule, refresh list
+
+# API ENDPOINTS
+DELETE /ip/{ip}/game/{ipOnGame}/rule/{id}
+  - Delete game firewall rule
+
+================================================================================

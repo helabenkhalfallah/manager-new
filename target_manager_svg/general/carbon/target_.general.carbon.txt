@@ -1,0 +1,73 @@
+# Cahier des Charges : home/carvoucher - Empreinte Carbone
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Carbon footprint
+- **URL** : /home/carbon
+- **Objectif** : Download le bilan carbone des services Cloud
+
+## 2. STRUCTURE PAGE
+- Sidebar avec menu Mon account
+- Breadcrumb (Accueil > Mon carbon footprint)
+- Titre et description
+- Section formule de calcul (3 icônes)
+- Liste des services inclus
+- Bouton téléloading
+- Encart "Voucher à srefund"
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Titre, descriptions
+- **OdsIcon** : Fabrication, Électricité, Opérations
+- **OdsButton** : Download (primary)
+- **OdsCard** : Encart "Voucher à srefund"
+
+## 4. SIDEBAR MENU
+| Item | Lien |
+|------|------|
+| Mon account | /account |
+| Mes services | /services |
+| Mes invoices | /billing |
+| Mes moyens de payment | /payment-method |
+| Mes orders | /orders |
+| Mes contacts | /contacts |
+| Support | /support |
+| Carbon footprint | /carvoucher (actif) |
+
+## 5. FORMULE CALCUL
+| Composante | Icône | Description |
+|------------|-------|-------------|
+| Fabrication | 🏭 | Production des équipements |
+| Électricité | ⚡ | Consommation énergétique |
+| Opérations | ⚙️ | Opérations annexes |
+| **Résultat** | 🌍 | Émissions de gaz à effet de serre |
+
+## 6. SERVICES INCLUS
+| Type | Description |
+|------|-------------|
+| Hosted Private Cloud | Services VMware |
+| Infrastructure Baremetal | Serveurs dédiés |
+| Public Cloud | Instances cloud |
+
+Note : Pour lesquels l'user est **contact invoicing**.
+
+## 7. ACTION PRINCIPALE
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Download mon empreinte de novembre" |
+| Icône | ⬇ |
+| Style | Primary bleu |
+| Format | PDF |
+
+## 8. ENCART BON À SAVOIR
+| Engagement | Description |
+|------------|-------------|
+| Watercooling | Refroidissement par eau |
+| Énergie renouvelable | 100% en Europe |
+| Recyclage | Équipements recyclés |
+| PUE | Moyenne de 1.2 |
+
+## 9. APIS & ENDPOINTS
+- GET /me/carbonEmission - Données carbone
+- GET /me/carbonEmission/report - Téléloading rapport
+
+

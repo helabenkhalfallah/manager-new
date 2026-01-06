@@ -1,0 +1,26 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-vsphere-users.svg
+Type: Full page (1440x850)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Dimensions: 1440x850 (height 50px short)
+- Header: height=60px (should be 50px)
+- Breadcrumb: present (OK)
+- Table styling conforme
+
+STRUCTURE:
+- Header OVH present
+- Breadcrumb navigation
+- Tabs vSphere Users / IAM OVHcloud
+- Users datagrid with action menu
+
+REMARQUES:
+- Height 850px au lieu de 900px
+- Header 60px au lieu de 50px
+================================================================================

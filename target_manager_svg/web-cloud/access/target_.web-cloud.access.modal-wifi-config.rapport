@@ -1,0 +1,39 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.modal-wifi-config.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions reduites attendues)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 600 520" width="600" height="520"
+- Attendu pour modal: Variable selon contenu
+- Statut: CONFORME (modal)
+
+STRUCTURE MODAL:
+- Overlay present: OUI (rect bg-overlay)
+- Modal container: OUI (rect x=50 y=30 width=500 height=460)
+- Header: OUI (rect x=50 y=30 height=50)
+- Titre: "Configuration WiFi"
+- Bouton fermeture (x): OUI
+- Boutons action: OUI (Cancel + Save)
+
+DESIGN SYSTEM:
+- Couleurs conformes: OUI
+- Police Source Sans Pro: OUI
+- Radius boutons (rx=4): OUI
+- Radius modal (rx=8): OUI
+
+CONTENU SPECIFIQUE:
+- Selecteur bande frequence (tabs): OUI (2.4 GHz, 5 GHz)
+- Champs formulaire: OUI (SSID, Securite, Cle, Canal)
+- Dropdown type securite: OUI
+- Toggle afficher mot de passe: OUI
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Type modal - ne s'applique pas aux criteres full-page
+================================================================================

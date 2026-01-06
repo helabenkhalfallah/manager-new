@@ -1,0 +1,50 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal.dynhost-add.svg
+Date: 2026-01-05
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE NAV1 (Header OVH)
+   [WARN] NAV1 present mais non-standard (height=60px au lieu de 50px)
+   [WARN] Couleur header: #000E9C - Conforme mais structure simplifiee
+
+3. STRUCTURE NAV2 (Sous-header)
+   [WARN] NAV2 absent - remplace par left panel simplifie
+
+4. STRUCTURE CONTENT
+   [WARN] Structure non-standard - Left panel 240px au lieu de 280px
+   [WARN] Modal overlay sur right panel uniquement
+
+5. STRUCTURE MODAL
+   [OK] Modal avec overlay partiel
+   [OK] Largeur modal: 600px - Conforme
+   [OK] Hauteur modal: 600px - Conforme
+   [OK] Header modal avec titre et bouton fermer
+   [OK] Footer avec boutons Annuler/Creer
+   [OK] Contenu: formulaire creation DynHost
+
+6. ELEMENTS VISUELS
+   [OK] Box info bleue explicative DynHost
+   [OK] Champ sous-domain avec suffixe .example.com
+   [OK] Champ adresse IP actuelle
+   [OK] Champ identifiant DynHost (auto-genere)
+   [OK] Champ mot de passe avec bouton Generer
+   [OK] Info URL de mise a jour
+
+7. COULEURS
+   [OK] bg-muted: #F9FAFB
+   [OK] bg-white: #FFF
+   [OK] btn-primary: #0050D7
+   [OK] input border: #D1D5DB
+   [OK] text-primary: #0050D7
+
+================================================================================
+VERDICT: CONFORME PARTIEL
+- Modal: CONFORME
+- Page background: NON-STANDARD (structure legacy avec header 60px)
+================================================================================

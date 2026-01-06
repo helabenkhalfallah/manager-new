@@ -1,0 +1,27 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.policies.ovh-policies.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME
+
+ANALYSE:
+- viewBox: "0 0 1440 900" - CONFORME
+- Dimensions: 1440x900 - CONFORME
+- NAV1: height=50px, background=#000E9C - CONFORME
+- NAV2: y=50, height=40px, background=#FFFFFF - CONFORME
+- Type: Page sans LEFT/RIGHT PANELS (dashboard style)
+
+DETAILS:
+Ce SVG utilise le nouveau format correct avec:
+- NAV1 a 50px de hauteur avec fond bleu OVH
+- NAV2 a y=50 avec 40px de hauteur
+- Contenu principal commence a y=105
+
+Note: Cette page n'utilise pas la structure LEFT/RIGHT PANEL standard
+car c'est une page de type dashboard avec contenu pleine largeur, ce qui
+est acceptable pour ce type de vue.
+
+================================================================================

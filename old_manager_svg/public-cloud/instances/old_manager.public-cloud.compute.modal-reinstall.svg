@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <g transform="translate(370, 150)" class="modal-shadow">
+    <rect x="0" y="0" width="700" height="580" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="700" height="580" rx="8" class="border"/>
+
+    <!-- Warning Header -->
+    <rect x="0" y="0" width="700" height="60" rx="8" fill="#FEF3C7"/>
+    <rect x="0" y="52" width="700" height="8" fill="#FEF3C7"/>
+    <circle cx="35" cy="30" r="16" fill="#D97706"/>
+    <text x="35" y="36" class="text-white" font-size="16" text-anchor="middle" font-weight="600">!</text>
+    <text x="65" y="37" class="text-warning" font-size="16" font-weight="600">Reinstaller l'instance</text>
+
+    <g transform="translate(655, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">x</text>
+    </g>
+
+    <g transform="translate(25, 80)">
+      <!-- Instance info -->
+      <rect x="0" y="0" width="650" height="50" rx="6" fill="#F9FAFB"/>
+      <text x="20" y="20" class="text-muted" font-size="12">Instance</text>
+      <text x="20" y="38" class="text-dark" font-size="14" font-weight="500">web-server-prod (GRA11) - B2-15</text>
+
+      <!-- Warning -->
+      <rect x="0" y="70" width="650" height="55" rx="6" fill="#FEE2E2"/>
+      <text x="20" y="92" fill="#DC2626" font-size="12" font-family="Source Sans Pro">Attention : La reinstallation effacera toutes les donnees sur le disque local.</text>
+      <text x="20" y="112" fill="#DC2626" font-size="12" font-family="Source Sans Pro">Les volumes Block Storage attaches ne seront pas affectes.</text>
+
+      <!-- Image selection -->
+      <g transform="translate(0, 145)">
+        <text x="0" y="0" class="text-dark" font-size="13" font-weight="500">Selectionnez une image</text>
+        <rect x="0" y="15" width="650" height="42" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="15" y="41" class="text-dark" font-size="13">Ubuntu 22.04 LTS</text>
+        <text x="620" y="41" class="text-muted" font-size="12">▾</text>
+      </g>
+
+      <!-- Image list dropdown -->
+      <g transform="translate(0, 210)">
+        <rect x="0" y="0" width="650" height="120" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <rect x="0" y="0" width="650" height="30" fill="#E8F0FE" rx="4"/>
+        <rect x="0" y="26" width="650" height="4" fill="#E8F0FE"/>
+        <text x="15" y="20" class="text-primary" font-size="12">Ubuntu 22.04 LTS</text>
+        <text x="15" y="50" class="text-dark" font-size="12">Ubuntu 24.04 LTS</text>
+        <text x="15" y="75" class="text-dark" font-size="12">Debian 12</text>
+        <text x="15" y="100" class="text-dark" font-size="12">Rocky Linux 9</text>
+      </g>
+
+      <!-- SSH Key -->
+      <g transform="translate(0, 350)">
+        <text x="0" y="0" class="text-dark" font-size="13" font-weight="500">Cle SSH</text>
+        <rect x="0" y="15" width="650" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="15" y="41" class="text-dark" font-size="13">my-ssh-key</text>
+        <text x="620" y="41" class="text-muted" font-size="12">▾</text>
+      </g>
+
+      <!-- Checkbox -->
+      <g transform="translate(0, 425)">
+        <rect x="0" y="0" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="30" y="14" class="text-dark" font-size="12">Je confirme avoir sauvegarde mes donnees importantes</text>
+      </g>
+    </g>
+
+    <!-- Action buttons -->
+    <g transform="translate(25, 510)">
+      <rect x="0" y="0" width="120" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="27" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+      <rect x="530" y="0" width="120" height="42" rx="4" fill="#DC2626"/>
+      <text x="590" y="27" class="text-white" font-size="13" text-anchor="middle">Reinstaller</text>
+    </g>
+  </g>
+</svg>

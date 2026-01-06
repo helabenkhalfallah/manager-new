@@ -1,0 +1,49 @@
+# Cahier des Charges : web-cloud/hosting - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Page vide / onboarding
+- **Objectif** : Inviter à Orderr un hébergement
+- **Contexte** : Aucun hébergement existant
+
+## 2. LAYOUT & STRUCTURE
+- Icône centrale grande
+- Titre accrocheur
+- Description avantages
+- Bouton CTA
+- Grille offres disponibles
+
+## 3. COMPOSANTS UI
+- **OdsIcon** : Icône web (grande)
+- **OdsText** : Titre + description
+- **OdsButton** : "Orderr un hébergement" (primaire)
+- **OdsCard** : 3 cartes offres
+
+## 4. ZONE CENTRALE
+- Icône : Globe web (fond bleu clair)
+- Titre : "Hébergement Mutualisé"
+- Description : "Créez votre Project web en quelques minutes. Publiez votre blog, votre site internet professionnel ou votre boutique en ligne avec nos hébergements évolutifs."
+
+## 5. CTA
+- Bouton : "Orderr un hébergement" (bleu primaire, large)
+
+## 6. CARTES OFFRES
+### Starter
+- Storage : 100 Go
+- Sites : 10
+- BDD : 1
+- Prix : 2,99 € HT/mois
+
+### Perso
+- Storage : 250 Go
+- Sites : Illimités
+- BDD : 2
+- Prix : 4,99 € HT/mois
+
+### Performance
+- Storage : 500 Go SSD
+- Sites : Illimités
+- Ressources garanties
+- Prix : 9,99 € HT/mois
+
+## 7. APIS & ENDPOINTS
+- Redirection vers : /order/webhosting

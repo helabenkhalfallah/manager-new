@@ -1,0 +1,87 @@
+# Cahier des Charges : home/support - Créer un nouveau ticket
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page formulaire multi-étapes
+- **URL** : /support/tickets/new
+- **Objectif** : Créer un ticket de support
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 800px |
+
+## 3. LAYOUT
+| Zone | Largeur | Contenu |
+|------|---------|---------|
+| Formulaire | 800px | Création ticket |
+| Sidebar | 290px | Aide et ressources |
+
+## 4. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Mon compte › Support › Nouveau ticket
+- **OdsLink** : Retour
+- **OdsCard** : Container formulaire + sidebar
+- **OdsButton** : Cards catégorie (radio)
+- **OdsSelect** : Sélection service
+- **OdsInput** : Sujet
+- **OdsTextarea** : Description
+- **OdsButton** : Actions
+
+## 5. NAVIGATION RETOUR
+| Élément | Description |
+|---------|-------------|
+| Texte | "← Retour" |
+| Style | Lien bleu |
+| Action | Retour liste tickets |
+
+## 6. ÉTAPE 1 : CATÉGORIE
+| Catégorie | Icône | Description | État |
+|-----------|-------|-------------|------|
+| Serveur dédié | 🖥️ | Problème hardware, Network... | Sélectionné (bleu) |
+| Cloud | ☁️ | VPS, Public Cloud... | Non sélectionné |
+| Web | 🌐 | Hébergement, Domain... | Non sélectionné |
+
+### Style cards catégorie
+| Propriété | Sélectionné | Non sélectionné |
+|-----------|-------------|-----------------|
+| Background | #0050D7 | Blanc |
+| Texte | Blanc | Noir/Gris |
+| Taille | 220x80px | 220x80px |
+
+## 7. ÉTAPE 2 : SERVICE
+| Élément | Description |
+|---------|-------------|
+| Type | Select dropdown |
+| Placeholder | Choisir un service |
+| Options | Liste des services de la catégorie |
+
+## 8. ÉTAPE 3 : PROBLÈME
+| Champ | Type | Requis | Placeholder |
+|-------|------|--------|-------------|
+| Sujet | Input text | Oui | - |
+| Description | Textarea | Oui | - |
+
+### Textarea description
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 650px |
+| Hauteur | 100px |
+
+## 9. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Retour liste |
+| Créer le ticket | Primary | Soumettre ticket |
+
+## 10. SIDEBAR AIDE
+| Ressource | Icône | Description |
+|-----------|-------|-------------|
+| Documentation | 📚 | Guides et tutoriels |
+| Forum communautaire | 💬 | Échangez avec la communauté |
+| Status OVHcloud | 📊 | État des services en temps réel |
+
+## 11. APIS & ENDPOINTS
+- GET /services - Liste services par catégorie
+- POST /support/tickets - Créer nouveau ticket
+

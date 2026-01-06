@@ -1,0 +1,10 @@
+/* GENERAL / ACCOUNT / PROFILE / COMMUNICATIONS / GDPR - Styles */
+.gdpr-tab { padding: 0; }
+.gdpr-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.gdpr-section { margin-bottom: 24px; padding: 16px; background: #f5f5f5; border-radius: 8px; }
+.gdpr-section h4 { margin: 0 0 8px 0; font-size: 16px; }
+.gdpr-section p { color: #666; margin: 0 0 12px 0; font-size: 14px; }
+.btn-primary { background: #0050d3; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.btn-danger { background: #dc3545; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.requests-history { margin-top: 24px; }
+.request-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0e0e0; }

@@ -1,0 +1,66 @@
+{
+  "title": "IA & Machine Learning",
+  "description": "Services d'intelligence artificielle.",
+  "loading": "Chargement...",
+  "tabs": {
+    "general": "Vue d'ensemble",
+    "notebooks": "Notebooks",
+    "training": "Training",
+    "inference": "Inférence",
+    "serving": "Serving",
+    "apps": "AI Apps"
+  },
+  "noProject": {
+    "title": "Aucun projet sélectionné",
+    "description": "Sélectionnez un projet pour voir les services IA & ML."
+  },
+  "general": {
+    "title": "Vue d'ensemble",
+    "notebooks": "Notebooks actifs",
+    "training": "Jobs de training",
+    "inference": "Modèles déployés"
+  },
+  "notebooks": {
+    "title": "Notebooks",
+    "description": "Environnements Jupyter managés.",
+    "empty": "Aucun notebook",
+    "create": "Créer un notebook",
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce notebook ?",
+    "start": "Démarrer",
+    "stop": "Arrêter",
+    "delete": "Supprimer"
+  },
+  "training": {
+    "title": "Training",
+    "description": "Entraînement de modèles ML.",
+    "empty": "Aucun job de training",
+    "create": "Créer un job",
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce job de training ?",
+    "cancel": "Annuler le job",
+    "logs": "Voir les logs",
+    "delete": "Supprimer"
+  },
+  "inference": {
+    "title": "Inférence",
+    "description": "Déploiement de modèles pour l'inférence.",
+    "empty": "Aucun endpoint d'inférence",
+    "create": "Déployer un modèle",
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce déploiement ?",
+    "deploy": "Déployer",
+    "scale": "Mise à l'échelle",
+    "metrics": "Voir les métriques",
+    "delete": "Supprimer"
+  },
+  "serving": {
+    "title": "Serving",
+    "description": "Déploiement de modèles.",
+    "empty": "Aucun déploiement",
+    "create": "Déployer un modèle"
+  },
+  "status": {
+    "running": "En cours",
+    "stopped": "Arrêté",
+    "pending": "En attente",
+    "failed": "Échoué"
+  }
+}

@@ -1,0 +1,74 @@
+# Cahier des Charges : network/cdn - Modal Add Domain
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal formulaire
+- **Déclencheur** : Bouton "+ Add" dans onglet Domains
+- **Objectif** : Add un domain au CDN
+
+## 2. STRUCTURE MODAL
+- Overlay sombre (40% opacité)
+- Modal centrée (600x500px)
+- Header avec titre et bouton close
+- Formulaire (3 champs)
+- Footer avec boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsInput** : Domain, Backend
+- **OdsSelect** : Certificat SSL
+- **OdsFormField** : Labels et helpers
+- **OdsButton** : Cancel/Add
+
+## 4. HEADER MODAL
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Add un domain" |
+| Bouton close | × (coin droit) |
+| Séparateur | Ligne grise |
+
+## 5. CHAMPS FORMULAIRE
+
+### Champ 1 - Domain
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Domain *" |
+| Type | Input text |
+| Placeholder | "www.example.com" |
+| Helper | "Entrez le domain que vous souhaitez add au CDN" |
+| Required | Oui |
+
+### Champ 2 - Backend
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Backend (origine) *" |
+| Type | Input text |
+| Placeholder | "origin.example.com" |
+| Helper | "Server d'origine vers lequel le CDN redirigera les requêtes" |
+| Required | Oui |
+
+### Champ 3 - Certificat SSL
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Certificat SSL" |
+| Type | Select dropdown |
+| Valeur par défaut | "Let's Encrypt (automatique)" |
+| Required | Non |
+
+## 6. OPTIONS SSL
+| Option | Description |
+|--------|-------------|
+| Let's Encrypt (automatique) | Certificat gratuit auto-renouvelé |
+| Certificat personnalisé | Import de certificat |
+| Aucun | HTTP uniquement |
+
+## 7. FOOTER MODAL
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Cancel | Outline gris | Gauche |
+| Add | Primary bleu | Droite |
+
+## 8. APIS & ENDPOINTS
+- POST /cdn/dedicated/{serviceName}/domains - Create domain
+  - body: { domain, backend, ssl }
+
+

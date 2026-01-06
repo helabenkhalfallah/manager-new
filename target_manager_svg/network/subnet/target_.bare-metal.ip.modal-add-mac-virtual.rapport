@@ -1,0 +1,38 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.bare-metal.ip.modal-add-mac-virtual.svg
+Date: 2026-01-04
+================================================================================
+
+ANALYSE STRUCTURE
+-----------------
+
+[MODAL] Ce fichier represente une modale autonome.
+        Les criteres de page complete ne s'appliquent pas.
+
+CRITERES MODALES:
+| Critere                  | Attendu        | Trouve         | Status |
+|--------------------------|----------------|----------------|--------|
+| viewBox                  | variable       | 0 0 550 340    | OK     |
+| Overlay                  | present        | present        | OK     |
+| Modal container          | present        | present        | OK     |
+| Modal header             | present        | present        | OK     |
+| Boutons footer           | present        | present        | OK     |
+
+DETAILS:
+- Type: Modal d'ajout de MAC virtuelle
+- Dimensions: 550x340 (modal standalone)
+- Header style: #EFF6FF (bleu clair) - non standard
+- Font: system-ui au lieu de Source Sans Pro
+
+POINTS D'ATTENTION:
+1. Header couleur #EFF6FF au lieu de #000E9C standard
+2. Police system-ui au lieu de Source Sans Pro
+3. Format modal standalone (pas overlay sur page)
+
+CONFORMITE MODALE: CONFORME (avec variations mineures de style)
+
+================================================================================
+VERDICT: CONFORME (Modal standalone)
+================================================================================

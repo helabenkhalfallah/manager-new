@@ -1,0 +1,35 @@
+{
+  "title": "Snapshots",
+  "description": "Manage snapshots of your volumes.",
+  "loading": "Loading snapshots...",
+  "empty": "No snapshots",
+  "create": "Create a snapshot",
+  "columns": {
+    "name": "Name",
+    "volume": "Volume",
+    "createdAt": "Creation date",
+    "size": "Size",
+    "actions": "Actions"
+  },
+  "actions": {
+    "restore": "Restore",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a snapshot",
+      "name": "Snapshot name",
+      "volume": "Source volume",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete snapshot",
+      "confirm": "Do you really want to delete this snapshot?"
+    },
+    "restore": {
+      "title": "Restore snapshot",
+      "confirm": "Do you want to restore this snapshot?",
+      "warning": "Current volume data will be replaced."
+    }
+  }
+}

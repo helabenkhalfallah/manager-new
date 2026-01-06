@@ -1,0 +1,39 @@
+{
+  "title": "Cancellations",
+  "description": "Services being cancelled",
+  "empty": "No pending cancellations",
+  "loading": "Loading...",
+  "columns": {
+    "service": "Service",
+    "resiliationDate": "Cancellation date",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "table": {
+    "service": "Service",
+    "type": "Type",
+    "terminationDate": "Cancellation date",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "cancel": "Cancel termination",
+    "details": "Details",
+    "undo": "Undo"
+  },
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed"
+  },
+  "errors": {
+    "loadFailed": "Loading error",
+    "undoFailed": "Undo failed"
+  },
+  "confirm": {
+    "undo": "Do you really want to cancel this termination?"
+  },
+  "info": {
+    "title": "Information",
+    "description": "The services listed below are being cancelled. You can undo a cancellation before the effective date."
+  }
+}

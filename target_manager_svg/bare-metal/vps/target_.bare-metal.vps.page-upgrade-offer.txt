@@ -1,0 +1,101 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.page-upgrade-offer.svg
+Route: /bare-metal/vps/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+VPS offer upgrade page displaying current offer and available upgrade options.
+User can select a new offer and confirm the upgrade with pricing summary.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| VPS Starter                  | GET /vps/{serviceName}/serviceInfos → offer   |
+| 2 vCPU, 4 GB RAM, 40 GB SSD  | Current VPS specifications                    |
+| €4.99 excl. VAT/month        | GET /vps/{serviceName}/serviceInfos → price   |
+| VPS Essential/Comfort/Elite  | GET /vps/{serviceName}/availableUpgrade       |
+|                              | → available offers                            |
+| €9.99, €19.99, €39.99        | Offer prices from availableUpgrade            |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+4. RIGHT PANEL (1096px)
+   - Header: "Change VPS Offer" title + description
+   - Current offer card (compact, single row)
+   - Available offers section:
+     - Grid of 3 offer cards
+     - Selected offer has blue border + "Selected" badge
+   - Summary box (blue background):
+     - Upgrade description
+     - Price comparison
+     - Confirm button
+
+================================================================================
+
+OFFER CARDS
+| Field       | Description                                        |
+|-------------|----------------------------------------------------|
+| Name        | VPS Essential, VPS Comfort, VPS Elite              |
+| Specs       | vCPU, RAM, Storage in compact format               |
+| Price       | Monthly price in EUR excl. VAT                     |
+| Button      | "Select" (unselected) or "✓ Selected" (selected)   |
+
+================================================================================
+
+CARD STATES
+| State      | Visual                                              |
+|------------|-----------------------------------------------------|
+| Default    | Grey border, "Select" primary button                |
+| Selected   | Blue border, "Selected" badge, green confirm button |
+| Disabled   | (for downgrades) Greyed out, no button              |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| Select button    | Selects offer, updates summary                      |
+| Confirm button   | Opens payment/confirmation flow                     |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/serviceInfos
+- Returns current offer details and pricing
+
+GET /vps/{serviceName}/availableUpgrade
+- Returns list of available upgrade offers with specs and prices
+
+POST /vps/{serviceName}/upgrade
+- Body: { planCode: string }
+- Initiates upgrade to selected offer
+- Returns: order URL or task object
+
+================================================================================
+
+SUMMARY BOX CONTENT
+- "Upgrading from [current] to [selected]"
+- "New price: €XX.XX excl. VAT/month (currently €XX.XX excl. VAT/month)"
+- Confirm button (primary)
+
+================================================================================
+
+NOTES
+- Only upgrades are allowed (cannot downgrade)
+- Price change is prorated for current billing period
+- VPS may require reboot after upgrade
+- Some upgrades may involve brief downtime
+- Offer specs vary: vCPU, RAM, storage, bandwidth
+
+================================================================================

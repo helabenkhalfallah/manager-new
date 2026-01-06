@@ -1,0 +1,148 @@
+/* LICENCE / DIRECTADMIN / GENERAL - SkinsTab Styles */
+/* ============================================================
+   DIRECTADMIN SKINS TAB - Styles STRICTEMENT isoles
+   Prefixe OBLIGATOIRE : .skins-tab-
+   ============================================================ */
+
+.skins-tab {
+  padding: var(--space-4);
+}
+
+.skins-tab-loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.skins-tab-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.skins-tab-toolbar h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.skins-tab-error {
+  background: var(--color-danger-bg, #fee2e2);
+  border: 1px solid var(--color-danger, #dc2626);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--color-danger, #dc2626);
+  font-size: var(--font-size-sm);
+}
+
+.skins-tab-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-secondary);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.skins-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.skins-tab-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  transition: all 0.2s ease;
+}
+
+.skins-tab-card:hover {
+  border-color: var(--color-border-hover, var(--color-primary-300));
+}
+
+.skins-tab-card-active {
+  border-color: var(--color-success, #22c55e);
+  background: var(--color-success-bg, #f0fdf4);
+}
+
+.skins-tab-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.skins-tab-card-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.skins-tab-badge-active {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-success, #22c55e);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.skins-tab-card-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-3) 0;
+  line-height: 1.5;
+}
+
+.skins-tab-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.skins-tab-btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skins-tab-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.skins-tab-btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.skins-tab-btn-outline:hover:not(:disabled) {
+  background: var(--color-bg-tertiary);
+}
+
+.skins-tab-btn-primary {
+  background: var(--color-primary-500, #0050d3);
+  border: 1px solid var(--color-primary-500, #0050d3);
+  color: white;
+}
+
+.skins-tab-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-600, #003da8);
+  border-color: var(--color-primary-600, #003da8);
+}

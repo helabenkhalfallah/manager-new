@@ -1,0 +1,59 @@
+# Cahier des Charges : dedicated - Onglet Network
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Configuration Network serveur dédié
+- **Type** : Onglet avec tableaux
+- **Objectif** : Gérer les IPs et configuration Network
+
+## 2. STRUCTURE PAGE
+- Onglets (Network actif)
+- Carte Adresses IP avec tableau
+- Carte Configuration Network
+- Carte Trafic Network
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation
+- **OdsCard** : Cartes sections
+- **OdsDatagrid** : Tableau IPs
+- **OdsBadge** : Type IP (IPv4/IPv6)
+- **OdsButton** : Orderr des IPs
+- **OdsChart** : Graphique trafic
+
+## 4. TABLEAU ADRESSES IP
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Adresse IP | Code | IP format CIDR |
+| Type | Badge | IPv4 (bleu) / IPv6 (vert) |
+| Reverse | Text | Nom DNS inverse |
+
+## 5. EXEMPLES IPS
+| IP | Type | Reverse |
+|----|------|---------|
+| 1.2.3.4 | IPv4 | ns1234567.ip-1-2-3.eu |
+| 2001:41d0:1:1b00::1 | IPv6 | - |
+| 1.2.3.5 (Failover) | IPv4 | failover.monDomain.fr |
+
+## 6. CONFIGURATION NETWORK
+| Paramètre | Valeur |
+|-----------|--------|
+| Interface principale | eth0 |
+| Gateway IPv4 | 1.2.3.254 |
+| Gateway IPv6 | 2001:41d0:1:1bff:ff:ff:ff:ff |
+| Masque | 255.255.255.0 (/24) |
+| MAC Address | 00:1a:2b:3c:4d:5e |
+| Lien | Configurer le vRack → |
+
+## 7. CARTE TRAFIC NETWORK
+| Info | Valeur |
+|------|--------|
+| Période | 30 derniers jours |
+| Entrant | 2.45 To |
+| Sortant | 5.12 To |
+| Total | 7.57 To |
+
+## 8. APIS & ENDPOINTS
+- GET /dedicated/server/{serviceName}/ips - Liste IPs
+- POST /order/dedicated/server/{serviceName}/ip - Orderr IP
+- GET /dedicated/server/{serviceName}/networkInterfaceController - Config Network
+- GET /dedicated/server/{serviceName}/statistics - Statistiques trafic
+

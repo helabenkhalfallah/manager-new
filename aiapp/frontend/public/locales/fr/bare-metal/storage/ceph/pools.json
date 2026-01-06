@@ -1,0 +1,37 @@
+{
+  "title": "Pools",
+  "description": "Gérez les pools de stockage Ceph.",
+  "loading": "Chargement des pools...",
+  "empty": "Aucun pool",
+  "create": "Créer un pool",
+  "columns": {
+    "name": "Nom",
+    "type": "Type",
+    "replication": "Réplication",
+    "minActiveReplicas": "Répliques min actives",
+    "pgNumber": "Nombre de PG",
+    "actions": "Actions"
+  },
+  "type": {
+    "replicated": "Répliqué",
+    "erasure": "Erasure coding"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un pool",
+      "name": "Nom du pool",
+      "type": "Type",
+      "replication": "Facteur de réplication",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le pool",
+      "confirm": "Voulez-vous vraiment supprimer ce pool ?",
+      "warning": "Toutes les données du pool seront perdues."
+    }
+  }
+}

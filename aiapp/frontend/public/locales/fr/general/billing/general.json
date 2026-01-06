@@ -1,0 +1,80 @@
+{
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "columns": {
+    "service": "Service",
+    "status": "Statut",
+    "renewal": "Renouvellement",
+    "date": "Date",
+    "actions": "Actions",
+    "type": "Type"
+  },
+  "actions": {
+    "manage": "Gérer",
+    "renew": "Renouveler"
+  },
+  "status": {
+    "automatic": "Automatique",
+    "auto": "Auto",
+    "manual": "Manuel",
+    "expiringSoon": "Expire bientôt",
+    "expiring": "Expire"
+  },
+  "dashboard": {
+    "loading": "Chargement...",
+    "activeServices": "Services actifs",
+    "totalServices": "Total des services",
+    "expiringSoon": "Expirent bientôt",
+    "expires": "Expire le",
+    "pendingPayments": "Paiements en attente",
+    "nextBilling": "Prochain prélèvement",
+    "nextWithdrawal": "Prochain prélèvement",
+    "defaultPayment": "Moyen de paiement par défaut",
+    "default": "Par défaut",
+    "quickActions": "Actions rapides",
+    "searchPlaceholder": "Rechercher...",
+    "searchService": "Rechercher un service",
+    "viewAllServices": "Voir tous les services",
+    "viewInvoices": "Voir mes factures",
+    "managePayments": "Gérer les moyens de paiement",
+    "myOrders": "Mes commandes",
+    "vatNumber": "Numéro de TVA",
+    "vatNumberLabel": "Numéro de TVA",
+    "noVat": "Non défini",
+    "validated": "Validé",
+    "updateVat": "Modifier le numéro de TVA",
+    "addCard": "Ajouter une carte"
+  },
+  "modal": {
+    "vat": {
+      "title": "Modifier le numéro de TVA",
+      "description": "Entrez le numéro d'identification TVA de votre entreprise. Il sera utilisé pour la facturation.",
+      "label": "Numéro de TVA",
+      "hint": "Format : Code pays suivi de chiffres (ex : FR 12345678901)",
+      "invalidFormat": "Format de TVA invalide. Attendu : FR + 2 caractères + 9 chiffres (ex : FR12345678901)",
+      "updateError": "Échec de la mise à jour du numéro de TVA",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement..."
+    }
+  },
+  "services": {
+    "count": "{{count}} service(s)",
+    "loading": "Chargement des services...",
+    "expiration": "Expiration",
+    "renewal": {
+      "auto": "Auto",
+      "manual": "Manuel"
+    },
+    "filters": {
+      "all": "Tous les services",
+      "expiringSoon": "Expire bientôt",
+      "autoRenew": "Renouvellement auto"
+    },
+    "empty": {
+      "title": "Aucun service",
+      "description": "Vous n'avez pas de service correspondant aux critères."
+    }
+  }
+}

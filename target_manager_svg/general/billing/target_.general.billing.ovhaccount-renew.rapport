@@ -1,0 +1,27 @@
+================================================================================
+CONFORMITY REPORT
+================================================================================
+File: target_.general.billing.ovhaccount-renew.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+SPECIFICATIONS CHECK:
+[OK] Canvas: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Modal overlay present (full screen)
+
+MODAL STRUCTURE:
+- Type: Modal dialog (credit prepaid account)
+- Modal positioned at x=370, y=180
+- Overlay: opacity 0.5
+
+NOTES:
+- Modal pages do not require LEFT/RIGHT panels
+- Correct new format layout for modal type
+- Proper NAV1/NAV2 structure preserved
+- Credit amount selection with current balance display
+
+================================================================================

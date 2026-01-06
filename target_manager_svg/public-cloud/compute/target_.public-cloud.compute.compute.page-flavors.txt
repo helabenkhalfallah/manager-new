@@ -1,0 +1,75 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.page-flavors.svg
+Route:   /public-cloud/compute/flavors
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| d2-2 / b2-15 / b2-60     | GET /cloud/project/{serviceName}/flavor → [].name |
+| 1 / 4 / 16               | GET /cloud/project/{serviceName}/flavor → [].vcpus |
+| 2 GB / 15 GB / 60 GB     | GET /cloud/project/{serviceName}/flavor → [].ram |
+| 25 GB SSD                | GET /cloud/project/{serviceName}/flavor → [].disk |
+| 100 Mbps                 | GET /cloud/project/{serviceName}/flavor → [].bandwidth |
+| Général                  | GET /cloud/project/{serviceName}/flavor → [].type |
+| €0.007 / €0.035          | GET /cloud/project/{serviceName}/flavor → [].hourlyPrice |
+| €5 / €25                 | GET /cloud/project/{serviceName}/flavor → [].monthlyPrice |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page header with title and description
+2. Category tabs (filter)
+3. Flavors table
+
+# PAGE HEADER
+- Title: "Flavors disponibles"
+- Description: "Configurations de ressources pour vos instances."
+
+# CATEGORY TABS
+| Tab       | Active |
+|-----------|--------|
+| Général   | Yes    |
+| CPU       | No     |
+| RAM       | No     |
+| GPU       | No     |
+| Discovery | No     |
+
+# TABLE COLUMNS
+| Column     | Content              |
+|------------|----------------------|
+| Nom        | Flavor name          |
+| vCPU       | CPU count            |
+| RAM        | Memory size          |
+| Storage    | Disk size and type   |
+| Network    | Bandwidth            |
+| Type       | Category badge       |
+| Prix/heure | Hourly price         |
+| Prix/mois  | Monthly price (bold) |
+
+# TYPE BADGE
+- Background: light blue (#EFF6FF)
+- Text: primary blue (#0050D7)
+
+# SAMPLE FLAVORS (Général category)
+| Name   | vCPU | RAM    | Storage     | Network  | Hourly  | Monthly |
+|--------|------|--------|-------------|----------|---------|---------|
+| d2-2   | 1    | 2 GB   | 25 GB SSD   | 100 Mbps | €0.007  | €5      |
+| d2-4   | 2    | 4 GB   | 50 GB SSD   | 250 Mbps | €0.017  | €12     |
+| b2-15  | 4    | 15 GB  | 100 GB SSD  | 500 Mbps | €0.035  | €25     |
+| b2-30  | 8    | 30 GB  | 200 GB SSD  | 1 Gbps   | €0.063  | €45     |
+| b2-60  | 16   | 60 GB  | 400 GB SSD  | 2 Gbps   | €0.118  | €85     |
+| b2-120 | 32   | 120 GB | 400 GB SSD  | 4 Gbps   | €0.236  | €170    |
+
+# INTERACTIONS
+- Click category tab → Filter table by category
+- Hover row → Highlight row
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/flavor
+GET /cloud/project/{serviceName}/flavor/{flavorId}
+
+================================================================================

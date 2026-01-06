@@ -1,0 +1,82 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.carrier-sip.endpoints.svg
+Route:   /web-cloud/voip/carrier-sip/{serviceName}/endpoints
+Version: v1 (2025-12-31)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| trunk-fr-12345           | Route param {serviceName}                     |
+| Trunk Principal France   | GET /telephony/{ba}/carrierSip/{sn} → desc    |
+| Liste endpoints          | GET /telephony/{ba}/carrierSip/{sn}/endpoints |
+| Calls simultanés        | GET /telephony/{ba}/carrierSip/{sn}           |
+| Infos SIP                | GET /telephony/{ba}/carrierSip/{sn}/settings  |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des trunks SIP
+4. RIGHT PANEL
+   - Header: Trunk + description + badge statut
+   - NAV3: General | CDR | [Endpoints] | Routing | Settings
+   - Toolbar: Add, Rafraîchir, Voir credentials
+   - Stats (3 tiles)
+   - Tableau endpoints
+   - Card Infos SIP
+
+# TOOLBAR
+- Bouton "+ Add endpoint" (primaire)
+- Bouton "Rafraîchir"
+- Bouton "Voir credentials" (modal)
+
+# STATS TILES
+- Endpoints actifs: X / Y (fond vert)
+- Calls simultanés max: Limite du trunk
+- Calls en cours: Temps réel
+
+# COLONNES TABLEAU
+- ENDPOINT: Nom de l'endpoint
+- TYPE: Inbound / Outbound / Bidirectional
+- IP / FQDN: Adresse de destination
+- PORT: Port SIP
+- PROTOCOLE: UDP / TCP / TLS
+- STATUT: Active / Inactive (badges)
+- APPELS: Nombre d'calls en cours
+- ACTIONS: Edit, Delete
+
+# TYPES D'ENDPOINTS
+- Inbound: Réception d'calls vers le trunk
+- Outbound: Émission d'calls depuis le trunk
+- Bidirectional: Les deux directions
+
+# PROTOCOLES
+- UDP: Protocole standard (port 5060)
+- TCP: Pour traversée NAT
+- TLS: Chiffré (port 5061)
+
+# CARD INFOS SIP
+- Domain SIP du trunk
+- Adresse IP du serveur
+- Ports disponibles
+
+# INTERACTIONS
+- Clic "+ Add" → Modal creation endpoint
+- Clic "Voir credentials" → Modal avec login/password SIP
+- Clic "Edit" → Modal édition endpoint
+- Clic "Delete" → Modal confirmation
+
+# API ENDPOINTS
+GET /telephony/{ba}/carrierSip/{sn}                    → Details trunk
+GET /telephony/{ba}/carrierSip/{sn}/endpoints          → Liste endpoints
+GET /telephony/{ba}/carrierSip/{sn}/endpoints/{id}     → Detail endpoint
+POST /telephony/{ba}/carrierSip/{sn}/endpoints         → Create endpoint
+PUT /telephony/{ba}/carrierSip/{sn}/endpoints/{id}     → Edit endpoint
+DELETE /telephony/{ba}/carrierSip/{sn}/endpoints/{id}  → Delete endpoint
+GET /telephony/{ba}/carrierSip/{sn}/settings           → Paramètres SIP
+
+================================================================================

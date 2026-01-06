@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-user-iam-role.svg
+Type: Full Page with Modal (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Modal overlay: rgba(0,0,0,0.5)
+[OK] Modal: 700x520, centree
+[OK] Stepper 3 etapes
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page avec modal superpose
+- Modal "Creer un nouveau role IAM OVHcloud"
+- Etape 1/3
+- Banniere info bleue avec instructions
+- Formulaire:
+  - Input nom du role avec prefixe pcc-XXX
+  - User vSphere associe (lecture seule)
+- Boutons Annuler / Suivant
+
+================================================================================

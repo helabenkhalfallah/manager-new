@@ -1,0 +1,52 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-upgrade-sqlserver.svg
+Route: /bare-metal/licenses/sqlserver/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# SQL Server license upgrade page with left panel service list.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Licenses active)
+3. Left Panel:
+   - Search field
+   - Service list with selected item
+4. Right Panel:
+   - Page title
+   - Current license info
+   - Version selection dropdown
+   - Price difference info
+   - Action buttons
+
+# CURRENT LICENSE INFO
+- Gray box showing current SQL Server version
+- Edition and core count
+
+# UPGRADE FORM
+- New version dropdown with edition and core options
+- Shows combined version/edition/cores selection
+
+# PRICE INFO
+- Gray box with price difference
+- Monthly additional cost
+- Immediate effectiveness notice
+
+# ACTIONS
+- Upgrade button (primary)
+- Cancel button (outline)
+
+# SQL SERVER UPGRADE OPTIONS
+- Version: 2016, 2017, 2019, 2022
+- Edition: Web, Standard, Enterprise
+- Cores: 4, 8, 16, 24, 32, 48
+
+# API ENDPOINTS
+GET /license/sqlserver/{serviceName} - Get current license
+GET /license/sqlserver/{serviceName}/upgrade - Get upgrade options
+POST /license/sqlserver/{serviceName}/upgrade - Apply upgrade
+GET /order/cart/{cartId}/sqlserver/options - Get pricing
+
+================================================================================

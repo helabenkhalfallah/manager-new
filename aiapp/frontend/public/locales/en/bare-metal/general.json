@@ -1,0 +1,62 @@
+{
+  "title": "Bare Metal Cloud",
+  "services": "services",
+  "tiles": {
+    "dedicated": {
+      "title": "Dedicated Servers",
+      "description": "High-performance bare metal infrastructure"
+    },
+    "vps": {
+      "title": "Virtual Private Servers",
+      "description": "Scalable and performant VPS"
+    },
+    "storage": {
+      "title": "Storage",
+      "description": "NAS-HA, NetApp, Ceph"
+    },
+    "overview": {
+      "label": "OVERVIEW",
+      "total": "Total services",
+      "active": "Active",
+      "alerts": "Alerts",
+      "regions": "Regions"
+    }
+  },
+  "actions": {
+    "access": "Access",
+    "order": "Order"
+  },
+  "onboarding": {
+    "title": "Welcome to Bare Metal Cloud!",
+    "description": "Get started by ordering your first dedicated server, VPS, or storage service.",
+    "cta": "Get Started"
+  },
+  "empty": {
+    "title": "No services yet",
+    "description": "Start building your infrastructure with OVHcloud Bare Metal Cloud solutions.",
+    "cta": "Explore Products"
+  },
+  "error": {
+    "message": "Unable to load dashboard data"
+  },
+  "recentServices": {
+    "title": "Recent Services",
+    "viewAll": "View all"
+  },
+  "table": {
+    "type": "TYPE",
+    "name": "NAME",
+    "status": "STATUS",
+    "region": "REGION",
+    "lastActivity": "LAST ACTIVITY"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "error": "Error"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "view": "View"
+  }
+}

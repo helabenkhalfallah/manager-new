@@ -1,0 +1,38 @@
+{
+  "title": "Object Storage",
+  "description": "Stockage d'objets S3-compatible.",
+  "loading": "Chargement...",
+  "empty": "Aucun conteneur",
+  "create": "Créer un conteneur",
+  "columns": {
+    "name": "Nom",
+    "region": "Région",
+    "objects": "Objets",
+    "size": "Taille",
+    "class": "Classe",
+    "actions": "Actions"
+  },
+  "classes": {
+    "standard": "Standard",
+    "highPerf": "High Performance"
+  },
+  "actions": {
+    "browse": "Parcourir",
+    "credentials": "Credentials S3",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un conteneur",
+      "name": "Nom du conteneur",
+      "region": "Région",
+      "class": "Classe de stockage",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le conteneur",
+      "confirm": "Voulez-vous vraiment supprimer ce conteneur ?",
+      "warning": "Tous les objets seront supprimés."
+    }
+  }
+}

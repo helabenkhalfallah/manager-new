@@ -1,0 +1,33 @@
+RAPPORT - target_.network.anti-ddos-vac.modal-antispam-unblock.svg
+=================================================================
+
+DEVIATIONS DETECTED:
+
+1. Canvas:
+   - EXPECTED: viewBox="0 0 1440 900"
+   - FOUND: viewBox="0 0 550 300", width="550", height="300"
+   - DEVIATION: Canvas is 550x300 instead of 1440x900 (Modal-only view)
+
+2. NAV1 (Header):
+   - EXPECTED: y=0, height=50px, fill=#000E9C
+   - FOUND: Missing (this is a modal overlay)
+   - DEVIATION: No NAV1 present
+
+3. NAV2:
+   - EXPECTED: y=50, height=40px
+   - FOUND: Missing
+   - DEVIATION: No NAV2 present
+
+4. LEFT PANEL:
+   - EXPECTED: x=24, width=280px
+   - FOUND: Missing
+   - DEVIATION: No LEFT PANEL present
+
+5. RIGHT PANEL:
+   - EXPECTED: x=320, width=1096px
+   - FOUND: Missing
+   - DEVIATION: No RIGHT PANEL present
+
+NOTE: This is a modal-only SVG without page structure
+
+STATUS: NOT OK (modal-only, missing page structure)

@@ -1,0 +1,26 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.warning-backup-requirements.svg
+Type: Component (warning cards - 800x280)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Warning component (dimensions 800x280 OK)
+- Warning icon #F59E0B (OK)
+- Info icon #3B82F6 (OK)
+- Link style #0050D7 (OK)
+- Card styling conforme
+
+STRUCTURE:
+- Title
+- Warning card: Minimum hosts required
+- Info card: SPLA license required
+- Action buttons/links
+
+REMARQUES:
+- Component warning conforme au design system
+================================================================================

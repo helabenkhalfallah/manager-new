@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.dynhost-login.svg
+Route:   /web-cloud/domain/{domainName}/dynhost/logins
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain/zone → item                     |
+| example.com-admin     | /domain/zone/{z}/dynHost/login → login  |
+| dyn.example.com       | /domain/zone/{z}/dynHost/login → subDomain |
+| 2024-01-15 14:32      | /domain/zone/{z}/dynHost/login → lastUpdate |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Domains et DNS actif
+3. LEFT PANEL - Liste domains/zones
+4. RIGHT PANEL
+   - Header: {domainName}
+   - NAV3: 10 tabs (DynHost actif)
+   - NAV4: 2 sous-tabs (Access/Logins actif)
+   - Titre: Gestion des access DynHost
+   - Bouton + Create un access
+   - Table logins
+     - Colonnes: Identifiant, Sous-domain, Dernière MAJ, Actions
+     - Context menu: Edit, Changer MDP, Delete
+
+# INTERACTIONS
+- Clic tab "Entrées DynHost" → Liste entrées
+- Clic tab "Access/Logins" → Cette page
+- Clic "+ Create" → Modal creation login
+- Clic "⋮" → Context menu
+- Clic "Edit" → Modal édition
+- Clic "Changer MDP" → Modal changement mot de passe
+- Clic "Delete" → Modal confirmation
+
+# API ENDPOINTS
+GET /domain/zone/{zone}/dynHost/login - Liste logins
+POST /domain/zone/{zone}/dynHost/login - Create login
+PUT /domain/zone/{zone}/dynHost/login/{login} - Edit
+POST /domain/zone/{zone}/dynHost/login/{login}/changePassword - Changer MDP
+DELETE /domain/zone/{zone}/dynHost/login/{login} - Delete
+
+================================================================================

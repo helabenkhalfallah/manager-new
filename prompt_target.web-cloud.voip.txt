@@ -1,0 +1,581 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - Web Cloud > VoIP
+================================================================================
+
+| Element                            | Valeur                                                    |
+|------------------------------------|-----------------------------------------------------------|
+| **Prompt**                         | /home/ubuntu/prompt_target.web-cloud.voip.txt             |
+| **Destination finale utilisateur** | /home/ubuntu/target_manager_svg/web-cloud/voip/           |
+| **Destination Claude (outputs)**   | /mnt/user-data/outputs/target_manager_svg/web-cloud/voip/ |
+
+Version: v15 (2026-01-03) - Restructuration NAV3a/NAV3b/NAV4
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+SESSION 2026-01-03 (v15):
+- ✅ RESTRUCTURATION: NAV3a (SIP/SMS/FAX/Trunk) + NAV3b (Groups/Lignes/Numéros/Services)
+- ✅ NAV4: Tabs du RIGHT PANEL selon sélection NAV3a+NAV3b
+- ✅ DOC: Section 2 entièrement réécrite avec nouvelle hiérarchie
+- ✅ DOC: Schémas ASCII mis à jour
+
+================================================================================
+
+##############################################################################
+# 0. VISION PRODUIT - VOIP OVH
+##############################################################################
+
+### Principes fondamentaux
+
+1. **Groupes de invoicing** : Chaque compte VoIP = 1 groupe avec lignes, numéros, fax
+2. **Lignes téléphoniques** : SIP avec téléphone physique ou softphone
+3. **Numéros** : Alias/DID avec configs (redirection, file d'attente, SVI, conférence)
+4. **Fax** : Service fax virtuel avec campagnes et historique
+5. **SMS** : Service d'envoi de SMS avec crédits, campagnes et templates
+6. **Carrier-SIP** : Trunks SIP pour usage professionnel
+
+### Types de services
+
+| Type | Badge | Icône | Description |
+|------|-------|-------|-------------|
+| **Groupe** | `Groupe` | 👥 | Groupe de invoicing VoIP |
+| **Ligne** | `Ligne` | 📞 | Ligne SIP avec téléphone |
+| **Numéro** | `Numéro` | 🔢 | Alias/DID configurable |
+| **Fax** | `Fax` | 📠 | Service fax virtuel |
+| **SMS** | `SMS` | 💬 | Service SMS avec crédits |
+| **CarrierSip** | `Trunk` | 🔗 | Trunk SIP carrier |
+
+### Types de numéros (configurations)
+
+| Type | Badge | Description |
+|------|-------|-------------|
+| **Redirection** | `Redirect` | Renvoie vers une destination |
+| **File d'attente** | `Queue` | Distribution d'appels |
+| **SVI** | `SVI` | Serveur vocal interactif |
+| **Conférence** | `Conf` | Salle de conférence |
+| **Alias simple** | `Alias` | Numéro non configuré |
+
+##############################################################################
+# 1. RAPPEL RÈGLES CRITIQUES (voir prompt_target.txt)
+##############################################################################
+
+✅ FICHIERS PAR PAIRE : target_.{route}.svg + target_.{route}.txt
+
+##############################################################################
+# 2. ARBORESCENCE NAV COMPLÈTE (v15 - NAV3a/NAV3b/NAV4)
+##############################################################################
+
+### 2.1 STRUCTURE GLOBALE AVEC NAV3a/NAV3b
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ NAV1: Web Cloud                                            (Header bleu)    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV2: VoIP                                            (Sous-header blanc)   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌───────────────────────┐  ┌──────────────────────────────────────────┐   │
+│  │     LEFT PANEL        │  │           RIGHT PANEL                    │   │
+│  │     (280px fixe)      │  │           (flex: 1)                      │   │
+│  │                       │  │                                          │   │
+│  │  ┌─────┬─────┬────┬──┐│  │  ┌───────────────────────────────────┐   │   │
+│  │  │ SIP │ SMS │FAX │Tk││  │  │ HEADER: Titre + Badge + Actions   │   │   │
+│  │  └─────┴─────┴────┴──┘│  │  └───────────────────────────────────┘   │   │
+│  │       NAV3a           │  │  ┌───────────────────────────────────┐   │   │
+│  │                       │  │  │ NAV4: Onglets selon NAV3a+NAV3b   │   │   │
+│  │  🔍 Recherche...      │  │  └───────────────────────────────────┘   │   │
+│  │                       │  │  ┌───────────────────────────────────┐   │   │
+│  │  ┌─────────┬─────────┐│  │  │                                   │   │   │
+│  │  │ Groups  │ Lignes  ││  │  │         CONTENT                   │   │   │
+│  │  ├─────────┼─────────┤│  │  │                                   │   │   │
+│  │  │ Numéros │Services ││  │  │                                   │   │   │
+│  │  └─────────┴─────────┘│  │  └───────────────────────────────────┘   │   │
+│  │       NAV3b (SIP only)│  │                                          │   │
+│  │                       │  │                                          │   │
+│  │  2 groupes            │  │                                          │   │
+│  │                       │  │                                          │   │
+│  │  ┌───────────────────┐│  │                                          │   │
+│  │  │ 👥 Bureau Paris   ││  │                                          │   │
+│  │  │    OVH-TELECOM... ││  │                                          │   │
+│  │  └───────────────────┘│  │                                          │   │
+│  │  ┌───────────────────┐│  │                                          │   │
+│  │  │ 👥 Agence Lyon    ││  │                                          │   │
+│  │  │    OVH-TELECOM... ││  │                                          │   │
+│  │  └───────────────────┘│  │                                          │   │
+│  └───────────────────────┘  └──────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 2.2 NAV3a - TYPE DE SERVICE (4 boutons horizontaux)
+
+Position: Top du LEFT PANEL
+CSS class: `.voip-nav3a-tabs`
+
+```
+┌─────┬─────┬─────┬───────┐
+│ SIP │ SMS │ FAX │ Trunk │  ← NAV3a (type de service)
+│ (2) │ (1) │ (1) │  (1)  │  ← Count badges
+└─────┴─────┴─────┴───────┘
+```
+
+| NAV3a | ID | Label | Description |
+|-------|----|-------|-------------|
+| SIP | `sip` | SIP | Groupes VoIP (affiche NAV3b) |
+| SMS | `sms` | SMS | Comptes SMS |
+| FAX | `fax` | FAX | Services Freefax |
+| Trunk | `carrier-sip` | Trunk | Trunks SIP professionnels |
+
+### 2.3 NAV3b - SOUS-TYPE SIP (4 boutons - UNIQUEMENT si NAV3a=SIP)
+
+Position: Sous la recherche, dans le LEFT PANEL
+CSS class: `.voip-nav3b-tabs`
+Condition: Visible UNIQUEMENT quand NAV3a = SIP
+
+```
+┌─────────┬─────────┐
+│ Groups  │ Lignes  │  ← NAV3b (sous-type SIP)
+│   (2)   │   (5)   │
+├─────────┼─────────┤
+│ Numéros │Services │
+│   (8)   │  (14)   │
+└─────────┴─────────┘
+```
+
+| NAV3b | ID | Label | Description |
+|-------|----|-------|-------------|
+| Groups | `groups` | Groups | Groupes de invoicing |
+| Lignes | `lines` | Lignes | Lignes téléphoniques |
+| Numéros | `numbers` | Numéros | Numéros/Alias/DID |
+| Services | `services` | Services | Vue globale tous services |
+
+### 2.4 NAV4 - TABS DU RIGHT PANEL (selon NAV3a + NAV3b)
+
+Position: Sous le header du RIGHT PANEL
+CSS class: `.voip-nav5-tabs`
+
+#### NAV4 pour SIP > Groups (7 tabs)
+
+```
+┌─────────┬──────────┬───────────┬─────────────┬─────────────┬───────────────┬──────────┐
+│ Général │ Services │ Orders │ Portabilité │ Invoicing │ Remboursements│ Sécurité │
+└─────────┴──────────┴───────────┴─────────────┴─────────────┴───────────────┴──────────┘
+```
+
+| # | Tab ID | Label | Description |
+|---|--------|-------|-------------|
+| 1 | `general` | Général | Informations du groupe |
+| 2 | `services` | Services | Liste services du groupe |
+| 3 | `orders` | Orders | Orders en cours |
+| 4 | `portability` | Portabilité | Demandes de portabilité |
+| 5 | `billing` | Invoicing | Historique invoicing |
+| 6 | `repayments` | Remboursements | Demandes de remboursement |
+| 7 | `security` | Sécurité | Paramètres sécurité |
+
+#### NAV4 pour SIP > Lignes (7 tabs)
+
+```
+┌─────────┬───────────┬────────┬─────────┬───────────┬─────────────┬─────────┐
+│ Général │ Téléphone │ Appels │ Renvois │ Messagerie│ Consommation│ Options │
+└─────────┴───────────┴────────┴─────────┴───────────┴─────────────┴─────────┘
+```
+
+| # | Tab ID | Label | Description |
+|---|--------|-------|-------------|
+| 1 | `general` | Général | Informations de la ligne |
+| 2 | `phone` | Téléphone | Configuration téléphone |
+| 3 | `calls` | Appels | Historique des appels |
+| 4 | `forward` | Renvois | Configuration renvois |
+| 5 | `voicemail` | Messagerie | Messagerie vocale |
+| 6 | `consumption` | Consommation | Consommation/invoices |
+| 7 | `options` | Options | Options de la ligne |
+
+#### NAV4 pour SIP > Numéros (12 tabs)
+
+```
+┌─────────┬────────┬────────┬───────┬──────────┬─────────┬───────┬────────┬─────┬──────┬───────┬─────┐
+│ Général │ Config │ Appels │ Conso │ Planning │ Options │ Enreg │ Agents │ DDI │ Sons │ Stats │ SVI │
+└─────────┴────────┴────────┴───────┴──────────┴─────────┴───────┴────────┴─────┴──────┴───────┴─────┘
+```
+
+| # | Tab ID | Label | Description |
+|---|--------|-------|-------------|
+| 1 | `general` | Général | Informations du numéro |
+| 2 | `configuration` | Config | Type (redirect/queue/SVI) |
+| 3 | `calls` | Appels | Historique des appels |
+| 4 | `consumption` | Conso | Consommation |
+| 5 | `scheduler` | Planning | Plages horaires |
+| 6 | `options` | Options | Options du numéro |
+| 7 | `records` | Enreg | Enregistrements d'appels |
+| 8 | `agents` | Agents | Agents file d'attente |
+| 9 | `ddi` | DDI | Configuration DDI |
+| 10 | `sounds` | Sons | Sons personnalisés |
+| 11 | `stats` | Stats | Statistiques |
+| 12 | `svi` | SVI | Serveur vocal interactif |
+
+#### NAV4 pour SIP > Services (PAS DE TABS)
+
+```
+┌───────────────────────────────────────────────────────────────────────────┐
+│  [Tous (14)]  [Lignes (5)]  [Numéros (8)]  [Fax (1)]      🔍 Filtrer...  │
+├───────────────────────────────────────────────────────────────────────────┤
+│  TABLE avec tous les services du groupe                                   │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+
+Note: Pas de NAV4 tabs - juste une table filtrable avec filtres inline.
+
+#### NAV4 pour SMS (7 tabs)
+
+```
+┌─────────┬─────────┬───────────┬──────────┬──────────┬─────────────┬─────────┐
+│ Général │ Envoyer │ Campagnes │ Sortants │ Entrants │ Expéditeurs │ Modèles │
+└─────────┴─────────┴───────────┴──────────┴──────────┴─────────────┴─────────┘
+```
+
+| # | Tab ID | Label | Description |
+|---|--------|-------|-------------|
+| 1 | `general` | Général | Informations compte SMS |
+| 2 | `send` | Envoyer | Formulaire envoi SMS |
+| 3 | `campaigns` | Campagnes | Campagnes SMS |
+| 4 | `outgoing` | Sortants | Historique SMS envoyés |
+| 5 | `incoming` | Entrants | SMS reçus |
+| 6 | `senders` | Expéditeurs | Gestion expéditeurs |
+| 7 | `templates` | Modèles | Modèles de messages |
+
+#### NAV4 pour FAX (5 tabs)
+
+```
+┌─────────┬───────────┬─────────────┬────────────┬──────┐
+│ Général │ Campagnes │ Consommation│ Paramètres │ Logo │
+└─────────┴───────────┴─────────────┴────────────┴──────┘
+```
+
+| # | Tab ID | Label | Description |
+|---|--------|-------|-------------|
+| 1 | `general` | Général | Informations service fax |
+| 2 | `campaigns` | Campagnes | Envoi et historique fax |
+| 3 | `consumption` | Consommation | Consommation fax |
+| 4 | `settings` | Paramètres | Paramètres du service |
+| 5 | `logo` | Logo | Logo sur page de garde |
+
+#### NAV4 pour CARRIER-SIP / Trunk (5 tabs)
+
+```
+┌─────────┬─────┬───────────┬─────────┬──────────┐
+│ Général │ CDR │ Endpoints │ Routing │ Settings │
+└─────────┴─────┴───────────┴─────────┴──────────┘
+```
+
+| # | Tab ID | Label | Description |
+|---|--------|-------|-------------|
+| 1 | `general` | Général | Informations trunk |
+| 2 | `cdr` | CDR | Call Detail Records |
+| 3 | `endpoints` | Endpoints | Configuration endpoints |
+| 4 | `routing` | Routing | Règles de routage |
+| 5 | `settings` | Settings | Paramètres avancés |
+
+### 2.5 RÉCAPITULATIF COMPLET NAV
+
+| Niveau | Élément | Position | Visible si |
+|--------|---------|----------|------------|
+| **NAV1** | Header bleu 50px | y=0 | Toujours |
+| **NAV2** | Sous-header blanc 40px | y=50 | Toujours |
+| **NAV3a** | [SIP][SMS][FAX][Trunk] | Top LEFT PANEL | Toujours |
+| **NAV3b** | [Groups][Lignes][Numéros][Services] | LEFT PANEL (sous recherche) | NAV3a=SIP uniquement |
+| **NAV4** | Tabs RIGHT PANEL | Sous header RIGHT | Selon NAV3a+NAV3b |
+
+### 2.6 LISTE DES ITEMS DANS LEFT PANEL
+
+La liste des items change selon NAV3a et NAV3b :
+
+| NAV3a | NAV3b | Items affichés | Icône |
+|-------|-------|----------------|-------|
+| SIP | Groups | Groupes de invoicing | 👥 |
+| SIP | Lignes | Lignes téléphoniques | 📞 |
+| SIP | Numéros | Numéros/Alias | 🔢 |
+| SIP | Services | Tous services (mixte) | 📋 |
+| SMS | - | Comptes SMS | 💬 |
+| FAX | - | Services Freefax | 📠 |
+| Trunk | - | Trunks Carrier-SIP | 🔗 |
+
+### 2.7 ACTIONS HEADER PAR SERVICE
+
+| NAV3a | NAV3b | Badge | Bouton |
+|-------|-------|-------|--------|
+| SIP | Groups | [Actif] | [+ Ajouter ligne] [+ Commander numéro] |
+| SIP | Lignes | [Actif/Inactif] | [📞 Appeler] |
+| SIP | Numéros | [Type: Queue/SVI/...] | [⚙ Configurer] |
+| SIP | Services | - | - |
+| SMS | - | [1,234 crédits] | [+ Acheter] |
+| FAX | - | [Actif] | [+ Envoyer] |
+| Trunk | - | [12/50 appels] | - |
+
+### 2.8 SPECS CSS LAYOUT
+
+| Élément | Classe CSS | Propriétés critiques |
+|---------|------------|----------------------|
+| **Container** | `.voip-layout` | `display: flex; gap: 16px; padding: 15px 24px 24px 24px` |
+| **Left Panel** | `.voip-left-panel` | `width: 280px; flex-shrink: 0` |
+| **Right Panel** | `.voip-right-panel` | `flex: 1; min-width: 0` |
+| **NAV3a tabs** | `.voip-nav3a-tabs` | `display: flex; gap: 4px; padding: 12px` |
+| **NAV3a button** | `.voip-nav3a-tab` | `flex: 1; padding: 8px 4px; font-size: 11px` |
+| **NAV3b tabs** | `.voip-nav3b-tabs` | `display: grid; grid-template-columns: 1fr 1fr; gap: 4px` |
+| **NAV3b button** | `.voip-nav3b-tab` | `padding: 8px 12px; font-size: 11px` |
+| **NAV4 tabs** | `.voip-nav5-tabs` | `display: flex; gap: 4px; padding: 12px 20px` |
+| **NAV4 button** | `.voip-nav5-tab` | `padding: 6px 14px; font-size: 11px` |
+
+##############################################################################
+# 3. MOCK DATA
+##############################################################################
+
+### 3.1 Groupe VoIP sélectionné
+
+```json
+{
+  "billingAccount": "OVH-TELECOM-12345",
+  "description": "Téléphonie Bureau Paris",
+  "status": "active",
+  "credit": 50.00,
+  "linesCount": 5,
+  "numbersCount": 8,
+  "faxCount": 1,
+  "creation": "2022-03-15",
+  "expiration": "2026-03-15"
+}
+```
+
+### 3.2 Liste groupes (NAV3b = Groups)
+
+```json
+[
+  {
+    "billingAccount": "OVH-TELECOM-12345",
+    "description": "Bureau Paris",
+    "counts": "☎️ 5 · 🔢 8 · 📠 1",
+    "badge": "Actif",
+    "selected": true
+  },
+  {
+    "billingAccount": "OVH-TELECOM-67890",
+    "description": "Agence Lyon",
+    "counts": "☎️ 3 · 🔢 4 · 📠 0",
+    "badge": "Actif",
+    "selected": false
+  }
+]
+```
+
+### 3.3 Liste lignes (NAV3b = Lignes)
+
+```json
+[
+  {
+    "serviceName": "+33 9 72 10 12 34",
+    "description": "Ligne Accueil",
+    "phone": "Cisco IP Phone 8845",
+    "status": "registered",
+    "selected": true
+  },
+  {
+    "serviceName": "+33 9 72 10 12 35",
+    "description": "Ligne Direction",
+    "phone": "Yealink T46S",
+    "status": "registered",
+    "selected": false
+  },
+  {
+    "serviceName": "+33 9 72 10 12 36",
+    "description": "Ligne Commercial",
+    "phone": "Softphone",
+    "status": "registered",
+    "selected": false
+  }
+]
+```
+
+### 3.4 Liste numéros (NAV3b = Numéros)
+
+```json
+[
+  {
+    "serviceName": "+33 1 84 88 00 00",
+    "description": "Numéro Principal",
+    "type": "queue",
+    "badge": "File d'attente",
+    "selected": true
+  },
+  {
+    "serviceName": "+33 1 84 88 00 01",
+    "description": "Accueil",
+    "type": "redirect",
+    "badge": "Redirection",
+    "selected": false
+  },
+  {
+    "serviceName": "+33 1 84 88 00 02",
+    "description": "Support",
+    "type": "svi",
+    "badge": "SVI",
+    "selected": false
+  }
+]
+```
+
+### 3.5 Compte SMS sélectionné
+
+```json
+{
+  "serviceName": "sms-ab12345",
+  "description": "Marketing",
+  "creditsLeft": 1234,
+  "status": "active"
+}
+```
+
+### 3.6 Service FAX sélectionné
+
+```json
+{
+  "serviceName": "0033972107777",
+  "description": "Fax Bureau",
+  "type": "freefax",
+  "status": "active"
+}
+```
+
+### 3.7 Trunk Carrier SIP sélectionné
+
+```json
+{
+  "serviceName": "carrier-sip-98765",
+  "description": "Trunk Principal",
+  "currentCalls": 12,
+  "maxCalls": 50,
+  "status": "active"
+}
+```
+
+##############################################################################
+# 4. ARBORESCENCE FICHIERS
+##############################################################################
+
+```
+/voip/
+├── index.tsx              ← Page principale (NAV3a routing)
+├── index.css              ← Styles globaux VoIP
+│
+├── sip/
+│   ├── SipPanel.tsx       ← Panel SIP (gère NAV3b + NAV4)
+│   ├── groups/
+│   │   ├── index.tsx      ← Page groupe (7 NAV4 tabs)
+│   │   ├── GeneralTab.tsx
+│   │   ├── billing/BillingTab.tsx
+│   │   ├── orders/OrdersTab.tsx
+│   │   ├── portability/PortabilityTab.tsx
+│   │   ├── repayments/RepaymentsTab.tsx
+│   │   └── security/SecurityTab.tsx
+│   │
+│   ├── lines/
+│   │   ├── index.tsx      ← Page ligne (7 NAV4 tabs)
+│   │   ├── GeneralTab.tsx
+│   │   ├── phone/PhoneTab.tsx
+│   │   ├── calls/CallsTab.tsx
+│   │   ├── forward/ForwardTab.tsx
+│   │   ├── voicemail/VoicemailTab.tsx
+│   │   ├── consumption/ConsumptionTab.tsx
+│   │   └── options/OptionsTab.tsx
+│   │
+│   ├── numbers/
+│   │   ├── index.tsx      ← Page numéro (12 NAV4 tabs)
+│   │   ├── GeneralTab.tsx
+│   │   ├── configuration/ConfigurationTab.tsx
+│   │   ├── calls/CallsTab.tsx
+│   │   ├── consumption/ConsumptionTab.tsx
+│   │   ├── scheduler/SchedulerTab.tsx
+│   │   ├── options/OptionsTab.tsx
+│   │   ├── records/RecordsTab.tsx
+│   │   ├── agents/AgentsTab.tsx
+│   │   ├── ddi/DdiTab.tsx
+│   │   ├── sounds/SoundsTab.tsx
+│   │   ├── stats/StatsTab.tsx
+│   │   └── svi/SviTab.tsx
+│   │
+│   └── services/
+│       └── ServicesTab.tsx ← Table filtrable (pas de NAV4)
+│
+├── sms/
+│   ├── SmsPanel.tsx       ← Panel SMS (7 NAV4 tabs)
+│   ├── GeneralTab.tsx
+│   ├── send/SendTab.tsx
+│   ├── campaigns/CampaignsTab.tsx
+│   ├── outgoing/OutgoingTab.tsx
+│   ├── incoming/IncomingTab.tsx
+│   ├── senders/SendersTab.tsx
+│   └── templates/TemplatesTab.tsx
+│
+├── fax/
+│   ├── FaxPanel.tsx       ← Panel FAX (5 NAV4 tabs)
+│   ├── GeneralTab.tsx
+│   ├── campaigns/CampaignsTab.tsx
+│   ├── consumption/ConsumptionTab.tsx
+│   ├── settings/SettingsTab.tsx
+│   └── logo/LogoTab.tsx
+│
+└── carrier-sip/
+    ├── CarrierSipPanel.tsx ← Panel Carrier (5 NAV4 tabs)
+    ├── GeneralTab.tsx
+    ├── cdr/CdrTab.tsx
+    ├── endpoints/EndpointsTab.tsx
+    ├── routing/RoutingTab.tsx
+    └── settings/SettingsTab.tsx
+```
+
+##############################################################################
+# 5. COMPTEUR DE TABS
+##############################################################################
+
+| NAV3a | NAV3b | NAV4 tabs | Total |
+|-------|-------|-----------|-------|
+| SIP | Groups | 7 | 7 |
+| SIP | Lignes | 7 | 7 |
+| SIP | Numéros | 12 | 12 |
+| SIP | Services | 0 | 0 |
+| SMS | - | 7 | 7 |
+| FAX | - | 5 | 5 |
+| Trunk | - | 5 | 5 |
+| **TOTAL** | | | **43** |
+
+##############################################################################
+# 6. CHANGELOG
+##############################################################################
+
+### v15 (2026-01-03) - RESTRUCTURATION NAV3a/NAV3b/NAV4
+- ✅ NEW: NAV3a = Sélecteur type service (SIP/SMS/FAX/Trunk) - haut LEFT PANEL
+- ✅ NEW: NAV3b = Sélecteur sous-type (Groups/Lignes/Numéros/Services) - sous recherche
+- ✅ NEW: NAV3b visible UNIQUEMENT si NAV3a=SIP
+- ✅ NEW: NAV4 = Tabs RIGHT PANEL selon sélection NAV3a+NAV3b
+- ✅ DOC: Section 2 entièrement réécrite
+- ✅ DOC: Schémas ASCII avec NAV3a/NAV3b/NAV4
+- ✅ DOC: Tableaux récapitulatifs complets
+- ✅ RENAME: Ancien NAV4 → NAV4 (tabs du right panel)
+
+### v14 et antérieures
+- Voir historique dans version précédente
+
+================================================================================
+FIN PROMPT TARGET WEB CLOUD > VOIP - v15
+================================================================================

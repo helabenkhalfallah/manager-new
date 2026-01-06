@@ -1,0 +1,41 @@
+# Cahier des Charges : public-cloud/databases - Modal Delete namespace (M3DB)
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete un namespace
+- **Type** : Modal confirmation
+- **Objectif** : Confirm la deletion d'un namespace M3DB
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 420x160px
+- Header avec titre
+- Message de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message de confirmation
+- **OdsButton** : Cancel, Confirm
+
+## 4. TITRE
+"Delete un namespace"
+
+## 5. MESSAGE
+"Voulez-vous vraiment delete le namespace {namespace_name} ?"
+
+### Variables
+- `{namespace_name}` : Nom du namespace (ex: metrics_1d)
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Confirm | Primary | Droite | DELETE namespace |
+
+## 7. AVERTISSEMENT
+- Toutes les metrics du namespace seront perdues
+- Action irréversible
+
+## 8. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/database/m3db/{serviceId}/namespace/{namespaceId}
+  - Delete un namespace

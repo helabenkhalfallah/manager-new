@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-activation-status.svg
+Type:    Composant (Badges)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Composant de badges d'état d'activation pour les fonctionnalités VMware.
+Utilisé pour afficher l'état de différentes options (Veeam, NSX, etc.)
+
+# DIMENSIONS
+- Largeur: 500px (référence)
+- Hauteur: 120px
+
+# ÉTATS
+
+| État | Background | Text Color | Label |
+|------|------------|------------|-------|
+| Enabled | #DEF7EC | #059669 | Activé |
+| Enabling | #FEF3C7 | #D97706 | En cours... |
+| Disabled | #FEE2E2 | #DC2626 | Désactivé |
+
+# VARIANTES
+- Badge simple (état seul)
+- Badge avec datacenter (état + location badges)
+
+# USAGE
+Affiché dans les tiles du dashboard ou dans les sections de configuration.
+
+================================================================================

@@ -1,0 +1,6 @@
+DEVIATION: Canvas viewBox="0 0 550 380" (expected 0 0 1440 900)
+DEVIATION: NAV1 missing
+DEVIATION: NAV2 missing
+DEVIATION: LEFT PANEL missing
+DEVIATION: RIGHT PANEL missing
+DEVIATION: Modal-only view (no full page layout)

@@ -1,0 +1,95 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.tab-windows.svg
+Route: /bare-metal/vps/{serviceName}/windows
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Windows license tab for VPS showing the current Windows license status,
+type, pricing, and option to terminate the license subscription.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123def.ovh.net        | GET /vps/{serviceName} → displayName          |
+| VPS Value - 2 vCores         | GET /vps/{serviceName} → model, vcore         |
+| Activated                    | GET /vps/{serviceName}/option/windows → state |
+| Windows Server 2022 Standard | GET /vps/{serviceName}/option/windows → type  |
+| €12.00 excl. VAT/month       | GET /vps/{serviceName}/option/windows → price |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Search input
+   - VPS list with selected item (name + model + status badge)
+4. RIGHT PANEL (1096px)
+   - VPS name as title
+   - NAV4 tabs: General, Snapshot, ..., Windows (active), ...
+   - Windows License card:
+     - Status (Activated badge)
+     - License type
+     - Monthly price
+     - Terminate button
+   - Information box (blue)
+
+================================================================================
+
+LICENSE CARD CONTENT
+| Field          | Description                                        |
+|----------------|----------------------------------------------------|
+| Status         | Activated (green badge) or Not activated           |
+| License type   | Windows Server edition and version                 |
+| Monthly price  | Price in EUR excluding VAT                         |
+| Terminate      | Button to cancel the Windows option                |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| Terminate button | Opens confirmation modal for option cancellation    |
+| Guide link       | Opens Windows installation documentation            |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/option/windows
+- Returns Windows license details (state, type, price)
+
+DELETE /vps/{serviceName}/option/windows
+- Terminates Windows license subscription
+- License remains active until end of billing period
+
+================================================================================
+
+INFORMATION BOX CONTENT
+"The Windows license allows you to install and use Windows Server on your VPS.
+It is billed monthly.
+View the Windows installation guide →"
+
+================================================================================
+
+LICENSE STATES
+| State         | Badge  | Description                                |
+|---------------|--------|--------------------------------------------|
+| Activated     | Green  | License active, Windows can be installed   |
+| Not activated | Grey   | No Windows license, show order button      |
+| Pending       | Yellow | Order in progress                          |
+
+================================================================================
+
+NOTES
+- Windows license is a paid option
+- Monthly billing, automatically renewed
+- Termination takes effect at end of billing period
+- VPS must be reinstalled to use Windows OS
+- Not all VPS models support Windows
+
+================================================================================

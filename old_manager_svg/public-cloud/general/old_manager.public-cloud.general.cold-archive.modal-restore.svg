@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <g transform="translate(420, 240)" class="modal-shadow">
+    <rect x="0" y="0" width="600" height="420" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="420" rx="8" class="border"/>
+
+    <!-- Header -->
+    <rect x="0" y="0" width="600" height="60" rx="8" fill="#F9FAFB"/>
+    <rect x="0" y="52" width="600" height="8" fill="#F9FAFB"/>
+    <line x1="0" y1="60" x2="600" y2="60" stroke="#E5E7EB"/>
+    <text x="25" y="37" class="text-dark" font-size="16" font-weight="600">Restaurer l'archive</text>
+
+    <g transform="translate(555, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">×</text>
+    </g>
+
+    <g transform="translate(25, 85)">
+      <!-- Info banner -->
+      <rect x="0" y="0" width="550" height="60" rx="6" class="bg-info"/>
+      <text x="20" y="25" class="text-info" font-size="12">ℹ️ La restauration rend les données accessibles temporairement.</text>
+      <text x="20" y="45" class="text-info" font-size="12">Des frais de restauration s'appliquent selon la taille des données.</text>
+
+      <!-- Archive info -->
+      <text x="0" y="95" class="text-dark" font-size="13" font-weight="500">Archive à restaurer</text>
+      <rect x="0" y="110" width="550" height="50" rx="6" fill="#F9FAFB"/>
+      <text x="15" y="140" class="text-dark" font-size="13">archive-backup-2024</text>
+      <text x="400" y="140" class="text-muted" font-size="12">2.5 TB • 1,234 objets</text>
+
+      <!-- Duration -->
+      <text x="0" y="195" class="text-dark" font-size="13" font-weight="500">Durée de disponibilité</text>
+      <rect x="0" y="210" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="236" class="text-dark" font-size="13">7 jours</text>
+      <text x="520" y="236" class="text-muted" font-size="12">▾</text>
+
+      <!-- Estimated cost -->
+      <rect x="0" y="270" width="550" height="45" rx="6" fill="#F9FAFB"/>
+      <text x="15" y="298" class="text-muted" font-size="12">Coût estimé de la restauration :</text>
+      <text x="480" y="298" class="text-dark" font-size="13" font-weight="600" text-anchor="end">~12,50 €</text>
+    </g>
+
+    <g transform="translate(25, 350)">
+      <rect x="0" y="0" width="120" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="27" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+      <rect x="430" y="0" width="120" height="42" rx="4" class="bg-primary"/>
+      <text x="490" y="27" class="text-white" font-size="13" text-anchor="middle">Restaurer</text>
+    </g>
+  </g>
+</svg>

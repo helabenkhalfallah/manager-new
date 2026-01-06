@@ -1,0 +1,87 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.dedicated.page-ipmi-console.svg
+Route:   /bare-metal/dedicated/{serviceName}/ipmi
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| Available                | GET /dedicated/server/{serviceName}/features/ipmi → state |
+| 2024-12-29 10:30         | → lastConnection                              |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Dedicated Servers active)
+3. Content Area (no left panel - direct page)
+   - Page title: "IPMI Console"
+   - Description text
+   - Connection status card
+   - Access types section (3 cards)
+   - Power actions section
+
+# CONNECTION STATUS CARD
+
+| Element            | Description                              |
+|--------------------|------------------------------------------|
+| Title              | "IPMI Connection Status"                 |
+| Status indicator   | Green circle + "Available" text          |
+| Last connection    | Date/time of last IPMI session           |
+
+# ACCESS TYPES (3 CARDS)
+
+| Card               | Description                              | Button          |
+|--------------------|------------------------------------------|-----------------|
+| KVM over IP        | Full graphical access with virtual KB/mouse | Launch Console |
+| Serial Console (SOL) | Text access via Serial Over LAN        | Open SOL        |
+| IPMI SSH Keys      | Manage SSH keys for secure access        | Manage Keys     |
+
+# POWER ACTIONS SECTION
+
+| Action      | Background | Text Color | Description              |
+|-------------|------------|------------|--------------------------|
+| Power On    | #DCFCE7    | #059669    | Turn server on           |
+| Reboot      | #EFF6FF    | #0050D7    | Soft reboot              |
+| Shutdown    | #FEF3C7    | #D97706    | Graceful shutdown        |
+| Hard Reset  | #FEE2E2    | #DC2626    | Force reset (danger)     |
+
+Warning message: "Warning: Hard reset may cause data loss."
+
+# INTERACTIONS
+
+- Click "Launch Console" → Opens KVM in new window/tab
+- Click "Open SOL" → Opens serial console session
+- Click "Manage Keys" → Navigate to SSH keys management
+- Click power action → Confirmation modal then execute
+- Hard Reset shows warning about potential data loss
+
+# API ENDPOINTS
+
+GET /dedicated/server/{serviceName}/features/ipmi
+  → Get IPMI availability and status
+
+POST /dedicated/server/{serviceName}/features/ipmi/access
+  → Request IPMI access (KVM or SOL)
+  Body: { "type": "kvmipJnlp" | "serialOverLanSshKey" | "serialOverLanURL" }
+
+POST /dedicated/server/{serviceName}/features/ipmi/resetInterface
+  → Reset IPMI interface
+
+POST /dedicated/server/{serviceName}/features/ipmi/test
+  → Test IPMI connectivity
+
+# POWER CONTROL ENDPOINTS
+
+POST /dedicated/server/{serviceName}/reboot
+  → Soft reboot server
+
+POST /dedicated/server/{serviceName}/ipmi/access
+  → Power actions via IPMI
+  Body: { "type": "start" | "stop" | "hardReset" }
+
+================================================================================

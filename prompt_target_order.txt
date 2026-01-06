@@ -1,0 +1,253 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT: REORGANISATION target_manager_svg - Execution Autonome par Lots
+================================================================================
+
+Version: v1.0
+Mode: AUTONOME - Execution progressive par lots de 5 fichiers
+Duree estimee: Plusieurs heures sans intervention humaine
+
+================================================================================
+# REGLES D'EXECUTION
+================================================================================
+
+1. **EXECUTION PAR LOTS DE 5 FICHIERS** : Traiter exactement 5 fichiers par cycle
+2. **AUCUN SCRIPT** : Pas de bash/python pour les decisions - LLM analyse chaque fichier
+3. **GROUPES DE FICHIERS** : Toujours deplacer ensemble le .svg, .txt, et si existent .json et .ss
+4. **JAMAIS SUPPRIMER DE FICHIERS** : Seuls les repertoires VIDES peuvent etre supprimes
+5. **PROGRESSION AUTONOME** : Enchainer les lots automatiquement jusqu'a completion
+
+================================================================================
+# PHASE 0 : PREPARATION - Reference NAV1/NAV2
+================================================================================
+
+Objectif: Etablir la liste des NAV1/NAV2 valides depuis le code React
+
+```bash
+find /home/ubuntu/aiapp/frontend/src/pages/ -type d | sed "s/.*pages\///" | sort -u
+```
+
+Ecrire le resultat dans:
+  /home/ubuntu/action-target/todo/order-target.txt
+
+Format attendu:
+  NAV1/NAV2
+  NAV1/NAV2/...
+
+Cette liste = REFERENCE pour determiner les repertoires de destination valides.
+
+================================================================================
+# PHASE 1 : INVENTAIRE ET DECOUPAGE EN LOTS
+================================================================================
+
+## 1.1 Inventaire complet (tous types de fichiers)
+
+```bash
+# Lister les bases uniques (sans extension) pour tous les types de fichiers
+find /home/ubuntu/target_manager_svg -type f \( -name "*.svg" -o -name "*.txt" -o -name "*.json" -o -name "*.ss" \) | \
+  sed 's/\.[^.]*$//' | sort -u > /home/ubuntu/action-target/todo/order-bases.txt
+```
+
+Ecrire dans: /home/ubuntu/action-target/todo/order-bases.txt
+
+## 1.2 Detection des fichiers orphelins
+
+Pour chaque base dans order-bases.txt, verifier si le .svg existe :
+
+```bash
+while read base; do
+  if [ ! -f "${base}.svg" ]; then
+    echo "$base" >> /home/ubuntu/action-target/todo/order-orphans.txt
+  else
+    echo "$base" >> /home/ubuntu/action-target/todo/order-todo.txt
+  fi
+done < /home/ubuntu/action-target/todo/order-bases.txt
+```
+
+**Fichiers generes :**
+- `order-todo.txt` : bases avec .svg (traitement normal)
+- `order-orphans.txt` : bases SANS .svg (fichiers orphelins a deplacer vers other/)
+
+## 1.3 Traitement des orphelins
+
+Pour chaque base dans order-orphans.txt, deplacer TOUS les fichiers associes vers other/ :
+
+```bash
+while read base; do
+  nav1=$(echo "$base" | sed 's|.*/target_manager_svg/||' | cut -d'/' -f1)
+  mkdir -p /home/ubuntu/target_manager_svg/${nav1}/other/
+  for ext in txt json ss; do
+    [ -f "${base}.${ext}" ] && mv "${base}.${ext}" /home/ubuntu/target_manager_svg/${nav1}/other/
+  done
+done < /home/ubuntu/action-target/todo/order-orphans.txt
+```
+
+## 1.4 Decoupage en lots de 5 fichiers
+
+Pour chaque groupe de 5 lignes de order-todo.txt, creer:
+  /home/ubuntu/action-target/todo/order-lot-001.txt
+  /home/ubuntu/action-target/todo/order-lot-002.txt
+  /home/ubuntu/action-target/todo/order-lot-003.txt
+  ...
+
+Chaque fichier lot contient exactement 5 bases (ou moins pour le dernier lot).
+Les fichiers associes (.svg, .txt, .json, .ss) sont deplaces ensemble automatiquement.
+
+================================================================================
+# PHASE 2 : TRAITEMENT AUTONOME PAR LOTS
+================================================================================
+
+## BOUCLE PRINCIPALE (repeter jusqu'a plus de lots)
+
+```
+TANT QUE existe order-lot-*.txt:
+    1. Lister les lots restants
+    2. Prendre le premier lot (order-lot-XXX.txt)
+    3. Traiter les 5 fichiers du lot
+    4. Supprimer le fichier lot traite
+    5. Passer au lot suivant
+FIN TANT QUE
+```
+
+## 2.1 Pour CHAQUE fichier du lot (analyse LLM)
+
+### A) Analyse du nom et emplacement actuel
+
+Exemple de fichier:
+  /home/ubuntu/target_manager_svg/web-cloud/hosting/target_.web-cloud.hosting.ftp.svg
+
+Extraire:
+  - Emplacement actuel: web-cloud/hosting/
+  - Nom du fichier: target_.web-cloud.hosting.ftp.svg
+  - NAV1 detecte dans le nom: web-cloud
+  - NAV2 detecte dans le nom: hosting
+
+### B) Decision de deplacement
+
+Comparer avec order-target.txt (reference NAV1/NAV2):
+
+| Situation | Action |
+|-----------|--------|
+| NAV1/NAV2 existe dans order-target.txt | Verifier si deja au bon endroit |
+| NAV1/NAV2 n'existe PAS | Deplacer vers target_manager_svg/NAV1/other/ |
+| NAV1 n'existe PAS | Deplacer vers target_manager_svg/other/ |
+| Fichier finit par ~1~ ou ~2~ | Deplacer vers other/ |
+| Incoherence de nommage | Corriger le nom puis deplacer |
+
+### C) Execution du deplacement
+
+Si deplacement necessaire:
+
+```bash
+# Creer le repertoire destination si besoin
+mkdir -p /home/ubuntu/target_manager_svg/NAV1/NAV2/
+
+# Deplacer le GROUPE de fichiers (svg+txt obligatoires, json+ss si existent)
+mv /chemin/source/fichier.svg /home/ubuntu/target_manager_svg/NAV1/NAV2/
+mv /chemin/source/fichier.txt /home/ubuntu/target_manager_svg/NAV1/NAV2/
+[ -f /chemin/source/fichier.json ] && mv /chemin/source/fichier.json /home/ubuntu/target_manager_svg/NAV1/NAV2/
+[ -f /chemin/source/fichier.ss ] && mv /chemin/source/fichier.ss /home/ubuntu/target_manager_svg/NAV1/NAV2/
+```
+
+### D) Incoherences de nommage a corriger
+
+| Pattern incorrect | Correction |
+|-------------------|------------|
+| target_.NAV1.NAV2.NAV3.svg (dans mauvais dossier) | Deplacer vers NAV1/NAV2/ |
+| target_NAV1.NAV2... (underscore manquant) | Renommer target_.NAV1.NAV2... |
+| Doublons ~1~, ~2~ | Deplacer vers other/ |
+| Fichiers orphelins (.txt, .json, .ss sans .svg) | Deplacer vers other/ |
+
+## 2.2 Fin du lot
+
+Apres traitement des 5 fichiers:
+
+```bash
+rm /home/ubuntu/action-target/todo/order-lot-XXX.txt
+```
+
+Afficher: "Lot XXX termine. Passage au lot suivant..."
+
+Puis CONTINUER AUTOMATIQUEMENT avec le lot suivant.
+
+================================================================================
+# PHASE 3 : VERIFICATION FINALE
+================================================================================
+
+## 3.1 Nouvel inventaire
+
+```bash
+find /home/ubuntu/target_manager_svg -type f -name "*.svg" | sort
+```
+
+Ecrire dans: /home/ubuntu/action-target/todo/order-done.txt
+
+## 3.2 Analyse des fichiers restants mal places
+
+Pour chaque fichier dans order-done.txt:
+  - Verifier coherence emplacement vs nom du fichier
+  - Lister les anomalies restantes
+
+## 3.3 Nettoyage des repertoires vides
+
+```bash
+find /home/ubuntu/target_manager_svg -type d -empty -delete
+```
+
+ATTENTION: Cette commande supprime UNIQUEMENT les repertoires VIDES.
+JAMAIS supprimer de fichiers.
+
+## 3.4 Rapport final
+
+Afficher:
+  - Nombre total de fichiers traites
+  - Nombre de fichiers deplaces
+  - Nombre de fichiers renommes
+  - Liste des anomalies restantes (si existantes)
+  - "PROCESS TERMINE"
+
+================================================================================
+# RESUME EXECUTION
+================================================================================
+
+```
+PHASE 0: order-target.txt    <- Reference NAV1/NAV2
+PHASE 1: order-bases.txt     <- Inventaire global (tous types)
+         order-orphans.txt   <- Fichiers sans .svg -> other/
+         order-todo.txt      <- Bases avec .svg (a traiter)
+         order-lot-XXX.txt   <- Lots de 5 bases
+PHASE 2: [BOUCLE AUTONOME]   <- Traitement LLM par lot
+         Supprimer lot apres traitement
+PHASE 3: order-done.txt      <- Verification finale
+         Nettoyage repertoires vides
+         Rapport final
+```
+
+================================================================================
+# FICHIERS DE TRAVAIL
+================================================================================
+
+| Fichier | Usage |
+|---------|-------|
+| action-target/todo/order-target.txt | Reference NAV1/NAV2 valides |
+| action-target/todo/order-bases.txt | Toutes les bases uniques (svg+txt+json+ss) |
+| action-target/todo/order-todo.txt | Bases avec .svg (traitement normal) |
+| action-target/todo/order-orphans.txt | Bases SANS .svg (fichiers orphelins) |
+| action-target/todo/order-lot-XXX.txt | Lot en cours (5 bases) |
+| action-target/todo/order-done.txt | Inventaire final |
+
+================================================================================

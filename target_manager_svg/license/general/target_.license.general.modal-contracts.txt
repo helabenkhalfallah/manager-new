@@ -1,0 +1,45 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-contracts.svg
+Route: /license (modal: contracts validation)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Order validation modal with contracts acceptance.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Modal with:
+   - Info header (blue)
+   - Amount display
+   - Contracts list
+   - Acceptance checkbox
+   - Info banner
+   - Action buttons (Cancel, Pay)
+
+# CONTRACTS LIST
+- OVHcloud General Terms of Service
+- License Specific Conditions
+- Pricing Schedule
+Each with external link icon (↗)
+
+# VALIDATION
+- All contracts must be reviewed
+- Checkbox must be checked to enable Pay button
+- Pay button disabled until acceptance
+
+# USER FLOW
+1. User reviews order summary
+2. User clicks each contract link to review
+3. User checks acceptance checkbox
+4. User clicks Pay to proceed to payment
+
+# API ENDPOINTS
+POST /order/cart/{cartId}/checkout
+GET /me/agreements - Get pending agreements
+POST /me/agreements/{agreementId}/accept
+
+================================================================================

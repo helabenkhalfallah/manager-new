@@ -1,0 +1,80 @@
+# Cahier des Charges : public-cloud/databases - Liste des services
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Databases - Liste des services
+- **Type** : Page listing
+- **Objectif** : Gérer les bases de données managées du project
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec Databases actif (section DATABASES & ANALYTICS)
+- Breadcrumb
+- Titre "Services"
+- Bouton creation
+- Barre de recherche
+- Datagrid des services
+- ActionMenu ouvert
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Public Cloud / Mon Project Cloud / Databases
+- **OdsButton** : "+ Create un service" (primaire)
+- **OdsInput** : Recherche
+- **OdsTable** : Liste des services
+- **OdsBadge** : Engine (PostgreSQL, MongoDB, MySQL, Redis)
+- **OdsBadge** : Statut (RUNNING, UPDATING)
+- **OdsActionMenu** : Actions par service
+
+## 4. TITRE
+"Services"
+
+## 5. TABLEAU DES SERVICES
+### Colonnes
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Nom / ID | Lien + ID tronqué | Nom du service et UUID |
+| Engine | Badge avec icône | Type de DB (emoji + nom) |
+| Plan | Texte | Essential, Business, Enterprise |
+| Flavor | Texte | db1-4, db1-7, etc. |
+| Storage | Texte | Capacité en Go |
+| Localisation | Texte | Code region (GRA, SBG, WAW) |
+| Nœuds | Nombre | Nombre de nœuds |
+| Statut | Badge pill | État du service |
+| Actions | Menu ⋮ | ActionMenu |
+
+### Badges Engine
+| Engine | Icône | Fond |
+|--------|-------|------|
+| PostgreSQL | 🐘 | Gris (#F3F4F6) |
+| MongoDB | 🍃 | Gris (#F3F4F6) |
+| MySQL | 🐬 | Gris (#F3F4F6) |
+| Redis | 🔴 | Gris (#F3F4F6) |
+
+### Badges Statut
+| Statut | Couleur |
+|--------|---------|
+| RUNNING | Vert (#DEF7EC, #03543F) |
+| UPDATING | Jaune (#FEF3C7, #92400E) |
+
+### Données exemple
+| Nom | Engine | Plan | Flavor | Storage | Loc. | Nœuds | Statut |
+|-----|--------|------|--------|----------|------|-------|--------|
+| prod-postgresql | 🐘 PostgreSQL | Business | db1-7 | 160 Go | GRA | 3 | RUNNING |
+| analytics-mongo | 🍃 MongoDB | Essential | db1-4 | 80 Go | SBG | 1 | RUNNING |
+| legacy-mysql | 🐬 MySQL | Essential | db1-4 | 40 Go | GRA | 1 | UPDATING |
+| cache-redis | 🔴 Redis | Business | db1-7 | - | WAW | 3 | RUNNING |
+
+## 6. ACTION MENU (ouvert)
+| Action | Type |
+|--------|------|
+| Details | Standard |
+| Copier ID | Standard |
+| Renommer | Standard |
+| Delete | Danger (rouge) |
+
+## 7. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/service
+  - Liste des services de base de données
+- GET /cloud/project/{projectId}/database/service/{serviceId}
+  - Detail d'un service
+- DELETE /cloud/project/{projectId}/database/service/{serviceId}
+  - Delete un service

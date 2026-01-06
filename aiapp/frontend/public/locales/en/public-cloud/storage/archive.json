@@ -1,0 +1,24 @@
+{
+  "title": "Cloud Archive",
+  "description": "Long-term archive storage.",
+  "loading": "Loading...",
+  "empty": "No archive containers",
+  "create": "Create a container",
+  "columns": {
+    "name": "Name",
+    "region": "Region",
+    "objects": "Objects",
+    "size": "Size",
+    "actions": "Actions"
+  },
+  "actions": {
+    "browse": "Browse",
+    "restore": "Restore",
+    "delete": "Delete"
+  },
+  "restore": {
+    "title": "Restoration",
+    "description": "Restoration may take several hours.",
+    "inProgress": "Restoration in progress"
+  }
+}

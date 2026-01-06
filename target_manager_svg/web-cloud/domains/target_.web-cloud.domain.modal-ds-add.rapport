@@ -1,0 +1,48 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-ds-add.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL FULL-SCREEN (avec overlay)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 1440 900"
+- width: 1440
+- height: 900
+
+CONFORMITE FULL-SCREEN: CONFORME
+- Canvas 1440x900 correct
+- Overlay rgba(0,0,0,0.4)
+- Modal centree 700x620
+
+STRUCTURE DETECTEE:
+- Background #F6F6F9 avec overlay
+- Modal centree (translate 370,140)
+- Header "Ajouter un enregistrement DS"
+- Info banner explicatif
+- Formulaire complet: Key Tag, Algorithme, Digest Type, Digest, Cle publique
+- Champs requis marques *
+- Lien aide "Comment trouver ces informations?"
+- Footer avec Annuler/Ajouter
+
+DESIGN SYSTEM:
+- [OK] Canvas 1440x900
+- [OK] Overlay correct
+- [OK] Header #F9FAFB
+- [OK] Info banner #DBEAFE
+- [OK] Required marker #DC2626
+- [OK] Bouton primary #0050D7
+- [OK] Police Source Sans Pro
+- [OK] Inputs avec bordure #D1D5DB
+- [OK] Selects avec dropdown
+
+REMARQUES:
+- Formulaire technique complet pour DNSSEC DS
+- Bonne structure avec champs bien organises
+
+NOTE: SVG modal full-screen conforme
+================================================================================
+STATUT: CONFORME
+================================================================================

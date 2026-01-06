@@ -1,0 +1,53 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-add-connector.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITE LAYOUT (MODAL)
+
+| Critere                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| viewBox                    | 0 0 1440 900     | 0 0 750 650      | ERREUR |
+| Type                       | Modal overlay    | Modal standalone | ERREUR |
+| Modal centree              | Via translate    | translate(50,25) | OK     |
+| Background overlay         | rgba noir        | rgba(0,0,0,0.5)  | OK     |
+
+## STRUCTURE MODAL
+
+- viewBox: 750x650 (modal seule, pas page complete)
+- Dimensions modal: 650x600px
+- Position: translate(50, 25)
+- Header: "Add un connector"
+- Form: Connector type, Nom, Configuration (code editor)
+- Footer: Cancel + Create buttons
+
+## ELEMENTS DETECTES
+
+- Select Connector: "io.confluent.connect.jdbc.JdbcSinkConnector"
+- Input Nom: Placeholder
+- Info box: Instructions autocompletion (Ctrl+espace)
+- Code editor: Theme sombre avec syntax highlighting
+- JSON config: connector.class, topics, connection.url, auto.create
+
+## CODE EDITOR
+
+- Background: #1F2937
+- Line numbers: #9CA3AF
+- Keys: #60A5FA (bleu)
+- Strings: #A78BFA (violet)
+- Booleans: #34D399 (vert)
+
+## PROBLEMES IDENTIFIES
+
+1. viewBox 750x650 au lieu de 1440x900 (modal standalone)
+2. Pas de page complete en arriere-plan
+3. Modal isolee sans contexte
+
+## VERDICT
+
+PARTIELLEMENT CONFORME - Modal avancee avec code editor mais viewBox non standard
+(Devrait etre integree dans une page complete 1440x900)
+
+================================================================================

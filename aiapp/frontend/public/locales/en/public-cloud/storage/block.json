@@ -1,0 +1,44 @@
+{
+  "title": "Block Storage",
+  "description": "Block storage volumes.",
+  "loading": "Loading...",
+  "empty": "No volumes",
+  "create": "Create a volume",
+  "columns": {
+    "name": "Name",
+    "size": "Size",
+    "region": "Region",
+    "attachedTo": "Attached to",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "available": "Available",
+    "inUse": "In use",
+    "creating": "Creating",
+    "deleting": "Deleting",
+    "error": "Error"
+  },
+  "actions": {
+    "attach": "Attach",
+    "detach": "Detach",
+    "resize": "Resize",
+    "snapshot": "Create snapshot",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a volume",
+      "name": "Volume name",
+      "size": "Size (GB)",
+      "region": "Region",
+      "type": "Type",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete volume",
+      "confirm": "Do you really want to delete this volume?",
+      "warning": "All data will be lost."
+    }
+  }
+}

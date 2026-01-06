@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE FILE NETAPP POLICIESTAB - Tab styles
+   ============================================================ */
+
+.policies-tab { padding: 0; }
+.policies-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.policies-tab .info-text { color: #666; }

@@ -1,0 +1,47 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.modal.account-add.svg
+Route:   /web-cloud/emails/{domain} (modal)
+Action:  POST /email/domain/{domain}/account
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API / Input                    |
+|-----------------------|---------------------------------------|
+| @mondomain.fr        | {domain} depuis URL                   |
+| contact               | Input user                     |
+| 5 Go                  | Select quota                          |
+| 50 Go disponibles     | GET /email/domain/{domain} → quota    |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Overlay sombre (opacity 0.5)
+2. Container 500x480px centre
+3. Header: Titre + bouton close
+4. Body: Formulaire creation compte
+5. Footer: Boutons Cancel/Creer
+
+CHAMPS FORMULAIRE
+| Champ                    | Type     | Required |
+|--------------------------|----------|----------|
+| Nom du compte            | Input    | Oui      |
+| @domain                  | Display  | -        |
+| Description              | Input    | Non      |
+| Mot de passe             | Password | Oui      |
+| Confirm mot de passe   | Password | Oui      |
+| Espace disque            | Select   | Oui      |
+
+VALIDATIONS
+- Nom compte: alphanumerique, min 1 char
+- Mot de passe: min 8 chars, complexite
+- Confirmation: doit correspondre
+- Quota: <= espace disponible
+
+API ENDPOINT
+POST /email/domain/{domain}/account
+Body: { accountName, description, password, size }
+
+================================================================================

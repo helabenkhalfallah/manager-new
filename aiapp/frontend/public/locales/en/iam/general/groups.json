@@ -1,0 +1,42 @@
+{
+  "title": "Groups",
+  "description": "Manage user groups",
+  "loading": "Loading...",
+  "errors": {
+    "notAuthenticated": "Authentication required",
+    "loadError": "Error loading"
+  },
+  "count": "{{count}} group(s)",
+  "createButton": "Create group",
+  "empty": {
+    "title": "No groups",
+    "description": "Create your first group to organize your users"
+  },
+  "columns": {
+    "name": "Name",
+    "owner": "Owner",
+    "resources": "Resources",
+    "createdAt": "Creation date",
+    "actions": "Actions"
+  },
+  "common": {
+    "readOnly": "Read only"
+  },
+  "field": {
+    "name": "Name",
+    "description": "Description",
+    "members": "Members",
+    "createdAt": "Creation date",
+    "role": "Role"
+  },
+  "action": {
+    "add": "Create group",
+    "edit": "Edit",
+    "delete": "Delete",
+    "addMember": "Add member",
+    "removeMember": "Remove"
+  },
+  "confirm": {
+    "delete": "Do you really want to delete this group?"
+  }
+}

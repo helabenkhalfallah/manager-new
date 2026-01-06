@@ -1,0 +1,46 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-sqlserver.svg
+Route: /license/sqlserver/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# SQL Server license upgrade form page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - Two-column layout:
+     - Left: Current license summary
+     - Right: Upgrade form (3 steps)
+
+# CURRENT LICENSE SUMMARY
+- Version (SQL Server edition and year)
+- Number of cores
+- IP address
+- Service name
+
+# UPGRADE FORM STEPS
+1. Choose your options
+   - SQL Server Version dropdown (editions and core counts)
+2. Choose a duration
+   - Duration dropdown (1/6/12 months)
+3. Validation
+   - Generate purchase order button
+
+# SQL SERVER EDITIONS
+- SQL Server Web
+- SQL Server Standard
+- SQL Server Enterprise
+- Core counts: 4, 8, 16, 24, 32
+
+# API ENDPOINTS
+GET /license/sqlserver/{serviceName} - Get current license info
+GET /license/sqlserver/{serviceName}/upgrade - Get available upgrades
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/upgrade - Add upgrade to cart
+
+================================================================================

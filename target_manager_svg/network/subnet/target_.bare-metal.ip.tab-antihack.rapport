@@ -1,0 +1,66 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.tab-antihack.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Actual:   viewBox="0 0 1440 800"
+   Status:   [FAIL] Height is 800 instead of 900
+
+2. NAV1 HEADER (y=0, height=50px)
+   Expected: y=0, height=50px, background=#000E9C
+   Actual:   y=0, height=60px, background=#000E9C
+   Status:   [FAIL] Height is 60px instead of 50px
+
+3. NAV2 (y=50, height=40px)
+   Expected: y=50, height=40px
+   Actual:   Not present (uses sidebar navigation)
+   Status:   [FAIL] NAV2 not implemented
+
+4. CONTENT AREA (y=105)
+   Expected: Content starts at y=105
+   Actual:   Content starts at transform="translate(280, 100)"
+   Status:   [FAIL] Content at y=100 instead of y=105
+
+5. LEFT PANEL (x=24, width=280px)
+   Expected: x=24, width=280px
+   Actual:   x=0, width=240px (sidebar at left edge)
+   Status:   [FAIL] Sidebar at x=0 with width=240px
+
+6. RIGHT PANEL (x=320, width=1096px)
+   Expected: x=320, width=1096px
+   Actual:   x=280, width=1100px (content area)
+   Status:   [FAIL] Content at x=280, width=1100px
+
+================================================================================
+SUMMARY
+================================================================================
+Total Checks: 6
+Passed: 0
+Failed: 6
+
+CONFORMITY: NON-COMPLIANT
+
+ISSUES:
+- Canvas height is 800px instead of 900px
+- NAV1 height is 60px instead of 50px
+- Uses old sidebar layout (240px) instead of LEFT PANEL (280px)
+- Missing NAV2 sub-header
+- Content positioning does not follow standard layout
+- Sidebar at x=0 instead of x=24
+
+RECOMMENDATION:
+Redesign SVG to follow the standard OVH Manager layout with:
+- Canvas: 1440x900
+- NAV1 at y=0, height=50px
+- NAV2 at y=50, height=40px
+- LEFT PANEL at x=24, width=280px
+- RIGHT PANEL at x=320, width=1096px
+- Content area starting at y=105
+================================================================================

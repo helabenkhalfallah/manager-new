@@ -1,0 +1,66 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.load-balancer.wizard-ssl-order.svg
+Date: 2026-01-04
+================================================================================
+
+## ANALYSE CONFORMITE
+
+### Dimensions Canvas
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| viewBox | 0 0 1440 900 | 0 0 900 650 | ERREUR |
+| width | 1440 | 900 | ERREUR |
+| height | 900 | 650 | ERREUR |
+
+### NAV1 - Header OVH
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y | 0 | N/A | ERREUR |
+| height | 50px | N/A | ERREUR |
+| background | #000E9C | N/A | ERREUR |
+
+### NAV2 - Sous-header
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y | 50 | N/A | ERREUR |
+| height | 40px | N/A | ERREUR |
+
+### Content Area
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y start | 105 | N/A | ERREUR |
+
+### LEFT PANEL
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| x | 24 | N/A | ERREUR |
+| width | 280px | N/A | ERREUR |
+
+### RIGHT PANEL
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| x | 320 | N/A | ERREUR |
+| width | 1096px | N/A | ERREUR |
+
+## RESUME
+- Total criteres: 12
+- OK: 0
+- ERREUR: 12
+- Conformite: 0%
+
+## NOTE
+Ce SVG represente un formulaire/wizard independant sans le layout standard OVHcloud.
+Structure actuelle: Back link + Form card
+Typo detectee: "Orderr" au lieu de "Commander"
+
+## CORRECTIONS REQUISES
+1. Integrer dans le layout standard 1440x900
+2. Ajouter NAV1 header OVH
+3. Ajouter NAV2 sous-header
+4. Ajouter LEFT PANEL avec liste services
+5. Placer le formulaire dans RIGHT PANEL
+6. Corriger typo "Orderr" -> "Commander"
+
+================================================================================

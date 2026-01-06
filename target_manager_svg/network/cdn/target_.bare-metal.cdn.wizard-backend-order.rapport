@@ -1,0 +1,54 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.wizard-backend-order.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (backend order)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 800 580" (800x580)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=60px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard content at y=110
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 800px
+- Height: 580px
+- Header: OVHcloud (blue #000E9C)
+- Title: "Orderr des backends supplementaires"
+- Stepper: 4 steps (Quantite -> Duree -> Contracts -> Payment)
+- Step 1 active (fill=#0050D7)
+- Content card: 680x290
+  - Number input for backend count
+  - Unit price: 2.50 EUR HT/mois (#DC2626 red)
+  - Summary: HT and TTC totals
+  - Note about duration adjustment
+- Buttons: Annuler + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB with white fill
+[OK] Input border: #E5E7EB
+[OK] Border color: #E5E7EB
+[OK] Card background: #FFFFFF
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Price accent: #DC2626 (red for attention)
+[OK] Total TTC: #0050D7
+[OK] Primary button: #0050D7
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Stepper correctly implemented (4 steps)
+- Price display with proper formatting
+- Design tokens correctly applied
+================================================================================

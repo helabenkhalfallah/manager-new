@@ -1,0 +1,21 @@
+{
+  "title": "Stockage",
+  "description": "Vue d'ensemble du stockage.",
+  "loading": "Chargement...",
+  "quickLinks": {
+    "createVolume": "Créer un volume",
+    "createContainer": "Créer un conteneur Object Storage"
+  },
+  "block": {
+    "title": "Block Storage",
+    "description": "Volumes de stockage haute performance pour vos instances."
+  },
+  "object": {
+    "title": "Object Storage",
+    "description": "Stockage d'objets S3-compatible pour vos données."
+  },
+  "archive": {
+    "title": "Cloud Archive",
+    "description": "Stockage d'archivage longue durée à faible coût."
+  }
+}

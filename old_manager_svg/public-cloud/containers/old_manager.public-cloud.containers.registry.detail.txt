@@ -1,0 +1,74 @@
+# Cahier des Charges : public-cloud/private-registry - Détail Registre
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Private Registry - Détail
+- **Type** : Page détail avec cartes informations
+- **Objectif** : Afficher détails et configuration d'un registre
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Private Registry actif)
+- Breadcrumb
+- Header registre (nom, badges plan/statut, actions)
+- Layout 2 colonnes :
+  - Colonne gauche : Informations, Storage
+  - Colonne droite : Accès, Restrictions IP
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Nom registre
+- **OdsBadge** : Plan (MEDIUM bleu), Statut (READY vert)
+- **OdsActionMenu** : Actions (⋮)
+- **OdsCard** : Cartes informations
+- **OdsClipboard** : Champs copiables
+- **OdsProgressBar** : Espace de Storage
+- **OdsButton** : "Interface Harbor", "API Harbor", "Générer credentials" (outline)
+- **OdsMessage** : Warning restrictions IP (fond jaune)
+
+## 4. HEADER
+- **Nom** : "prod-registry"
+- **Badges** : MEDIUM (bleu), READY (vert)
+- **Actions** : Menu ⋮
+
+## 5. CARTE INFORMATIONS
+| Propriété | Valeur | Action |
+|-----------|--------|--------|
+| Nom | prod-registry | ✏️ Éditer |
+| ID | a1b2c3d4-e5f6-g7h8-i9j0 | 📋 Copier |
+| Région | Gravelines (GRA) | - |
+| Plan | MEDIUM | Changer de plan → |
+| Version Harbor | 2.10.0 | - |
+
+## 6. CARTE STORAGE
+- **Barre de progression** : 22% utilisé
+- **Valeur** : **45 Go** / 200 Go utilisés (22%)
+- **Note** : "Trafic illimité inclus"
+
+## 7. CARTE ACCÈS
+| Propriété | Valeur |
+|-----------|--------|
+| URL Harbor | https://a1b2c3d4.c1.gra9.container-registry.ovh.net [📋] |
+
+### Boutons
+- [Interface Harbor] (outline)
+- [API Harbor] (outline)
+
+### Authentification IAM
+- **Statut** : Activé (badge vert)
+- **Action** : [Générer credentials] (outline)
+
+## 8. CARTE RESTRICTIONS IP
+- **Titre** : "Restrictions IP (CIDR)"
+- **Lien** : "Gérer →"
+- **Warning** (fond jaune) :
+  - "⚠️ Aucun bloc CIDR configuré"
+  - "Votre registre est ouvert à toutes les connexions."
+  - "Configurez des IPs autorisées pour plus de sécurité."
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/containerRegistry/{registryId}
+  - Détails du registre
+- PUT /cloud/project/{projectId}/containerRegistry/{registryId}
+  - Modifier le registre (nom)
+- GET /cloud/project/{projectId}/containerRegistry/{registryId}/url
+  - URLs Harbor

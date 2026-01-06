@@ -1,0 +1,34 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.anycast-terminate.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CONFORME
+[PASS] width/height: 1440x900 - CONFORME
+[N/A] NAV1: Modal overlay - no NAV1 visible (expected for modal)
+[N/A] NAV2: Modal overlay - no NAV2 visible (expected for modal)
+[N/A] LEFT/RIGHT PANEL: Modal centered - not applicable
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Type: Confirmation modal (danger action)
+- Position: translate(445, 280) - centered
+- Size: 550x340px
+- Header: "Resilier DNS Anycast" with F9FAFB background
+- Content: Warning banner with FEF3C7 background
+- Footer: Cancel + Resilier (danger button)
+
+MODAL CONFORMITY
+================================================================================
+[PASS] Overlay: rgba(0,0,0,0.4) - CONFORME
+[PASS] Modal shadow: drop-shadow effect - CONFORME
+[PASS] Border radius: rx=8 - CONFORME
+[PASS] Button styles: btn-outline, btn-danger - CONFORME
+
+VERDICT: CONFORME (Modal type)
+================================================================================

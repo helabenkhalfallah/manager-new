@@ -1,0 +1,38 @@
+{
+  "title": "Load Balancers",
+  "description": "Gérez vos load balancers.",
+  "loading": "Chargement...",
+  "empty": {
+    "title": "Aucun load balancer",
+    "message": "Aucun load balancer dans ce projet"
+  },
+  "create": "Créer un load balancer",
+  "columns": {
+    "name": "Nom",
+    "region": "Région",
+    "ip": "IP",
+    "listeners": "Listeners",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Actif",
+    "pending": "En attente",
+    "error": "Erreur"
+  },
+  "actions": {
+    "create": "Créer un load balancer",
+    "configure": "Configurer",
+    "delete": "Supprimer"
+  },
+  "table": {
+    "name": "Nom",
+    "region": "Région",
+    "ip": "Adresse IP",
+    "vip": "IP virtuelle",
+    "flavor": "Flavor",
+    "listeners": "Listeners",
+    "status": "Statut",
+    "actions": "Actions"
+  }
+}

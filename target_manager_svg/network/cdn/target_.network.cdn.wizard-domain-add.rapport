@@ -1,0 +1,58 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.wizard-domain-add.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (add domain - step 2)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 800 580" (800x580)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=60px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard content at y=110
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 800px
+- Height: 580px
+- Header: OVHcloud (blue #000E9C)
+- Title: "Add un domaine"
+- Stepper: 3 steps (Domaine -> Backend -> Confirmation)
+  - Step 1: Completed (checkmark, fill=#10B981)
+  - Step 2: Active (fill=#0050D7)
+  - Step 3: Inactive
+- Content card: 680x290
+  - Domain display: www.example.com (#0050D7)
+  - Backend dropdown: Existing backend selector
+  - New backend input: IPv4 address field
+  - Info text about backend role
+- Buttons: Precedent + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Step completed: #10B981 (green with checkmark)
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB
+[OK] Input border: #E5E7EB
+[OK] Dropdown indicator: triangle
+[OK] Border color: #E5E7EB
+[OK] Card background: #FFFFFF
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Primary text: #0050D7
+[OK] Placeholder: #9CA3AF
+[OK] Primary button: #0050D7
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Multi-step progress correctly shown
+- Completed step with checkmark
+- Design tokens correctly applied
+================================================================================

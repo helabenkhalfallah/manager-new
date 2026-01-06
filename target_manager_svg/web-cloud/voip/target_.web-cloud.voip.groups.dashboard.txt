@@ -1,0 +1,53 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.dashboard.svg
+Route:   /web-cloud/voip/{billingAccount}
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| {nicHandle}           | Session user                           |
+| voip-ab12345          | GET /telephony → item                         |
+| Telephony Siège      | GET /telephony/{ba} → description             |
+| 3 lines              | GET /telephony/{ba}/line → count              |
+| 2 numbers             | GET /telephony/{ba}/number → count            |
+| 1 fax                 | GET /telephony/{ba}/fax → count               |
+| 50,00 €               | GET /telephony/{ba} → creditThreshold         |
+| 72% forfait           | Calcul: conso/forfait * 100                   |
+| 12,50 € hors forfait  | GET /telephony/{ba}/serviceInfos → outplanCost|
+| Parc VoIP             | GET /telephony/{ba}/line/{sn}/phone           |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste groupes avec sélection
+4. RIGHT PANEL
+   - Header: Nom groupe + bouton Commander
+   - NAV3: [Dashboard] | Services | Répertoire | Facturation | Administration
+   - Tiles row 1:
+     * "Je veux..." (4 actions rapides)
+     * "Informations generales" (état, compteurs, crédit)
+     * "Consommation du mois" (graphique circulaire)
+   - Table "Mes 5 derniers relevés" (date, montant, statut, actions)
+   - Section "Mon parc VoIP" (cartes phones avec pagination)
+
+# INTERACTIONS
+- Clic groupe LEFT PANEL → Sélection
+- Clic action rapide → Navigation
+- Clic tab NAV3 → Navigation section
+- Clic PDF/CSV → Téléloading
+- Clic "Voir tout" parc → Liste complète
+
+# API ENDPOINTS
+GET /telephony/{ba}                     → Details groupe
+GET /telephony/{ba}/serviceInfos        → Infos facturation
+GET /telephony/{ba}/line                → Liste lines
+GET /telephony/{ba}/line/{sn}/phone     → Details phone
+GET /telephony/{ba}/historyConsumption  → History conso
+
+================================================================================

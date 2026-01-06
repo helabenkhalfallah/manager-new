@@ -1,0 +1,221 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > Virtuozzo
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/virtuozzo
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Général/Tâches (spécifique)
+- Note: Pas de tab spécifique supplémentaire pour Virtuozzo
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ ... │ SQL Server │ Virtuozzo● │ Office
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │
+    │   │ ○ vz-123456       │
+    │   │ ● vz-789012    ←  │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI license spécifique:
+            NAV4: [Général●] [Tâches]
+```
+
+##############################################################################
+# 2. VERSIONS VIRTUOZZO
+##############################################################################
+
+| Version | Description | Usage |
+|---------|-------------|-------|
+| Virtuozzo Containers | Virtualisation conteneurs | Hébergement web |
+| Virtuozzo Hybrid Server | Hyperviseur + conteneurs | Infrastructure hybride |
+
+##############################################################################
+# 3. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Tab Récapitulatif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses Virtuozzo - Vue d'ensemble                     [+ Commander]       │
+│ 2 licenses • Coût total: €59.98 HT/mois                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV4: [Récapitulatif●] [Tâches]                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ ✓ Actives  │ │ ⏰ Expirant│ │ € Coût/mois│ │ 📦 Contain.│               │
+│  │     2      │ │     0      │ │   €59.98   │ │  Illimités │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ License     │ Serveur   │ Version        │ IP         │ Exp.  │ ⋮  │   │
+│  ├─────────────┼───────────┼────────────────┼────────────┼───────┼────┤   │
+│  │ vz-123456   │ ns385421  │ Containers     │ 192.168.x  │ 25/12 │ ⋮  │   │
+│  │ vz-789012   │ ns412789  │ Hybrid Server  │ 10.0.0.x   │ 15/01 │ ⋮  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-2 sur 2                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 4. RIGHT PANEL - VUE LICENSE SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ License Virtuozzo Containers - vz-123456                    [⋮ Actions]     │
+│ IP: 192.168.1.100 • ✓ Actif                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Général●] [Tâches]
+
+#### Tab Général
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Informations générales          │  │ Caractéristiques                │  │
+│  │ ───────────────────────────────│  │ ─────────────────────────────── │  │
+│  │                                 │  │                                 │  │
+│  │ Nom service:   vz-123456        │  │ Type: Containers                │  │
+│  │ Serveur:       ns385421.ip-...  │  │ Conteneurs: Illimités           │  │
+│  │ IP:            192.168.1.100 📋 │  │ Templates: ✓ Linux              │  │
+│  │ Version:       Virtuozzo        │  │ Live Migration: ✓               │  │
+│  │                Containers       │  │ Backup: ✓ Inclus                │  │
+│  │ Création:      01/07/2024       │  │ Monitoring: ✓ Inclus            │  │
+│  │ Expiration:    01/07/2025       │  │ API: ✓ REST                     │  │
+│  │                                 │  │                                 │  │
+│  │ Renewal auto:            │  │                                 │  │
+│  │ ○───────────● Activé            │  │                                 │  │
+│  │                                 │  │                                 │  │
+│  │ Coût mensuel:  €29.99 HT        │  │           [Changer d'offer]     │  │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Actions rapides                                                      │   │
+│  │                                                                      │   │
+│  │ [Renouveler]  [Changer IP]  [Upgrade]  [Résilier]                   │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. MODALS SPÉCIFIQUES
+##############################################################################
+
+### Modal Commander Virtuozzo
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Commander une license Virtuozzo                                         ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Sélectionnez le type                                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ● Virtuozzo Containers         €29.99 HT/mois                       │   │
+│  │   Virtualisation conteneurs, idéal hébergement web                  │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ○ Virtuozzo Hybrid Server      €49.99 HT/mois                       │   │
+│  │   Hyperviseur + conteneurs, infrastructure hybride                  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Adresse IP du serveur                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ 192.168.1.100                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│                                        [Annuler]  [Commander]               │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. APIS & ENDPOINTS
+##############################################################################
+
+```
+GET /license/virtuozzo
+→ Response: ["vz-123456", "vz-789012", ...]
+
+GET /license/virtuozzo/{serviceName}
+→ Response: {
+    serviceName: "vz-123456",
+    ip: "192.168.1.100",
+    version: "VIRTUOZZO_CONTAINERS",
+    creation: "2024-07-01",
+    expiration: "2025-07-01",
+    status: "ok"
+  }
+
+POST /license/virtuozzo/{serviceName}/changeIp
+Body: { destinationIp: "192.168.1.200" }
+
+DELETE /license/virtuozzo/{serviceName}/terminate
+Body: { endRule: "DELETE_AT_EXPIRATION" }
+
+GET /license/virtuozzo/{serviceName}/tasks
+```
+
+##############################################################################
+# 7. MAPPING VERSIONS
+##############################################################################
+
+| API version | Label affiché |
+|-------------|---------------|
+| VIRTUOZZO_CONTAINERS | Virtuozzo Containers |
+| VIRTUOZZO_HYBRID_SERVER | Virtuozzo Hybrid Server |
+
+##############################################################################
+# 8. NOTE
+##############################################################################
+
+Virtuozzo est la solution la plus simple avec seulement 2 tabs (Général et Tâches)
+car il n'y a pas de fonctionnalités additionnelles comme les extensions (Plesk)
+ou l'activation (Windows).
+
+================================================================================
+FIN PROMPT TARGET LICENSE > VIRTUOZZO
+================================================================================

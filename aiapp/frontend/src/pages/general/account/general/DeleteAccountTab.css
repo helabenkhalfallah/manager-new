@@ -1,0 +1,21 @@
+/* GENERAL / ACCOUNT / PROFILE / EXPERT - DeleteAccountTab Styles */
+.delete-account-tab { padding: 0; }
+.delete-account-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; color: #dc3545; }
+.delete-warning { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.delete-warning p { margin: 0; color: #856404; font-size: 14px; }
+.deletion-blockers { background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.deletion-blockers h4 { margin: 0 0 12px 0; color: #721c24; font-size: 15px; }
+.deletion-blockers ul { margin: 0; padding-left: 20px; color: #721c24; }
+.deletion-blockers li { margin: 4px 0; font-size: 13px; }
+.pending-items { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.pending-items h4 { margin: 0 0 12px 0; font-size: 15px; }
+.pending-items ul { margin: 0; padding-left: 20px; }
+.pending-items li { margin: 4px 0; font-size: 13px; color: #666; }
+.deletion-request { background: #e7f3ff; border: 1px solid #b6d4fe; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.deletion-request p { margin: 0 0 8px 0; font-size: 14px; }
+.deletion-request .scheduled { font-weight: 600; color: #0050d7; }
+.btn-delete { background: #dc3545; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.btn-delete:hover { background: #c82333; }
+.btn-delete:disabled { background: #ccc; cursor: not-allowed; }
+.btn-cancel-deletion { background: #6c757d; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 12px; }
+.btn-cancel-deletion:hover { background: #5a6268; }

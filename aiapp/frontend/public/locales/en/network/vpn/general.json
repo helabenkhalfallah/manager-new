@@ -1,0 +1,28 @@
+{
+  "title": "General information",
+  "selectTunnel": "Select a tunnel",
+  "configuration": "Configuration",
+  "fields": {
+    "serviceName": "Service name",
+    "type": "VPN type",
+    "status": "Status",
+    "endpoint": "Endpoint",
+    "protocol": "Protocol"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "configuring": "Configuring"
+  },
+  "types": {
+    "ipsec": "IPsec",
+    "openvpn": "OpenVPN",
+    "wireguard": "WireGuard"
+  },
+  "config": {
+    "ikeVersion": "IKE Version",
+    "encryption": "Encryption",
+    "integrity": "Integrity",
+    "dh": "Diffie-Hellman Group"
+  }
+}

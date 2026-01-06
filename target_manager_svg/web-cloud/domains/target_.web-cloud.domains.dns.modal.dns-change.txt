@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dns-change.svg
+Route:   /web-cloud/domain/{domainName}/dns/change
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| dns101.ovh.net        | /domain/{d}/nameServer → host           |
+| ns101.ovh.net         | /domain/{d}/nameServer → host           |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Edit les serveurs DNS" + bouton close (×)
+2. CONTENT
+   - Warning banner: Propagation 48h
+   - Sélection type: DNS OVHcloud (sélectionné) / DNS personnalisés
+   - Liste serveurs DNS OVHcloud
+   - Info banner: DNS optimisés
+3. FOOTER - Boutons Cancel / Appliquer
+
+# MODES DNS
+| Mode | Description |
+|------|-------------|
+| DNS OVHcloud | Serveurs DNS gérés par OVH (recommandé) |
+| DNS personnalisés | Serveurs DNS externes (avancé) |
+
+# API ENDPOINTS
+GET /domain/{domain}/nameServer - Liste serveurs DNS
+PUT /domain/{domain}/nameServer - Edit serveurs DNS
+
+================================================================================

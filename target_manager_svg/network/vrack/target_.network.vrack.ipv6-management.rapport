@@ -1,0 +1,30 @@
+VERIFICATION RAPPORT: target_.network.vrack.ipv6-management.svg
+================================================================================
+
+SPECIFICATION CHECK:
+--------------------------------------------------------------------------------
+
+[FAIL] Canvas: viewBox="0 0 600 450" (expected 0 0 1440 900)
+       - Width: 600 (expected 1440)
+       - Height: 450 (expected 900)
+
+[FAIL] NAV1: height=50px (OK), fill=#000E9C (OK)
+       - But canvas too small to contain standard layout
+
+[FAIL] NAV2: Missing standard NAV2 section
+       - No subheader at y=50 with height=40px
+
+[FAIL] Content area: starts at y=70 (expected y=105)
+
+[FAIL] LEFT PANEL: Missing standard LEFT PANEL structure
+       - No left panel at x=24, width=280px
+
+[FAIL] RIGHT PANEL: Missing standard RIGHT PANEL structure
+       - No right panel at x=320, width=1096px
+
+SUMMARY: FAIL - Multiple deviations from specification
+- Non-compliant canvas size (600x450 vs 1440x900)
+- NAV1 present with correct colors but canvas too small
+- Missing NAV2 section
+- Missing LEFT/RIGHT panel structure
+- Uses compact layout not matching standard specs

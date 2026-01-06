@@ -1,0 +1,54 @@
+# Cahier des Charges : public-cloud/databases - Modal Create ACL (Kafka)
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Create une ACL
+- **Type** : Modal formulaire
+- **Objectif** : Create une Access Control List pour un user Kafka
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 450x340px
+- Header avec titre et description
+- Formulaire avec 3 champs
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom d'user, Topic
+- **OdsSelect** : Permission
+- **OdsButton** : Cancel, Create une ACL
+
+## 4. TITRE
+"Create une ACL"
+
+## 5. DESCRIPTION
+"Créez une ACL pour un user sur un topic spécifique."
+
+## 6. CHAMPS DU FORMULAIRE
+| Champ | Type | Placeholder | Requis |
+|-------|------|-------------|--------|
+| Nom d'user | Input | admin | Oui |
+| Topic | Input | my_topic | Oui |
+| Permission | Select | read | Oui |
+
+### Options Permission
+| Permission | Description |
+|------------|-------------|
+| read | Lecture du topic |
+| write | Écriture dans le topic |
+| admin | Administration du topic |
+
+### Wildcards
+- Le topic peut utiliser des wildcards (*) pour matcher plusieurs topics
+- Exemple: "orders_*" matche tous les topics commençant par "orders_"
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Create une ACL | Primary | Droite | POST ACL |
+
+## 8. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/database/kafka/{serviceId}/acl
+  - Body: { username, topic, permission }
+  - Create une ACL

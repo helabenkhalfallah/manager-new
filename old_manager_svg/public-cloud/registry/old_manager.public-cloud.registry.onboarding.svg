@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="80" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-muted" font-size="14">Storage</text>
+  <text x="200" y="75" class="text-muted" font-size="14">Network</text>
+  <text x="280" y="75" class="text-primary" font-size="14" font-weight="600">Containers</text>
+  <rect x="275" y="85" width="75" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <!-- Empty state centered -->
+    <g transform="translate(696, 80)">
+      <!-- Icon -->
+      <rect x="-70" y="0" width="140" height="110" rx="8" fill="#F3F4F6"/>
+      <text x="0" y="70" class="text-muted" font-size="45" text-anchor="middle">🐳</text>
+
+      <text x="0" y="160" class="text-dark" font-size="24" font-weight="600" text-anchor="middle">Managed Private Registry</text>
+      <text x="0" y="195" class="text-muted" font-size="14" text-anchor="middle">Vous n'avez pas encore de service Registre prive gere.</text>
+
+      <text x="0" y="240" class="text-muted" font-size="13" text-anchor="middle">Gerez le depot de vos briques logicielles, sous forme d'images Docker ou de charts Helm.</text>
+      <text x="0" y="260" class="text-muted" font-size="13" text-anchor="middle">Profitez de toutes les fonctionnalites du projet open source Harbor pour garantir la securite.</text>
+
+      <!-- Features -->
+      <g transform="translate(-230, 300)">
+        <text x="0" y="0" class="text-dark" font-size="12">✓ Stockage securise d'images Docker et charts Helm</text>
+        <text x="0" y="28" class="text-dark" font-size="12">✓ Scan automatique des vulnerabilites</text>
+        <text x="0" y="56" class="text-dark" font-size="12">✓ Interface Harbor integree</text>
+        <text x="0" y="84" class="text-dark" font-size="12">✓ Integration native avec Managed Kubernetes</text>
+        <text x="0" y="112" class="text-dark" font-size="12">✓ Authentification IAM OVHcloud</text>
+        <text x="0" y="140" class="text-dark" font-size="12">✓ Trafic reseau illimite et inclus</text>
+      </g>
+
+      <!-- Guide links -->
+      <g transform="translate(-200, 470)">
+        <text x="0" y="0" class="text-primary" font-size="12">→ Creation et utilisation d'images privees</text>
+        <text x="0" y="25" class="text-primary" font-size="12">→ Utilisation avec Managed Kubernetes</text>
+        <text x="0" y="50" class="text-primary" font-size="12">→ Utilisation du Helm chart museum</text>
+      </g>
+
+      <!-- CTA button -->
+      <rect x="-100" y="550" width="200" height="48" rx="4" class="bg-primary"/>
+      <text x="0" y="580" class="text-white" font-size="14" text-anchor="middle">Creer un registre</text>
+    </g>
+  </g>
+</svg>

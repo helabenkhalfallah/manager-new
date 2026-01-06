@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.iam.general.dashboard.svg
+Route:   /iam/general (or /iam)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example           | API Source                      |
+|-----------------------|---------------------------------|
+| 12 users              | GET /iam/identity → count       |
+| 8 policies            | GET /iam/policy → count         |
+| 24 secrets            | GET /secret/ → count            |
+| 26 keys               | GET /okms/ + /dedicated/hsm/    |
+| 1,247 events/24h      | GET /iam/logs → count           |
+| 85% score             | GET /iam/dashboard/score        |
+| Alerts list           | GET /iam/dashboard/alerts       |
+| Activity list         | GET /iam/dashboard/activity     |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - Header OVH (IAM / Security active) - height: 50px
+2. NAV2 - Sub-header (General active) - height: 40px
+3. FULL WIDTH content (no sidebar) - width: 1392px
+
+SECTIONS
+- Page Header: Title + "New" action button
+- KPI Cards: 5 cards (Identities, Policies, Secrets, Keys, Observability)
+- Security Score: Circular progress + details
+- Compliance: Badge grid (ISO 27001, SOC 2, GDPR, HDS, SecNumCloud, PCI DSS)
+- Alerts: Warning/Info cards with actions
+- Recent Activity: Audit log entries
+
+INTERACTIONS
+- Click KPI card → Navigate to section
+- Click alert action → Open fix/view
+- Click "View all" → Navigate to full list
+
+API ENDPOINTS
+GET /iam/dashboard - Aggregated dashboard data
+GET /iam/dashboard/score - Security score calculation
+GET /iam/dashboard/alerts - Active alerts
+GET /iam/dashboard/activity - Recent activity log
+GET /iam/dashboard/compliance - Certification status
+
+================================================================================

@@ -1,0 +1,25 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-iam-role-create.svg
+Type: Component (wizard)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Wizard component (dimensions variables OK)
+- Couleurs conformes au design system OVH
+- Stepper avec etapes numerotees
+- Typographie: Source Sans Pro (OK)
+
+STRUCTURE:
+- Wizard header
+- Stepper progress
+- Role configuration form
+- Navigation buttons
+
+REMARQUES:
+- Component wizard conforme au design system
+================================================================================

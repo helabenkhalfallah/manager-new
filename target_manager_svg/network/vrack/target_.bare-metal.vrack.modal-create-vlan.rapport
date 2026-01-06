@@ -1,0 +1,5 @@
+DEVIATION: Modal file - non-standard canvas
+- viewBox="0 0 1440 650" (expected: 0 0 1440 900)
+- Height 650px instead of 900px
+- Modal-only SVG, no NAV1/NAV2/panels structure
+- This is a modal overlay component, not a full page

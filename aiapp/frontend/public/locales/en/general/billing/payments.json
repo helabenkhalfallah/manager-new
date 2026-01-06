@@ -1,0 +1,91 @@
+{
+  "loading": "Loading payments...",
+  "errors": {
+    "loadError": "Loading error"
+  },
+  "months": {
+    "short": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
+    "full": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "nav": {
+    "previous": "Previous period",
+    "next": "Next period",
+    "reset": "Reset to initial period"
+  },
+  "export": {
+    "csv": "Export to CSV"
+  },
+  "count": "{{count}} payment(s)",
+  "columns": {
+    "id": "Payment #",
+    "reference": "Reference",
+    "date": "Date",
+    "amount": "Amount",
+    "type": "Type",
+    "status": "Status",
+    "bill": "Invoice",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "viewOnline": "View online"
+  },
+  "empty": {
+    "title": "No payments",
+    "description": "No payments recorded for this period."
+  },
+  "invoices": {
+    "months": {
+      "short": ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."],
+      "full": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    },
+    "nav": {
+      "previous": "Previous period",
+      "next": "Next period",
+      "reset": "Reset to initial period"
+    },
+    "export": {
+      "csv": "Export to CSV",
+      "pdf": "Export to PDF"
+    }
+  },
+  "history": {
+    "back": "Back",
+    "balanced": {
+      "description": "All your payments are up to date",
+      "title": "Account balanced"
+    },
+    "currentStatus": "Current status",
+    "dueAmount": "Due amount",
+    "loading": "Loading...",
+    "payNow": "Pay now",
+    "pendingAmount": "Pending amount",
+    "title": "Payment history",
+    "todoAmount": "To pay",
+    "unmaturedAmount": "Unmatured amount",
+    "warning": {
+      "description": "You have overdue payments",
+      "title": "Overdue payments"
+    }
+  },
+  "payments": {
+    "method": "Method",
+    "countProgress": "{{loaded}}/{{total}} payment(s)",
+    "exportFilename": "payments",
+    "pdfTitle": "Payment history",
+    "paymentUnit": "payment(s)",
+    "methods": {
+      "creditCard": "Card",
+      "withdrawal": "Direct debit",
+      "bankAccount": "Bank transfer",
+      "paypal": "PayPal",
+      "fidelityAccount": "Loyalty points",
+      "ovhAccount": "OVH Account",
+      "voucher": "Voucher"
+    },
+    "empty": {
+      "title": "No payments",
+      "description": "No payments recorded for this period."
+    }
+  }
+}

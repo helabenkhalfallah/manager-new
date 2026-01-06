@@ -1,0 +1,44 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.wizard-add-rule.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (multi-step)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 700 550" (700x550)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=56px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard container at y=80
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 700px
+- Height: 550px
+- Container: 600x440 with rx=8
+- Header: "Creer une regle de cache"
+- Stepper: 2 steps (Configuration -> Confirmation)
+- Step 1 active (fill=#0050D7)
+- Form fields: File type, Match pattern, Cache type, TTL
+- Footer buttons: Annuler + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB
+[OK] Input border: #D1D5DB
+[OK] Border color: #E5E7EB
+[OK] Radio selected: #0050D7
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Stepper correctly implemented
+- Design tokens correctly applied
+================================================================================

@@ -1,0 +1,27 @@
+{
+  "title": "Tasks",
+  "description": "Operations history.",
+  "loading": "Loading...",
+  "empty": "No tasks",
+  "selectIp": "Select an IP address",
+  "noTasks": "No tasks to display",
+  "columns": {
+    "id": "ID",
+    "type": "Type",
+    "status": "Status",
+    "createdAt": "Date",
+    "completedAt": "Completed"
+  },
+  "table": {
+    "function": "Function",
+    "status": "Status",
+    "startDate": "Start date",
+    "lastUpdate": "Last update"
+  },
+  "status": {
+    "pending": "Pending",
+    "running": "Running",
+    "completed": "Completed",
+    "failed": "Failed"
+  }
+}

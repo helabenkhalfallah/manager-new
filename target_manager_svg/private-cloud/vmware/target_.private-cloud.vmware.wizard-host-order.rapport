@@ -1,0 +1,25 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-host-order.svg
+Type: Component (wizard)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Wizard component (dimensions variables OK)
+- Stepper avec etapes conformes
+- Host selection cards conformes
+- Couleurs conformes au design system OVH
+
+STRUCTURE:
+- Wizard header
+- Host type selection
+- Quantity selector
+- Order button
+
+REMARQUES:
+- Component wizard conforme au design system
+================================================================================

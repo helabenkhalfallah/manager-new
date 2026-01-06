@@ -1,0 +1,44 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.observability.tab-osd.svg
+Date: 2026-01-04
+================================================================================
+
+CRITERES VERIFIES:
+------------------
+
+1. viewBox="0 0 1440 900"
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status: OK
+
+2. NAV1 height=50px
+   Attendu: height="50"
+   Trouve:  <rect width="1440" height="50" class="bg-header"/>
+   Status: OK
+
+3. NAV2 y=50
+   Attendu: y="50"
+   Trouve:  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+   Status: OK
+
+4. LEFT PANEL x=24 w=280
+   Attendu: x=24, width=280
+   Trouve:  <rect x="24" y="0" width="280" height="765" rx="8" class="bg-white"/>
+   Status: OK
+
+5. RIGHT PANEL x=320 w=1096
+   Attendu: x=320, width=1096
+   Trouve:  <rect x="320" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+   Status: OK
+
+================================================================================
+VERDICT: CONFORME
+================================================================================
+Le SVG respecte toutes les specifications du design system:
+- NAV1 a y=0 h=50
+- NAV2 a y=50 h=40
+- LEFT PANEL a x=24 w=280
+- RIGHT PANEL a x=320 w=1096
+================================================================================

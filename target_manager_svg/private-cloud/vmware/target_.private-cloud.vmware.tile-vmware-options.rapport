@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tile-vmware-options.svg
+Type: Component (Tile) - 380x380
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Tile/Card autonome
+[OK] Dimensions: 380x380
+[OK] Border: #E5E7EB, rx=8
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Tile "Options"
+- Section Zerto (DRP):
+  - Badge "Active" (vert)
+  - Menu action ouvert: Configurer VPN / Desactiver (rouge)
+- Section NSX:
+  - Statut "Active"
+  - Lien "Decouvrir NSX"
+- Section vRealize Operations (vROps):
+  - Statut "Desactive" (gris)
+  - Lien "Decouvrir vROps"
+- Chaque section a un menu action (3 points)
+
+================================================================================

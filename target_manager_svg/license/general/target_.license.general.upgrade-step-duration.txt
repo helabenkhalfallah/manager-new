@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-step-duration.svg
+Route: /license/{type}/{serviceName}/upgrade (step 2)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Step 2 of the license upgrade wizard - Duration selection.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 3-step stepper (Options completed, Duration active, Validation pending)
+   - Duration selection cards
+   - Summary panel
+   - Navigation buttons
+
+# STEPPER
+- Step 1: Options (completed - checkmark)
+- Step 2: Duration (active - number 2 highlighted)
+- Step 3: Validation (pending - grayed out)
+
+# DURATION OPTIONS
+- 1 month: Base price, auto-renewed
+- 6 months: 10% discount
+- 12 months: 20% discount (best offer, selected)
+
+# SUMMARY PANEL
+- Product name
+- Selected duration
+- Unit price per month
+- Total amount
+
+# NAVIGATION
+- Previous button (outline)
+- Next button (primary)
+
+# DYNAMIC ELEMENTS
+- Duration options with prices from API
+- Discount badges
+- Summary updates based on selection
+
+# API ENDPOINTS
+GET /license/{type}/{serviceName}/upgrade - Get pricing options
+POST /order/cart - Create cart
+
+================================================================================

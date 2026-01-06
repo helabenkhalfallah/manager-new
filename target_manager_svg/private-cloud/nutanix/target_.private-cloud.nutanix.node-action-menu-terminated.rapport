@@ -1,0 +1,49 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.private-cloud.nutanix.node-action-menu-terminated.svg
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+   Expected: viewBox="0 0 1440 900" width="1440" height="900"
+   Actual:   viewBox="0 0 1440 900" width="1440" height="900"
+   Status:   CONFORME
+
+2. NAV1 (Header OVH)
+   Expected: y=0, height=50px, fill=#000E9C
+   Actual:   y=0, height=50px (rect width="1440" height="50" class="bg-header")
+             bg-header = #000E9C
+   Status:   CONFORME
+
+3. NAV2 (Sous-header)
+   Expected: y=50, height=40px
+   Actual:   y=50, height=40px (rect x="0" y="50" width="1440" height="40")
+   Status:   CONFORME
+
+4. CONTENT AREA
+   Expected: y=105
+   Actual:   transform="translate(0, 105)"
+   Status:   CONFORME
+
+5. LEFT PANEL
+   Expected: x=24, width=280px
+   Actual:   transform="translate(24, 0)", width=280px
+   Status:   CONFORME
+
+6. RIGHT PANEL
+   Expected: x=320, width=1096px
+   Actual:   transform="translate(320, 0)", width=1096px
+   Status:   CONFORME
+
+================================================================================
+SUMMARY
+================================================================================
+Type: FULL PAGE
+Conformity: CONFORME
+All layout specifications are correctly implemented.
+
+================================================================================

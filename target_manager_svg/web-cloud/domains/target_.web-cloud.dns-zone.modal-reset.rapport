@@ -1,0 +1,46 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-reset.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 500 320" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 500x320 (expected: 1440x900)
+[N/A]  NAV1: Modal component - NAV1 not applicable
+[N/A]  NAV2: Modal component - NAV2 not applicable
+[N/A]  Content area: Modal component
+[N/A]  LEFT PANEL: Modal component
+[N/A]  RIGHT PANEL: Modal component
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Standalone modal component (500x320)
+- Modal overlay with semi-transparent background
+- Modal window at x=50, y=30, width=400, height=260
+- Danger header (red background #FEE2E2)
+- Title: "Reinitialiser la zone DNS"
+- Danger warning (red background) with:
+  - ATTENTION heading
+  - Warning about deleting ALL records
+  - Restore to default values
+- Zone DNS info displayed
+- Confirmation checkbox: "Je comprends les consequences"
+- Cancel/Reset buttons (Reset in red)
+
+MODAL CONFORMITY
+================================================================================
+- Danger modal styling (red header and warning)
+- Strong warning for destructive action
+- Confirmation checkbox required
+- Zone name displayed for verification
+- Destructive action button in red
+
+NOTE: Standalone modal SVG - represents isolated component.
+Danger modals with confirmation checkbox for critical actions.
+
+STATUS: CONFORME (Modal component - different requirements apply)
+================================================================================

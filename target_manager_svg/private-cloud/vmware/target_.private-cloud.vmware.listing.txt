@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.listing.svg
+Route:   /private-cloud/vmware
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Liste de tous les services VMware on OVHcloud du compte.
+Page d'entrée de la section VMware Private Cloud.
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. Header avec titre et boutons (Changelog, Guides)
+4. Table des services VMware
+
+# COLONNES TABLEAU
+| Colonne | Width | Source |
+|---------|-------|--------|
+| Description | 260px | service.description |
+| Nom du service | 240px | service.serviceName |
+| Solution | 200px | service.solution |
+| Gamme | 180px | service.commercialRange |
+| Localisation | 200px | service.datacenter.location |
+| État | 100px | service.state |
+| Actions | 60px | ⋮ menu |
+
+# INTERACTIONS
+- Clic Description → Dashboard du service
+- Clic ⋮ → Menu (Voir détails, Supprimer)
+- Clic "Changelog" → Modal changelog
+- Clic "Guides" → Dropdown guides
+
+# API ENDPOINTS
+- GET /dedicatedCloud → liste services VMware
+- GET /dedicatedCloud/{sn} → détails service
+
+================================================================================

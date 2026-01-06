@@ -1,0 +1,22 @@
+/* IAM / OBSERVABILITY / LOGS - ExploreTab Styles */
+.logs-explore-tab { padding: 0; }
+.explore-controls { margin-bottom: 20px; }
+.search-bar { display: flex; gap: 12px; }
+.search-bar input { flex: 1; padding: 10px 16px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 14px; }
+.search-bar select { padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 4px; }
+.search-bar .btn-search { padding: 10px 24px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; }
+.search-bar .btn-search:hover { background: #003d9e; }
+.search-bar .btn-search:disabled { background: #ccc; cursor: not-allowed; }
+.explore-results { min-height: 300px; }
+.log-entries { display: flex; flex-direction: column; gap: 2px; font-family: monospace; font-size: 13px; background: #1e1e1e; border-radius: 8px; padding: 12px; max-height: 500px; overflow-y: auto; }
+.log-entry { display: flex; gap: 12px; padding: 6px 8px; border-radius: 4px; }
+.log-entry:hover { background: #2d2d2d; }
+.entry-time { color: #888; white-space: nowrap; }
+.entry-level { padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.entry-level.info { background: #17a2b8; color: white; }
+.entry-level.warning { background: #ffc107; color: #333; }
+.entry-level.error { background: #dc3545; color: white; }
+.entry-level.debug { background: #6c757d; color: white; }
+.entry-source { color: #61dafb; }
+.entry-message { color: #e0e0e0; flex: 1; word-break: break-all; }
+.empty-state { padding: 60px; text-align: center; color: #666; background: #f8f9fa; border-radius: 8px; }

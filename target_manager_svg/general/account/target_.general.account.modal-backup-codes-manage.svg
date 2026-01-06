@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .bg-neutral { fill: #F9FAFB; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="600" y="32" class="text-white" font-size="14" font-weight="600">Espace client</text>
+  <rect x="595" y="46" width="90" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 - Mon compte (40px) -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Mon compte</text>
+  <rect x="35" y="85" width="85" height="3" fill="#0050D7"/>
+
+  <!-- Modal Overlay -->
+  <rect width="1440" height="810" y="90" class="bg-overlay"/>
+
+  <!-- Modal -->
+  <g transform="translate(370, 140)">
+    <rect x="0" y="0" width="700" height="560" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="700" height="560" rx="8" class="border"/>
+
+    <!-- Modal Header -->
+    <rect x="0" y="0" width="700" height="56" rx="8" fill="#F9FAFB"/>
+    <text x="24" y="35" class="text-dark" font-size="16" font-weight="600">Manage backup codes</text>
+    <text x="664" y="35" class="text-muted" font-size="18" cursor="pointer">×</text>
+
+    <!-- Content -->
+    <g transform="translate(24, 72)">
+      <!-- Status Banner -->
+      <rect x="0" y="0" width="652" height="56" rx="8" class="bg-success"/>
+      <text x="16" y="24" class="text-success" font-size="13" font-weight="600">Backup codes active</text>
+      <text x="16" y="44" class="text-success" font-size="12">8 codes remaining out of 10</text>
+
+      <!-- Warning Banner -->
+      <rect x="0" y="72" width="652" height="44" rx="4" class="bg-warning"/>
+      <text x="16" y="28" class="text-warning" font-size="11">Keep these codes in a safe place. They allow you to access your account if you lose your second factor.</text>
+
+      <!-- Codes Section -->
+      <text x="0" y="145" class="text-dark" font-size="14" font-weight="600">Your backup codes</text>
+
+      <!-- Codes Grid -->
+      <rect x="0" y="160" width="652" height="200" rx="8" class="bg-neutral"/>
+
+      <g transform="translate(20, 180)" font-family="monospace">
+        <!-- Row 1 -->
+        <text x="0" y="0" class="text-dark" font-size="13">1. ABCD-1234-EFGH</text>
+        <text x="200" y="0" class="text-dark" font-size="13">2. IJKL-5678-MNOP</text>
+        <text x="400" y="0" class="text-dark" font-size="13">3. QRST-9012-UVWX</text>
+
+        <!-- Row 2 -->
+        <text x="0" y="30" class="text-dark" font-size="13">4. YZAB-3456-CDEF</text>
+        <text x="200" y="30" class="text-dark" font-size="13">5. GHIJ-7890-KLMN</text>
+        <text x="400" y="30" class="text-muted" font-size="13" text-decoration="line-through">6. OPQR-1234-STUV</text>
+
+        <!-- Row 3 -->
+        <text x="0" y="60" class="text-dark" font-size="13">7. WXYZ-5678-ABCD</text>
+        <text x="200" y="60" class="text-muted" font-size="13" text-decoration="line-through">8. EFGH-9012-IJKL</text>
+        <text x="400" y="60" class="text-dark" font-size="13">9. MNOP-3456-QRST</text>
+
+        <!-- Row 4 -->
+        <text x="0" y="90" class="text-dark" font-size="13">10. UVWX-7890-YZAB</text>
+      </g>
+
+      <!-- Action Buttons -->
+      <g transform="translate(20, 320)">
+        <rect x="0" y="0" width="100" height="28" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+        <text x="50" y="19" class="text-muted" font-size="11" text-anchor="middle">Copy</text>
+
+        <rect x="110" y="0" width="120" height="28" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+        <text x="170" y="19" class="text-muted" font-size="11" text-anchor="middle">Download</text>
+      </g>
+    </g>
+
+    <!-- Footer Actions -->
+    <g transform="translate(24, 495)">
+      <rect x="0" y="0" width="160" height="40" rx="4" fill="#DC2626"/>
+      <text x="80" y="26" class="text-white" font-size="12" text-anchor="middle">Regenerate codes</text>
+
+      <rect x="568" y="0" width="100" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="618" y="26" class="text-dark" font-size="12" text-anchor="middle">Close</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-spla-add-step2.svg
+Route: /license/spla/add (step 2)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Step 2 of the SPLA license addition wizard - Product selection.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 3-step stepper (Service completed, Product active, Validation pending)
+   - Product selection cards
+   - Summary panel
+   - Navigation buttons
+
+# STEPPER
+- Step 1: Service (completed - checkmark)
+- Step 2: Product (active - number 2 highlighted)
+- Step 3: Validation (pending - grayed out)
+
+# PRODUCT OPTIONS
+Cards with radio selection:
+- Windows Server Standard - Per-core license
+- Windows Server Datacenter - Per-core with unlimited VMs (selected)
+- SQL Server Standard - Per-core license
+- SQL Server Enterprise - Per-core with advanced features
+
+Each card shows:
+- Product name
+- License type description
+- Minimum core requirements
+- Monthly price
+
+# SUMMARY PANEL
+- Blue info background
+- Selected service name
+- Selected product
+- Number of cores
+- Estimated monthly total
+
+# NAVIGATION
+- Previous button (outline style)
+- Next button (primary style)
+
+# API ENDPOINTS
+GET /license/spla/products - Get available SPLA products
+GET /license/spla/products/{product}/pricing - Get product pricing
+POST /order/cart/{cartId}/spla - Add SPLA license to cart
+
+================================================================================

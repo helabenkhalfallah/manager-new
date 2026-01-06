@@ -1,0 +1,36 @@
+RAPPORT - target_.network.anti-ddos-vac.tab-antihack.svg
+=======================================================
+
+DEVIATIONS DETECTED:
+
+1. Canvas:
+   - EXPECTED: viewBox="0 0 1440 900"
+   - FOUND: viewBox="0 0 1440 800", width="1440", height="800"
+   - DEVIATION: Canvas height is 800 instead of 900
+
+2. NAV1 (Header):
+   - EXPECTED: height=50px, fill=#000E9C
+   - FOUND: height=60px, fill=#000E9C (via class bg-header)
+   - DEVIATION: Header height is 60px instead of 50px
+
+3. NAV2:
+   - EXPECTED: y=50, height=40px
+   - FOUND: No NAV2 present
+   - DEVIATION: NAV2 missing entirely
+
+4. LEFT PANEL:
+   - EXPECTED: x=24, width=280px
+   - FOUND: x=0, width=240px (sidebar)
+   - DEVIATION: LEFT PANEL wrong position and width
+
+5. RIGHT PANEL:
+   - EXPECTED: x=320, width=1096px
+   - FOUND: x=280 (transform translate(280, 100))
+   - DEVIATION: RIGHT PANEL wrong position
+
+6. Content area:
+   - EXPECTED: starts at y=105
+   - FOUND: starts at y=100
+   - DEVIATION: Content starts at y=100 instead of y=105
+
+STATUS: NOT OK

@@ -1,0 +1,26 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.identities.components-identities.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME
+
+ANALYSE:
+- viewBox: "0 0 1440 900" - CONFORME
+- Dimensions: 1440x900 - CONFORME
+- NAV1: height=50px, background=#000E9C - CONFORME
+- NAV2: y=50, height=40px (ligne a y=89) - CONFORME
+- LEFT PANEL: x=24, width=280px - CONFORME
+- RIGHT PANEL: x=320, width=1096px - CONFORME
+
+DETAILS:
+Ce SVG utilise le nouveau format correct avec:
+- NAV1 a 50px de hauteur
+- NAV2 avec divider a y=89
+- LEFT PANEL a x=24 avec width=280px
+- RIGHT PANEL a x=320 avec width=1096px
+- Contenu dans g transform="translate(0, 105)"
+
+================================================================================

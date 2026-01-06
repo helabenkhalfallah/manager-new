@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.onboarding.svg
+Route:   /web-cloud/domain (sans domain)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                     | Source API                              |
+|---------------------------------|-----------------------------------------|
+| (aucune)                        | Page statique d'onboarding              |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Sous-navigation (Domains et DNS actif)
+3. CONTENU CENTRÉ
+   - Illustration (icône 🌐)
+   - Titre de bienvenue
+   - Description
+   - 2 cartes d'action
+   - Lien documentation
+
+# TYPE DE PAGE
+- Type: Onboarding / État vide
+- Affichée quand: Aucun domain dans le compte
+- Objectif: Guider vers commande ou transfert
+
+# CARTES D'ACTION
+| Carte | Action | Style bouton |
+|-------|--------|--------------|
+| Commander un domain | Lien vers order | Primary (bleu plein) |
+| Transférer un domain | Lien vers transfer | Outline (bordure) |
+
+# TEXTES
+- Titre: "Bienvenue dans la gestion de domains"
+- Description: "Vous n'avez pas encore de nom de domain."
+- Sous-description: "Commandez votre premier domain ou transférez un domain existant."
+
+# ÉLÉMENTS VISUELS
+- Illustration: Fond bleu clair (#DBEAFE) + emoji 🌐
+- Cartes: Fond blanc avec header gris (#F9FAFB)
+- Layout: Centré horizontalement
+
+# EXTENSIONS POPULAIRES MENTIONNÉES
+- .com (international)
+- .fr (France)
+- .io (tech)
+- Plus de 800 disponibles
+
+# AVANTAGE TRANSFERT
+- 1 an de renouvellement offert
+
+# LIENS
+- Commander → order.ovhcloud.com/domain
+- Transférer → /web-cloud/domain/order/transfer
+- Documentation → help.ovhcloud.com/domain
+
+================================================================================

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-overlay { fill: rgba(0,0,0,0.4); }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .input-bg { fill: #FFFFFF; stroke: #E5E7EB; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="600" y="32" class="text-white" font-size="14" font-weight="600">Espace client</text>
+  <rect x="595" y="46" width="90" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 - Mon compte (40px) -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Mon compte</text>
+  <rect x="35" y="85" width="85" height="3" fill="#0050D7"/>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" class="bg-overlay"/>
+
+  <!-- Modal Wizard -->
+  <rect x="420" y="200" width="600" height="450" rx="8" class="bg-white" filter="url(#shadow)"/>
+
+  <!-- Modal Header -->
+  <rect x="420" y="200" width="600" height="56" rx="8" fill="#F9FAFB"/>
+  <text x="444" y="236" class="text-dark" font-size="16" font-weight="600">Contact change request</text>
+  <text x="996" y="236" class="text-muted" font-size="20" cursor="pointer">×</text>
+
+  <!-- Wizard Step Indicator -->
+  <circle cx="470" cy="280" r="12" fill="#0050D7"/>
+  <text x="466" y="285" class="text-white" font-size="11" font-weight="600">1</text>
+  <line x1="482" y1="280" x2="540" y2="280" stroke="#E5E7EB" stroke-width="2"/>
+  <circle cx="560" cy="280" r="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="556" y="285" class="text-muted" font-size="11">2</text>
+
+  <!-- Content -->
+  <text x="444" y="330" class="text-dark" font-size="14">You are about to modify contacts for service:</text>
+  <text x="444" y="355" class="text-primary" font-size="14" font-weight="600">example.com</text>
+
+  <text x="444" y="395" class="text-dark" font-size="14">Contact aa12345-ovh transferred you the following roles:</text>
+
+  <!-- Roles list -->
+  <circle cx="454" cy="425" r="3" fill="#6B7280"/>
+  <text x="468" y="430" class="text-dark" font-size="13">Admin contact</text>
+  <circle cx="454" cy="450" r="3" fill="#6B7280"/>
+  <text x="468" y="455" class="text-dark" font-size="13">Technical contact</text>
+  <circle cx="454" cy="475" r="3" fill="#6B7280"/>
+  <text x="468" y="480" class="text-dark" font-size="13">Billing contact</text>
+
+  <!-- Token Input -->
+  <text x="444" y="520" class="text-dark" font-size="14">Please enter the token received by email:</text>
+  <text x="444" y="550" class="text-dark" font-size="12" font-weight="500">Token *</text>
+  <rect x="444" y="560" width="532" height="40" rx="4" class="input-bg"/>
+  <text x="456" y="585" class="text-muted" font-size="13">Enter validation token</text>
+
+  <!-- Footer Buttons -->
+  <line x1="420" y1="606" x2="1020" y2="606" class="divider"/>
+  <rect x="750" y="618" width="100" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="782" y="642" class="text-dark" font-size="13">Cancel</text>
+  <rect x="860" y="618" width="120" height="36" rx="4" class="bg-primary"/>
+  <text x="898" y="642" class="text-white" font-size="13">Validate</text>
+
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+</svg>

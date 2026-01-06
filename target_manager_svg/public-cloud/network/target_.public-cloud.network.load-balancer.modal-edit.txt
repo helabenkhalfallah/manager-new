@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-edit.svg
+Route:   /public-cloud/network/load-balancer/{loadBalancerId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| lb-prod-01               | GET /cloud/project/{serviceName}/loadbalancer/{id} → name |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 220px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Renommer le Load Balancer"
+
+# FORM FIELDS
+
+## Name Field
+- Label: "Nom"
+- Input: text field
+- Value: current load balancer name
+
+# BUTTONS
+| Button   | Type      | Position |
+|----------|-----------|----------|
+| Cancel   | Secondary | Left     |
+| Renommer | Primary   | Right    |
+
+# BUTTON STYLES
+- Cancel: transparent background, blue border (#0050D7)
+- Renommer: blue background (#0050D7), white text
+
+# INTERACTIONS
+- Edit name → Update load balancer name
+- Click "Cancel" → Close without saving
+- Click "Renommer" → Save new name
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/loadbalancer/{loadBalancerId}
+PUT /cloud/project/{serviceName}/loadbalancer/{loadBalancerId}
+
+================================================================================

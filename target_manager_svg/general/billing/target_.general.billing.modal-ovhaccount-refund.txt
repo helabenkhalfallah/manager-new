@@ -1,0 +1,47 @@
+# Cahier des Charges : home/billing - Modal remboursement account prepaid
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation
+- **Contexte** : Page account prepaid OVH
+- **Objectif** : Demander le remboursement du balance du account prepaid
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 400px |
+| Modal hauteur | 220px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Amount, informations
+- **OdsButton** : Cancel, Confirm
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Demander un remboursement" |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+
+### Amount
+| Texte |
+|-------|
+| "Vous souhaitez demander le remboursement de" |
+| "**25,50 €** de votre account prepaid." |
+
+### Informations
+| Texte |
+|-------|
+| "Le remboursement sera effectué sur votre moyen de payment par défaut dans un délai de 5 à 10 jours ouvrés." |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Ferme modal |
+| Confirm | Primary | Demande le remboursement |
+
+## 7. APIS & ENDPOINTS
+- GET /me/ovhAccount - Balance account prepaid
+- POST /me/ovhAccount/refund - Demander remboursement
+

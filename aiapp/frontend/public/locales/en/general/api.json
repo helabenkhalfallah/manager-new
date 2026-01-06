@@ -1,0 +1,46 @@
+{
+  "title": "OVHcloud API",
+  "description": "Manage your API access.",
+  "loading": "Loading...",
+  "tabs": {
+    "tokens": "Tokens",
+    "credentials": "Credentials",
+    "explorer": "Explorer"
+  },
+  "tokens": {
+    "title": "API Tokens",
+    "description": "Manage your API access tokens.",
+    "empty": "No tokens",
+    "create": "Create a token"
+  },
+  "credentials": {
+    "title": "Credentials",
+    "applicationKey": "Application Key",
+    "applicationSecret": "Application Secret",
+    "consumerKey": "Consumer Key"
+  },
+  "actions": {
+    "create": "Create",
+    "delete": "Delete",
+    "revoke": "Revoke",
+    "copy": "Copy"
+  },
+  "token": {
+    "create": {
+      "title": "Create a token",
+      "name": "Token name",
+      "namePlaceholder": "My token",
+      "description": "Description",
+      "descriptionPlaceholder": "Token description",
+      "accessRules": "Access rules",
+      "accessRulesHint": "Define the API endpoints this token can access",
+      "validity": "Validity period",
+      "submit": "Create token",
+      "error": "Error creating token"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "creating": "Creating..."
+  }
+}

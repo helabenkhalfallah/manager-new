@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Network</text>
+  <rect x="105" y="46" width="65" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">IP</text>
+  <text x="80" y="75" class="text-primary" font-size="14" font-weight="600">vRack Services</text>
+  <rect x="75" y="85" width="100" height="3" fill="#0050D7"/>
+
+  <!-- Overlay -->
+  <rect width="1440" height="900" fill="#000000" opacity="0.5"/>
+
+  <!-- Modal -->
+  <g transform="translate(420, 150)">
+    <rect x="0" y="0" width="600" height="520" rx="8" fill="#FFFFFF"/>
+    
+    <!-- Modal header -->
+    <rect x="0" y="0" width="600" height="60" rx="8" fill="#FFFFFF"/>
+    <rect x="0" y="52" width="600" height="8" fill="#FFFFFF"/>
+    <text x="30" y="38" class="text-dark" font-size="18" font-weight="600">Activer vRack Services</text>
+    <text x="560" y="38" class="text-muted" font-size="18" text-anchor="end">×</text>
+    <line x1="0" y1="60" x2="600" y2="60" stroke="#E5E7EB"/>
+
+    <!-- Modal content -->
+    <g transform="translate(30, 90)">
+      <text x="0" y="0" class="text-dark" font-size="14" font-weight="600">Region</text>
+      <text x="0" y="25" class="text-muted" font-size="12">vRack Services est un service regional. Choisissez la region</text>
+      <text x="0" y="42" class="text-muted" font-size="12">correspondante a votre service manage OVHcloud.</text>
+
+      <!-- Region selection -->
+      <g transform="translate(0, 70)">
+        <!-- GRA selected -->
+        <rect x="0" y="0" width="260" height="60" rx="6" fill="#FFFFFF" stroke="#0050D7" stroke-width="2"/>
+        <circle cx="25" cy="30" r="8" fill="#0050D7"/>
+        <circle cx="25" cy="30" r="4" fill="#FFFFFF"/>
+        <text x="45" y="25" class="text-dark" font-size="13" font-weight="500">France, Gravelines (GRA)</text>
+        <text x="45" y="45" class="text-muted" font-size="11">Region principale</text>
+
+        <!-- RBX -->
+        <rect x="280" y="0" width="260" height="60" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <circle cx="305" cy="30" r="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="325" y="25" class="text-dark" font-size="13">France, Roubaix (RBX)</text>
+        <text x="325" y="45" class="text-muted" font-size="11">Region secondaire</text>
+
+        <!-- BHS -->
+        <rect x="0" y="80" width="260" height="60" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <circle cx="25" cy="110" r="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="45" y="105" class="text-dark" font-size="13">Canada, Beauharnois (BHS)</text>
+        <text x="45" y="125" class="text-muted" font-size="11">Amerique du Nord</text>
+
+        <!-- LIM -->
+        <rect x="280" y="80" width="260" height="60" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <circle cx="305" cy="110" r="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="325" y="105" class="text-dark" font-size="13">Allemagne, Limbourg (LIM)</text>
+        <text x="325" y="125" class="text-muted" font-size="11">Europe centrale</text>
+      </g>
+
+      <!-- vRack info -->
+      <g transform="translate(0, 240)">
+        <rect x="0" y="0" width="540" height="80" rx="6" fill="#DBEAFE"/>
+        <text x="20" y="25" class="text-primary" font-size="12" font-weight="500">ℹ vRack requis</text>
+        <text x="20" y="48" class="text-primary" font-size="11">Pour activer vRack Services, vous devez l'associer a un vRack existant</text>
+        <text x="20" y="68" class="text-primary" font-size="11">ou en creer un nouveau (gratuit).</text>
+      </g>
+
+      <!-- Price -->
+      <g transform="translate(0, 340)">
+        <text x="0" y="0" class="text-dark" font-size="14" font-weight="500">Prix</text>
+        <text x="0" y="25" class="text-dark" font-size="24" font-weight="700">0,00 € HT</text>
+        <text x="110" y="25" class="text-muted" font-size="12">/mois</text>
+      </g>
+    </g>
+
+    <!-- Modal footer -->
+    <line x1="0" y1="460" x2="600" y2="460" stroke="#E5E7EB"/>
+    <g transform="translate(30, 475)">
+      <rect x="0" y="0" width="120" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="23" class="text-dark" font-size="12" text-anchor="middle">Annuler</text>
+
+      <rect x="420" y="0" width="120" height="36" rx="4" class="bg-primary"/>
+      <text x="480" y="23" class="text-white" font-size="12" text-anchor="middle">Activer</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.datacenter-datastores.svg
+Route:   /private-cloud/vmware?id={sn}&dc={dc}&tab=datastores
+Version: v1.0 (2026-01-04)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG      | Source API                                      |
+|------------------|------------------------------------------------|
+| DS-001           | GET /dedicatedCloud/{sn}/datacenter/{dc}/filer → name |
+| SSD Performance  | GET ...filer/{id} → profile |
+| 2 To             | GET ...filer/{id} → size |
+| 60%              | GET ...filer/{id} → spaceUsed / size |
+| esxi-001         | GET ...filer/{id} → activeNode |
+| Mensuel          | GET ...filer/{id} → billingType |
+| Livré            | GET ...filer/{id} → state |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Header: dc-{location}-{id} - Datastores
+   - NAV4: Datastores tab actif
+   - Toolbar: Refresh, Search, "+ Commander un datastore"
+   - Table datastores avec progress bars
+   - Pagination
+
+# COLONNES TABLEAU
+| Colonne | Width | Source |
+|---------|-------|--------|
+| Nom | 100px | filer.name |
+| Profil | 130px | filer.profile |
+| Taille | 90px | filer.size |
+| Utilisation | 200px | filer.spaceUsed / size |
+| Nœud actif | 150px | filer.activeNode |
+| Facturation | 100px | filer.billingType |
+| État | 80px | filer.state |
+| Portée | 90px | filer.isGlobal |
+| Actions | 50px | ⋮ menu |
+
+# INTERACTIONS
+- Clic "+ Commander" → Modal commande datastore
+- Clic ⋮ → Menu (Passer en mensuel, Convertir en global, Supprimer)
+- Clic ligne → Détails datastore
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/filer → liste datastores
+- POST /dedicatedCloud/{sn}/datacenter/{dc}/filer → commander
+- DELETE ...filer/{id} → supprimer
+
+================================================================================

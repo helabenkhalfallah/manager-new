@@ -1,0 +1,74 @@
+# Cahier des Charges : bare-metal/vps - Listing VPS détaillé
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste VPS complète
+- **Type** : Page liste avec filtres
+- **Objectif** : Vue liste détaillée avec filtres avancés
+
+## 2. STRUCTURE PAGE
+- Header + sidebar
+- Breadcrumb
+- Titre "Vos VPS" + bouton Orderr
+- Barre de filtres
+- Datagrid détaillé
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsInput** : Recherche
+- **OdsSelect** : Filtres (statut, région)
+- **OdsButton** : Orderr un VPS (primary)
+- **OdsDatagrid** : Liste VPS
+- **OdsBadge** : États (Démarré, Rescue, Arrêté)
+- **OdsLink** : Gérer
+- **OdsPagination** : Navigation
+
+## 4. BARRE DE FILTRES
+| Élément | Largeur |
+|---------|---------|
+| 🔍 Rechercher un VPS... | 300px |
+| Tous les statuts ▼ | 150px |
+| Toutes régions ▼ | 150px |
+
+## 5. COLONNES DATAGRID
+| Colonne | Largeur |
+|---------|---------|
+| NOM | 250px |
+| IP | 140px |
+| MODÈLE | 140px |
+| RÉGION | 110px |
+| OS | 140px |
+| STATUT | 90px |
+| ACTIONS | 80px |
+
+## 6. DONNÉES EXEMPLE
+| Nom | IP | Modèle | Région | OS | Statut |
+|-----|----|----|--------|-----|--------|
+| Serveur Production (vps-abc12345) | 192.168.1.100 | VPS Elite 4-8-160 | 🇫🇷 Gravelines | Ubuntu 22.04 | Démarré ✅ |
+| Serveur Staging (vps-def67890) | 192.168.1.101 | VPS Comfort 2-4-80 | 🇩🇪 Francfort | Debian 12 | Démarré ✅ |
+| vps-ghi11223 | 192.168.1.102 | VPS Starter 1-2-20 | 🇵🇱 Varsovie | Windows 2022 | Rescue ⚠️ |
+| Dev Server (vps-jkl44556) | 192.168.1.103 | VPS Starter 1-2-20 | 🇫🇷 Strasbourg | Rocky Linux 9 | Arrêté 🔴 |
+
+## 7. MODÈLES VPS
+- VPS Starter 1-2-20 : 1 vCore, 2 Go RAM, 20 Go SSD
+- VPS Comfort 2-4-80 : 2 vCores, 4 Go RAM, 80 Go SSD
+- VPS Elite 4-8-160 : 4 vCores, 8 Go RAM, 160 Go SSD
+
+## 8. BADGES ÉTAT
+| État | Couleur |
+|------|---------|
+| Démarré | Vert (success) |
+| Rescue | Jaune (warning) |
+| Arrêté | Rouge (error) |
+
+## 9. PAGINATION
+- "Affichage de 1 à 4 sur 4 VPS"
+- Boutons ← 1 →
+
+## 10. APIS & ENDPOINTS
+- GET /vps
+  - Liste tous les VPS
+- GET /vps/{serviceName}
+  - Détails VPS
+- GET /vps/{serviceName}/ips
+  - IPs du VPS

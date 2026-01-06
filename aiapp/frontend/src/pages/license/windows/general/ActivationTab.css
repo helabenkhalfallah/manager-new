@@ -1,0 +1,205 @@
+/* LICENCE / WINDOWS / GENERAL - ActivationTab Styles */
+/* ============================================================
+   WINDOWS ACTIVATION TAB - Styles STRICTEMENT isoles
+   Prefixe OBLIGATOIRE : .activation-tab-
+   ============================================================ */
+
+.activation-tab {
+  padding: var(--space-4);
+}
+
+.activation-tab-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.activation-tab-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  color: var(--color-danger);
+}
+
+.activation-tab-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.activation-tab-toolbar h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.activation-tab-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.activation-tab-card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-3) 0;
+  color: var(--color-text-primary);
+}
+
+.activation-tab-key-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.activation-tab-key-display {
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.activation-tab-key {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+.activation-tab-key-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.activation-tab-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.activation-tab-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.activation-tab-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.activation-tab-value {
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.activation-tab-status {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.activation-tab-status-activated {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.activation-tab-status-pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.activation-tab-status-expired,
+.activation-tab-status-error {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.activation-tab-no-key {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.activation-tab-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.activation-tab-warning-text {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-warning);
+}
+
+.activation-tab-instructions {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.activation-tab-instructions li {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.activation-tab-btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.activation-tab-btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.activation-tab-btn-outline:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.activation-tab-btn-icon {
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.activation-tab-btn-icon:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.activation-tab-btn-warning {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.activation-tab-btn-warning:hover {
+  background: var(--color-warning);
+  color: white;
+}
+
+.activation-tab-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

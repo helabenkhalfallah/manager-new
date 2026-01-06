@@ -1,0 +1,26 @@
+/* IAM / SETTINGS / CONDITIONS - ConditionsPage Styles */
+.conditions-page { padding: 0; }
+.page-header { margin-bottom: 24px; }
+.page-header h3 { font-size: 18px; font-weight: 600; margin: 0 0 8px 0; }
+.page-description { color: #666; font-size: 14px; margin: 0 0 16px 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.conditions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
+.condition-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.condition-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.condition-name { font-weight: 600; font-size: 15px; }
+.condition-type { padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; }
+.condition-type.ip { background: #e3f2fd; color: #1565c0; }
+.condition-type.time { background: #fff3e0; color: #e65100; }
+.condition-type.custom { background: #f3e5f5; color: #7b1fa2; }
+.condition-description { color: #666; font-size: 13px; margin-bottom: 12px; }
+.condition-expression { margin-bottom: 12px; padding: 8px 12px; background: #e9ecef; border-radius: 4px; }
+.condition-expression code { font-family: monospace; font-size: 12px; color: #333; }
+.condition-meta { font-size: 12px; color: #666; margin-bottom: 12px; }
+.condition-actions { display: flex; gap: 8px; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.btn-sm.btn-danger { color: #dc3545; border-color: #dc3545; }
+.empty-state { text-align: center; padding: 60px 40px; background: #f8f9fa; border: 1px dashed #e0e0e0; border-radius: 8px; }
+.empty-icon { font-size: 48px; margin-bottom: 16px; }
+.empty-state h4 { margin: 0 0 8px 0; font-size: 16px; }
+.empty-state p { color: #666; margin: 0 0 20px 0; max-width: 400px; margin-left: auto; margin-right: auto; }
+.loading-state { padding: 40px; text-align: center; color: #666; }

@@ -1,0 +1,9 @@
+/* GENERAL / ACCOUNT / PROFILE / DOCUMENTS / IDCARD - Styles */
+.idcard-tab { padding: 0; }
+.idcard-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.status-badge { display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.status-badge.valid { background: #d4edda; color: #155724; }
+.status-badge.pending { background: #fff3cd; color: #856404; }
+.status-badge.rejected { background: #f8d7da; color: #721c24; }
+.status-badge.none { background: #e0e0e0; color: #666; }
+.upload-zone { border: 2px dashed #ccc; border-radius: 8px; padding: 32px; text-align: center; margin-top: 16px; }

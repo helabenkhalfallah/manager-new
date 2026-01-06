@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK CEPH TASKSTAB - Tab styles
+   ============================================================ */
+
+.tasks-tab { padding: 0; }
+.tasks-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.tasks-tab .info-text { color: #666; }

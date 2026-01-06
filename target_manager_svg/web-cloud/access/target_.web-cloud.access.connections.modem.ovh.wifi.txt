@@ -1,0 +1,64 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.modem-wifi.svg
+Route:   /web-cloud/access/connections/{id}/modem-wifi
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| MonReseau                | GET /modem/wifi → wifi24.ssid                    |
+| MonReseau_5G             | → wifi5.ssid                                     |
+| ••••••••••               | → wifi24.password (masqué)                       |
+| WPA3                     | → wifi24.security                                |
+| Auto (6)                 | → wifi24.channel                                 |
+| Auto (36)                | → wifi5.channel                                  |
+| 12 / 8                   | → wifi24.connectedDevices, wifi5.connectedDevices|
+| ON                       | → wifi24.enabled, wifi5.enabled                  |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Section (Access actif)
+3. LEFT PANEL - Liste connexions
+4. RIGHT PANEL
+   - Header: Nom connexion
+   - NAV3: 7 tabs (Modem actif)
+   - NAV4: 5 sous-tabs (WiFi actif)
+   - Contenu:
+     - WIFI 2.4 GHz:
+       - Toggle ON/OFF
+       - SSID (input)
+       - Mot de passe (masqué + afficher)
+       - Sécurité (dropdown: WPA2, WPA3)
+       - Canal (dropdown: Auto, 1-11)
+       - Appareils connectés (count + lien liste)
+       - Boutons: Appliquer, Générer MDP
+     - WIFI 5 GHz (même structure)
+     - Bannière warning déconnexion
+
+# OPTIONS SÉCURITÉ
+- WPA2-Personal
+- WPA3-Personal (recommandé)
+- WPA2/WPA3 Mixed
+
+# OPTIONS CANAUX
+- 2.4 GHz: Auto, 1-11
+- 5 GHz: Auto, 36, 40, 44, 48, 52, 56, 60, 64
+
+# INTERACTIONS
+- Toggle ON/OFF → Active/Désactive WiFi
+- 👁 Afficher → Révèle mot de passe
+- Générer MDP → Nouveau mot de passe sécurisé
+- Appliquer → PUT /modem/wifi
+- Voir liste → Modal appareils connectés
+
+# API ENDPOINTS
+GET /access/connections/{id}/modem/wifi - Config WiFi
+PUT /access/connections/{id}/modem/wifi - Edit WiFi
+
+================================================================================

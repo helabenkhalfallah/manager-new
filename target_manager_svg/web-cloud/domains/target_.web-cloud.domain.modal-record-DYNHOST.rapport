@@ -1,0 +1,56 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domain.modal-record-DYNHOST.svg
+Type: MODAL
+Date: 2026-01-05
+================================================================================
+
+CANVAS DIMENSIONS
+--------------------------------------------------------------------------------
+Expected: viewBox="0 0 1440 900" width="1440" height="900"
+Found:    viewBox="0 0 1440 900" width="1440" height="900"
+Status:   PASS
+
+MODAL STRUCTURE (Modal-specific validation)
+--------------------------------------------------------------------------------
+This is a modal dialog overlay with background page elements visible.
+Standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL rules do NOT apply to modal.
+
+Modal Analysis:
+- Background page: PRESENT (header at y=0, sidebar visible)
+- Background overlay: PRESENT (rgba(0,0,0,0.5))
+- Modal container: 700x480px at (370, 150) with shadow
+- Modal header: 60px with white background
+- Modal footer: Present with action buttons
+- Close button: Present (X symbol)
+
+DESIGN SYSTEM COMPLIANCE
+--------------------------------------------------------------------------------
+Colors:
+- bg-header (#000E9C): PASS (visible behind modal)
+- bg-overlay (rgba 0.5): PASS
+- bg-white (#FFFFFF): PASS
+- alert-info (#E8F0FE with #0050D7 stroke): PASS
+- badge-type (#FEF3C7): PASS (yellow for DYNHOST)
+- btn-primary (#0050D7): PASS
+- input border (#D1D5DB): PASS
+
+Typography:
+- Font family: Source Sans Pro - PASS
+- Modal title: 18px font-weight 600 - PASS
+
+MODAL-SPECIFIC ELEMENTS
+--------------------------------------------------------------------------------
+- DYNHOST badge indicator: PRESENT
+- Required fields indicator: PRESENT
+- Info box explaining DynHOST feature: PRESENT
+- Subdomain input field: PRESENT
+- Domain suffix display: PRESENT
+- Current IP address input: PRESENT
+- Helper text about dynamic IP updates: PRESENT
+- TTL input with unit: PRESENT
+- Cancel/Add buttons: PRESENT
+
+VERDICT: PASS (Modal with full canvas showing background)
+================================================================================

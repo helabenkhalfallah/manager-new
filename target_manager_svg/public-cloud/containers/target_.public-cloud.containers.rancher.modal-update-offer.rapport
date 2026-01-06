@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-update-offer.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITE LAYOUT (MODAL)
+
+| Critere                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| viewBox                    | 0 0 1440 900     | 0 0 1440 900     | OK     |
+| Type                       | Modal overlay    | Modal overlay    | OK     |
+| Modal centree              | Oui              | Oui (x=370)      | OK     |
+| Background overlay         | rgba noir        | rgba(0,0,0,0.5)  | OK     |
+
+## STRUCTURE MODAL
+
+- Dimensions: 700x460px
+- Position: translate(370, 180)
+- Header: Titre "Edit l'offre"
+- Content: Offer cards (Standard / OVHcloud Edition)
+- Footer: Cancel + Confirm buttons
+
+## ELEMENTS DETECTES
+
+- Description: Selection d'offre
+- Card Standard: Gratuit, 15 clusters downstream
+- Card OVHcloud Edition: 0,05 EUR/vCPU/heure, clusters illimites
+- Radio buttons pour selection
+- Info: Changement effectif immediatement
+
+## CONFORMITE MODAL
+
+| Element                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| Border radius              | 8-12px           | 12px             | OK     |
+| Shadow                     | drop-shadow      | Oui              | OK     |
+| Close button               | X en haut droite | Oui              | OK     |
+| Overlay sombre             | Oui              | Oui              | OK     |
+
+## VERDICT
+
+CONFORME - Modal de selection d'offre correctement structuree
+
+================================================================================

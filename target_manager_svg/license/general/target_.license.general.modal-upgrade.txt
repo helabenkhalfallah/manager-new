@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-upgrade.svg
+Route: /license/upgrade (full page)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Full page form to upgrade a license (Plesk, cPanel, etc.)
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - Two-column layout:
+     - Left: Current license summary (info box)
+     - Right: Upgrade form with 3 steps
+
+# FORM STEPS
+1. Choose your options
+   - Version dropdown (editions)
+   - Number of domains dropdown
+   - Antivirus dropdown
+2. Choose a duration
+   - Duration dropdown (1/6/12 months)
+3. Validation
+   - Generate purchase order button
+
+# CURRENT LICENSE INFO BOX
+- Version (current edition)
+- Number of domains
+- Antivirus status
+- Powerpack status
+
+# DYNAMIC ELEMENTS
+- Available versions from API
+- Domain limits based on edition
+- Pricing updates based on selection
+- Duration options
+
+# API ENDPOINTS
+GET /license/plesk/{serviceName} - Get current license info
+GET /license/plesk/{serviceName}/upgrade - Get upgrade options
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/upgrade - Add upgrade to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

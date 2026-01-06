@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.directadmin.detail.svg
+Route: /license/directadmin/{serviceName}
+Version: v1 (2026-01-04)
+================================================================================
+
+# Full-width detail view of a DirectAdmin license.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header (DirectAdmin active)
+3. Full-width content panel
+
+# SECTIONS
+- License Information card (600x300px)
+- Automatic Renewal block (400x150px, blue background)
+- DirectAdmin Configuration card (400x130px)
+
+# ACTIONS
+- Change OS button (primary)
+- Move button (outline)
+- Action menu (⋮)
+
+# API ENDPOINTS
+GET /license/directadmin/{serviceName}
+GET /license/directadmin/{serviceName}/serviceInfos
+PUT /license/directadmin/{serviceName}/changeOs
+POST /license/directadmin/{serviceName}/changeIp
+
+================================================================================

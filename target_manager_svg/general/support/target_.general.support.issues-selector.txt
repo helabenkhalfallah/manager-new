@@ -1,0 +1,114 @@
+# Cahier des Charges : general/support/issues-selector
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.general.support.issues-selector.svg |
+| **NAV1** | general |
+| **NAV2** | support |
+| **Type** | Page sélection catégorie |
+| **Description** | Sélection du type de problème avec dropdown ouvert |
+
+---
+
+## 2. LAYOUT
+
+| Zone | Dimensions |
+|------|------------|
+| LEFT PANEL | 280px |
+| RIGHT PANEL | flex: 1 |
+
+---
+
+## 3. NAV3 - LEFT PANEL
+
+| Élément | Valeur |
+|---------|--------|
+| Menu actif | Nouveau ticket |
+
+---
+
+## 4. CONTENU - RIGHT PANEL
+
+### 4.1 Header
+
+| Élément | Valeur |
+|---------|--------|
+| Titre | Sélectionnez le type de problème |
+
+### 4.2 Dropdown problème (état ouvert)
+
+| Élément | Valeur |
+|---------|--------|
+| Label | Problème rencontré |
+| Valeur sélectionnée | Serveur dédié - Problème Network |
+| Icône | ▲ (dropdown ouvert) |
+
+**Options dropdown :**
+
+| Option | État |
+|--------|------|
+| Serveur dédié - Problème Network | **Sélectionné** (background #E8F0FE) |
+| Serveur dédié - Problème matériel | - |
+| Serveur dédié - Problème logiciel | - |
+| VPS - Problème de performance | - |
+| Nom de Domain - Configuration DNS | - |
+| Hébergement web - Problème email | - |
+| + 15 autres catégories... | (mention) |
+
+### 4.3 Dropdown sous-catégorie
+
+| Élément | Valeur |
+|---------|--------|
+| Label | Précisez le problème |
+| Placeholder | Sélectionnez une sous-catégorie... |
+| État | Fermé |
+
+### 4.4 Info box
+
+| Élément | Valeur |
+|---------|--------|
+| Container | 500×80px, background #F9FAFB |
+| Icône | 💡 |
+| Titre | Conseil |
+| Message | Sélectionnez la catégorie qui correspond le mieux à votre problème pour un traitement plus rapide de votre demande. |
+
+---
+
+## 5. FOOTER
+
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Continuer → | Primary | Passe à l'étape suivante |
+
+---
+
+## 6. APIS & ENDPOINTS
+
+### 6.1 Lister les catégories de problèmes
+
+```
+GET /support/categories
+```
+
+### 6.2 Lister les sous-catégories
+
+```
+GET /support/categories/{categoryId}/subcategories
+```
+
+---
+
+## 7. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `support_issues_title` | Sélectionnez le type de problème |
+| `support_issues_problem_label` | Problème rencontré |
+| `support_issues_subproblem_label` | Précisez le problème |
+| `support_issues_subproblem_placeholder` | Sélectionnez une sous-catégorie... |
+| `support_issues_more_categories` | + {count} autres catégories... |
+| `support_issues_tip_title` | Conseil |
+| `support_issues_tip_message` | Sélectionnez la catégorie qui correspond le mieux à votre problème pour un traitement plus rapide de votre demande. |
+| `common_continue` | Continuer |

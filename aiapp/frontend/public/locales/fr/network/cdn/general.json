@@ -1,0 +1,27 @@
+{
+  "title": "Informations générales",
+  "loading": "Chargement...",
+  "notFound": "Service CDN non trouvé",
+  "status": "Statut",
+  "serviceName": "Nom du service",
+  "offer": "Offre",
+  "anycast": "IP Anycast",
+  "configuration": "Configuration",
+  "cacheRule": "Règle de cache",
+  "cacheRuleDesc": "Active le cache sur les ressources statiques",
+  "enabled": "Activé",
+  "disabled": "Désactivé",
+  "refresh": "Actualiser",
+  "flushCache": "Vider le cache",
+  "fields": {
+    "serviceName": "Nom du service",
+    "offer": "Offre",
+    "anycast": "IP Anycast"
+  },
+  "config": {
+    "title": "Configuration du cache",
+    "description": "Gérez le cache de votre CDN.",
+    "purgeCache": "Purger un chemin",
+    "flushAll": "Vider tout le cache"
+  }
+}

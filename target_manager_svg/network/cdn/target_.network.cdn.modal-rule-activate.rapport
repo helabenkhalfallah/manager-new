@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-rule-activate.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (rule activation)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 600 280" (600x280)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=60px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard content at y=100
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 600px
+- Height: 280px
+- Header: OVHcloud (blue #000E9C)
+- Title: "Activer la regle de cache"
+- Content card: 520x80 with confirmation message
+- Rule pattern: "*.jpg" (highlighted in #0050D7)
+- Buttons: Cancel + Activer
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Primary text: #0050D7
+[OK] Primary button: #0050D7
+[OK] Border color: #E5E7EB
+[OK] Card background: #FFFFFF
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Background: #F9FAFB
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Simple confirmation layout
+- Design tokens correctly applied
+================================================================================

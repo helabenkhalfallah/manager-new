@@ -1,0 +1,78 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.network-security.tab-attacks.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Actual:   viewBox="0 0 1200 550"
+   Status:   [FAIL] Dimensions 1200x550 instead of 1440x900
+
+2. NAV1 HEADER (y=0, height=50px)
+   Expected: y=0, height=50px, background=#000E9C
+   Actual:   Not present (content-only view)
+   Status:   [FAIL] NAV1 missing
+
+3. NAV2 (y=50, height=40px)
+   Expected: y=50, height=40px
+   Actual:   Not present
+   Status:   [FAIL] NAV2 not implemented
+
+4. CONTENT AREA (y=105)
+   Expected: Content starts at y=105
+   Actual:   Content starts at y=0 (header at top)
+   Status:   [FAIL] Content starts at y=0
+
+5. LEFT PANEL (x=24, width=280px)
+   Expected: x=24, width=280px
+   Actual:   Not present (no sidebar)
+   Status:   [FAIL] LEFT PANEL missing
+
+6. RIGHT PANEL (x=320, width=1096px)
+   Expected: x=320, width=1096px
+   Actual:   Full width content at x=30
+   Status:   [FAIL] No panel structure
+
+================================================================================
+SUMMARY
+================================================================================
+Total Checks: 6
+Passed: 0
+Failed: 6
+
+CONFORMITY: NON-COMPLIANT
+
+ISSUES:
+- Canvas dimensions wrong (1200x550 vs 1440x900)
+- This appears to be a content-only component, not a full page
+- Missing all navigation elements (NAV1, NAV2)
+- Missing panel structure (LEFT, RIGHT)
+- Uses standalone content layout
+
+POSITIVE NOTES:
+- Good attack history table structure
+- Filter controls (IP, Period, Search)
+- Stats cards (Total attacks, Blocked, Active now)
+- Table with proper columns: Date, IP, Type, Duration, Volume, Status, Actions
+- Active attack highlighted in warning color
+- Pagination present
+- Detail links for each attack
+
+RECOMMENDATION:
+This component should be either:
+1. Integrated into a full page layout with standard navigation
+2. Or kept as a reusable content component (but named appropriately)
+
+For full page:
+- Canvas: 1440x900
+- NAV1 at y=0, height=50px
+- NAV2 at y=50, height=40px (Network section)
+- LEFT PANEL at x=24, width=280px
+- RIGHT PANEL at x=320, width=1096px
+- Content starting at y=105
+================================================================================

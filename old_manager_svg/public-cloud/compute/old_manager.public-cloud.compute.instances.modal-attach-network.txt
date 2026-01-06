@@ -1,0 +1,59 @@
+# Cahier des Charges : public-cloud/instances - Modal AtTaskr Network
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : AtTaskr un ou des Networkx privés à votre instance
+- **Type** : Modal sélection multiple
+- **Objectif** : AtTaskr des Networkx privés à une instance
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Conteneur blanc 700x440px
+- Icône lien bleue
+- Titre + bouton fermer
+- Card info instance
+- Liste Networkx avec checkboxes
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsIcon** : Lien 🔗 (cercle bleu clair)
+- **OdsCard** : Info instance (gris)
+- **OdsCheckbox** : Sélection Networkx
+- **OdsText** : Labels et infos
+- **OdsButton** : Annuler, AtTaskr
+
+## 4. TITRE
+"AtTaskr un ou des Networkx privés à votre instance"
+
+## 5. CARD INFO INSTANCE
+- Fond gris (#F3F4F6)
+- "Instance : **my-instance-01** • GRA11"
+
+## 6. LABEL SÉLECTION
+"Sélectionnez les Networkx privés à atTaskr :"
+
+## 7. LISTE DES NETWORKX
+Chaque ligne :
+- Checkbox
+- Nom du Network
+- Plage CIDR
+- VLAN ID
+
+| Sélection | Network | CIDR | VLAN ID |
+|-----------|--------|------|---------|
+| ✓ (coché) | my-private-network | 192.168.0.0/24 | 100 |
+| ☐ | backend-network | 10.0.0.0/16 | 200 |
+| ☐ | database-network | 172.16.0.0/12 | 300 |
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Annuler | Outline gris | Gauche | Fermer modal |
+| AtTaskr | Primary bleu | Droite | POST interfaces |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/network/private
+  - Liste des Networkx privés disponibles
+- POST /cloud/project/{projectId}/instance/{instanceId}/interface
+  - Body: { networkId }
+  - AtTaskr un Network à l'instance

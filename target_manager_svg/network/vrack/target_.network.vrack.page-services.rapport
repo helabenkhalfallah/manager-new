@@ -1,0 +1,30 @@
+VERIFICATION RAPPORT: target_.network.vrack.page-services.svg
+================================================================================
+
+SPECIFICATION CHECK:
+--------------------------------------------------------------------------------
+
+[FAIL] Canvas: viewBox="0 0 1100 550" (expected 0 0 1440 900)
+       - Width: 1100 (expected 1440)
+       - Height: 550 (expected 900)
+
+[FAIL] NAV1: Missing standard NAV1 header
+       - No header at y=0 with height=50px and fill=#000E9C
+
+[FAIL] NAV2: Missing standard NAV2 section
+       - No subheader at y=50 with height=40px
+
+[FAIL] Content area: starts at y=30 (expected y=105)
+
+[FAIL] LEFT PANEL: Missing standard LEFT PANEL structure
+       - No left panel at x=24, width=280px
+
+[FAIL] RIGHT PANEL: Missing standard RIGHT PANEL structure
+       - No right panel at x=320, width=1096px
+
+SUMMARY: FAIL - Multiple deviations from specification
+- Non-compliant canvas size (1100x550 vs 1440x900)
+- Missing NAV1 header
+- Missing NAV2 section
+- Missing LEFT/RIGHT panel structure
+- Uses custom dashboard layout without standard navigation

@@ -1,0 +1,27 @@
+{
+  "title": "OverTheBox",
+  "description": "Manage your OverTheBox devices.",
+  "serviceUnit": "device(s)",
+  "noResults": "No device found",
+  "noSelection": {
+    "title": "Select an OverTheBox",
+    "message": "Choose an OverTheBox device from the list to view its details."
+  },
+  "loading": "Loading...",
+  "error": "Error",
+  "empty": {
+    "title": "Select a device",
+    "description": "Choose an OverTheBox from the list."
+  },
+  "tabs": {
+    "general": "Information",
+    "remotes": "Connections",
+    "configure": "Configuration",
+    "logs": "Logs",
+    "tasks": "Tasks"
+  },
+  "actions": {
+    "reboot": "Reboot",
+    "logs": "Logs"
+  }
+}

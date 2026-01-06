@@ -1,0 +1,43 @@
+# Cahier des Charges : web-cloud/access/overthebox - Warning Device Link
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Alerte appareil détecté à associer
+- **Objectif** : Inviter l'User à associer un appareil OTB détecté
+- **Contexte** : Affiché quand un appareil est détecté mais non lié
+
+## 2. LAYOUT & STRUCTURE
+- Alerte info bleue (fond #EFF6FF, bordure #BFDBFE)
+- Icône info + titre
+- Description + bouton action
+- Liste des services à configurer
+- Alerte warning si plusieurs appareils
+
+## 3. COMPOSANTS UI
+- **OdsMessage** : Alerte info (type info)
+- **OdsButton** : "Associer l'appareil" (primaire + icône 🔗)
+- **OdsLink** : Liste des services cliquables
+- **OdsMessage** : Alerte warning multiple (type warning)
+
+## 4. CONTENU ALERTE INFO
+- Icône : ℹ (cercle bleu)
+- Titre : "Appareil OverTheBox détecté"
+- Description : "Un appareil a été détecté et doit être associé à votre service"
+- Action : Clic bouton pour association automatique
+
+## 5. LISTE SERVICES
+- Format : lien cliquable "→ otb-xxx123"
+- Affiche les services nécessitant configuration
+
+## 6. ALERTE MULTIPLE APPAREILS
+- Type : warning (fond jaune #FEF3C7)
+- Icône : ⚠
+- Titre : "2 appareils détectés"
+- Message : Sélectionner celui à associer
+
+## 7. ACTIONS & INTERACTIONS
+- Bouton "Associer l'appareil" → POST linkDevice
+- Clic service → Navigation vers dashboard service
+
+## 8. APIS & ENDPOINTS
+- GET /overthebox/detected-devices : Appareils détectés
+- POST /overthebox/{serviceName}/linkDevice : Associer appareil

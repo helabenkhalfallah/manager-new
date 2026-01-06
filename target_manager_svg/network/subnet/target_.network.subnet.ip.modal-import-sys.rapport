@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.modal-import-sys.svg
+Type: Modal with page background
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: PARTIELLEMENT CONFORME
+
+================================================================================
+DETECTED VALUES
+================================================================================
+
+viewBox: "0 0 1440 900" (width=1440, height=900)
+SVG dimensions: width="1440" height="900"
+
+Canvas: CONFORME (1440x900)
+
+================================================================================
+STRUCTURE ANALYSIS
+================================================================================
+
+Background Elements:
+- Full background: 1440x900 #F9FAFB (OK)
+- Header hint: 1440x60 #000E9C (NON-STANDARD - should be 50px)
+- Left panel hint: 0x60 to 240x840 white
+
+Modal:
+- Modal position: transform translate(420, 180)
+- Modal dimensions: 600x520 (OK)
+- Header: Text-based, no colored background
+- Step indicator: 5-step wizard (1/5)
+- Form: IP input + Token input
+- Buttons: Annuler + Suivant
+
+================================================================================
+ISSUES DETECTED
+================================================================================
+
+1. Header height: 60px instead of 50px
+2. Modal header: No colored background (just text)
+3. Close button position: x=560 (outside typical flow)
+
+================================================================================
+VERDICT
+================================================================================
+
+[MODAL OVERLAY] This is a modal overlaying a page background.
+The background hints at page structure but modal is the focus.
+
+Modal Structure: CONFORME
+- Has overlay background
+- Has modal with wizard stepper
+- Has form inputs
+- Has navigation buttons
+
+Background Structure: PARTIELLEMENT CONFORME
+- Header height should be 50px (found 60px)
+
+================================================================================

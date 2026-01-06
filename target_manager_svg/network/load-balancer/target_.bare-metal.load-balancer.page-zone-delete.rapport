@@ -1,0 +1,65 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.bare-metal.load-balancer.page-zone-delete.svg
+Date: 2026-01-04
+================================================================================
+
+## ANALYSE CONFORMITE
+
+### Dimensions Canvas
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| viewBox | 0 0 1440 900 | 0 0 900 500 | ERREUR |
+| width | 1440 | 900 | ERREUR |
+| height | 900 | 500 | ERREUR |
+
+### NAV1 - Header OVH
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y | 0 | 0 | OK |
+| height | 50px | 60px | ERREUR |
+| background | #000E9C | #000E9C | OK |
+
+### NAV2 - Sous-header
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y | 50 | N/A | ERREUR |
+| height | 40px | N/A | ERREUR |
+
+### Content Area
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| y start | 105 | 100 | ERREUR |
+
+### LEFT PANEL
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| x | 24 | N/A | ERREUR |
+| width | 280px | N/A | ERREUR |
+
+### RIGHT PANEL
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| x | 320 | N/A | ERREUR |
+| width | 1096px | N/A | ERREUR |
+
+## RESUME
+- Total criteres: 12
+- OK: 2
+- ERREUR: 10
+- Conformite: 17%
+
+## NOTE
+Page de type wizard/formulaire sans le layout standard complet.
+Structure actuelle: Header + contenu direct
+
+## CORRECTIONS REQUISES
+1. Changer viewBox en "0 0 1440 900"
+2. Reduire NAV1 height a 50px
+3. Ajouter NAV2 a y=50 avec height=40px
+4. Ajouter LEFT PANEL a x=24, width=280px
+5. Placer le contenu dans RIGHT PANEL a x=320, width=1096px
+6. Deplacer Content a y=105
+
+================================================================================

@@ -1,0 +1,32 @@
+{
+  "title": "Résilier l'hébergement",
+  "description": "Résiliation de votre hébergement web.",
+  "loading": "Chargement...",
+  "warning": "Attention : cette action est irréversible",
+  "terminationRequested": "Résiliation demandée",
+  "terminate": "Résilier",
+  "warning": {
+    "title": "Attention",
+    "description": "La résiliation de votre hébergement entraînera la suppression de toutes vos données."
+  },
+  "consequences": {
+    "title": "Conséquences de la résiliation",
+    "data": "Toutes les données seront supprimées",
+    "emails": "Les adresses email seront supprimées",
+    "databases": "Les bases de données seront supprimées",
+    "domains": "Les domaines resteront actifs mais non configurés"
+  },
+  "confirmation": {
+    "title": "Confirmer la résiliation",
+    "checkbox": "Je comprends que cette action est irréversible",
+    "reason": "Raison de la résiliation (optionnel)"
+  },
+  "actions": {
+    "terminate": "Résilier l'hébergement",
+    "cancel": "Annuler"
+  },
+  "success": {
+    "title": "Résiliation enregistrée",
+    "description": "Votre hébergement sera résilié à la fin de la période de facturation."
+  }
+}

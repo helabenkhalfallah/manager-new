@@ -1,0 +1,65 @@
+{
+  "title": "Clés",
+  "description": "Gérez vos clés de chiffrement KMS",
+  "loading": "Chargement...",
+  "error": "Erreur lors du chargement",
+  "create": "Créer une clé",
+  "confirmDeactivate": "Voulez-vous vraiment désactiver cette clé ?",
+  "deactivate": "Désactiver",
+  "empty": {
+    "title": "Aucune clé",
+    "description": "Créez votre première clé de chiffrement"
+  },
+  "columns": {
+    "name": "Nom",
+    "type": "Type",
+    "algorithm": "Algorithme",
+    "state": "État",
+    "created": "Date de création",
+    "actions": "Actions"
+  },
+  "field": {
+    "id": "ID",
+    "name": "Nom",
+    "type": "Type",
+    "state": "État",
+    "algorithm": "Algorithme",
+    "size": "Taille",
+    "createdAt": "Date de création",
+    "expiresAt": "Date d'expiration",
+    "operations": "Opérations autorisées"
+  },
+  "type": {
+    "symmetric": "Symétrique",
+    "asymmetric": "Asymétrique",
+    "rsa": "RSA",
+    "ec": "Courbe elliptique"
+  },
+  "state": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "compromised": "Compromise",
+    "deactivated": "Désactivée",
+    "destroyed": "Détruite"
+  },
+  "operation": {
+    "encrypt": "Chiffrer",
+    "decrypt": "Déchiffrer",
+    "sign": "Signer",
+    "verify": "Vérifier",
+    "wrap": "Encapsuler",
+    "unwrap": "Désencapsuler"
+  },
+  "action": {
+    "add": "Créer une clé",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "activate": "Activer",
+    "deactivate": "Désactiver",
+    "rotate": "Rotation"
+  },
+  "confirm": {
+    "delete": "Voulez-vous vraiment supprimer cette clé ? Cette action est irréversible.",
+    "deactivate": "Voulez-vous vraiment désactiver cette clé ?"
+  }
+}

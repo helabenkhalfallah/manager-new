@@ -1,0 +1,65 @@
+{
+  "title": "Debts",
+  "description": "View and pay your debts.",
+  "loading": "Loading debts...",
+  "empty": "No debts",
+  "totalDebt": "Total debt",
+  "columns": {
+    "id": "ID",
+    "amount": "Amount",
+    "dueDate": "Due date",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "pending": "Pending",
+    "overdue": "Overdue",
+    "paid": "Paid"
+  },
+  "actions": {
+    "pay": "Pay",
+    "details": "Details",
+    "later": "Pay later",
+    "payNow": "Pay now",
+    "paying": "Processing payment..."
+  },
+  "modal": {
+    "pay": {
+      "title": "Pay debt",
+      "amount": "Amount to pay",
+      "method": "Payment method",
+      "submit": "Pay",
+      "loadError": "Error loading payment methods",
+      "error": "Payment error",
+      "urgentWarning": "This debt is overdue. Please pay as soon as possible.",
+      "amountDue": "Amount due",
+      "noMethods": "No payment methods available",
+      "selectMethod": "Select a payment method",
+      "default": "(Default)"
+    },
+    "details": {
+      "title": "Debt details",
+      "invoices": "Related invoices",
+      "dueDate": "Due date",
+      "createdAt": "Creation date"
+    },
+    "before": {
+      "title": "Outstanding debt",
+      "description": "You have an outstanding debt that must be paid before this order.",
+      "debtId": "Debt ID",
+      "due": "Due date",
+      "total": "Total amount",
+      "info": "Please pay this debt to continue."
+    },
+    "warn": {
+      "title": "Payment reminder",
+      "message": "You have an outstanding payment.",
+      "dueDate": "Due date",
+      "consequence": "Failure to pay may result in service suspension."
+    }
+  },
+  "errors": {
+    "loadFailed": "Error loading debts",
+    "paymentFailed": "Payment error"
+  }
+}

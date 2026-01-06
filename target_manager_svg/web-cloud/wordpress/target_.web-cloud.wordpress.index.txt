@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.index.svg
+Route:   /web-cloud/wordpress
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| {nicHandle}           | Session user                            |
+| mwp-abc123def456      | GET /hosting/wordpress → serviceName    |
+| 5 sites               | GET /hosting/wordpress/{id} → maxSites  |
+| READY                 | GET /hosting/wordpress/{id} → status    |
+| 3 / 5                 | GET /hosting/wordpress/{id} → siteCount |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Wordpress actif)
+3. LEFT PANEL
+   - Recherche
+   - Liste services WordPress
+4. RIGHT PANEL
+   - Header: Titre + description
+   - Toolbar: Refresh + Commander
+   - Table: Liste ressources
+   - Pagination
+
+# COLONNES TABLE
+| Colonne         | Description                    |
+|-----------------|--------------------------------|
+| RESSOURCE       | serviceName (lien)             |
+| OFFRE           | Quota max sites                |
+| STATUT          | READY, CREATING, ERROR         |
+| SITES INSTALLES | Nb sites / quota max           |
+| ACTIONS         | Menu contextuel                |
+
+# STATUTS
+| Statut   | Couleur | Description            |
+|----------|---------|------------------------|
+| READY    | Vert    | Service operationnel   |
+| CREATING | Jaune   | Creation en cours      |
+| ERROR    | Rouge   | Error                 |
+
+# INTERACTIONS
+- Clic service LEFT PANEL → Charge detail
+- Clic ressource table → Navigation vers general
+- Clic Commander → Modal commande
+- Clic menu actions → Dropdown
+
+# API ENDPOINTS
+GET /hosting/wordpress - Liste des services
+GET /hosting/wordpress/{serviceName} - Details service
+
+================================================================================

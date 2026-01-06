@@ -1,0 +1,243 @@
+# ============================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# PROMPT TARGET - License / General (Dashboard)
+# Version: 2.0 (2026-01-04)
+# NAV1: license | NAV2: general
+# ============================================================================
+
+## 1. VUE D'ENSEMBLE
+
+| Propriete    | Valeur                                    |
+|--------------|-------------------------------------------|
+| NAV1         | License                                   |
+| NAV2         | General (defaut)                          |
+| NAV3         | **AUCUN**                                 |
+| NAV4         | **AUCUN**                                 |
+| Sidecar      | **NON (FULL WIDTH)**                      |
+| URL          | /license ou /license/general              |
+
+---
+
+## 2. REGLE STRICTE: NAV2=general = FULL WIDTH
+
+**Pour chaque NAV1, la page NAV2=general:**
+- PAS de sidecar (LEFT PANEL)
+- PAS de NAV3
+- PAS de NAV4
+- PAGE PRINCIPALE sur 100% de la largeur (1392px avec margins)
+- RECAP de TOUS les services du NAV1
+
+---
+
+## 3. LAYOUT
+
+```
++------------------------------------------------------------------------------+
+| [OVHcloud]  General | Bare Metal | Hosted Private | Public Cloud | Web Cloud |
+|                     Network | IAM | [License*]              [Bell][?][xx-ovh]|
++------------------------------------------------------------------------------+
+| [General*] cPanel | Plesk | DirectAdmin | CloudLinux | Windows | SQL Server |
+|            Virtuozzo | Office 365                                            |
++------------------------------------------------------------------------------+
+|                                                                              |
+|  +------------------------------------------------------------------------+  |
+|  |                                                                        |  |
+|  |                    PAGE PRINCIPALE (100% = 1392px)                     |  |
+|  |                                                                        |  |
+|  |                    Recap de toutes les licenses                        |  |
+|  |                                                                        |  |
+|  +------------------------------------------------------------------------+  |
+|                                                                              |
++------------------------------------------------------------------------------+
+```
+
+### Dimensions
+
+| Element | Valeur |
+|---------|--------|
+| NAV1 height | 50px |
+| NAV2 height | 40px |
+| Gap NAV2->Content | 15px |
+| Sidebar width | **0px (FULL WIDTH)** |
+| Content width | 1392px (avec margins 24px) |
+| Margins | 24px |
+
+---
+
+## 4. CONTENU DASHBOARD
+
+### 4.1 Header
+
+```
++------------------------------------------------------------------------+
+| Licenses                                               [+ Commander]    |
+| Gerez toutes vos licenses logicielles OVHcloud                          |
++------------------------------------------------------------------------+
+```
+
+### 4.2 KPI Cards (4 cards en ligne)
+
+```
++------------+ +------------+ +------------+ +------------+
+|   Total    | |  Actives   | |  Expirant  | | Cout/mois  |
+|     47     | |     45     | |      2     | |   E892     |
++------------+ +------------+ +------------+ +------------+
+```
+
+| Card | Couleur icone |
+|------|---------------|
+| Total | #6B7280 (gris) |
+| Actives | #10B981 (vert) |
+| Expirant | #F59E0B (orange) |
+| Cout/mois | #0050D7 (bleu) |
+
+### 4.3 Grid Types de licenses (8 cards, 4x2)
+
+```
++----------------+ +----------------+ +----------------+ +----------------+
+| [cPanel icon]  | | [Plesk icon]   | | [DA icon]      | | [CL icon]      |
+| cPanel         | | Plesk          | | DirectAdmin    | | CloudLinux     |
+| Panneau web    | | Admin serveur  | | Panneau alter. | | OS hosting     |
+|     12         | |      8         | |      5         | |      6         |
+|   [Gerer ->]   | |   [Gerer ->]   | |   [Gerer ->]   | |   [Gerer ->]   |
++----------------+ +----------------+ +----------------+ +----------------+
++----------------+ +----------------+ +----------------+ +----------------+
+| [Win icon]     | | [SQL icon]     | | [Virt icon]    | | [O365 icon]    |
+| Windows        | | SQL Server     | | Virtuozzo      | | Office 365     |
+| Windows Server | | BDD Microsoft  | | Virtualisation | | Microsoft 365  |
+|      4         | |      3         | |      2         | |      7         |
+|   [Gerer ->]   | |   [Gerer ->]   | |   [Gerer ->]   | |   [Gerer ->]   |
++----------------+ +----------------+ +----------------+ +----------------+
+```
+
+| Type | Lien vers |
+|------|-----------|
+| cPanel | /license/cpanel |
+| Plesk | /license/plesk |
+| DirectAdmin | /license/directadmin |
+| CloudLinux | /license/cloudlinux |
+| Windows | /license/windows |
+| SQL Server | /license/sqlserver |
+| Virtuozzo | /license/virtuozzo |
+| Office 365 | /license/office |
+
+---
+
+## 5. ETATS SPECIAUX
+
+### 5.1 Onboarding (aucune license)
+
+```
++------------------------------------------------------------------------+
+|                                                                        |
+|                              [License Icon]                            |
+|                                                                        |
+|                         Aucune license                                 |
+|                                                                        |
+|           Commandez votre premiere license pour gerer vos              |
+|              serveurs avec les meilleurs outils d'admin.               |
+|                                                                        |
+|                    [Commander une license]                             |
+|                                                                        |
+|                   [Decouvrir les licenses ->]                          |
+|                                                                        |
++------------------------------------------------------------------------+
+```
+
+### 5.2 Loading
+
+- Skeleton cards pour KPIs
+- Skeleton pour grid types
+
+### 5.3 Erreur
+
+- Banner rouge en haut
+- Message: "Impossible de charger les donnees"
+- Bouton [Reessayer]
+
+---
+
+## 6. APIS
+
+| Endpoint | Methode | Description |
+|----------|---------|-------------|
+| /license/cpanel | GET | Liste licenses cPanel |
+| /license/plesk | GET | Liste licenses Plesk |
+| /license/directadmin | GET | Liste licenses DirectAdmin |
+| /license/cloudLinux | GET | Liste licenses CloudLinux |
+| /license/windows | GET | Liste licenses Windows |
+| /license/sqlserver | GET | Liste licenses SQL Server |
+| /license/virtuozzo | GET | Liste licenses Virtuozzo |
+| /license/office/domain | GET | Liste licenses Office 365 |
+
+---
+
+## 7. LIENS ENTRE PAGES
+
+| Depuis | Action | Vers |
+|--------|--------|------|
+| Dashboard card cPanel | Click [Gerer] | /license/cpanel |
+| Dashboard card Plesk | Click [Gerer] | /license/plesk |
+| Dashboard card DirectAdmin | Click [Gerer] | /license/directadmin |
+| Dashboard card CloudLinux | Click [Gerer] | /license/cloudlinux |
+| Dashboard card Windows | Click [Gerer] | /license/windows |
+| Dashboard card SQL Server | Click [Gerer] | /license/sqlserver |
+| Dashboard card Virtuozzo | Click [Gerer] | /license/virtuozzo |
+| Dashboard card Office 365 | Click [Gerer] | /license/office |
+| Header | Click [Commander] | Modal commande |
+
+---
+
+## 8. FICHIERS .ss ASSOCIES
+
+| Fichier | Description |
+|---------|-------------|
+| target_.license.general.ss | General principal |
+| target_.license.general.onboarding.ss | Empty state / onboarding |
+| target_.license.general.loading.ss | Etat chargement |
+
+Localisation: `/home/ubuntu/target_manager_svg/license/general/`
+
+---
+
+## 9. RAPPEL STRUCTURE SIDECAR (pour autres NAV2)
+
+Pour les autres NAV2 (cpanel, plesk, directadmin, etc.):
+
+**Type A: Sidecar simple**
+```
++-------------------------+
+| LEFT PANEL (280px)      |
++-------------------------+
+| NAV3: [General]         |
++-------------------------+
+| [Rechercher...]         |
++-------------------------+
+| * Toutes les licenses   |  <- ALL toujours en 1er
+| o license-001           |
+| o license-002           |
++-------------------------+
+```
+
+**Header .ss Type A:**
+```
+# NAV1: license | NAV2: cpanel | NAV3: General / Liste licenses (ALL 1er) | NAV4: General
+```
+
+============================================================================
+FIN PROMPT TARGET - License / General
+============================================================================

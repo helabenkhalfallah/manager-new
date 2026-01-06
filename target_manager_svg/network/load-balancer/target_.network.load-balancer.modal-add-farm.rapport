@@ -1,0 +1,43 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.load-balancer.modal-add-farm.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: Modal (with page background)
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status     |
+--------------------------------------------------------------------------------
+| viewBox                    | 0 0 1440 900    | 0 0 1440 900    | PASS       |
+| Canvas width               | 1440px          | 1440px          | PASS       |
+| Canvas height              | 900px           | 900px           | PASS       |
+| NAV1 (Header OVH)          | y=0 h=50px      | y=0 h=60px      | FAIL       |
+| NAV2                       | y=50 h=40px     | N/A (overlay)   | N/A        |
+| Modal overlay              | rgba overlay    | rgba(0,0,0,0.5) | PASS       |
+| Modal centered             | yes             | yes (370,60)    | PASS       |
+--------------------------------------------------------------------------------
+
+VERDICT: PARTIALLY CONFORME
+
+NOTES:
+- This is a modal with full page context (proper approach)
+- Page background visible with dimmed overlay
+- Modal positioned at x=370, y=60 with dimensions 700x750
+- NAV1 visible at 60px height (should be 50px)
+
+ISSUES:
+1. NAV1 height is 60px instead of 50px
+2. Sidebar at x=0 instead of x=24
+
+POSITIVE ASPECTS:
+- Uses full 1440x900 canvas
+- Proper modal overlay implementation
+- Good modal form structure
+
+RECOMMENDATION:
+- Adjust NAV1 height to 50px
+- Update sidebar position to x=24
+================================================================================

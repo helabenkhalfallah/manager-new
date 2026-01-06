@@ -1,0 +1,41 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.observability.modal-input-add.svg
+Date: 2026-01-04
+================================================================================
+
+CRITERES VERIFIES:
+------------------
+
+1. viewBox="0 0 1440 900"
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status: OK
+
+2. NAV1 height=50px
+   Attendu: height="50" ou height=50
+   Trouve:  <rect width="1440" height="50" class="bg-header"/>
+   Status: OK
+
+3. NAV2 y=50
+   Attendu: y="50"
+   Trouve:  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+   Status: OK
+
+4. LEFT PANEL x=24 w=280
+   Attendu: x=24, width=280
+   Trouve:  Pas de LEFT PANEL (page formulaire pleine largeur)
+   Status: N/A (modal/formulaire sans panels)
+
+5. RIGHT PANEL x=320 w=1096
+   Attendu: x=320, width=1096
+   Trouve:  Pas de RIGHT PANEL distinct
+   Status: N/A (modal/formulaire sans panels)
+
+================================================================================
+VERDICT: CONFORME
+================================================================================
+Note: Page de type formulaire/modal sans structure LEFT/RIGHT panels.
+Le layout est adapte au contexte (formulaire stepper).
+================================================================================

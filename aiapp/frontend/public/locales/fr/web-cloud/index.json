@@ -1,0 +1,32 @@
+{
+  "title": "Web Cloud",
+  "description": "Gérez vos domaines, hébergements, emails et services télécom.",
+  "backToDashboard": "Retour au dashboard",
+  "servicesUnit": "services",
+  "groups": {
+    "domainsDns": "Domaines & DNS",
+    "hebergement": "Hébergement",
+    "emails": "Emails",
+    "telecom": "Téléphonie",
+    "access": "Accès Internet"
+  },
+  "services": {
+    "domains": "Domaines",
+    "alldom": "Packs AllDom",
+    "dnsZones": "Zones DNS",
+    "hosting": "Hébergements",
+    "privateDatabase": "Bases de données",
+    "emailDomain": "MX Plan",
+    "emailPro": "Email Pro",
+    "exchange": "Exchange",
+    "office": "Microsoft 365",
+    "zimbra": "Zimbra",
+    "voip": "VoIP",
+    "sms": "SMS",
+    "fax": "Fax",
+    "carrierSip": "Trunk SIP",
+    "packXdsl": "Pack xDSL",
+    "connections": "Connexions",
+    "overthebox": "OverTheBox"
+  }
+}

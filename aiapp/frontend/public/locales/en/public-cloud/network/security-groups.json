@@ -1,0 +1,25 @@
+{
+  "title": "Security Groups",
+  "description": "Manage your security groups.",
+  "loading": "Loading...",
+  "empty": "No security groups",
+  "create": "Create a group",
+  "columns": {
+    "name": "Name",
+    "description": "Description",
+    "rules": "Rules",
+    "actions": "Actions"
+  },
+  "actions": {
+    "editRules": "Edit rules",
+    "delete": "Delete"
+  },
+  "rules": {
+    "direction": "Direction",
+    "protocol": "Protocol",
+    "port": "Port",
+    "source": "Source",
+    "ingress": "Ingress",
+    "egress": "Egress"
+  }
+}

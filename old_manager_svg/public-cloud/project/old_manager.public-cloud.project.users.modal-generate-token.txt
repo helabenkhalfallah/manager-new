@@ -1,0 +1,53 @@
+# Cahier des Charges : public-cloud/users - Modal Générer Token (Formulaire)
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Générer un token OpenStack
+- **Type** : Modal formulaire + résultat
+- **Objectif** : Générer un token d'authentification OpenStack
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal blanche (700x560px)
+- Header avec titre
+- Champ mot de passe
+- Token généré (si succès)
+- Warning
+- Détails token
+- Bouton fermer
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsInput** : Mot de passe (password type)
+- **OdsClipboard** : Token copiable
+- **OdsMessage** : Warning
+- **OdsButton** : Fermer
+
+## 4. HEADER
+"Générer un token OpenStack"
+
+## 5. CHAMPS
+- **Texte** : "Entrez le mot de passe de l'User **user-admin-abc123** pour générer un token OpenStack."
+- **Label** : "Mot de passe"
+- **Input** : Password avec toggle visibilité
+
+## 6. TOKEN RÉSULTAT
+- **Label** : "Token généré"
+- **Zone code** : Token long avec bouton copie 📋
+
+## 7. WARNING
+Fond jaune : "⚠️ Ce token a une durée de validité limitée. Conservez-le précieusement."
+
+## 8. DÉTAILS TOKEN
+
+| Champ | Valeur |
+|-------|--------|
+| Expiration | 2024-12-28 15:30:00 UTC |
+| Project ID | a1b2c3d4e5f6g7h8i9j0 |
+
+## 9. BOUTON
+Fermer (primary)
+
+## 10. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/user/{userId}/token
+  - Body: { password }
+  - Response: { token, expiresAt, projectId }

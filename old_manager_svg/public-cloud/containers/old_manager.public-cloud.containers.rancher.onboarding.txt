@@ -1,0 +1,44 @@
+# Cahier des Charges : public-cloud/rancher - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state Managed Rancher Service
+- **Type** : Page onboarding
+- **Objectif** : Inviter à créer le premier service Rancher managé
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Managed Rancher actif sous Containers)
+- Section hero avec gradient
+- Icône illustrative (🐄)
+- Section guides
+
+## 3. COMPOSANTS UI
+- **OdsEmptyState** : Hero avec icône et CTA
+- **OdsButton** : Créer un Managed Rancher Service (primary)
+- **OdsCard** : 3 cartes guides
+
+## 4. HERO SECTION
+- **Fond** : Gradient bleu clair vers gris
+- **Icône** : 🐄 dans zone bleue
+- **Titre** : "Managed Rancher Service"
+- **Description** : "Déployez et gérez vos clusters Kubernetes avec Rancher, la plateforme de gestion multi-cluster leader du marché."
+
+### Features liste
+- Gestion centralisée de multiples clusters Kubernetes
+- Interface User intuitive
+- Intégration avec l'écosystème OVHcloud
+
+- **CTA** : "Créer un Managed Rancher Service" (primary)
+
+## 5. GUIDES
+Titre : "Guides et documentation"
+
+| # | Titre | Description |
+|---|-------|-------------|
+| 1 | Premiers pas avec Managed Rancher | Découvrez comment déployer votre premier service Rancher managé. |
+| 2 | Créer un service Rancher | Guide pas à pas pour créer et configurer votre service Rancher. |
+| 3 | Politique de cycle de vie | Comprendre les mises à jour et le support des versions Rancher. |
+
+## 6. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/rancher
+  - Liste vide → affichage onboarding

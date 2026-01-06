@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-dc-vms-actions.svg
+Type: Page (1440x750)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Header: #000E9C (60px)
+[OK] Breadcrumb navigation
+[OK] Design system colors: Correct
+[!] Dimensions: 1440x750 (non standard height)
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Machines virtuelles"
+- Breadcrumb: VMware > pcc > dc-paris-01 > VMs
+- Banniere info: activation SPLA requise
+- Datagrid VMs:
+  - Colonnes: Nom, vCPU, Memoire, Storage, OS, Licence, Sauvegarde, Actions
+  - 4 VMs listees
+  - Badges licence: Win 2022 DC, Desactivee
+  - Badges sauvegarde: Activee, Aucune
+- Menu action ouvert: Activer licence / Supprimer licence
+- Pagination: "1 a 4 sur 24 machines virtuelles"
+
+================================================================================

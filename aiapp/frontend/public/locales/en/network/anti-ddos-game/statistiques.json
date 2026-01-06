@@ -1,0 +1,27 @@
+{
+  "title": "Statistics",
+  "description": "View protection statistics.",
+  "loading": "Loading...",
+  "selectIp": "Select an IP address",
+  "period": {
+    "day": "Today",
+    "week": "This week",
+    "month": "This month"
+  },
+  "metrics": {
+    "attacksBlocked": "Attacks blocked",
+    "trafficFiltered": "Traffic filtered",
+    "uptime": "Uptime",
+    "peakAttack": "Peak attack"
+  },
+  "stats": {
+    "attacksBlocked": "Attacks blocked",
+    "packetsFiltered": "Packets filtered",
+    "peakBandwidth": "Peak bandwidth",
+    "lastAttack": "Last attack"
+  },
+  "charts": {
+    "traffic": "Traffic",
+    "attacks": "Attacks"
+  }
+}

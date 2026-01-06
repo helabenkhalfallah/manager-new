@@ -1,0 +1,100 @@
+# Cahier des Charges : web-cloud/hosting - Database Users
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page listing avec tableau
+**Fonction:** Gérer les Users d'une base de données
+**Contexte:** Hébergement Web - Base de données
+
+## 2. DIMENSIONS
+
+- Page: 1440x900px
+- Background: #F6F6F9
+- Panel gauche: 280px
+- Panel droit: 1096px
+
+## 3. NAVIGATION
+
+### NAV1
+- Web Cloud actif (souligné blanc)
+
+### NAV2
+- Hébergement actif (souligné bleu #0050D7)
+
+### Breadcrumb
+- hosting-example.ovh > hosting_db1 > Users
+
+### Titre page
+- "Users de la base hosting_db1" (18px, font-weight: 600)
+
+## 4. BANNIÈRE INFO
+
+- Background: #DBEAFE (bleu clair)
+- Texte: "Chaque User peut Refund des droits différents sur la base de données. L'User principal a tous les droits."
+
+## 5. ACTIONS
+
+| Bouton | Style | Action |
+|--------|-------|--------|
+| + Créer un User | Primary (#0050D7) | Ouvrir modal création |
+
+## 6. DATAGRID
+
+### Colonnes
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Nom d'User | 230px | hosting_user |
+| Droits | 250px | ALL PRIVILEGES |
+| Date de création | 200px | 15/10/2024 09:30 |
+| Statut | 150px | Badge Actif |
+| Actions | auto | Liens |
+
+### Badges User
+| Type | Fond | Texte |
+|------|------|-------|
+| Principal | #0050D7 | blanc |
+| Actif | #DEF7EC | #03543F |
+
+### Types de droits
+- ALL PRIVILEGES (User principal)
+- SELECT (lecture seule)
+- SELECT, LOCK TABLES (backup)
+
+### Actions par ligne
+- "Mot de passe" (lien bleu)
+- Menu ⋮ (pour Users non-principaux)
+
+## 7. FOOTER
+
+- "3 Users sur cette base de données"
+- Lien guide: "Guide : Gérer les Users de base de données"
+
+## 8. APIS & ENDPOINTS
+
+```
+GET /hosting/web/{serviceName}/database/{name}/user
+POST /hosting/web/{serviceName}/database/{name}/user
+DELETE /hosting/web/{serviceName}/database/{name}/user/{username}
+PUT /hosting/web/{serviceName}/database/{name}/user/{username}/changePassword
+```
+
+## 9. TRADUCTIONS (i18n)
+
+```json
+{
+  "database_users": "Users de la base",
+  "create_user": "Créer un User",
+  "username": "Nom d'User",
+  "rights": "Droits",
+  "creation_date": "Date de création",
+  "status": "Statut",
+  "actions": "Actions",
+  "main_user": "Principal",
+  "active": "Actif",
+  "password": "Mot de passe",
+  "all_privileges": "ALL PRIVILEGES",
+  "users_count": "{count} Users sur cette base de données",
+  "user_rights_info": "Chaque User peut Refund des droits différents sur la base de données. L'User principal a tous les droits.",
+  "guide_manage_users": "Guide : Gérer les Users de base de données"
+}
+```

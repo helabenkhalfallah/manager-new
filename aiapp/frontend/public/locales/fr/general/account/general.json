@@ -1,0 +1,42 @@
+{
+  "title": "Informations générales",
+  "description": "Gérez les informations de votre compte",
+  "loading": "Chargement...",
+  "errors": {
+    "updateFailed": "Erreur lors de la mise à jour"
+  },
+  "sections": {
+    "identity": "Identité",
+    "address": "Adresse",
+    "preferences": "Préférences"
+  },
+  "fields": {
+    "firstname": "Prénom",
+    "name": "Nom",
+    "email": "Adresse email",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "zip": "Code postal",
+    "city": "Ville",
+    "country": "Pays",
+    "language": "Langue",
+    "nichandle": "Identifiant client"
+  },
+  "hints": {
+    "emailDisabled": "L'email ne peut pas être modifié ici",
+    "countryDisabled": "Le pays ne peut pas être modifié",
+    "languageDisabled": "La langue ne peut pas être modifiée ici",
+    "nichandleDisabled": "L'identifiant ne peut pas être modifié"
+  },
+  "buttons": {
+    "reset": "Réinitialiser",
+    "saving": "Enregistrement...",
+    "save": "Enregistrer"
+  },
+  "nichandle": "Identifiant client",
+  "edit": "Modifier",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "success": "Modifications enregistrées",
+  "error": "Erreur lors de la sauvegarde"
+}

@@ -1,0 +1,48 @@
+# Cahier des Charges : home/billing - Modal delete clé SSH
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation destructive
+- **Contexte** : Page clés SSH
+- **Objectif** : Delete une clé SSH
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 400px |
+| Modal hauteur | 190px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Message confirmation
+- **OdsButton** : Cancel, Delete
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Delete la clé SSH" |
+| Fond | Rouge (#FEE2E2) |
+| Couleur texte | Rouge (#DC2626) |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+
+### Message
+| Texte |
+|-------|
+| "Êtes-vous sûr de vouloir delete la clé SSH" |
+| "**"my-server-key"** ?" |
+
+### Information
+| Texte |
+|-------|
+| "Cette action est irréversible." |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Ferme modal |
+| Delete | Danger (rouge) | Supprime la clé |
+
+## 7. APIS & ENDPOINTS
+- DELETE /me/sshKey/{keyName} - Delete clé SSH
+

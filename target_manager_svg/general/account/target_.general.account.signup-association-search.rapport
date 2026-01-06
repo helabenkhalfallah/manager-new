@@ -1,0 +1,21 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.signup.association-search.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME (SIGNUP FLOW)
+
+ANALYSE:
+- Dimensions: viewBox="0 0 1440 900" width="1440" height="900" - OK
+- Header: Simple header OVHcloud (pas NAV1 complet) - OK pour signup
+- Structure: Page signup avec formulaire centre
+
+NOTES:
+- Page d'inscription association (etape 2/3)
+- Recherche SIREN/SIRET
+- Format signup flow acceptable
+- Pas de NAV1/NAV2 standard (flow inscription)
+
+================================================================================

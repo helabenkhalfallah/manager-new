@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-zerto-onpremise-pcc.svg
+Type: Wizard (1440x650)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Header: #000E9C (60px)
+[OK] Breadcrumb navigation
+[OK] Stepper 3 etapes
+[OK] Design system colors: Correct
+[!] Dimensions: 1440x650 (non standard height)
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Configuration Zerto - Datacenter On-Premises"
+- Breadcrumb: VMware > pcc > Zerto > Configuration On-Premises
+- Etape 2/3: On-Premises (etape 1 complete)
+- Formulaire:
+  - Network VRA Datacenter on premises (CIDR)
+  - Input valide: 10.0.0.0/24
+- Panel resume:
+  - PCC OVH: pcc-192-0-2-1 (Roubaix)
+  - Datacenter OVH: dc-rbx1-01
+  - IP endpoint OVH: 192.0.2.10
+  - Type replication: OVH vers On-Premises
+- Info box bleue: explication configuration
+- Boutons Precedent / Installer
+
+================================================================================

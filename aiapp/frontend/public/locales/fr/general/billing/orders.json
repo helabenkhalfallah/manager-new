@@ -1,0 +1,114 @@
+{
+  "loading": "Chargement des commandes...",
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "months": {
+    "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+    "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+  },
+  "nav": {
+    "previous": "Période précédente",
+    "next": "Période suivante",
+    "reset": "Retour à la période initiale"
+  },
+  "export": {
+    "csv": "Exporter en CSV",
+    "pdf": "Exporter en PDF"
+  },
+  "count": "{{count}} commande(s)",
+  "columns": {
+    "id": "N° Commande",
+    "reference": "Référence",
+    "date": "Date",
+    "amountHT": "Montant HT",
+    "amountTTC": "Montant TTC",
+    "tax": "TVA",
+    "expiration": "Expiration",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Télécharger PDF",
+    "viewOnline": "Voir en ligne"
+  },
+  "empty": {
+    "title": "Aucune commande",
+    "description": "Vous n'avez pas de commande récente."
+  },
+  "invoices": {
+    "months": {
+      "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+      "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+    },
+    "nav": {
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "reset": "Retour à la période initiale"
+    },
+    "export": {
+      "csv": "Exporter en CSV",
+      "pdf": "Exporter en PDF"
+    },
+    "total": "Total",
+    "currency": "Devise",
+    "generatedOn": "Généré le",
+    "fromManager": "depuis OVHcloud Manager"
+  },
+  "actions": {
+    "downloadPdf": "Télécharger PDF",
+    "viewOnline": "Voir en ligne",
+    "pay": "Payer",
+    "paying": "Paiement..."
+  },
+  "detail": {
+    "amountHT": "Montant HT",
+    "amountTTC": "Montant TTC",
+    "amounts": "Montants",
+    "back": "Retour à la liste",
+    "date": "Date",
+    "downloadPDF": "Télécharger PDF",
+    "expiration": "Expiration",
+    "followUp": "Suivi",
+    "information": "Informations",
+    "loading": "Chargement...",
+    "notFound": "Commande non trouvée",
+    "orderId": "N° Commande",
+    "payOrder": "Payer la commande",
+    "retractOrder": "Rétracter la commande",
+    "retraction": "Rétractation",
+    "tax": "TVA",
+    "title": "Détail commande"
+  },
+  "modal": {
+    "pay": {
+      "amount": "Montant",
+      "default": "Par défaut",
+      "error": "Erreur lors du paiement",
+      "loadError": "Erreur de chargement",
+      "loading": "Chargement...",
+      "noMethods": "Aucun moyen de paiement",
+      "orderId": "N° Commande",
+      "selectMethod": "Sélectionnez un moyen de paiement",
+      "title": "Payer la commande"
+    }
+  },
+  "orders": {
+    "count": "{{count}} commande(s)",
+    "countProgress": "{{loaded}}/{{total}} commande(s)",
+    "exportFilename": "commandes",
+    "pdfTitle": "Historique des commandes",
+    "orderUnit": "commande(s)",
+    "status": {
+      "delivered": "Livrée",
+      "delivering": "En cours",
+      "checking": "Vérification",
+      "cancelled": "Annulée",
+      "notPaid": "Non payée"
+    },
+    "empty": {
+      "title": "Aucune commande",
+      "description": "Vous n'avez pas de commande récente."
+    }
+  }
+}

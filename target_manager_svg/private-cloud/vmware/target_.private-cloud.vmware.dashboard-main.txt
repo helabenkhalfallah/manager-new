@@ -1,0 +1,63 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.dashboard-main.svg
+Route:   /private-cloud/vmware?id={serviceName}
+Version: v1.0 (2026-01-04)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                               |
+|-----------------------|------------------------------------------|
+| pcc-192-0-2-1         | GET /dedicatedCloud → serviceName        |
+| Production infra      | GET /dedicatedCloud/{sn} → description   |
+| Premier               | GET /dedicatedCloud/{sn} → commercialRange|
+| 7.0 U3                | GET /dedicatedCloud/{sn} → version       |
+| RBX (Roubaix)         | GET /dedicatedCloud/{sn} → location      |
+| pn-12345              | GET /dedicatedCloud/{sn} → vrack         |
+| 10 Gbps               | GET /dedicatedCloud/{sn}/network → bandwidth |
+| delivered             | GET /dedicatedCloud/{sn} → state         |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Hosted Private Cloud actif)
+   - Position: y=0, height=50px
+   - Background: #000E9C
+
+2. NAV2 - VMware actif
+   - Position: y=50, height=40px
+   - Background: #FFFFFF
+
+3. LEFT PANEL (280px)
+   - NAV3: [Général] toggle
+   - Region filter dropdown
+   - Search input
+   - "Tous les services" (vue agrégée)
+   - Liste des services avec état
+
+4. RIGHT PANEL (1096px)
+   - Header: Titre service + description
+   - NAV4: [General] [Hosts] [Datastores] [Users] [Security] [License] [Operations] [Tasks]
+   - Dashboard 2x2 tiles:
+     * Informations générales
+     * Réseau
+     * Sécurité
+     * Abonnement
+
+# INTERACTIONS
+- Clic NAV4 tab → Change contenu RIGHT PANEL
+- Clic service LEFT PANEL → Charge nouveau service
+- Clic "Tous les services" → Vue agrégée
+- Clic ✎ → Modal édition
+- Clic liens "→" → Navigation ou modal
+
+# API ENDPOINTS
+- GET /dedicatedCloud → liste services
+- GET /dedicatedCloud/{serviceName} → détails service
+- GET /dedicatedCloud/{sn}/network → info réseau
+- GET /dedicatedCloud/{sn}/securityPolicy → politique sécurité
+- GET /dedicatedCloud/{sn}/serviceInfos → info abonnement
+
+================================================================================

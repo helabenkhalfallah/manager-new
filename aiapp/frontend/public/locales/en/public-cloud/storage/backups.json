@@ -1,0 +1,36 @@
+{
+  "title": "Instance Backups",
+  "description": "Backups of your instances.",
+  "loading": "Loading...",
+  "empty": "No backups",
+  "create": "Create a backup",
+  "columns": {
+    "name": "Name",
+    "instance": "Instance",
+    "region": "Region",
+    "size": "Size",
+    "createdAt": "Date",
+    "actions": "Actions"
+  },
+  "actions": {
+    "restore": "Restore",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a backup",
+      "instance": "Instance",
+      "name": "Backup name",
+      "submit": "Create"
+    },
+    "restore": {
+      "title": "Restore backup",
+      "confirm": "Do you want to restore this backup?",
+      "newInstance": "Create a new instance"
+    },
+    "delete": {
+      "title": "Delete backup",
+      "confirm": "Do you really want to delete this backup?"
+    }
+  }
+}

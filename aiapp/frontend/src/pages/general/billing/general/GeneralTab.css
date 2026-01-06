@@ -1,0 +1,588 @@
+/* ============================================================
+   GENERAL TAB (Dashboard) STYLES - Préfixe OBLIGATOIRE .billing-general-
+   Target: target_.general.billing.dashboard.svg
+   ============================================================ */
+
+/* --- Layout principal --- */
+.billing-general-tab-panel {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --- Stats Grid (4 colonnes, 245px chaque) --- */
+.billing-general-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.billing-general-stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 90px;
+  position: relative;
+}
+
+.billing-general-stat-label {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+.billing-general-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+/* Alert circle (rouge ou orange) */
+.billing-general-stat-alert {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.billing-general-stat-alert-warning {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+/* Stat card error style (pending payments) */
+.billing-general-stat-error .billing-general-stat-value {
+  color: #DC2626;
+}
+
+/* Stat card warning style (expiring soon) */
+.billing-general-stat-warning .billing-general-stat-value {
+  color: #D97706;
+}
+
+/* --- Content Rows (620px + 380px) --- */
+.billing-general-content-row {
+  display: grid;
+  grid-template-columns: 620px 380px;
+  gap: 16px;
+}
+
+/* --- Cards --- */
+.billing-general-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+
+.billing-general-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 12px 0;
+}
+
+/* Active Services Card */
+.billing-general-card-services {
+  min-height: 320px;
+}
+
+.billing-general-search-wrapper {
+  margin-bottom: 16px;
+}
+
+.billing-general-search-input {
+  width: 250px;
+  padding: 8px 12px;
+  font-size: 11px;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+  background: #F9FAFB;
+}
+
+.billing-general-search-input::placeholder {
+  color: #6B7280;
+}
+
+/* Quick Actions Card */
+.billing-general-card-actions {
+  min-height: 155px;
+}
+
+.billing-general-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.billing-general-quick-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  height: 28px;
+}
+
+.billing-general-quick-action:hover {
+  background: #F3F4F6;
+  border-color: #0050D7;
+}
+
+.billing-general-quick-action span:first-child {
+  font-size: 12px;
+  color: #1F2937;
+}
+
+.billing-general-quick-arrow {
+  color: #6B7280;
+  font-size: 12px;
+}
+
+/* VAT Card */
+.billing-general-card-vat {
+  min-height: 165px;
+}
+
+.billing-general-vat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.billing-general-vat-label {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+.billing-general-vat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.billing-general-vat-input {
+  flex: 1;
+  max-width: 400px;
+  padding: 10px 16px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #1F2937;
+}
+
+.billing-general-badge-validated {
+  background: #DEF7EC;
+  color: #059669;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Payment Card */
+.billing-general-card-payment {
+  min-height: 185px;
+}
+
+.billing-general-payment-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.billing-general-payment-logo {
+  background: #1F2937;
+  color: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 55px;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.billing-general-payment-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.billing-general-payment-number {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.billing-general-payment-expiry {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+.billing-general-badge-default {
+  background: #DEF7EC;
+  color: #059669;
+  padding: 4px 12px;
+  border-radius: 11px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.billing-general-payment-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* --- Tableau des services --- */
+.billing-general-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.billing-general-data-table thead {
+  background: #F9FAFB;
+}
+
+.billing-general-data-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1F2937;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.billing-general-data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #E5E7EB;
+  color: #1F2937;
+}
+
+.billing-general-data-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.billing-general-service-name {
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.billing-general-date-warning {
+  color: #D97706;
+}
+
+/* --- View All Link --- */
+.billing-general-view-all {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: #0050D7;
+  text-decoration: none;
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
+.billing-general-view-all:hover {
+  text-decoration: underline;
+}
+
+/* --- Action Menu --- */
+.billing-general-action-menu {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #6B7280;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* --- Status Badges --- */
+.billing-general-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  min-width: 60px;
+}
+
+.billing-general-badge-auto {
+  background: #DEF7EC;
+  color: #059669;
+}
+
+.billing-general-badge-expiring {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.billing-general-badge-manual {
+  background: #DBEAFE;
+  color: #0050D7;
+}
+
+/* --- Boutons --- */
+.billing-general-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 36px;
+}
+
+.billing-general-btn-primary {
+  background: #0050D7;
+  color: #FFFFFF;
+  border-color: #0050D7;
+}
+
+.billing-general-btn-primary:hover {
+  background: #003DA8;
+  border-color: #003DA8;
+}
+
+.billing-general-btn-outline {
+  background: #FFFFFF;
+  color: #0050D7;
+  border-color: #0050D7;
+}
+
+.billing-general-btn-outline:hover {
+  background: #F0F6FF;
+}
+
+/* --- États de chargement --- */
+.billing-general-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #6B7280;
+}
+
+.billing-general-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #E5E7EB;
+  border-top-color: #0050D7;
+  border-radius: 50%;
+  animation: billing-general-spin 0.8s linear infinite;
+}
+
+@keyframes billing-general-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Modal Overlay --- */
+.billing-general-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: billing-general-fade-in 0.15s ease;
+}
+
+@keyframes billing-general-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Modal Container --- */
+.billing-general-modal {
+  background: #FFFFFF;
+  border-radius: 8px;
+  width: 480px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: billing-general-slide-up 0.2s ease;
+}
+
+@keyframes billing-general-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Modal Header --- */
+.billing-general-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.billing-general-modal-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.billing-general-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #6B7280;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.billing-general-modal-close:hover {
+  background: #F3F4F6;
+  color: #1F2937;
+}
+
+/* --- Modal Body --- */
+.billing-general-modal-body {
+  padding: 24px;
+}
+
+.billing-general-modal-description {
+  font-size: 13px;
+  color: #6B7280;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+/* --- Modal Field --- */
+.billing-general-modal-field {
+  margin-bottom: 16px;
+}
+
+.billing-general-modal-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1F2937;
+  margin-bottom: 6px;
+}
+
+.billing-general-modal-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #1F2937;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.billing-general-modal-input:focus {
+  outline: none;
+  border-color: #0050D7;
+  box-shadow: 0 0 0 3px rgba(0, 80, 215, 0.1);
+}
+
+.billing-general-modal-input:disabled {
+  background: #F9FAFB;
+  color: #9CA3AF;
+}
+
+.billing-general-modal-hint {
+  display: block;
+  font-size: 11px;
+  color: #9CA3AF;
+  margin-top: 6px;
+}
+
+/* --- Modal Error --- */
+.billing-general-modal-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.billing-general-modal-error svg {
+  color: #DC2626;
+  flex-shrink: 0;
+}
+
+.billing-general-modal-error span {
+  font-size: 12px;
+  color: #991B1B;
+}
+
+/* --- Modal Footer --- */
+.billing-general-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+  .billing-general-content-row {
+    grid-template-columns: 1fr;
+  }
+
+  .billing-general-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .billing-general-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Instances",
+  "description": "Manage your compute instances.",
+  "loading": "Loading...",
+  "empty": "No instances",
+  "create": "Create an instance",
+  "columns": {
+    "name": "Name",
+    "flavor": "Flavor",
+    "image": "Image",
+    "region": "Region",
+    "status": "Status",
+    "ip": "IP",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "shutoff": "Stopped",
+    "build": "Building",
+    "error": "Error",
+    "reboot": "Rebooting",
+    "resize": "Resizing"
+  },
+  "actions": {
+    "start": "Start",
+    "stop": "Stop",
+    "reboot": "Reboot",
+    "softReboot": "Soft reboot",
+    "hardReboot": "Hard reboot",
+    "resize": "Resize",
+    "reinstall": "Reinstall",
+    "rescue": "Rescue mode",
+    "console": "VNC Console",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create an instance",
+      "name": "Instance name",
+      "region": "Region",
+      "image": "Image",
+      "flavor": "Flavor",
+      "sshKey": "SSH Key",
+      "network": "Network",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete instance",
+      "confirm": "Do you really want to delete this instance?",
+      "warning": "This action is irreversible."
+    }
+  }
+}

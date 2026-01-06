@@ -1,0 +1,66 @@
+# Cahier des Charges : home/billing - Details du contract
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de consultation et acceptation
+- **URL** : /billing/agreements/{agreementId}
+- **Objectif** : Consulter et accepter les conditions generales de vente
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 750px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Mon account / Invoicing / Contracts / Details
+- **OdsLink** : Retour, Annexes
+- **OdsCard** : Contenu du contract (scrollable)
+- **OdsCheckbox** : Acceptation des CGV
+- **OdsButton** : Accepter le contract
+- **OdsBadge** : Déjà accepté (vert)
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Lien retour | "← Details du contract" |
+| Titre | "Conditions Generales de Vente" |
+| Description | "Ce document définit les conditions generales de vente applicables à all services OVHcloud." |
+
+## 5. ZONE CONTRAT
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 1100x380px |
+| Fond | Blanc |
+| Bordure | Grise |
+| Scroll | Vertical avec indicateur |
+
+### Structure du contract
+| Section | Contenu |
+|---------|---------|
+| ARTICLE 1 - OBJET | Définition des CGV et relation OVHcloud/Client |
+| ARTICLE 2 - DÉFINITIONS | Account Client, Services |
+| ARTICLE 3 - COMMANDES | Processus de order |
+| ... | Suite du document |
+
+## 6. SECTION ACCEPTATION
+| Élément | Description |
+|---------|-------------|
+| Checkbox | "J'ai lu et j'accepte les Conditions Generales de Vente" |
+| Lien | "Consulter les annexes du contract" |
+
+## 7. ACTIONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Accepter le contract | Primary | Valide l'acceptation |
+
+### Badge status
+| État | Badge |
+|------|-------|
+| Déjà accepté | Vert "✓ Déjà accepté" |
+
+## 8. APIS & ENDPOINTS
+- GET /me/agreements - Liste des contracts
+- GET /me/agreements/{id} - Details d'un contract
+- POST /me/agreements/{id}/accept - Accepter le contract
+

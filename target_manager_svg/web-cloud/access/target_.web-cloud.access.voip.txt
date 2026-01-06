@@ -1,0 +1,165 @@
+# Cahier des Charges : web-cloud/access - VoIP Lines
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page listing lines VoIP
+**Fonction:** Vue d'ensemble des lines téléphoniques et consommation
+**Contexte:** Onglet VoIP > Lines de la connexion
+
+## 2. DIMENSIONS
+
+- Page: 1440x900px
+- Zone contenu: 1096x765px
+- Card lines: 1030x400px
+- Card consommation: 1030x130px
+- Banner info: 1030x50px
+
+## 3. NAVIGATION
+
+### NAV3 Tabs
+| Onglet | État |
+|--------|------|
+| General | Inactive |
+| Line | Inactive |
+| Modem | Inactive |
+| Services | Inactive |
+| VoIP | Active |
+
+### NAV4 Sous-tabs VoIP
+| Sous-onglet | État |
+|-------------|------|
+| Lines | Active |
+| EcoFax | Inactive |
+
+## 4. CARD LIGNES TÉLÉPHONIQUES
+
+### Header
+- Titre: "LIGNES TÉLÉPHONIQUES"
+- Bouton: "+ Commander line" (btn-outline, 160x32px)
+
+### Colonnes datagrid
+
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| NUMÉRO | 140px | 01 23 45 67 89 |
+| DESCRIPTION | 160px | Accueil principal |
+| TYPE | 80px | SIP / EcoFax |
+| STATUT | 80px | Badge statut |
+| APPELS CE MOIS | 120px | 156 calls |
+| ACTIONS | 150px | Liens action |
+
+### Badges statut
+- En line: Background #DEF7EC, text #03543F
+- Hors line: Background #F3F4F6, text-muted
+- Active (EcoFax): Background #DEF7EC, text #03543F
+
+### Actions
+- "Configurer" (text-primary)
+- "History" (text-primary)
+
+### Pagination
+- Texte: "Affichage 1-4 sur 4 lines"
+
+## 5. CARD CONSOMMATION CE MOIS
+
+### Header
+"CONSOMMATION CE MOIS"
+
+### KPIs (horizontal)
+
+| Métrique | Valeur | Unité |
+|----------|--------|-------|
+| Calls entrants | 287 | calls |
+| Calls sortants | 156 | calls |
+| Durée totale | 12h 34m | - |
+| Fax envoyés | 8 | - |
+| Fax reçus | 4 | - |
+
+### Bouton
+- "Voir details" (btn-outline, 160x36px)
+
+## 6. BANNER INFO MANAGER VOIP
+
+### Style
+- Background: #DBEAFE
+- Dimensions: 1030x50px
+
+### Contenu
+- Texte: "Pour une gestion avancée de vos lines VoIP, accédez au manager VoIP complet."
+- Lien: "Ouvrir le manager VoIP" (text-primary, font-weight 500)
+
+## 7. COMPOSANTS UI
+
+### Badge statut line
+- Border-radius: 10px
+- Padding: 4px 12px
+- Font-size: 10px
+
+### KPI consommation
+- Valeur: 20px, font-weight 600
+- Label: 11px, text-muted
+
+### Line tableau
+- Number: font-weight 500
+- Séparateur: #E5E7EB
+
+## 8. APIS & ENDPOINTS
+
+```
+GET /telephony/{billingAccount}/line
+→ Liste des lines SIP
+
+GET /telephony/{billingAccount}/line/{serviceName}
+→ Details d'une line
+
+GET /telephony/{billingAccount}/line/{serviceName}/statistics
+→ Statistics d'calls
+
+GET /freefax
+→ Liste des EcoFax du compte
+
+GET /telephony/{billingAccount}/voiceConsumption
+→ Consommation voix du mois
+
+GET /telephony/{billingAccount}/faxConsumption
+→ Consommation fax du mois
+
+POST /order/telephony/new
+→ Commander une nouvelle line
+
+# Redirection manager VoIP
+/telephony/{billingAccount}
+→ Ouvre le manager VoIP complet
+```
+
+## 9. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| nav_voip | VoIP |
+| nav_lines | Lines |
+| section_lines | Lines téléphoniques |
+| btn_order_line | + Commander line |
+| col_number | Number |
+| col_description | Description |
+| col_type | Type |
+| col_status | Statut |
+| col_calls | Calls ce mois |
+| col_actions | Actions |
+| type_sip | SIP |
+| type_ecofax | EcoFax |
+| status_online | En line |
+| status_offline | Hors line |
+| status_active | Active |
+| action_configure | Configurer |
+| action_history | History |
+| section_consumption | Consommation ce mois |
+| metric_incoming | Calls entrants |
+| metric_outgoing | Calls sortants |
+| metric_duration | Durée totale |
+| metric_fax_sent | Fax envoyés |
+| metric_fax_received | Fax reçus |
+| btn_details | Voir details |
+| info_voip_manager | Pour une gestion avancée de vos lines VoIP, accédez au manager VoIP complet. |
+| link_open_manager | Ouvrir le manager VoIP |
+| pagination | Affichage {start}-{end} sur {total} lines |

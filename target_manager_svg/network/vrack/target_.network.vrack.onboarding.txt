@@ -1,0 +1,44 @@
+# Cahier des Charges : network/vrack-services - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state vRack Services
+- **URL** : /network/vrack-services (si aucun service)
+- **Objectif** : Présenter et guider vers l'activation
+
+## 2. STRUCTURE PAGE
+- Header avec titre et description
+- Carte onboarding centrale
+- Cartes guides en bas
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre "vRack Services"
+- **OdsText** : Description multilignes
+- **OdsCard** : Zone onboarding
+- **OdsButton** : "Activer vRack Services" (primary)
+- **OdsButton** : "Découvrir vRack Services" (secondary)
+- **OdsCard** : Guides tutoriels
+
+## 4. CONTENU ONBOARDING
+| Élément | Contenu |
+|---------|---------|
+| Illustration | Icônes 🔗 ☁️ 🖥️ 🌐 |
+| Titre | "Vous n'avez pas encore activé vRack Services" |
+| Description | "Pour bénéficier des services, vous devez activer et configurer vRack Services." |
+| CTA primary | "Activer vRack Services" |
+| CTA secondary | "Découvrir vRack Services" |
+
+## 5. CARTES GUIDES
+| Guide | Type | Description |
+|-------|------|-------------|
+| Create un Service Endpoint avec Netapp | Tutoriel | Configuration Netapp |
+| vRack Services : Introduction | Tutoriel | Présentation produit |
+
+## 6. BADGES
+| Badge | Couleur | Position |
+|-------|---------|----------|
+| Nouveauté | Bleu | Coin carte |
+
+## 7. APIS & ENDPOINTS
+- GET /vrackServices - Retourne [] si vide
+- POST /vrackServices/new - Activer nouveau service
+

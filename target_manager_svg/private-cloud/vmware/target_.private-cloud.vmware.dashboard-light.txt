@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.dashboard-light.svg
+Route:   /private-cloud/vmware?id={serviceName} (version Light)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Dashboard pour services VMware en version Light.
+Version entrée de gamme avec fonctionnalités de base.
+
+# DIFFÉRENCES AVEC DASHBOARD-MAIN
+- Bannière info "Version Light"
+- Badge "Light" dans le header
+- NAV4 réduit (General, Hosts, Datastores, Tasks)
+- Tile "Upgrade disponible" avec CTA
+- Pas de tiles sécurité/licence avancées
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services
+4. RIGHT PANEL
+   - Bannière info Light
+   - Dashboard simplifié
+   - Promotion upgrade
+
+# INTERACTIONS
+- Clic "Voir les offres" → Modal comparatif packs
+- Clic "Voir les options" → Page upgrade
+
+# API
+- GET /dedicatedCloud/{sn} → commercialRange (détecte Light)
+- GET /dedicatedCloud/{sn}/upgradePlan → options upgrade
+
+================================================================================

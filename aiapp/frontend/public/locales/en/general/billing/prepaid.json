@@ -1,0 +1,93 @@
+{
+  "errors": {
+    "loadError": "Loading error"
+  },
+  "columns": {
+    "date": "Date",
+    "description": "Description",
+    "credit": "Credit",
+    "debit": "Debit",
+    "balance": "Balance",
+    "amount": "Amount"
+  },
+  "prepaid": {
+    "balance": "Prepaid account balance",
+    "alertThreshold": "Alert threshold",
+    "movementsHistory": "Movements history",
+    "noMovements": "No movements",
+    "notAvailable": {
+      "title": "Prepaid account not available",
+      "description": "The prepaid account is not enabled for your OVH account."
+    }
+  },
+  "actions": {
+    "credit": "Add credit",
+    "processing": "Processing...",
+    "requestRefund": "Request refund",
+    "requesting": "Requesting..."
+  },
+  "credits": {
+    "back": "Back",
+    "columns": {
+      "amount": "Amount",
+      "balance": "Balance",
+      "date": "Date",
+      "description": "Description",
+      "operation": "Operation"
+    },
+    "credit": "Credit",
+    "currentBalance": "Current balance",
+    "debit": "Debit",
+    "empty": {
+      "description": "No credits found",
+      "title": "No credits"
+    },
+    "expiration": "Expiration",
+    "expires": "Expires on",
+    "loading": "Loading...",
+    "title": "Credits"
+  },
+  "movements": {
+    "back": "Back",
+    "columns": {
+      "amount": "Amount",
+      "balance": "Balance",
+      "date": "Date",
+      "description": "Description",
+      "operation": "Operation"
+    },
+    "credit": "Credit",
+    "debit": "Debit",
+    "empty": {
+      "description": "No movements found",
+      "title": "No movements"
+    },
+    "loading": "Loading...",
+    "title": "Movements"
+  },
+  "modal": {
+    "credit": {
+      "customAmount": "Custom amount",
+      "description": "Add credit to your prepaid account",
+      "error": "Credit error",
+      "info": "The amount will be charged to your payment method",
+      "minAmount": "Minimum amount: {{amount}}",
+      "selectAmount": "Select an amount",
+      "title": "Add credit",
+      "total": "Total"
+    },
+    "refund": {
+      "amount": "Amount",
+      "currentBalance": "Current balance",
+      "description": "Request balance refund",
+      "error": "Request error",
+      "invalidAmount": "Invalid amount",
+      "max": "Maximum",
+      "maxAmount": "Maximum amount: {{amount}}",
+      "reason": "Reason",
+      "reasonPlaceholder": "Enter the reason for your request",
+      "title": "Refund request",
+      "warning": "The refund may take several days"
+    }
+  }
+}

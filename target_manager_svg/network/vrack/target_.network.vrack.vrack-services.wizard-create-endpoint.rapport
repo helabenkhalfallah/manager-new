@@ -1,0 +1,12 @@
+RAPPORT: target_.network.vrack-services.wizard-create-endpoint.svg
+
+DEVIATIONS:
+- Canvas: viewBox="0 0 900 600" (expected "0 0 1440 900") - DEVIATION
+- NAV1: MISSING (no header at y=0)
+- NAV2: MISSING
+- Content area: starts at y=30 (expected y=105) - DEVIATION
+- LEFT PANEL: MISSING
+- RIGHT PANEL: MISSING
+- This is a standalone wizard form, not a full page layout
+
+STATUS: NOK

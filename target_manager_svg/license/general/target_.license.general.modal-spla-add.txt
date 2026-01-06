@@ -1,0 +1,34 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-spla-add.svg
+Route: /license (modal: add SPLA license - step 1)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Wizard modal to add a SPLA license (Service Provider License Agreement).
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Wizard modal with:
+   - Blue header
+   - 3-step stepper (Server, Type, Confirmation)
+   - Server selection dropdown
+   - Navigation buttons (Cancel, Next)
+
+# WIZARD STEPS
+1. Server: Select target server
+2. Type: Choose SPLA license type
+3. Confirmation: Review and confirm
+
+# SERVER SELECTION
+- Dropdown shows user's eligible servers
+- Only dedicated servers/VPS with Windows can have SPLA
+
+# API ENDPOINTS
+GET /dedicated/server - List user's servers
+POST /license/spla - Create SPLA license
+
+================================================================================

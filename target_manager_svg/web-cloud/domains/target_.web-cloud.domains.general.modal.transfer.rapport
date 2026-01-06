@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domains.general.modal.transfer.svg
+Date: 2026-01-05
+================================================================================
+
+1. CANVAS & VIEWBOX
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE MODALE (SVG Modal - pas de NAV1/NAV2/panels)
+   [N/A] NAV1 - Non applicable (modal)
+   [N/A] NAV2 - Non applicable (modal)
+   [N/A] LEFT PANEL - Non applicable (modal)
+   [N/A] RIGHT PANEL - Non applicable (modal)
+   [OK] Background overlay present (rgba(0,0,0,0.4))
+   [OK] Modal centree avec shadow
+
+3. DESIGN SYSTEM
+   [OK] Couleurs conformes (#F9FAFB, #FEE2E2 error, #0050D7, #DC2626 danger)
+   [OK] Font-family: Source Sans Pro
+   [OK] Boutons avec rx=4
+   [OK] Modal avec rx=8
+   [OK] Cards type transfert selectionnables
+
+4. CONTENU MODAL
+   [OK] Header "Transferer le domain exemple.com"
+   [OK] Bouton close (x)
+   [OK] Banniere warning danger (action irreversible)
+   [OK] Selection type transfert (sortant / entre comptes OVH)
+   [OK] Code autorisation (AuthCode) avec bouton copier
+   [OK] Checklist verification avant transfert
+   [OK] Footer avec Cancel/Obtenir le code (danger button)
+
+5. CONFORMITE GLOBALE
+   Score: 100%
+   Statut: CONFORME
+
+================================================================================

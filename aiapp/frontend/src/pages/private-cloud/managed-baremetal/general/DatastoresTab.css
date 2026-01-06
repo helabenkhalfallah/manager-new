@@ -1,0 +1,7 @@
+/* ============================================================
+   PRIVATE-CLOUD MANAGED-BAREMETAL GENERAL DATASTORESTAB - Tab styles
+   ============================================================ */
+
+.datastores-tab { padding: 0; }
+.datastores-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.datastores-tab .info-text { color: #666; }

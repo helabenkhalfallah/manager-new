@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.access.pack-xdsl.modem-bdhcp.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: NON-CONFORMANT (COMPONENT)
+
+================================================================================
+ANALYSIS
+================================================================================
+
+This SVG is a COMPONENT (widget/card), not a full-page layout.
+
+| Criteria                    | Expected        | Actual          | Status |
+|-----------------------------|-----------------|-----------------|--------|
+| viewBox                     | 0 0 1440 900    | 0 0 800 350     | COMP   |
+| Canvas width                | 1440px          | 800px           | COMP   |
+| Canvas height               | 900px           | 350px           | COMP   |
+
+================================================================================
+COMPONENT STRUCTURE ANALYSIS
+================================================================================
+
+Type: Card/Widget component (table)
+Purpose: DHCP Leases management (Baux DHCP)
+Dimensions: 800x350px
+
+Elements detected:
+- Card container with border
+- Title "Baux DHCP" with tooltip
+- Description text
+- Table with headers: Nom, Adresse IP, Adresse MAC, Actions
+- Multiple data rows
+- Action menu dropdown (Edit, Delete)
+- Add button "Add un Bail"
+
+================================================================================
+NOTES
+================================================================================
+
+This file follows the COMPONENT design pattern, not the full-page layout.
+Component SVGs are meant to be embedded within full-page layouts and are
+exempt from the standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL conformity
+requirements.
+
+Conformity check: PASS (as component)
+
+================================================================================

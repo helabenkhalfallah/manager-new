@@ -1,0 +1,588 @@
+# ============================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# PROMPT TARGET - PUBLIC CLOUD > COMPUTE
+# ============================================================================
+# NAV1: Public Cloud
+# NAV2: Compute
+# Version: 2.0 (2026-01-03)
+# ============================================================================
+
+## 1. VUE D'ENSEMBLE
+
+### 1.1 Positionnement
+- **NAV1** : Public Cloud (Header bleu #000E9C, 50px)
+- **NAV2** : Compute (Sous-header blanc, 40px) - Actif parmi [Project, Compute, Storage, Databases, Containers, AI/ML, Network]
+- **NAV3** : General (filtres Region + Project dans sidecar)
+- **NAV4** : Tabs contextuels dans RIGHT PANEL
+
+### 1.2 Objectif
+Gestion des ressources de calcul : Instances, Images, SSH Keys, Flavors, et configurations associees.
+
+### 1.3 URL Pattern
+```
+/public-cloud/compute                           -> Dashboard (Tous les services)
+/public-cloud/compute/instances                 -> Liste Instances
+/public-cloud/compute/images                    -> Liste Images
+/public-cloud/compute/ssh-keys                  -> Liste SSH Keys
+/public-cloud/compute/flavors                   -> Catalogue Flavors
+/public-cloud/compute/instance/{instanceId}     -> Detail instance
+/public-cloud/compute/image/{imageId}           -> Detail image
+```
+
+---
+
+## 2. STRUCTURE NAV3 (SIDECAR - LEFT PANEL 280px)
+
+### 2.1 Structure Sidecar
+```
++-------------------------+
+| NAV3: [General*]        |  <- Groupement (un seul)
++-------------------------+
+| [Region: ALL         v] |  <- Dropdown Region + x si != ALL
+| [Project: ALL         v] |  <- Dropdown Project + x si != ALL
++-------------------------+
+| [Rechercher...]         |
++-------------------------+
+| Tous les services    <  |  <- Premier = vue agregee (dashboard)
+| -------------------     |
+| web-server-prod         |
+| api-server-01           |
+| db-server               |
+| worker-01               |
+| ...                     |
++-------------------------+
+```
+
+### 2.2 Dropdown Region
+Source: `/api/regions.json`
+
+| Groupe | Options |
+|--------|---------|
+| (defaut) | ALL |
+| EUROPE | EU-West (PAR.FR), EU-West (GRA.FR), EU-West (RBX.FR), EU-Central (SBG.FR), EU-Central (LIM.DE), EU-West (ERI.UK), EU-East (WAW.PL), EU-South (MIL.IT) |
+| EUROPE SOUVERAIN | EU-West (RBX.FR-SOV) SNC, EU-Central (SBG.FR-SOV) SNC, EU-West (GRA.FR-SOV) SNC, EU-West (PAR.FR-SOV) SNC, EU-South (MIL.IT-SOV) G5 |
+| NORTH AMERICA | US-East (VIN.US), US-West (HIL.US), CA-East (BHS.CA), CA-East (TOR.CA) |
+| ASIA PACIFIC | AP-Southeast (SGP.SG), AP-Southeast (SYD.AU), AP-South (MUM.IN) |
+
+### 2.3 Dropdown Project
+- **ALL** : Tous les projects (defaut)
+- Liste dynamique des projects de l'utilisateur
+
+### 2.4 Liste services (sidecar)
+Affiche toutes les instances filtrees par NAV3 :
+- web-server-prod
+- api-server-01
+- db-server
+- worker-01
+- ...
+
+---
+
+## 3. STRUCTURE NAV4 (RIGHT PANEL - TABS)
+
+### 3.1 NAV4 - Vue "Tous les services" (dashboard)
+```
+[General] Instances  Images  SSH Keys  Flavors
+```
+
+| Tab | Description | Action |
+|-----|-------------|--------|
+| **General** | Dashboard summary | Vue par defaut |
+| **Instances** | Liste toutes instances | [+ Creer] |
+| **Images** | Liste images (OS, snapshots, custom) | [+ Importer] |
+| **SSH Keys** | Liste cles SSH | [+ Ajouter] |
+| **Flavors** | Catalogue des types d'instances | Consultation |
+
+### 3.2 NAV4 - Instance selectionnee dans sidecar
+```
+[General]  IAM   KMS   Observabilite  Volumes  Network  Console
+```
+
+| Tab | Description |
+|-----|-------------|
+| **General** | Informations instance, actions |
+| **IAM** | Permissions, roles |
+| **KMS** | Chiffrement disks |
+| **Observabilite** | Metriques CPU/RAM/Disk/Network |
+| **Volumes** | Volumes attasks |
+| **Network** | Interfaces network, IPs, Security Groups |
+| **Console** | Console VNC/serie |
+
+---
+
+## 4. TYPES DE RESSOURCES COMPUTE
+
+### 4.1 Instances
+- **Description** : Machines virtuelles
+- **Types** : General Purpose, CPU Optimized, RAM Optimized, GPU
+- **Etats** : ACTIVE, SHUTOFF, BUILD, ERROR, RESCUE, SHELVED
+- **Actions** : Start, Stop, Reboot, Shelve, Unshelve, Rescue, Backup, Resize, Delete, Edit, Reinstall
+
+### 4.2 Images
+- **Types** :
+  - Public (OS officiels : Ubuntu, Debian, CentOS, Windows...)
+  - Private (snapshots, imports)
+  - Shared (partagees entre projects)
+- **Actions** : Creer instance, Supprimer (private only)
+
+### 4.3 SSH Keys
+- **Description** : Cles publiques pour acces SSH
+- **Actions** : Ajouter, Supprimer
+
+### 4.4 Flavors
+- **Description** : Types/tailles d'instances disponibles
+- **Familles** :
+  - **b2-** : Balanced (general purpose)
+  - **c2-** : CPU optimized
+  - **r2-** : RAM optimized
+  - **t1-** : GPU
+  - **d2-** : Disk optimized
+- **Exemples** : b2-7 (2 vCPU, 7GB RAM), c2-30 (8 vCPU, 30GB RAM)
+
+---
+
+## 5. CONTENU PAR TAB
+
+### 5.1 Dashboard (Tous les services)
+```
++-----------------------------------------------------------+
+| Dashboard Compute                                          |
+|                                                            |
+| +----------+  +----------+  +----------+  +----------+     |
+| |    26    |  |    18    |  |     8    |  |    12    |     |
+| |Instances |  | Active   |  | Stopped  |  | SSH Keys |     |
+| +----------+  +----------+  +----------+  +----------+     |
+|                                                            |
+| Instances par region                                       |
+| -------------------------------------------                |
+| - GRA: 15 instances (12 active)                           |
+| - SBG: 8 instances (5 active)                             |
+| - BHS: 3 instances (1 active)                             |
++-----------------------------------------------------------+
+```
+
+### 5.2 Liste Instances
+```
++-----------------------------------------------------------+
+| Instances                               [+ Creer]          |
+|                                                            |
+| Nom            | Project | Region | Flavor | Statut | ...  |
+| ---------------+--------+--------+--------+--------+------ |
+| web-server-prod| Prod   | GRA    | b2-15  | Active | ...  |
+| api-server-01  | Prod   | GRA    | b2-7   | Active | ...  |
+| db-server      | Prod   | GRA    | r2-30  | Active | ...  |
+| worker-01      | Dev    | SBG    | c2-15  | Stopped| ...  |
+|                                                            |
+| Affichage 1-4 sur 26                          < 1 2 3 >   |
++-----------------------------------------------------------+
+```
+
+### 5.3 Liste Images
+```
++-----------------------------------------------------------+
+| Images                                  [+ Importer]       |
+|                                                            |
+| [Toutes] [Public] [Private] [Shared]                      |
+|                                                            |
+| Nom                | Type    | OS      | Taille | ...     |
+| -------------------+---------+---------+--------+-------  |
+| Ubuntu 24.04 LTS   | Public  | Linux   | 2.5 Go | ...     |
+| Debian 12          | Public  | Linux   | 2.0 Go | ...     |
+| Windows Server 2022| Public  | Windows | 15 Go  | ...     |
+| snap-web-prod-01   | Private | Linux   | 8.0 Go | ...     |
++-----------------------------------------------------------+
+```
+
+### 5.4 Liste SSH Keys
+```
++-----------------------------------------------------------+
+| SSH Keys                                [+ Ajouter]        |
+|                                                            |
+| Nom             | Fingerprint              | Region | ...  |
+| ----------------+--------------------------+--------+----- |
+| deploy-key      | SHA256:abc123def456...   | Global | ...  |
+| dev-laptop      | SHA256:xyz789ghi012...   | Global | ...  |
+| ci-cd-key       | SHA256:mno345pqr678...   | GRA    | ...  |
++-----------------------------------------------------------+
+```
+
+### 5.5 Catalogue Flavors
+```
++-----------------------------------------------------------+
+| Flavors (Types d'instances)                                |
+|                                                            |
+| [Tous] [General] [CPU] [RAM] [GPU] [Disk]                 |
+|                                                            |
+| Nom     | vCPU | RAM    | Disk   | Prix/h  | Dispo        |
+| --------+------+--------+--------+---------+------------- |
+| b2-7    | 2    | 7 Go   | 50 Go  | 0.02E   | GRA, SBG     |
+| b2-15   | 4    | 15 Go  | 100 Go | 0.04E   | GRA, SBG     |
+| c2-7    | 2    | 7 Go   | 50 Go  | 0.025E  | GRA          |
+| r2-30   | 2    | 30 Go  | 50 Go  | 0.045E  | GRA, SBG     |
+| t1-45   | 4    | 45 Go  | 200 Go | 0.90E   | GRA          |
++-----------------------------------------------------------+
+```
+
+### 5.6 Detail Instance - General
+```
++-----------------------------------------------------------+
+| <- Retour   web-server-prod                   ACTIVE      |
++-----------------------------------------------------------+
+| [General] IAM  KMS  Observabilite  Volumes  Network Console|
++-----------------------------------------------------------+
+|                                                            |
+| +------------------------+ +---------------------------+   |
+| | Informations           | | Network                    |   |
+| +------------------------+ +---------------------------+   |
+| | Nom: web-server-prod   | | IP Pub: 1.2.3.4          |   |
+| | ID: inst-a1b2c3d4      | | IP Priv: 10.0.0.5        |   |
+| | Project: Prod           | |                           |   |
+| | Region: GRA            | | [Ajouter IP]             |   |
+| | Flavor: b2-15          | +---------------------------+   |
+| | Image: Ubuntu 24.04    |                                 |
+| | SSH Key: deploy-key    | +---------------------------+   |
+| | Cree: 01/12/2025       | | Actions                   |   |
+| +------------------------+ +---------------------------+   |
+|                            | [Stop] [Reboot]           |   |
+|                            | [Resize] [Snap]           |   |
+|                            | [Supprimer]               |   |
+|                            +---------------------------+   |
++-----------------------------------------------------------+
+```
+
+### 5.7 Detail Instance - Observabilite
+```
++-----------------------------------------------------------+
+| <- Retour   web-server-prod                   ACTIVE      |
++-----------------------------------------------------------+
+| General  IAM  KMS  [Observabilite]  Volumes  Network Console|
++-----------------------------------------------------------+
+|                                                            |
+| Periode: [Derniere heure v]                               |
+|                                                            |
+| +-------------------------------------------------------+ |
+| | CPU Usage                             Avg:35% Max:78% | |
+| |     ####                                              | |
+| | ######## ############################################  | |
+| +-------------------------------------------------------+ |
+| +-------------------------------------------------------+ |
+| | Memory Usage                          Avg:62% Max:75% | |
+| | ########################### ..........                | |
+| +-------------------------------------------------------+ |
+| +-------------------------------------------------------+ |
+| | Network I/O                                           | |
+| | IN:  #### .......  450 Mbps                          | |
+| | OUT: ## .........  180 Mbps                          | |
+| +-------------------------------------------------------+ |
++-----------------------------------------------------------+
+```
+
+### 5.8 Detail Instance - Volumes
+```
++-----------------------------------------------------------+
+| <- Retour   web-server-prod                   ACTIVE      |
++-----------------------------------------------------------+
+| General  IAM  KMS  Observabilite  [Volumes]  Network Console|
++-----------------------------------------------------------+
+|                                                            |
+| Volumes attasks (2)                       [+ Attacher]   |
+| +-------------------------------------------------------+ |
+| | Nom            | Taille | Mount    | Actions          | |
+| +----------------+--------+----------+------------------+ |
+| | data-vol-01    | 100 Go | /dev/vdb | [Detacher]       | |
+| | logs-vol       | 50 Go  | /dev/vdc | [Detacher]       | |
+| +-------------------------------------------------------+ |
+|                                                            |
++-----------------------------------------------------------+
+```
+
+### 5.9 Detail Instance - Network
+```
++-----------------------------------------------------------+
+| <- Retour   web-server-prod                   ACTIVE      |
++-----------------------------------------------------------+
+| General  IAM  KMS  Observabilite  Volumes  [Network] Console|
++-----------------------------------------------------------+
+|                                                            |
+| +------------------------+  +---------------------------+ |
+| | IP Publiques           |  | IP Privees                | |
+| +------------------------+  +---------------------------+ |
+| | IPv4: 51.210.10.25     |  | net-prod: 10.0.1.5       | |
+| | IPv6: 2001:41d0::1     |  |                           | |
+| |                        |  | [+ Attacher network]      | |
+| +------------------------+  +---------------------------+ |
+|                                                            |
+| Security Groups                           [+ Ajouter]     |
+| +-------------------------------------------------------+ |
+| | default     | 3 regles | Inbound/Outbound            | |
+| +-------------------------------------------------------+ |
++-----------------------------------------------------------+
+```
+
+### 5.10 Detail Instance - Console
+```
++-----------------------------------------------------------+
+| <- Retour   web-server-prod                   ACTIVE      |
++-----------------------------------------------------------+
+| General  IAM  KMS  Observabilite  Volumes  Network [Console]|
++-----------------------------------------------------------+
+|                                                            |
+| Console                                                    |
+|                                                            |
+| +-----------------------------------------------------+   |
+| | Console VNC                                         |   |
+| |                                                     |   |
+| | Accedez a la console graphique de votre instance    |   |
+| | via VNC.                                            |   |
+| |                                                     |   |
+| |             [Ouvrir la console VNC]                 |   |
+| +-----------------------------------------------------+   |
+|                                                            |
+| +-----------------------------------------------------+   |
+| | Console Serie                                       |   |
+| |                                                     |   |
+| | Accedez a la console serie pour debug.             |   |
+| |                                                     |   |
+| |             [Ouvrir la console serie]              |   |
+| +-----------------------------------------------------+   |
++-----------------------------------------------------------+
+```
+
+---
+
+## 6. APIS & ENDPOINTS
+
+### 6.1 Instances
+```
+GET    /cloud/project/{projectId}/instance
+GET    /cloud/project/{projectId}/instance/{instanceId}
+POST   /cloud/project/{projectId}/instance
+DELETE /cloud/project/{projectId}/instance/{instanceId}
+POST   /cloud/project/{projectId}/instance/{instanceId}/start
+POST   /cloud/project/{projectId}/instance/{instanceId}/stop
+POST   /cloud/project/{projectId}/instance/{instanceId}/reboot
+POST   /cloud/project/{projectId}/instance/{instanceId}/rescue
+POST   /cloud/project/{projectId}/instance/{instanceId}/resize
+POST   /cloud/project/{projectId}/instance/{instanceId}/snapshot
+POST   /cloud/project/{projectId}/instance/{instanceId}/rebuild
+POST   /cloud/project/{projectId}/instance/{instanceId}/shelve
+POST   /cloud/project/{projectId}/instance/{instanceId}/unshelve
+```
+
+### 6.2 Images
+```
+GET    /cloud/project/{projectId}/image
+GET    /cloud/project/{projectId}/image/{imageId}
+POST   /cloud/project/{projectId}/image
+DELETE /cloud/project/{projectId}/image/{imageId}
+```
+
+### 6.3 SSH Keys
+```
+GET    /cloud/project/{projectId}/sshkey
+GET    /cloud/project/{projectId}/sshkey/{keyId}
+POST   /cloud/project/{projectId}/sshkey
+DELETE /cloud/project/{projectId}/sshkey/{keyId}
+```
+
+### 6.4 Flavors
+```
+GET    /cloud/project/{projectId}/flavor
+GET    /cloud/project/{projectId}/flavor/{flavorId}
+```
+
+### 6.5 Metriques (Observabilite)
+```
+GET    /cloud/project/{projectId}/instance/{instanceId}/monitoring
+```
+
+---
+
+## 7. COMPOSANTS UI
+
+### 7.1 Datagrid colonnes Instances
+| Colonne | Description |
+|---------|-------------|
+| Nom | Nom de l'instance (lien) |
+| Project | Nom du project |
+| Region | Code region (GRA, SBG...) |
+| Flavor | Type d'instance (b2-15...) |
+| Statut | Badge (ACTIVE, SHUTOFF...) |
+| ... | Menu actions |
+
+### 7.2 Badges statut Instance
+| Statut | Couleur |
+|--------|---------|
+| ACTIVE | Vert |
+| SHUTOFF | Gris |
+| BUILD | Jaune |
+| ERROR | Rouge |
+| RESCUE | Orange |
+| SHELVED | Bleu |
+
+### 7.3 Cards metriques
+```
++-------------------------------------------------------+
+| CPU Usage                             Avg:35% Max:78% |
+|     ####                                              |
+| ######## ############################################  |
++-------------------------------------------------------+
+```
+
+### 7.4 Boutons actions Instance
+```
+[Start]    - Demarrer (si SHUTOFF)
+[Stop]     - Arreter (si ACTIVE)
+[Reboot]   - Redemarrer
+[Shelve]   - Mettre en veille
+[Rescue]   - Mode rescue
+[Resize]   - Changer flavor
+[Snapshot] - Creer image
+[Edit]     - Modifier nom
+[Reinstall]- Reinstaller
+[Delete]   - Supprimer
+```
+
+---
+
+## 8. COMPORTEMENTS
+
+### 8.1 Filtrage NAV3
+- Changement Region -> Filtre liste instances + dashboard
+- Changement Project -> Filtre liste instances + dashboard
+- Combinaison AND des deux filtres
+
+### 8.2 Navigation sidecar -> RIGHT PANEL
+- Clic "Tous les services" -> NAV4 = [General] Instances Images SSH Keys Flavors
+- Clic instance -> NAV4 = [General] IAM KMS Observabilite Volumes Network Console
+
+### 8.3 Actions instance
+- Actions desactivees selon statut (ex: Stop desactive si SHUTOFF)
+- Confirmation requise pour Delete, Reinstall
+- Refresh automatique apres action
+
+### 8.4 Console VNC
+- Ouverture dans nouvel onglet ou modal
+- Token temporaire pour acces securise
+
+---
+
+## 9. MODALS (13 variantes)
+
+### 9.1 Modal Stop Instance
+- **Titre** : Arreter l'instance
+- **Champs** : Aucun
+- **Warning** : Instance sera arretee mais reste facturee. Utiliser Shelve pour ne plus etre facture.
+- **Boutons** : [Annuler] [Arreter]
+
+### 9.2 Modal Start Instance
+- **Titre** : Demarrer l'instance
+- **Champs** : Aucun
+- **Info** : L'instance sera redemarree et vous serez de nouveau facture.
+- **Boutons** : [Annuler] [Demarrer]
+
+### 9.3 Modal Reboot Instance
+- **Titre** : Redemarrer l'instance
+- **Champs** :
+  - Type de redemarrage (Soft ACPI / Hard reset)
+- **Boutons** : [Annuler] [Redemarrer]
+
+### 9.4 Modal Shelve Instance
+- **Titre** : Mettre en veille (Shelve)
+- **Champs** : Aucun
+- **Info** : Vous ne serez plus facture pour les ressources compute, mais le storage restera facture.
+- **Boutons** : [Annuler] [Mettre en veille]
+
+### 9.5 Modal Unshelve Instance
+- **Titre** : Reactiver l'instance (Unshelve)
+- **Champs** : Aucun
+- **Info** : La invoicing des ressources compute reprendra.
+- **Boutons** : [Annuler] [Reactiver]
+
+### 9.6 Modal Rescue Mode
+- **Titre** : Mode Rescue
+- **Champs** :
+  - Image de rescue (dropdown)
+- **Info** : L'instance demarrera sur une image temporaire. Vos disks seront montes pour recuperation.
+- **Boutons** : [Annuler] [Activer Rescue]
+
+### 9.7 Modal Backup/Snapshot Instance
+- **Titre** : Creer un snapshot
+- **Champs** :
+  - Nom du snapshot (text)
+  - Type (Snapshot / Backup)
+- **Info** : Estimation cout base sur taille disque
+- **Boutons** : [Annuler] [Creer]
+
+### 9.8 Modal Attach Volume
+- **Titre** : Attacher un volume
+- **Champs** :
+  - Volume a attacher (dropdown)
+- **Info** : Liste des volumes disponibles dans la meme region
+- **Boutons** : [Annuler] [Attacher]
+
+### 9.9 Modal Attach Network
+- **Titre** : Attacher un network prive
+- **Champs** :
+  - Network prive (dropdown)
+  - Adresse IP (DHCP / IP fixe)
+- **Boutons** : [Annuler] [Attacher]
+
+### 9.10 Modal Billing Monthly
+- **Titre** : Passer en invoicing mensuelle
+- **Champs** : Aucun
+- **Info** : Comparaison cout horaire vs mensuel avec economie
+- **Warning** : Cette action est irreversible
+- **Boutons** : [Annuler] [Passer mensuel]
+
+### 9.11 Modal Delete Instance
+- **Titre** : Supprimer l'instance
+- **Champs** : Aucun
+- **Warning** : Cette action est irreversible. Toutes les donnees seront perdues.
+- **Boutons** : [Annuler] [Supprimer]
+
+### 9.12 Modal Edit Instance
+- **Titre** : Modifier l'instance
+- **Champs** :
+  - Nom (text)
+- **Boutons** : [Annuler] [Enregistrer]
+
+### 9.13 Modal Reinstall Instance
+- **Titre** : Reinstaller l'instance
+- **Champs** :
+  - Nouvelle image (dropdown)
+  - Cle SSH (dropdown)
+- **Warning** : Toutes les donnees seront supprimees. Cette action est irreversible.
+- **Boutons** : [Annuler] [Reinstaller]
+
+---
+
+## 10. FICHIERS SS REFERENCES
+
+| Ecran | Fichier SS | Variantes |
+|-------|------------|-----------|
+| Dashboard + Listes | target_.public-cloud.instances.ss | 4 |
+| Detail Instance | target_.public-cloud.instances.instance-detail.ss | 7 (general, iam, kms, observabilite, volumes, network, console) |
+| Modals Instance | target_.public-cloud.instances.modals.ss | 13 |
+| Onboarding | target_.public-cloud.instances.onboarding.ss | 1 |
+| Create | target_.public-cloud.instances.create.ss | 1 |
+| Delete | target_.public-cloud.instances.modal-delete.ss | 1 |
+| Images | target_.public-cloud.compute.images.ss | 4 (list, detail, import modal, delete modal) |
+| SSH Keys | target_.public-cloud.compute.sshkeys.ss | 3 (list, add modal, delete modal) |
+| Flavors | target_.public-cloud.compute.flavors.ss | 2 (list, detail) |
+
+**Total : 9 fichiers SS couvrant 36 variantes**

@@ -1,0 +1,15 @@
+{
+  "title": "Anti-DDoS Game",
+  "description": "Protection DDoS pour serveurs de jeux.",
+  "loading": "Chargement...",
+  "empty": "Aucun service Anti-DDoS Game",
+  "tabs": {
+    "summary": "Résumé",
+    "general": "Informations",
+    "profils": "Profils",
+    "profiles": "Profils",
+    "statistiques": "Statistiques",
+    "statistics": "Statistiques",
+    "tasks": "Tâches"
+  }
+}

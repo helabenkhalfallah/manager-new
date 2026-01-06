@@ -1,0 +1,91 @@
+{
+  "title": "Windows License",
+  "description": "Manage your Windows Server license.",
+  "loading": "Loading...",
+  "fields": {
+    "version": "Windows version",
+    "edition": "Edition",
+    "type": "License type"
+  },
+  "tabs": {
+    "general": "Information",
+    "activation": "Activation"
+  },
+  "editions": {
+    "standard": "Standard",
+    "datacenter": "Datacenter"
+  },
+  "types": {
+    "server": "Server",
+    "rds": "Remote Desktop Services"
+  },
+  "activation": {
+    "title": "License Activation",
+    "productKey": "Product Key",
+    "hideKey": "Hide key",
+    "showKey": "Show key",
+    "copyKey": "Copy key",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "confirmRegenerate": "Are you sure you want to regenerate the product key? The current key will be invalidated.",
+    "fields": {
+      "status": "Activation status",
+      "expiration": "Expiration"
+    },
+    "noKey": "No product key available",
+    "actions": {
+      "title": "Actions",
+      "regenerate": "Regenerate key",
+      "regenerateWarning": "Warning: This will invalidate the current key."
+    },
+    "instructions": {
+      "title": "Activation instructions",
+      "step1": "Open Command Prompt as Administrator",
+      "step2": "Run: slmgr /ipk YOUR-PRODUCT-KEY",
+      "step3": "Run: slmgr /ato",
+      "step4": "Restart the server if prompted"
+    }
+  },
+  "orderModal": {
+    "title": "Order Windows License",
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "sqlVersion": "SQL Server version"
+    },
+    "hints": {
+      "ip": "Enter the server IP address",
+      "sqlVersion": "Optional: Add SQL Server license"
+    },
+    "sqlVersions": {
+      "none": "None"
+    },
+    "submit": "Order"
+  },
+  "order": {
+    "title": "Order Windows License",
+    "description": "Get a Windows Server license for your server.",
+    "durations": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address"
+    },
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "confirm": {
+      "title": "Confirm order",
+      "terms": "I accept the terms and conditions"
+    },
+    "actions": {
+      "confirm": "Confirm order"
+    }
+  }
+}

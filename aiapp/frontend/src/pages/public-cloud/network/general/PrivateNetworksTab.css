@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD NETWORK GENERAL PRIVATENETWORKSTAB - Tab styles
+   ============================================================ */
+
+.private-networks-tab { padding: 0; }
+.private-networks-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.private-networks-tab .info-text { color: #666; }

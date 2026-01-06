@@ -1,0 +1,63 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-import.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (file upload dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS zone file import modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 160)
+[OK] Modal dimensions: 600x580px with rx="8" border radius
+[OK] Modal header: OVH Blue (#000E9C) header
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Importer une zone DNS" with OVH Blue (line 35)
+- Info banner (bg-info)
+- Warning banner with attention icon (bg-warning)
+- Zone destination display (readonly)
+- File upload zone:
+  * Dashed border (upload-zone class)
+  * Drag & drop text
+  * Browse button
+- Accepted formats info
+- Import options checkboxes:
+  * Keep existing NS records
+  * Validate syntax before import (checked)
+  * Create backup of current zone
+- Footer: Cancel + Import buttons
+
+UPLOAD ZONE STYLING:
+--------------------------------------------------------------------------------
+[OK] Dashed border pattern (stroke-dasharray: 8,4)
+[OK] Light background (#F9FAFB)
+[OK] Centered content with icon
+[OK] Browse button with outline style
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Upload zone: upload-zone class with proper styling
+[OK] Info banner: bg-info (#DBEAFE)
+[OK] Warning banner: bg-warning (#FEF3C7)
+[OK] Text colors: text-dark, text-muted, text-white, text-warning
+
+VERDICT: CONFORME (Modal/File upload type)
+================================================================================

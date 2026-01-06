@@ -1,0 +1,48 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.bare-metal.ip.modal-byoip-disclaimer.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 600 420     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 600x420px
+- Modal container: 500x360px
+- Header: Blue info style #EFF6FF
+- Close button: Present (x)
+
+CONTENT:
+- Title: "Bring Your Own IP"
+- Disclaimer points (bullet list):
+  1. Must be legitimate owner of IP blocks
+  2. Blocks must be registered with RIR (RIPE, ARIN, etc.)
+  3. Responsible for BGP routing configuration
+- Warning box: Activation delay (up to 48h)
+
+ACTIONS:
+- Cancel button: Outline style
+- Confirm button: Primary blue "Confirmer"
+
+DESIGN NOTES:
+- Uses system-ui font instead of Source Sans Pro
+- Good use of bullet points for terms
+- Warning box for timing expectations
+- Clear and informative disclaimer
+
+VERDICT: CONFORME (Modal type - Disclaimer/Terms)
+- This is a terms acceptance modal
+- Clear presentation of requirements
+- Warning about activation delay
+- Minor: Should use Source Sans Pro font
+
+================================================================================

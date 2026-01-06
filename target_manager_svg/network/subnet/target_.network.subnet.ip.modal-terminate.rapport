@@ -1,0 +1,34 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.modal-terminate.svg
+Check Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: MODAL - ALTERNATIVE LAYOUT
+
+================================================================================
+EXPECTED FULL-PAGE LAYOUT:
+--------------------------------------------------------------------------------
+| Criteria                    | Expected        | Actual          | Status    |
+|-----------------------------|-----------------|-----------------|-----------|
+| viewBox                     | 0 0 1440 900    | 0 0 1440 900    | OK        |
+| width                       | 1440            | 1440            | OK        |
+| height                      | 900             | 900             | OK        |
+| NAV1 y=0 height=50px        | Yes             | No (h=60)       | MODAL     |
+| NAV2 y=50 height=40px       | Yes             | No              | MODAL     |
+| Content y=105               | Yes             | No              | MODAL     |
+| LEFT PANEL x=24 w=280       | Yes             | No (x=0 w=240)  | MODAL     |
+| RIGHT PANEL x=320 w=1096    | Yes             | No              | MODAL     |
+================================================================================
+
+NOTES:
+- This is a MODAL (confirmation dialog) component
+- Modal centered at translate(470, 300) with 500x280px dimensions
+- Contains warning icon and confirmation message
+- Background shows dimmed page with overlay
+- Cancel and danger "Resilier" buttons present
+- Appropriate for termination confirmation modal
+
+VERDICT: ACCEPTABLE (Modal component - different layout rules apply)
+================================================================================

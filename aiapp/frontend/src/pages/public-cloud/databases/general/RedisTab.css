@@ -1,0 +1,18 @@
+/* PUBLIC-CLOUD / DATABASES / REDIS - Styles */
+.redis-tab { padding: 0; }
+.redis-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.db-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.btn-create-db { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.db-list { display: flex; flex-direction: column; gap: 12px; }
+.db-item { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.db-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.db-name { font-weight: 600; font-size: 15px; }
+.db-status { padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.db-status.READY { background: #d4edda; color: #155724; }
+.db-status.CREATING { background: #fff3cd; color: #856404; }
+.db-status.ERROR { background: #f8d7da; color: #721c24; }
+.db-info { display: flex; gap: 16px; font-size: 13px; color: #666; margin-bottom: 8px; }
+.db-endpoints { font-size: 12px; font-family: monospace; background: #e9ecef; padding: 8px; border-radius: 4px; margin-top: 8px; }
+.db-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-db-action { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.btn-db-delete { background: #f8d7da; color: #721c24; }

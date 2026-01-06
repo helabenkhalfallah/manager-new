@@ -1,0 +1,21 @@
+{
+  "title": "Quotas",
+  "description": "View your resource quotas.",
+  "loading": "Loading...",
+  "columns": {
+    "resource": "Resource",
+    "used": "Used",
+    "limit": "Limit",
+    "usage": "Usage"
+  },
+  "resources": {
+    "instances": "Instances",
+    "cores": "vCPUs",
+    "ram": "RAM",
+    "floatingIps": "Floating IPs",
+    "volumes": "Volumes",
+    "volumeStorage": "Volume storage",
+    "snapshots": "Snapshots"
+  },
+  "requestIncrease": "Request an increase"
+}

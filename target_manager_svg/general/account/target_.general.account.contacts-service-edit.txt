@@ -1,0 +1,39 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.contacts-service-edit.svg
+Route:   /general/account/profile/contacts/edit (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| vps-12345678...       | Context: serviceName            |
+| aa12345-ovh           | GET /service/{name} → adminContact |
+| bb67890-ovh           | GET /service/{name} → techContact |
+| cc11111-ovh           | GET /service/{name} → billingContact |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal overlay
+4. Modal (600x540)
+   - Header: Edit service contacts
+   - Service name
+   - Warning banner (if debt)
+   - Form: Admin, Technical, Billing contacts
+   - Checkbox: Replicate to associated services
+   - Footer: Cancel / Confirm
+
+INTERACTIONS
+- Cancel → Close modal
+- Confirm → POST contact change request
+
+API ENDPOINTS
+- GET /service/{name} - Get current contacts
+- POST /me/contact/{serviceName}/changeContact - Initiate contact change
+
+================================================================================

@@ -1,0 +1,7 @@
+/* ============================================================
+   PRIVATE-CLOUD MANAGED-BAREMETAL GENERAL HOSTSTAB - Tab styles
+   ============================================================ */
+
+.hosts-tab { padding: 0; }
+.hosts-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.hosts-tab .info-text { color: #666; }

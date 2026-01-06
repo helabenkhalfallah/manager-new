@@ -1,0 +1,828 @@
+# ============================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+# PROMPT TARGET - IAM / Policies
+# Version: 4.0 (2026-01-04)
+# NAV1: iam | NAV2: policies
+# ============================================================================
+
+## 0. SERVICE MAPPING (traçabilité OVH)
+
+| Élément UI | Service OVH | Chemin SVG source | API prefix |
+|------------|-------------|-------------------|------------|
+| Policies | (interne IAM) | old_manager_svg/iam/general/ | /iam/policy |
+| Roles | (interne IAM) | old_manager_svg/iam/general/ | /iam/role |
+| Conditions | (interne IAM) | old_manager_svg/iam/general/ | /iam/condition |
+| Resource Groups | (interne IAM) | old_manager_svg/iam/general/ | /iam/resourceGroup |
+
+---
+
+## 1. VUE D'ENSEMBLE
+
+| Propriété    | Valeur                                    |
+|--------------|-------------------------------------------|
+| NAV1         | IAM / Sécurité                            |
+| NAV2         | Policies                                  |
+| NAV3         | [General] (dropdown unique)               |
+| NAV4         | Dépend du contexte (voir section 6)       |
+| Description  | Gestion des politiques d'accès            |
+| URL          | /iam/policies                             |
+
+---
+
+## 2. RÈGLE STRICTE: SIDECAR TYPE A
+
+**NAV2=Policies a un sidecar (Type A)**
+
+Structure du sidecar (de haut en bas):
+1. **NAV3 dropdown** : [General]
+2. **Recherche** : [🔍 Rechercher...]
+3. **Tous (All)** : Premier élément, sélectionné par défaut = vue agrégée
+4. **Liste catégorisée** : MY POLICIES, OVH MANAGED, ROLES, CONDITIONS, RESOURCE GROUPS
+
+**Pas de sélecteur Region/Project pour Policies (global account)**
+
+---
+
+## 3. LAYOUT SIDECAR
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                              NAV1: IAM / Sécurité (50px)                         │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies •][Secrets][Keys][Observability][Settings]      (40px)     │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL (gap: 16px)                              │
+│ ┌───────────────────────┐ │                                                      │
+│ │ NAV3: [General]       │ │  PAGE PRINCIPALE                                     │
+│ ├───────────────────────┤ │  - Vue agrégée si "Tous" sélectionné                 │
+│ │ 🔍 Rechercher...      │ │  - Détail policy si policy sélectionnée              │
+│ ├───────────────────────┤ │  - Détail rôle si rôle sélectionné                   │
+│ │ ● Tous                │ │  - Détail condition si condition sélectionnée        │
+│ │ ──────────────────    │ │                                                      │
+│ │ MY POLICIES           │ │                                                      │
+│ │   admin-full-access   │ │                                                      │
+│ │   compute-admin       │ │                                                      │
+│ │ ──────────────────    │ │                                                      │
+│ │ OVH MANAGED           │ │                                                      │
+│ │   support-access      │ │                                                      │
+│ │   read-only           │ │                                                      │
+│ │ ──────────────────    │ │                                                      │
+│ │ ROLES                 │ │                                                      │
+│ │   Owner               │ │                                                      │
+│ │   Admin               │ │                                                      │
+│ │ ──────────────────    │ │                                                      │
+│ │ CONDITIONS            │ │                                                      │
+│ │   ip-restriction      │ │                                                      │
+│ │   mfa-required        │ │                                                      │
+│ └───────────────────────┘ │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 4. NAV3: Groupements (LEFT PANEL)
+
+| NAV3 | Label FR | Description |
+|------|----------|-------------|
+| general | General | Vue par défaut, seul groupement |
+
+**Note:** NAV3 n'a qu'une seule option [General]. La navigation se fait via la liste catégorisée dans le sidecar.
+
+---
+
+## 5. CATÉGORIES DANS LE SIDECAR
+
+| Catégorie | Icône | Description | Types d'éléments |
+|-----------|-------|-------------|------------------|
+| Tous | - | Vue agrégée (dashboard) | - |
+| MY POLICIES | 📋 | Policies personnalisées | Custom policies |
+| OVH MANAGED | 📋 | Policies gérées par OVH | System policies |
+| ROLES | 🏷️ | Rôles prédéfinis | Owner, Admin, Editor, Viewer |
+| CONDITIONS | 🔒 | Conditions d'accès | IP, MFA, Time-based |
+| RESOURCE GROUPS | 📦 | Groupes de ressources | Production, Staging, etc. |
+
+---
+
+## 6. NAV4: Fonctions par contexte (RIGHT PANEL)
+
+### Contexte: Tous (vue agrégée)
+| NAV4 | Label FR | Description | Défaut |
+|------|----------|-------------|--------|
+| my-policies | My Policies | Liste des policies custom | ● OUI |
+| ovh-policies | OVH Policies | Policies système OVH | |
+| resource-groups | Resource Groups | Groupes de ressources | |
+
+### Contexte: Policy sélectionnée (MY ou OVH)
+| NAV4 | Label FR | Description | Défaut |
+|------|----------|-------------|--------|
+| general | Général | Définition de la policy | ● OUI |
+| permissions | Permissions | Détail des permissions | |
+| identities | Identités | Identités attachées | |
+| activity | Activité | Historique des actions | |
+
+### Contexte: Role sélectionné
+| NAV4 | Label FR | Description | Défaut |
+|------|----------|-------------|--------|
+| general | Général | Description du rôle | ● OUI |
+| policies | Policies | Policies incluses | |
+| identities | Identités | Assignations | |
+
+### Contexte: Condition sélectionnée
+| NAV4 | Label FR | Description | Défaut |
+|------|----------|-------------|--------|
+| general | Général | Règles de la condition | ● OUI |
+| applied-to | Appliqué à | Policies utilisant cette condition | |
+
+---
+
+## 7. PAGE PAR DÉFAUT: Tous (Dashboard)
+
+### URL
+`/iam/policies` ou `/iam/policies/all`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ┌────────┐                                                                       │
+│ │OVHcloud│ [Bare Metal][Hosted Private][Public Cloud][Web Cloud][Telecom]        │
+│ └────────┘ [IAM / Sécurité •][Network][Licences]               [🔔][❓][xx-ovh▼] │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies •][Secrets][Keys][Observability][Settings]                 │
+├───────────────────────────┬──────────────────────────────────────────────────────┤
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [General]       │ │ │ Policies                      [+ Create Policy]  │ │
+│ └───────────────────────┘ │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│ ┌───────────────────────┐ │ │ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────┐ │ │
+│ │ 🔍 Search policy...   │ │ │ │ Policies │ │ Roles    │ │Conditions│ │Attach │ │ │
+│ └───────────────────────┘ │ │ │     8    │ │     4    │ │     3    │ │   15  │ │ │
+│                           │ │ │ Custom:5 │ │ System:4 │ │ Active:2 │ │       │ │ │
+│ ● Tous                    │ │ └──────────┘ └──────────┘ └──────────┘ └───────┘ │ │
+│ ──────────────────────    │ │                                                  │ │
+│ MY POLICIES               │ │ RECENT ACTIVITY                                  │ │
+│   admin-full-access    📋 │ │ ┌──────────────────────────────────────────────┐ │ │
+│   compute-admin        📋 │ │ │ 14:30 UPDATE  policy/compute-admin           │ │ │
+│   storage-readonly     📋 │ │ │ 13:15 ATTACH  admin-full → admin@company     │ │ │
+│   network-manager      📋 │ │ │ 12:00 CREATE  policy/network-manager         │ │ │
+│   billing-viewer       📋 │ │ └──────────────────────────────────────────────┘ │ │
+│ ──────────────────────    │ │                                                  │ │
+│ OVH MANAGED               │ │ ALERTS                       QUICK ACTIONS       │ │
+│   support-access       📋 │ │ ┌────────────────────────┐  ┌──────────────────┐ │ │
+│   technical-admin      📋 │ │ │ 🟡 3 policies unused   │  │ [+ Create Policy]│ │ │
+│   read-only            📋 │ │ │ 🟡 2 overlapping perms │  │ [+ Create Role]  │ │ │
+│ ──────────────────────    │ │ └────────────────────────┘  │ [+ Add Condition]│ │ │
+│ ROLES                     │ │                             └──────────────────┘ │ │
+│   Owner                🏷️ │ │                                                  │ │
+│   Admin                🏷️ │ │ BY TYPE                      COVERAGE            │ │
+│   Editor               🏷️ │ │ ┌────────────────────────┐  ┌──────────────────┐ │ │
+│   Viewer               🏷️ │ │ │ Custom: 5  System: 3   │  │ Users: 12/12 ✓   │ │ │
+│ ──────────────────────    │ │ └────────────────────────┘  │ Svc Acc: 2/2 ✓   │ │ │
+│ CONDITIONS                │ │                             └──────────────────┘ │ │
+│   ip-restriction       🔒 │ │                                                  │ │
+│   time-based           🔒 │ └──────────────────────────────────────────────────┘ │
+│   mfa-required         🔒 │                                                      │
+│                           │                                                      │
+│ ───────────────────────── │                                                      │
+│ 8 policies, 4 roles       │                                                      │
+│ 3 conditions              │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+### Composants Dashboard
+
+#### KPI Cards (4 cards en ligne)
+| Card | Titre | Valeur | Sous-texte | Lien vers |
+|------|-------|--------|------------|-----------|
+| 1 | Policies | 8 | Custom: 5 | Liste policies |
+| 2 | Roles | 4 | System: 4 | Liste rôles |
+| 3 | Conditions | 3 | Active: 2 | Liste conditions |
+| 4 | Attachments | 15 | - | - |
+
+#### Recent Activity
+- Timeline des 3-4 derniers événements
+- Format: HH:MM ACTION resource
+
+#### Alerts
+- 🟡 Warning: policies inutilisées
+- 🟡 Warning: permissions qui se chevauchent
+
+#### Quick Actions
+- [+ Create Policy]
+- [+ Create Role]
+- [+ Add Condition]
+
+---
+
+## 8. PAGE: My Policies (Tab)
+
+### URL
+`/iam/policies/my-policies`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Policies                      [+ Create Policy]  │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [My Policies •][OVH Policies][Resource Groups]   │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Policy         │ Scope      │ Attached │ [⋮] │ │ │
+│                           │ │ ├────────────────┼────────────┼──────────┼──────┤ │ │
+│                           │ │ │ admin-full     │ All        │    2     │ [⋮] │ │ │
+│                           │ │ │ compute-admin  │ Compute    │    3     │ [⋮] │ │ │
+│                           │ │ │ storage-read   │ Storage    │    1     │ [⋮] │ │ │
+│                           │ │ │ network-mgr    │ Network    │    2     │ [⋮] │ │ │
+│                           │ │ │ billing-view   │ Billing    │    1     │ [⋮] │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ 5 custom policies │ 9 attachments                │ │
+│                           │ │                                                  │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 9. PAGE: OVH Policies (Tab)
+
+### URL
+`/iam/policies/ovh-policies`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Policies                      [+ Create Policy]  │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [My Policies][OVH Policies •][Resource Groups]   │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Policy         │ Scope       │ Attached    │ │ │
+│                           │ │ ├────────────────┼─────────────┼─────────────┤ │ │
+│                           │ │ │ 🔷 Owner       │ All         │    1        │ │ │
+│                           │ │ │ 🔷 Admin       │ All         │    2        │ │ │
+│                           │ │ │ 🔷 Technical   │ All         │    0        │ │ │
+│                           │ │ │ 🔷 Billing     │ Billing     │    1        │ │ │
+│                           │ │ │ 🔷 Support     │ Support     │    0        │ │ │
+│                           │ │ │ 🔷 Read-Only   │ All (read)  │    3        │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ ℹ️ OVH-managed policies cannot be modified.      │ │
+│                           │ │    Use them as templates for custom policies.    │ │
+│                           │ │                                                  │ │
+│                           │ │ 6 OVH policies │ 7 attachments                   │ │
+│                           │ │                                                  │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 10. PAGE: Resource Groups (Tab)
+
+### URL
+`/iam/policies/resource-groups`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar)            │                                                      │
+│                           │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Resource Groups               [+ Create Group]   │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [My Policies][OVH Policies][Resource Groups •]   │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Group       │ Resources │ Policies │ [⋮]    │ │ │
+│                           │ │ ├─────────────┼───────────┼──────────┼─────────┤ │ │
+│                           │ │ │ production  │    15     │    3     │   [⋮]  │ │ │
+│                           │ │ │ staging     │     8     │    2     │   [⋮]  │ │ │
+│                           │ │ │ development │    12     │    1     │   [⋮]  │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ ℹ️ Resource groups let you organize resources     │ │
+│                           │ │    and apply policies at the group level.        │ │
+│                           │ │                                                  │ │
+│                           │ │ 3 groups │ 35 resources                          │ │
+│                           │ │                                                  │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 11. PAGE: Policy Detail
+
+### URL
+`/iam/policies/{policy-id}`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [General]       │ │ │ admin-full-access                          [⋮]  │ │
+│ └───────────────────────┘ │ │ [System] │ 2 identities │ All resources          │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│ ┌───────────────────────┐ │ │ [General •][Permissions][Identities][Activity]   │ │
+│ │ 🔍 Search policy...   │ │ ├──────────────────────────────────────────────────┤ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │ POLICY DEFINITION                                │ │
+│   Tous                    │ │ ┌──────────────────────────────────────────────┐ │ │
+│ ──────────────────────    │ │ │ IF   identity IN [Admins, admin@company]     │ │ │
+│ MY POLICIES               │ │ │ THEN allow action:* ON resource:*            │ │ │
+│ ▸ admin-full-access ✓  📋 │ │ │                                              │ │ │
+│   compute-admin        📋 │ │ │ Permissions: ✓Read ✓Write ✓Delete ✓Admin     │ │ │
+│   storage-readonly     📋 │ │ └──────────────────────────────────────────────┘ │ │
+│   network-manager      📋 │ │                                                  │ │
+│   billing-viewer       📋 │ │ ATTACHED IDENTITIES (2)           [+ Attach]    │ │
+│ ──────────────────────    │ │ ┌──────────────────────────────────────────────┐ │ │
+│ OVH MANAGED               │ │ │ admin@company.com               👤  [Detach] │ │ │
+│   support-access       📋 │ │ │ Administrators                  👥  [Detach] │ │ │
+│   technical-admin      📋 │ │ └──────────────────────────────────────────────┘ │ │
+│   read-only            📋 │ │                                                  │ │
+│ ──────────────────────    │ │ CONDITIONS (0)                      [+ Add]     │ │
+│ ROLES                     │ │ ┌──────────────────────────────────────────────┐ │ │
+│   Owner                🏷️ │ │ │ No conditions applied                        │ │ │
+│   Admin                🏷️ │ │ └──────────────────────────────────────────────┘ │ │
+│   Editor               🏷️ │ │                                                  │ │
+│   Viewer               🏷️ │ │        [Edit Policy]  [Duplicate]  [Delete]      │ │
+│ ──────────────────────    │ └──────────────────────────────────────────────────┘ │
+│ CONDITIONS                │                                                      │
+│   ip-restriction       🔒 │                                                      │
+│   time-based           🔒 │                                                      │
+│   mfa-required         🔒 │                                                      │
+│                           │                                                      │
+│ ───────────────────────── │                                                      │
+│ 8 policies, 4 roles       │                                                      │
+│ 3 conditions              │                                                      │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 12. PAGE: Role Detail
+
+### URL
+`/iam/policies/role/{role-id}`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar,            │                                                      │
+│  Role sélectionné)        │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ Admin                                       [⋮]  │ │
+│                           │ │ 🏷️ Role │ System │ 5 policies                     │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [General •][Policies][Identities]                │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ DESCRIPTION                                      │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Full administrative access to all resources. │ │ │
+│                           │ │ │ Can manage users, policies, and all services.│ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ INCLUDED POLICIES (5)                            │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ ✓ admin-full-access                          │ │ │
+│                           │ │ │ ✓ billing-admin                              │ │ │
+│                           │ │ │ ✓ compute-admin                              │ │ │
+│                           │ │ │ ✓ storage-admin                              │ │ │
+│                           │ │ │ ✓ network-admin                              │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ ASSIGNED TO (3 identities)                       │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ admin@company.com │ cto@company.com │ Admins │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 13. PAGE: Condition Detail
+
+### URL
+`/iam/policies/condition/{condition-id}`
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL                │ RIGHT PANEL                                          │
+│ (même sidecar,            │                                                      │
+│  Condition sélectionnée)  │ ┌──────────────────────────────────────────────────┐ │
+│                           │ │ ip-restriction                              [⋮]  │ │
+│                           │ │ 🔒 Condition │ Active │ 3 policies                │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │ [General •][Applied To]                          │ │
+│                           │ ├──────────────────────────────────────────────────┤ │
+│                           │ │                                                  │ │
+│                           │ │ CONDITION RULES                                  │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ Type: IP Whitelist                           │ │ │
+│                           │ │ │                                              │ │ │
+│                           │ │ │ Allowed IPs:                                 │ │ │
+│                           │ │ │ • 192.168.1.0/24    (Office network)         │ │ │
+│                           │ │ │ • 10.0.0.0/8        (VPN)                    │ │ │
+│                           │ │ │ • 203.0.113.50      (CI/CD server)           │ │ │
+│                           │ │ │                                              │ │ │
+│                           │ │ │ Action if not matched: DENY                  │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │ APPLIED TO POLICIES (3)                          │ │
+│                           │ │ ┌──────────────────────────────────────────────┐ │ │
+│                           │ │ │ [admin-full-access] [compute-admin]          │ │ │
+│                           │ │ │ [storage-admin]                              │ │ │
+│                           │ │ └──────────────────────────────────────────────┘ │ │
+│                           │ │                                                  │ │
+│                           │ │       [Edit Condition]  [Disable]  [Delete]      │ │
+│                           │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 14. PAGE: Create Policy (Full Page)
+
+### URL
+`/iam/policies/create`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ┌────────┐                                                                       │
+│ │OVHcloud│ [Bare Metal][Hosted Private][Public Cloud][Web Cloud][Telecom]        │
+│ └────────┘ [IAM / Sécurité •][Network][Licences]               [🔔][❓][xx-ovh▼] │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ [General][Identities][Policies •][Secrets][Keys][Observability][Settings]                 │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│ ← Back to Policies                                                               │
+│                                                                                  │
+│ ┌──────────────────────────────────────────────────────────────────────────────┐ │
+│ │ Create Policy                                                                │ │
+│ ├──────────────────────────────────────────────────────────────────────────────┤ │
+│ │                                                                              │ │
+│ │ Policy Name *                                                                │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ compute-developer                                                        │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ Description                                                                  │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ Developer access to compute resources                                    │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ PERMISSIONS                                                                  │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ Resource Type       │ Read │ Write │ Delete │ Admin                     │ │ │
+│ │ ├─────────────────────┼──────┼───────┼────────┼───────────────────────────┤ │ │
+│ │ │ ☑ compute:instance  │  ✓   │   ✓   │   ○    │   ○                       │ │ │
+│ │ │ ☑ compute:volume    │  ✓   │   ✓   │   ○    │   ○                       │ │ │
+│ │ │ ☑ compute:snapshot  │  ✓   │   ✓   │   ✓    │   ○                       │ │ │
+│ │ │ ☐ network:*         │  -   │   -   │   -    │   -                       │ │ │
+│ │ │ ☐ storage:*         │  -   │   -   │   -    │   -                       │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │                                      [Cancel]  [Create Policy]               │ │
+│ │                                                                              │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 15. PAGE: Create Resource Group (Full Page)
+
+### URL
+`/iam/policies/resource-groups/create`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ ← Back to Resource Groups                                                        │
+│                                                                                  │
+│ ┌──────────────────────────────────────────────────────────────────────────────┐ │
+│ │ Create Resource Group                                                        │ │
+│ ├──────────────────────────────────────────────────────────────────────────────┤ │
+│ │                                                                              │ │
+│ │ Group Name *                                                                 │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ production-eu                                                            │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ Description                                                                  │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ Production resources in EU regions                                       │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ ADD RESOURCES                                                                │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ [🔍 Search resources...]                                                 │ │ │
+│ │ ├──────────────────────────────────────────────────────────────────────────┤ │ │
+│ │ │ ☑ pci-12345678/instance/web-server-1          GRA                        │ │ │
+│ │ │ ☑ pci-12345678/instance/web-server-2          GRA                        │ │ │
+│ │ │ ☑ pci-12345678/volume/data-volume             GRA                        │ │ │
+│ │ │ ☐ pci-12345678/instance/dev-server            SBG                        │ │ │
+│ │ │ ☐ pci-12345678/snapshot/backup-weekly         GRA                        │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │                                                                              │ │
+│ │ 3 resources selected                                                         │ │
+│ │                                                                              │ │
+│ │                                      [Cancel]  [Create Group]                │ │
+│ │                                                                              │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 16. PAGE: Onboarding (Empty State)
+
+### URL
+`/iam/policies` (quand aucune policy)
+
+### Structure
+
+```
+┌───────────────────────────┬──────────────────────────────────────────────────────┐
+│ LEFT PANEL (280px)        │ RIGHT PANEL                                          │
+│                           │                                                      │
+│ ┌───────────────────────┐ │ ┌──────────────────────────────────────────────────┐ │
+│ │ NAV3: [General]       │ │ │                                                  │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │                         📋                        │ │
+│ ┌───────────────────────┐ │ │                                                  │ │
+│ │ 🔍 Search...          │ │ │                      Policies                     │ │
+│ └───────────────────────┘ │ │                                                  │ │
+│                           │ │      Define who can access what in your          │ │
+│   Tous (no policies)      │ │      OVHcloud infrastructure.                    │ │
+│                           │ │                                                  │ │
+│ No custom policies yet    │ │      ┌──────────────────────────────────────┐    │ │
+│                           │ │      │     [+ Create Your First Policy]    │    │ │
+│                           │ │      └──────────────────────────────────────┘    │ │
+│                           │ │                                                  │ │
+│                           │ │      Or start with an OVH managed policy:        │ │
+│                           │ │      [Owner] [Admin] [Read-Only]                 │ │
+│                           │ │                                                  │ │
+│                           │ │              📚 IAM Documentation                 │ │
+│ ───────────────────────── │ │                                                  │ │
+│ 0 policies                │ └──────────────────────────────────────────────────┘ │
+└───────────────────────────┴──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 17. MODALES
+
+### 17.1 Modal: Delete Policy
+
+```
+┌────────────────────────────────────────────────┐
+│ Delete Policy                            [✕]   │
+├────────────────────────────────────────────────┤
+│                                                │
+│ Are you sure you want to delete this policy?   │
+│                                                │
+│ ┌────────────────────────────────────────────┐ │
+│ │ Policy: admin-full-access                  │ │
+│ │ Attached to: 2 identities                  │ │
+│ └────────────────────────────────────────────┘ │
+│                                                │
+│ ⚠️ This action cannot be undone. All           │
+│ attachments will be removed.                   │
+│                                                │
+│ Type "admin-full-access" to confirm:           │
+│ ┌────────────────────────────────────────────┐ │
+│ │                                            │ │
+│ └────────────────────────────────────────────┘ │
+│                                                │
+├────────────────────────────────────────────────┤
+│                   [Cancel]  [Delete Policy]    │
+└────────────────────────────────────────────────┘
+```
+
+### 17.2 Modal: Attach Identity
+
+```
+┌────────────────────────────────────────────────┐
+│ Attach Identity to Policy                [✕]   │
+├────────────────────────────────────────────────┤
+│                                                │
+│ Policy: admin-full-access                      │
+│                                                │
+│ Select identity to attach:                     │
+│ ┌────────────────────────────────────────────┐ │
+│ │ [🔍 Search identities...]                  │ │
+│ ├────────────────────────────────────────────┤ │
+│ │ ☐ dev@company.com                    👤    │ │
+│ │ ☐ billing@company.com                👤    │ │
+│ │ ☐ Developers                         👥    │ │
+│ │ ☐ api-backend                        🤖    │ │
+│ └────────────────────────────────────────────┘ │
+│                                                │
+│ 0 selected                                     │
+│                                                │
+├────────────────────────────────────────────────┤
+│                   [Cancel]  [Attach]           │
+└────────────────────────────────────────────────┘
+```
+
+### 17.3 Modal: Add Condition to Policy
+
+```
+┌────────────────────────────────────────────────┐
+│ Add Condition                            [✕]   │
+├────────────────────────────────────────────────┤
+│                                                │
+│ Policy: admin-full-access                      │
+│                                                │
+│ Select condition to apply:                     │
+│ ┌────────────────────────────────────────────┐ │
+│ │ ○ ip-restriction       (IP Whitelist)      │ │
+│ │ ○ time-based           (Working Hours)     │ │
+│ │ ○ mfa-required         (Require MFA)       │ │
+│ └────────────────────────────────────────────┘ │
+│                                                │
+│ Or create new:                                 │
+│ [+ Create Condition]                           │
+│                                                │
+├────────────────────────────────────────────────┤
+│                   [Cancel]  [Apply Condition]  │
+└────────────────────────────────────────────────┘
+```
+
+---
+
+## 18. POLICY VISUAL EDITOR
+
+### URL
+`/iam/policies/{policy-id}/edit`
+
+### Structure
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ Policy Editor: compute-admin                                                     │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                  │
+│ ┌─── WHEN ─────────────────────────────────────────────────────────────────────┐ │
+│ │ Identity is:                                                                 │ │
+│ │ [+ Add Identity] [Developers ✕] [dev@company.com ✕]                          │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│ ┌─── ALLOW ────────────────────────────────────────────────────────────────────┐ │
+│ │ Resources:                                                                   │ │
+│ │ ┌──────────────────────────────────────────────────────────────────────────┐ │ │
+│ │ │ [compute ▼]  [instance ▼]  [* (all) ▼]                                   │ │ │
+│ │ └──────────────────────────────────────────────────────────────────────────┘ │ │
+│ │ [+ Add Resource]                                                             │ │
+│ │                                                                              │ │
+│ │ Actions:                                                                     │ │
+│ │ ☑ read   ☑ create   ☑ update   ☐ delete   ☐ admin                           │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│ ┌─── CONDITIONS (optional) ────────────────────────────────────────────────────┐ │
+│ │ ☐ Require MFA                                                                │ │
+│ │ ☐ IP restriction: [________________]                                         │ │
+│ │ ☐ Time-based: [09:00] to [18:00] on [Weekdays ▼]                             │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘ │
+│                                                                                  │
+│                                       [Cancel]  [Save Policy]                    │
+└──────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 19. DIMENSIONS (TOLERANCE: 0px)
+
+| Element | Valeur |
+|---------|--------|
+| NAV1 height | 50px |
+| NAV2 height | 40px |
+| Gap NAV2->Content | 15px |
+| Sidebar width | 280px |
+| Gap panels | 16px |
+| Content width | calc(100% - 280px - 16px) |
+| Margins | 24px |
+| Border radius cards | 8px |
+| KPI card width | ~200px |
+| KPI card height | 80px |
+
+---
+
+## 20. APIs PRINCIPALES
+
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| GET /iam/policies | GET | Liste toutes les policies |
+| GET /iam/policies/{id} | GET | Détail d'une policy |
+| POST /iam/policies | POST | Créer une policy |
+| PUT /iam/policies/{id} | PUT | Modifier une policy |
+| DELETE /iam/policies/{id} | DELETE | Supprimer une policy |
+| GET /iam/policies/ovh | GET | Policies OVH managed |
+| POST /iam/policies/{id}/attach | POST | Attacher une identité |
+| DELETE /iam/policies/{id}/detach/{identity} | DELETE | Détacher une identité |
+| GET /iam/roles | GET | Liste des rôles |
+| GET /iam/roles/{id} | GET | Détail d'un rôle |
+| GET /iam/conditions | GET | Liste des conditions |
+| POST /iam/conditions | POST | Créer une condition |
+| GET /iam/resource-groups | GET | Liste des groupes |
+| POST /iam/resource-groups | POST | Créer un groupe |
+
+---
+
+## 21. ÉTATS POSSIBLES
+
+| État | Description | Visuel |
+|------|-------------|--------|
+| Empty | Aucune policy custom | Onboarding page |
+| Loading | Chargement en cours | Skeleton loaders |
+| Normal | Données chargées | Affichage standard |
+| Error | Erreur API | Message d'erreur + retry |
+| Deleting | Suppression en cours | Spinner sur le bouton |
+
+---
+
+## 22. LIENS ENTRE PAGES
+
+| Depuis | Action | Vers |
+|--------|--------|------|
+| Dashboard | Click KPI Policies | /iam/policies |
+| Sidecar | Click Tous | Dashboard agrégé |
+| Sidecar | Click policy | /iam/policies/{id} |
+| Sidecar | Click role | /iam/policies/role/{id} |
+| Sidecar | Click condition | /iam/policies/condition/{id} |
+| Dashboard | Click [+ Create Policy] | /iam/policies/create |
+| Dashboard | Click [+ Create Role] | Modal create role |
+| Dashboard | Click [+ Add Condition] | Modal create condition |
+| Policy Detail | Click [Edit Policy] | /iam/policies/{id}/edit |
+| Policy Detail | Click [Delete] | Modal confirm delete |
+| Policy Detail | Click [+ Attach] | Modal attach identity |
+
+---
+
+## 23. FICHIERS .ss ASSOCIÉS
+
+| Fichier | Description |
+|---------|-------------|
+| target_.iam.policies.ss | Dashboard Tous |
+| target_.iam.policies.tab-my-policies.ss | Tab My Policies |
+| target_.iam.policies.tab-ovh-policies.ss | Tab OVH Policies |
+| target_.iam.policies.tab-resource-groups.ss | Tab Resource Groups |
+| target_.iam.policies.detail.ss | Détail policy |
+| target_.iam.policies.create-policy.ss | Création policy |
+| target_.iam.policies.create-resource-group.ss | Création groupe |
+| target_.iam.policies.onboarding.ss | Empty state |
+
+Localisation: `/home/ubuntu/target_manager_svg/iam/general/`
+
+---
+
+## 24. VOIR AUSSI
+
+- prompt_target.iam.txt (design system parent)
+- prompt_target.iam.general.txt (dashboard IAM)
+- prompt_target.iam.identities.txt
+- prompt_target.iam.secrets.txt
+- prompt_target.iam.keys.txt
+- prompt_target.iam.observability.txt
+- prompt_target.iam.settings.txt

@@ -1,0 +1,353 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > Windows
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/windows
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Général/Activation/Tâches (spécifique)
+- Gestion de l'activation Windows Server
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ cPanel │ Plesk │ DirectAdmin │ CloudLinux │ Windows● │ SQL │ Office
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │
+    │   │ ○ win-123456      │
+    │   │ ● win-789012   ←  │
+    │   │ ○ win-345678      │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI license spécifique:
+            NAV4: [Général●] [Activation] [Tâches]
+```
+
+##############################################################################
+# 2. SPÉCIFICITÉ WINDOWS : ACTIVATION
+##############################################################################
+
+Les licenses Windows Server nécessitent une activation.
+Tab dédié "Activation" pour gérer les clés et le statut.
+
+### Versions disponibles
+
+| Version | Description | Usage |
+|---------|-------------|-------|
+| Windows Server 2019 Standard | Standard Edition | Petits serveurs |
+| Windows Server 2019 Datacenter | Datacenter Edition | Virtualisation |
+| Windows Server 2022 Standard | Standard Edition | Petits serveurs |
+| Windows Server 2022 Datacenter | Datacenter Edition | Virtualisation |
+
+##############################################################################
+# 3. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Tab Récapitulatif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses Windows - Vue d'ensemble                       [+ Commander]       │
+│ 4 licenses • Coût total: €179.96 HT/mois                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ NAV4: [Récapitulatif●] [Tâches]                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ ✓ Actives  │ │ ⏰ Expirant│ │ € Coût/mois│ │ 🔑 Activées│               │
+│  │     4      │ │     0      │ │  €179.96   │ │    4/4     │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ License     │ Serveur   │ Version          │ Activation │ Exp. │ ⋮  │   │
+│  ├─────────────┼───────────┼──────────────────┼────────────┼──────┼────┤   │
+│  │ win-123456  │ ns385421  │ WS 2022 Standard │ ✓ Activé   │ 25/12│ ⋮  │   │
+│  │ win-789012  │ ns412789  │ WS 2022 Datactr  │ ✓ Activé   │ 15/01│ ⋮  │   │
+│  │ win-345678  │ ns398654  │ WS 2019 Standard │ ✓ Activé   │ 28/02│ ⋮  │   │
+│  │ win-901234  │ ns456123  │ WS 2019 Datactr  │ ✓ Activé   │ 10/03│ ⋮  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-4 sur 4                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Colonnes tableau
+
+| Colonne | Width | Contenu |
+|---------|-------|---------|
+| License | 120px | serviceName |
+| Serveur | 100px | Nom serveur |
+| Version | 150px | Windows Server version |
+| Activation | 100px | Statut activé/non activé |
+| Expiration | 80px | Date |
+| Actions | 50px | Menu ⋮ |
+
+##############################################################################
+# 4. RIGHT PANEL - VUE LICENSE SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ License Windows Server 2022 Standard - win-123456           [⋮ Actions]     │
+│ IP: 192.168.1.100 • Activation: ✓ Activé • ✓ Actif                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Général●] [Activation] [Tâches]
+
+#### Tab Général
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Informations générales          │  │ Caractéristiques                │  │
+│  │ ───────────────────────────────│  │ ─────────────────────────────── │  │
+│  │                                 │  │                                 │  │
+│  │ Nom service:   win-123456       │  │ Édition: Standard               │  │
+│  │ Serveur:       ns385421.ip-...  │  │ Architecture: 64-bit            │  │
+│  │ IP:            192.168.1.100 📋 │  │ Cores: Jusqu'à 16               │  │
+│  │ Version:       Windows Server   │  │ VMs: 2 incluses                 │  │
+│  │                2022 Standard    │  │ Hyper-V: ✓ Inclus              │  │
+│  │ Création:      10/08/2024       │  │ Remote Desktop: 2 sessions     │  │
+│  │ Expiration:    10/08/2025       │  │ Storage Replica: ✕             │  │
+│  │                                 │  │                                 │  │
+│  │ Renewal auto:            │  │                                 │  │
+│  │ ○───────────● Activé            │  │                                 │  │
+│  │                                 │  │                                 │  │
+│  │ Coût mensuel:  €44.99 HT        │  │           [Changer d'édition]   │  │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Actions rapides                                                      │   │
+│  │                                                                      │   │
+│  │ [Renouveler]  [Upgrade]  [Résilier]                                 │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Tab Activation
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Activation Windows                                       [↻ Rafraîchir]     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐                              │
+│  │ 🔑 Statut  │ │ 📅 Activé  │ │ ⏱️ Expire  │                              │
+│  │   Activé   │ │ 10/08/2024 │ │ 10/08/2025 │                              │
+│  └────────────┘ └────────────┘ └────────────┘                              │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Clé de produit                                                      │   │
+│  │ ───────────────────────────────────────────────────────────────────│   │
+│  │                                                                     │   │
+│  │ XXXXX-XXXXX-XXXXX-XXXXX-XXXXX                         [📋 Copier]  │   │
+│  │                                                                     │   │
+│  │ ⚠️ Cette clé est associée à l'IP: 192.168.1.100                    │   │
+│  │    Ne la partagez pas et ne l'utilisez pas sur un autre serveur.   │   │
+│  │                                                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Instructions d'activation                                           │   │
+│  │ ───────────────────────────────────────────────────────────────────│   │
+│  │                                                                     │   │
+│  │ 1. Connectez-vous au serveur via RDP                               │   │
+│  │ 2. Ouvrez "Paramètres" > "Mise à jour et sécurité" > "Activation"  │   │
+│  │ 3. Cliquez sur "Modifier la clé de produit"                        │   │
+│  │ 4. Entrez la clé ci-dessus                                         │   │
+│  │ 5. Cliquez sur "Suivant" pour activer                              │   │
+│  │                                                                     │   │
+│  │ Ou via PowerShell (Admin):                                         │   │
+│  │ slmgr /ipk XXXXX-XXXXX-XXXXX-XXXXX-XXXXX                          │   │
+│  │ slmgr /ato                                                         │   │
+│  │                                                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  [Demander une nouvelle clé]                                               │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. MODALS SPÉCIFIQUES
+##############################################################################
+
+### Modal Commander Windows
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Commander une license Windows Server                                    ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Sélectionnez la version                                                    │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ○ Windows Server 2019 Standard     €39.99 HT/mois                   │   │
+│  │   16 cores max, 2 VMs                                               │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ○ Windows Server 2019 Datacenter   €59.99 HT/mois                   │   │
+│  │   Unlimited cores, VMs illimitées                                   │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ● Windows Server 2022 Standard     €44.99 HT/mois                   │   │
+│  │   16 cores max, 2 VMs                                               │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ○ Windows Server 2022 Datacenter   €69.99 HT/mois                   │   │
+│  │   Unlimited cores, VMs illimitées                                   │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Serveur associé                                                            │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ns385421.ip-xxx.eu (192.168.1.100)                         ▼       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│                                        [Annuler]  [Commander]               │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Demander nouvelle clé
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Demander une nouvelle clé d'activation                                  ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ⚠️ Attention                                                               │
+│                                                                             │
+│  Cette action va générer une nouvelle clé de produit.                       │
+│  L'ancienne clé sera invalidée.                                             │
+│                                                                             │
+│  Raisons possibles:                                                         │
+│  ○ Réinstallation du système                                               │
+│  ○ Changement de matériel                                                  │
+│  ● Problème d'activation                                                   │
+│  ○ Autre                                                                   │
+│                                                                             │
+│  Description (optionnel):                                                   │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ L'activation échoue avec le code d'erreur 0x8007...                │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│                                        [Annuler]  [Demander]                │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. APIS & ENDPOINTS
+##############################################################################
+
+### Liste et détails
+
+```
+GET /license/windows
+→ Response: ["win-123456", "win-789012", ...]
+
+GET /license/windows/{serviceName}
+→ Response: {
+    serviceName: "win-123456",
+    ip: "192.168.1.100",
+    version: "WINDOWS_SERVER_2022_STANDARD",
+    creation: "2024-08-10",
+    expiration: "2025-08-10",
+    status: "ok"
+  }
+
+GET /license/windows/{serviceName}/serviceInfos
+→ Response: {
+    productKey: "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX",
+    activated: true,
+    activationDate: "2024-08-10"
+  }
+```
+
+### Actions
+
+```
+POST /license/windows/{serviceName}/requestNewKey
+Body: { reason: "ACTIVATION_ISSUE", description: "..." }
+
+DELETE /license/windows/{serviceName}/terminate
+Body: { endRule: "DELETE_AT_EXPIRATION" }
+```
+
+##############################################################################
+# 7. MAPPING VERSIONS
+##############################################################################
+
+| API version | Label affiché |
+|-------------|---------------|
+| WINDOWS_SERVER_2019_STANDARD | Windows Server 2019 Standard |
+| WINDOWS_SERVER_2019_DATACENTER | Windows Server 2019 Datacenter |
+| WINDOWS_SERVER_2022_STANDARD | Windows Server 2022 Standard |
+| WINDOWS_SERVER_2022_DATACENTER | Windows Server 2022 Datacenter |
+
+##############################################################################
+# 8. ÉTATS SPÉCIAUX
+##############################################################################
+
+### License non activée
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Activation Windows                                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐                                             │
+│  │ 🔑 Statut  │ │ ⚠️ Action  │                                             │
+│  │ Non activé │ │ Requise    │                                             │
+│  └────────────┘ └────────────┘                                             │
+│                                                                             │
+│  ⚠️ Cette license n'est pas encore activée sur votre serveur.              │
+│                                                                             │
+│  Utilisez la clé ci-dessous pour activer Windows:                          │
+│  XXXXX-XXXXX-XXXXX-XXXXX-XXXXX                              [📋 Copier]    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Note importante
+
+Windows Server ne supporte pas le changement d'IP.
+L'action "Changer IP" n'est pas disponible pour ce type de license.
+
+================================================================================
+FIN PROMPT TARGET LICENSE > WINDOWS
+================================================================================

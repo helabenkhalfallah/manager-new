@@ -1,0 +1,60 @@
+# Cahier des Charges : web-cloud/private-database - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Page d'accueil Web Cloud Databases (empty state)
+- **Type** : Page onboarding avec CTA
+- **Objectif** : Présenter le service et inciter à Orderr
+
+## 2. STRUCTURE DE LA PAGE
+- Header OVHcloud avec navigation
+- Sidebar Web Cloud Databases
+- Zone centrale avec icône, titre, description
+- Bouton CTA principal
+- 3 cartes de fonctionnalités/offres
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : Navigation principale
+- **OdsSidebar** : Menu navigation
+- **OdsIcon** : Icône base de données (🗄️)
+- **OdsText** : Titre et description
+- **OdsButton** : CTA "Orderr une base de données"
+- **OdsCard** : 3 cartes offres
+
+## 4. ICÔNE ET TITRE
+| Élément | Valeur |
+|---------|--------|
+| Icône | 🗄️ sur fond bleu clair (#E8F0FE) |
+| Titre | "Web Cloud Databases" |
+| Description | "Hébergez vos bases de données sur une infrastructure dédiée. Ressources garanties, haute disponibilité, et accès phpMyAdmin inclus." |
+
+## 5. BOUTON CTA
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Orderr une base de données | Primaire bleu, large | Ouvre wizard de Order |
+
+## 6. CARTES OFFRES
+### Carte 1 : MySQL / MariaDB
+| Élément | Valeur |
+|---------|--------|
+| Titre | MySQL / MariaDB |
+| Description | Bases relationnelles classiques, Compatible WordPress, Drupal... |
+| Prix | À partir de 7,99 € HT/mois |
+
+### Carte 2 : PostgreSQL
+| Élément | Valeur |
+|---------|--------|
+| Titre | PostgreSQL |
+| Description | Base relationnelle avancée, Types de données complexes |
+| Prix | À partir de 7,99 € HT/mois |
+
+### Carte 3 : Redis / Caching
+| Élément | Valeur |
+|---------|--------|
+| Titre | Redis / Caching |
+| Description | Base clé-valeur en mémoire, Cache haute performance |
+| Prix | À partir de 9,99 € HT/mois |
+
+## 7. APIS & ENDPOINTS
+- GET /hosting/privateDatabase : Lister services (retourne vide → onboarding)
+- POST /order/hosting/privateDatabase : Orderr
+

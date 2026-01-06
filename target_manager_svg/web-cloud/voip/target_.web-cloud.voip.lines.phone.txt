@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.phone.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}/phone
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| Yealink T46U          | GET /telephony/{ba}/line/{sn}/phone → brand+model |
+| AA:BB:CC:DD:EE:01     | GET /telephony/{ba}/line/{sn}/phone → macAddress |
+| 192.168.1.100         | GET /telephony/{ba}/line/{sn}/phone → ip      |
+| 86.86.0.15            | GET /telephony/{ba}/line/{sn}/phone → firmwareVersion |
+| Connecté              | GET /telephony/{ba}/line/{sn}/phone → status  |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Phone
+   - NAV3: General | [Phone] | Calls | Transferts | Email | Consommation | Options
+   - Card "Informations generales": Modèle, MAC, IP, Firmware, État, boutons Reboot/MAJ
+   - Card "Configuration": Touches programmables, Codecs, Carnets contacts
+   - Section "Commander": Phone, Casque, Accessoires
+   - Section "Rattachement": Rattacher/Détacher phone
+
+# INTERACTIONS
+- Clic "Redémarrer" → Action reboot phone
+- Clic "Mise à jour firmware" → Modal mise à jour
+- Clic "Touches programmables" → Page configuration touches
+- Clic "Codecs audio" → Modal configuration codecs
+- Clic "Commander" → Redirection boutique
+- Clic "Rattacher/Détacher" → Modal action
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}/phone             → Infos phone
+POST /telephony/{ba}/line/{sn}/phone/reboot     → Redémarrer
+PUT /telephony/{ba}/line/{sn}/phone             → Edit config
+GET /telephony/{ba}/line/{sn}/phone/functionKey → Touches programmables
+PUT /telephony/{ba}/line/{sn}/phone/functionKey/{id} → Edit touche
+POST /telephony/{ba}/line/{sn}/attachDevice     → Rattacher
+POST /telephony/{ba}/line/{sn}/detachDevice     → Détacher
+
+================================================================================

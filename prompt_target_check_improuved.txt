@@ -1,0 +1,546 @@
+# 🎯 Processus de Vérification et Correction des SVG
+# Version: v2.0 - Multi-instance safe
+
+---
+
+## MULTI-INSTANCE (8 instances paralleles max)
+
+**Ce script supporte l'execution parallele** a condition que chaque instance ait un NAV1 different.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-target/check.{NAV1}.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Exemple d'execution parallele
+
+```bash
+# Terminal 1              # Terminal 2              # Terminal 3
+NAV1=web-cloud            NAV1=public-cloud         NAV1=bare-metal
+NAV2=hosting              NAV2=databases            NAV2=dedicated
+# → check.web-cloud.lock  # → check.public-cloud.lock  # → check.bare-metal.lock
+```
+
+---
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+
+## Objectif
+Vérifier que les fichiers SVG dans `target_manager_svg/` sont **strictement conformes** aux spécifications définies dans les prompts de référence.
+
+---
+
+## ⚡ MODE D'EXÉCUTION : PROGRESSIF ET AUTONOME
+
+> **🔄 EXÉCUTION CONTINUE SANS INTERVENTION HUMAINE**
+> 
+> Ce processus est conçu pour s'exécuter **automatiquement pendant plusieurs heures**.
+> 
+> - **Traiter les fichiers par micro-lots de 5 fichiers maximum**
+> - **Ne jamais attendre de validation humaine** entre les lots
+> - **Enchaîner automatiquement** : lot après lot, étape après étape
+> - **Progresser méthodiquement** jusqu'à la fin complète du processus
+> 
+> **⏱️ Durée estimée : plusieurs heures — exécution 100% autonome**
+
+---
+
+## 📚 Documents de Référence
+
+| Fichier | Description |
+|---------|-------------|
+| `CLAUDE.md` | Instructions générales |
+| `prompt_target.txt` | Spécifications générales des targets |
+| `prompt_target.NAV1_NAV2.txt` | Spécifications spécifiques NAV1/NAV2 |
+| `prompt_target_check.txt` | Critères de validation des dimensions |
+| `prompt_target_sidecar_left.txt` | Spécifications de la sidecar gauche |
+
+---
+
+## 📁 Structure des Fichiers par SVG
+
+Chaque SVG analysé possède (ou possédera) les fichiers associés suivants :
+
+```
+target_manager_svg/NAV1/NAV2/
+    ├── exemple.svg        ← Fichier SVG à vérifier
+    ├── exemple.txt        ← Description/métadonnées (si existe)
+    ├── exemple.ss         ← Screenshot de référence (optionnel)
+    └── exemple.rapport    ← 📝 RAPPORT D'ANALYSE (à créer obligatoirement)
+```
+
+---
+
+## 🔄 Processus en 5 Étapes
+
+### ÉTAPE 0 — Verification et Lock
+
+> **⚡ Protection multi-instance**
+
+1. **Verifier** qu'aucun process ne traite ce NAV1:
+
+```bash
+LOCK_FILE="/home/ubuntu/action-target/check.${NAV1}.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process traite deja NAV1=${NAV1}"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+```
+
+2. **Creer** le fichier lock:
+
+```bash
+mkdir -p /home/ubuntu/action-target
+echo "PID=$$ NAV1=${NAV1} NAV2=${NAV2} START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+```
+
+3. **Trap** pour nettoyage automatique:
+
+```bash
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+---
+
+### ÉTAPE 1 — Inventaire, Filtrage et Découpage en Lots
+
+> **⚡ Exécution progressive : traiter cette étape en une seule fois, puis enchaîner immédiatement sur l'étape 2**
+
+1. **Lister** tous les fichiers SVG présents dans :
+   ```
+   target_manager_svg/NAV1/NAV2/
+   ```
+
+2. **Lister** tous les fichiers `.rapport` déjà existants dans le même répertoire :
+   ```
+   target_manager_svg/NAV1/NAV2/*.rapport
+   ```
+
+3. **Filtrer** : ne garder QUE les SVG qui n'ont PAS de fichier `.rapport` correspondant :
+   ```
+   SI <nom>.rapport existe → EXCLURE <nom>.svg de la liste
+   SI <nom>.rapport n'existe pas → INCLURE <nom>.svg dans la liste
+   ```
+
+4. **Écrire** la liste filtrée (SVG à traiter) dans :
+   ```
+   action-target/todo/check.NAV1.NAV2.txt
+   ```
+
+   > **📊 Log obligatoire :**
+   > ```
+   > "Inventaire : X SVG total, Y déjà traités (.rapport existant), Z à analyser"
+   > ```
+
+5. **SI la liste est vide** (tous les SVG ont déjà un rapport) :
+   ```
+   → Afficher : "✅ Tous les SVG de NAV1/NAV2 ont déjà été analysés. Rien à faire."
+   → Passer à l'étape 4 (fin)
+   ```
+
+6. **Découper** cette liste en lots de **20 SVG maximum** par lot.
+
+7. **Créer** un fichier par lot :
+   ```
+   action-target/todo/check.NAV1.NAV2-lot-001.txt
+   action-target/todo/check.NAV1.NAV2-lot-002.txt
+   ...
+   ```
+
+8. **🔄 ENCHAÎNER IMMÉDIATEMENT** sur l'étape 2 — ne pas attendre.
+
+---
+
+### ÉTAPE 2 — Énumération des Lots
+
+> **⚡ Exécution progressive : lister puis enchaîner immédiatement sur l'étape 3**
+
+1. Lister tous les fichiers de lots créés :
+   ```
+   action-target/todo/check.NAV1.NAV2-lot-*.txt
+   ```
+
+2. **🔄 ENCHAÎNER IMMÉDIATEMENT** sur l'étape 3 avec le premier lot.
+
+---
+
+### ÉTAPE 3 — Traitement de Chaque Lot
+
+> **⚡ EXÉCUTION PROGRESSIVE OBLIGATOIRE**
+> 
+> **Traiter MAXIMUM 5 fichiers SVG à la fois**, puis continuer automatiquement avec les 5 suivants.
+> 
+> - Ne jamais traiter plus de 5 fichiers d'un coup
+> - Ne jamais attendre d'instruction humaine entre les micro-lots
+> - Enchaîner automatiquement jusqu'à épuisement du lot
+> - Puis passer automatiquement au lot suivant
+
+Pour **chaque fichier de lot**, traiter les SVG **par groupes de 5** :
+
+#### 3.A — Vérification de Sécurité (Double-Check)
+
+> **⏭️ SKIP SI RAPPORT APPARU ENTRE-TEMPS**
+>
+> Même si le filtrage a été fait à l'étape 1, vérifier une dernière fois
+> (un autre processus a pu créer le rapport pendant l'exécution) :
+> ```
+> target_manager_svg/NAV1/NAV2/<nom>.rapport
+> ```
+>
+> **SI le fichier `.rapport` EXISTE** → ⏭️ Skip + Log : "⏭️ Skip <nom>.svg"
+> **SINON** → ✅ Continuer l'analyse
+
+#### 3.B — Vérification de l'existence du Screenshot
+
+Pour chaque SVG du micro-lot de 5 (non skippé), vérifier si le fichier `.ss` (screenshot) existe :
+```
+target_manager_svg/NAV1/NAV2/<nom>.svg  → fichier SVG
+target_manager_svg/NAV1/NAV2/<nom>.ss   → fichier screenshot (optionnel)
+```
+
+#### 3.C — Si le fichier `.ss` EXISTE
+
+1. **Lire** les deux fichiers (`.svg` et `.ss`)
+2. **Vérifier la cohérence** entre le SVG et le screenshot
+3. **Valider la conformité** avec les prompts de référence
+
+#### 3.D — Si le fichier `.ss` N'EXISTE PAS
+
+Continuer sans le screenshot — ce n'est pas bloquant.
+
+#### 3.E — Vérification Stricte (avec ou sans `.ss`)
+
+**Points de contrôle OBLIGATOIRES :**
+
+| Élément | Vérification |
+|---------|--------------|
+| **Dimensions** | Conformité STRICTE aux valeurs de `prompt_target_check.txt` |
+| **Positionnement** | Position exacte de NAV1, NAV2, NAV3, NAV4, sidecar, page principale |
+| **Noms NAV1/NAV2** | Conformité avec `prompt_target.NAV1_NAV2.txt` |
+| **Design System** | Respect du design system défini |
+| **Sidecar gauche** | Noms NAV3 positionnés AU-DESSUS de `[Rechercher]` |
+| **Page principale** | Affichage correct des noms NAV4 |
+
+#### 3.F — 📝 CRÉATION OBLIGATOIRE DU FICHIER RAPPORT
+
+> **⚠️ OBLIGATOIRE : Après chaque analyse de conformité, créer un fichier `.rapport`**
+
+**Emplacement du fichier rapport :**
+```
+target_manager_svg/NAV1/NAV2/<nom>.rapport
+```
+(À côté des fichiers `.svg`, `.txt`, `.ss` existants)
+
+**Contenu du fichier `.rapport` :**
+
+```
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : <nom>.svg
+Date d'analyse  : <date et heure>
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME | ❌ NON CONFORME | 🔧 CORRIGÉ
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Dimensions
+    - Attendu  : <valeurs de prompt_target_check.txt>
+    - Trouvé   : <valeurs dans le SVG>
+    - Statut   : ✅ OK | ❌ NON CONFORME
+
+[2] Positionnement NAV1
+    - Attendu  : <position spécifiée>
+    - Trouvé   : <position dans le SVG>
+    - Statut   : ✅ OK | ❌ NON CONFORME
+
+[3] Positionnement NAV2
+    - Attendu  : <position spécifiée>
+    - Trouvé   : <position dans le SVG>
+    - Statut   : ✅ OK | ❌ NON CONFORME
+
+[4] Positionnement NAV3 (Sidecar)
+    - Attendu  : <position spécifiée>
+    - Trouvé   : <position dans le SVG>
+    - Statut   : ✅ OK | ❌ NON CONFORME
+
+[5] Positionnement NAV4 (Page principale)
+    - Attendu  : <position spécifiée>
+    - Trouvé   : <position dans le SVG>
+    - Statut   : ✅ OK | ❌ NON CONFORME
+
+[6] Noms NAV1/NAV2
+    - Attendu  : <noms de prompt_target.NAV1_NAV2.txt>
+    - Trouvé   : <noms dans le SVG>
+    - Statut   : ✅ OK | ❌ NON CONFORME
+
+[7] Design System
+    - Conformité : ✅ OK | ❌ NON CONFORME
+    - Détails    : <observations>
+
+[8] Sidecar gauche (NAV3 au-dessus de [Rechercher])
+    - Statut   : ✅ OK | ❌ NON CONFORME
+    - Détails  : <observations>
+
+[9] Cohérence SVG / Screenshot (.ss)
+    - Fichier .ss présent : OUI | NON
+    - Cohérence : ✅ OK | ❌ NON CONFORME | N/A
+    - Détails   : <observations>
+
+--------------------------------------------------------------------------------
+ACTIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[ ] Aucune correction nécessaire
+[ ] SVG régénéré pour corriger : <liste des problèmes corrigés>
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG     : <nom>.svg
+- TXT     : <nom>.txt (présent: OUI|NON)
+- SS      : <nom>.ss (présent: OUI|NON)
+- RAPPORT : <nom>.rapport (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================
+```
+
+#### 3.G — Action selon Résultat
+
+```
+SI conforme :
+    ✅ Créer le fichier .rapport avec statut CONFORME
+    ✅ Passer au SVG suivant (dans le micro-lot de 5)
+
+SI non conforme :
+    🔧 Régénérer le SVG pour le rendre STRICTEMENT conforme
+    📄 Sources : prompt_target.NAV1_NAV2.txt + prompt_target_sidecar_left.txt
+    📝 Créer le fichier .rapport avec statut CORRIGÉ et détails des corrections
+```
+
+#### 3.H — Fin de Micro-Lot de 5
+
+> **⚡ PROGRESSION AUTOMATIQUE**
+
+```
+Après chaque micro-lot de 5 fichiers :
+    ├─→ Vérifier que les 5 fichiers .rapport ont été créés
+    ├─→ Log de progression : "Traité 5/20 du lot 001... 5 rapports créés"
+    ├─→ 🔄 ENCHAÎNER IMMÉDIATEMENT sur les 5 fichiers suivants
+    └─→ NE PAS attendre de validation humaine
+```
+
+#### 3.I — Fin de Lot Complet (20 fichiers)
+
+Une fois **tous les SVG d'un lot de 20 traités** (par micro-lots de 5) :
+
+1. **Vérifier** que tous les fichiers `.rapport` ont été créés pour ce lot
+
+2. **Supprimer** le fichier de lot traité :
+   ```
+   action-target/todo/check.NAV1.NAV2-lot-<N>.txt
+   ```
+
+3. **🔄 ENCHAÎNER IMMÉDIATEMENT** sur le lot suivant — ne pas attendre.
+
+---
+
+### ÉTAPE 4 — Fin du Processus
+
+Confirmer que le processus est **terminé** une fois tous les lots traités.
+
+```
+Message final :
+"✅ Processus terminé.
+ - X fichiers SVG total
+ - X fichiers skippés (rapport déjà existant)
+ - X fichiers analysés
+ - X fichiers .rapport créés
+ - X fichiers corrigés
+ - X fichiers conformes dès l'origine"
+```
+
+**Supprimer le lock:**
+
+```bash
+rm -f "/home/ubuntu/action-target/check.${NAV1}.lock"
+echo "[LOCK] Supprime - NAV1=${NAV1} termine"
+```
+
+---
+
+## ⚠️ Contraintes Importantes
+
+> **🔄 EXÉCUTION 100% AUTONOME**
+> 
+> - Traiter par **micro-lots de 5 fichiers**
+> - **Enchaîner automatiquement** sans pause
+> - **Ne jamais demander de confirmation** à l'utilisateur
+> - **Durée totale : plusieurs heures** — c'est normal et attendu
+> - Continuer jusqu'à complétion totale du processus
+
+> **📝 RAPPORT OBLIGATOIRE**
+>
+> **Chaque fichier SVG analysé DOIT avoir son fichier `.rapport` correspondant.**
+> Ne jamais passer au fichier suivant sans avoir créé le rapport.
+> Le rapport documente l'analyse et permet la traçabilité.
+
+> **⏭️ SKIP DES FICHIERS DÉJÀ TRAITÉS**
+>
+> **Si un fichier `.rapport` existe déjà pour un SVG, NE PAS le re-analyser.**
+> Passer immédiatement au SVG suivant. Cela permet de reprendre le processus
+> là où il s'est arrêté en cas d'interruption.
+
+> **🚫 AUCUN SCRIPT AUTOMATISÉ**
+> 
+> Ne pas créer de script Bash ou Python pour la prise de décision.
+> L'analyse, la décision et l'éventuelle régénération doivent être effectuées **directement par le LLM**.
+
+> **🎯 AUCUNE HALLUCINATION**
+> 
+> Toutes les vérifications doivent être basées sur les fichiers réels et les spécifications documentées. Ne rien inventer.
+
+> **📏 STRICTE CONFORMITÉ**
+> 
+> Les dimensions et positionnements doivent être **exactement** conformes aux spécifications — aucune tolérance.
+
+---
+
+## 📋 Résumé du Workflow Progressif
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│  1. INVENTAIRE + FILTRAGE                                           │
+│     └─→ Lister SVG + Lister .rapport existants                      │
+│     └─→ Exclure les SVG avec .rapport                               │
+│     └─→ Log : "X total, Y déjà traités, Z à analyser"               │
+│     └─→ Créer lots de 20 (SVG sans rapport uniquement)              │
+│     └─→ 🔄 ENCHAÎNER IMMÉDIATEMENT                                  │
+├─────────────────────────────────────────────────────────────────────┤
+│  2. ÉNUMÉRATION                                                     │
+│     └─→ Lister tous les fichiers de lots                            │
+│     └─→ 🔄 ENCHAÎNER IMMÉDIATEMENT                                  │
+├─────────────────────────────────────────────────────────────────────┤
+│  3. TRAITEMENT (progressif par micro-lots de 5)                     │
+│     │                                                               │
+│     │  ┌──────────────────────────────────────────────────────┐     │
+│     │  │  BOUCLE MICRO-LOT (5 fichiers)                       │     │
+│     │  │    ├─→ ⏭️ Si .rapport existe → SKIP                  │     │
+│     │  │    ├─→ Vérifier .ss (optionnel)                      │     │
+│     │  │    ├─→ Vérification STRICTE                          │     │
+│     │  │    ├─→ 📝 CRÉER FICHIER .rapport                     │     │
+│     │  │    ├─→ Correction si nécessaire                      │     │
+│     │  │    └─→ 🔄 ENCHAÎNER sur les 5 suivants               │     │
+│     │  └──────────────────────────────────────────────────────┘     │
+│     │                                                               │
+│     └─→ Après lot de 20 complet : supprimer fichier lot             │
+│     └─→ 🔄 ENCHAÎNER sur lot suivant                                │
+├─────────────────────────────────────────────────────────────────────┤
+│  4. FIN                                                             │
+│     └─→ Confirmer terminaison après TOUS les lots                   │
+│     └─→ Résumé : X analysés, X rapports, X corrigés                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+⏱️ DURÉE TOTALE ESTIMÉE : PLUSIEURS HEURES
+🤖 MODE : 100% AUTONOME — AUCUNE INTERVENTION HUMAINE REQUISE
+📝 SORTIE : UN FICHIER .rapport PAR SVG ANALYSÉ
+```
+
+---
+
+## 🔁 Rappel : Flux d'Exécution Continue
+
+```
+[Début]
+    │
+    ▼
+┌─────────────┐
+│  Étape 1    │ ──→ Filtrer (exclure si .rapport existe) → Créer lots de 20
+└─────────────┘
+    │ 🔄 auto
+    ▼
+┌─────────────┐
+│  Étape 2    │ ──→ Lister les lots
+└─────────────┘
+    │ 🔄 auto
+    ▼
+┌─────────────────────────────────────────┐
+│  Étape 3 - Lot 001                      │
+│    ├─→ Fichiers 1-5   (⏭️skip ou 📝)    │
+│    │   🔄 auto                          │
+│    ├─→ Fichiers 6-10  (⏭️skip ou 📝)    │
+│    │   🔄 auto                          │
+│    ├─→ Fichiers 11-15 (⏭️skip ou 📝)    │
+│    │   🔄 auto                          │
+│    └─→ Fichiers 16-20 (⏭️skip ou 📝)    │
+│    └─→ Supprimer lot-001.txt            │
+└─────────────────────────────────────────┘
+    │ 🔄 auto
+    ▼
+┌─────────────────────────────────────────┐
+│  Étape 3 - Lot 002                      │
+│    ├─→ Fichiers 1-5   + 5x .rapport     │
+│    ├─→ ...                              │
+└─────────────────────────────────────────┘
+    │ 🔄 auto
+    ▼
+   ...
+    │ 🔄 auto
+    ▼
+┌─────────────┐
+│  Étape 4    │ ──→ "✅ Processus terminé"
+└─────────────┘     "📝 X rapports créés"
+    │
+    ▼
+  [Fin]
+```
+
+---
+
+## 📄 Exemple de Structure Finale
+
+Après exécution complète, chaque dossier SVG contiendra :
+
+```
+target_manager_svg/NAV1/NAV2/
+    │
+    ├── page_accueil.svg
+    ├── page_accueil.txt
+    ├── page_accueil.ss
+    ├── page_accueil.rapport      ← 📝 NOUVEAU
+    │
+    ├── page_profil.svg
+    ├── page_profil.txt
+    ├── page_profil.rapport       ← 📝 NOUVEAU (pas de .ss, c'est OK)
+    │
+    ├── page_settings.svg
+    ├── page_settings.txt
+    ├── page_settings.ss
+    ├── page_settings.rapport     ← 📝 NOUVEAU
+    │
+    └── ...
+```

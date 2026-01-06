@@ -1,0 +1,54 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.redirection-add.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (wizard dialog)
+--------------------------------------------------------------------------------
+This SVG represents a multi-step wizard modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(270, 100)
+[OK] Modal dimensions: 900x700px with rx="8" border radius
+[OK] Modal header: height 55px with F9FAFB background
+[OK] Modal footer with navigation buttons present
+[OK] Close button (x) present in header
+
+WIZARD STRUCTURE:
+--------------------------------------------------------------------------------
+- Step indicators: 4 steps (Sous-domain, Type, Cible, Resume)
+- Current step: 1 (active with bg-primary)
+- Step connectors with lines between circles
+- Help panel on right side (330x280px)
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Add une redirection" (line 33)
+- Wizard steps navigation (line 37-58)
+- Subdomain input with domain suffix
+- Checkbox for www variant
+- Info banner explaining functionality
+- Help panel with redirection type explanations
+- Footer: Cancel + Suivant buttons
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Wizard step circles: active (#0050D7), inactive (#E5E7EB)
+[OK] Text colors: text-dark, text-muted, text-primary
+
+VERDICT: CONFORME (Modal/Wizard type)
+================================================================================

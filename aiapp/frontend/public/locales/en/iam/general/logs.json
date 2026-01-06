@@ -1,0 +1,32 @@
+{
+  "title": "Logs",
+  "description": "View IAM audit logs",
+  "loading": "Loading...",
+  "error": "Error loading",
+  "empty": "No logs found",
+  "field": {
+    "date": "Date",
+    "identity": "Identity",
+    "action": "Action",
+    "resource": "Resource",
+    "result": "Result",
+    "ip": "IP address",
+    "details": "Details"
+  },
+  "result": {
+    "success": "Success",
+    "failure": "Failure",
+    "denied": "Denied"
+  },
+  "filter": {
+    "dateRange": "Date range",
+    "identity": "Identity",
+    "action": "Action",
+    "result": "Result"
+  },
+  "action": {
+    "refresh": "Refresh",
+    "export": "Export",
+    "viewDetails": "View details"
+  }
+}

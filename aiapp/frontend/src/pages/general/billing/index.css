@@ -1,0 +1,210 @@
+/* ============================================================
+   BILLING PAGE STYLES - Page-level only (DÉFACTORISÉ)
+   Préfixe OBLIGATOIRE : .billing-
+
+   NOTE: Les styles des tabs sont dans leurs fichiers respectifs
+   general/{Tab}Tab.css
+   ============================================================ */
+
+/* --- Split Layout (LEFT PANEL + RIGHT PANEL) --- */
+.billing-split-layout {
+  display: flex;
+  gap: 16px;
+  padding: 15px 24px 24px 24px;
+  min-height: calc(100vh - 90px);
+}
+
+/* --- LEFT PANEL (280px) --- */
+.billing-left-panel {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  background: var(--color-neutral-000, #FFFFFF);
+  border: 1px solid var(--color-neutral-200, #E5E7EB);
+  border-radius: 8px;
+  padding: 0;
+  height: fit-content;
+}
+
+/* --- NAV3 Selector --- */
+.billing-nav3-selector {
+  display: flex;
+  gap: 4px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid var(--color-neutral-200, #E5E7EB);
+}
+
+.billing-nav3-btn {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--color-neutral-200, #E5E7EB);
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--color-neutral-600, #6B7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.billing-nav3-btn:hover {
+  background: var(--color-neutral-100, #F3F4F6);
+  color: var(--color-neutral-700, #374151);
+}
+
+.billing-nav3-btn.active {
+  background: var(--color-primary-500, #0050D7);
+  color: #FFFFFF;
+  border-color: var(--color-primary-500, #0050D7);
+}
+
+/* --- RIGHT PANEL (flex: 1) --- */
+.billing-right-panel {
+  flex: 1;
+  background: var(--color-neutral-000, #FFFFFF);
+  border: 1px solid var(--color-neutral-200, #E5E7EB);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header --- */
+.billing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.billing-header-content h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary-800, #1F2937);
+  margin: 0 0 4px 0;
+}
+
+.billing-subtitle {
+  color: var(--color-neutral-600, #6B7280);
+  font-size: 12px;
+  margin: 0;
+  max-width: 700px;
+}
+
+.billing-guides-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary-500, #0050D7);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.billing-guides-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.billing-guides-link:hover {
+  color: var(--color-primary-700, #003D99);
+}
+
+/* --- NAV4 Tabs container --- */
+.billing-tabs-container {
+  margin-bottom: 16px;
+}
+
+.billing-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.billing-nav4-btn {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--color-neutral-200, #E5E7EB);
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--color-neutral-600, #6B7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.billing-nav4-btn:hover {
+  background: var(--color-neutral-100, #F3F4F6);
+  color: var(--color-neutral-700, #374151);
+}
+
+.billing-nav4-btn.active {
+  background: var(--color-primary-500, #0050D7);
+  color: #FFFFFF;
+  border-color: var(--color-primary-500, #0050D7);
+}
+
+/* --- Content area --- */
+.billing-content {
+  flex: 1;
+  background: var(--color-neutral-000, #FFFFFF);
+  overflow: hidden;
+}
+
+/* --- Empty state (page-level, sans auth) --- */
+.billing-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+.billing-empty-state svg {
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-neutral-300, #D1D5DB);
+  margin-bottom: 1rem;
+}
+
+.billing-empty-state h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary-800, #1F2937);
+  margin: 0 0 0.5rem 0;
+}
+
+.billing-empty-state p {
+  font-size: 14px;
+  color: var(--color-neutral-600, #6B7280);
+  margin: 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .billing-split-layout {
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .billing-left-panel {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .billing-nav3-selector {
+    flex-wrap: wrap;
+  }
+
+  .billing-nav3-btn {
+    flex: 1 1 30%;
+  }
+}

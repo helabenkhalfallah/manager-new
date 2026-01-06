@@ -1,0 +1,42 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.bare-metal.load-balancer.tab-graph.svg
+Date: 2026-01-04
+================================================================================
+
+## RESULTATS CONFORMITE
+
+| Critere                  | Attendu              | Trouve               | Status |
+|--------------------------|----------------------|----------------------|--------|
+| viewBox                  | 0 0 1440 900         | 0 0 1100 600         | ECHEC  |
+| Largeur                  | 1440                 | 1100                 | ECHEC  |
+| Hauteur                  | 900                  | 600                  | ECHEC  |
+| NAV1 y                   | 0                    | ABSENT               | ECHEC  |
+| NAV1 height              | 50px                 | ABSENT               | ECHEC  |
+| NAV1 background          | #000E9C              | ABSENT               | ECHEC  |
+| NAV2 y                   | 50                   | ABSENT               | ECHEC  |
+| NAV2 height              | 40px                 | ABSENT               | ECHEC  |
+| Content y                | 105                  | N/A                  | ECHEC  |
+| LEFT PANEL x             | 24                   | ABSENT               | ECHEC  |
+| LEFT PANEL width         | 280px                | ABSENT               | ECHEC  |
+| RIGHT PANEL x            | 320                  | ABSENT               | ECHEC  |
+| RIGHT PANEL width        | 1096px               | ABSENT               | ECHEC  |
+
+## DIAGNOSTIC
+
+Type: Page onglet graphiques
+Structure: Header blanc avec titre, selecteur echelle, graphiques
+Probleme: Canvas 1100x600, pas de NAV1/NAV2, pas de structure panels
+
+## RECOMMANDATIONS
+
+1. Redimensionner le canvas a 1440x900
+2. Ajouter NAV1 (header OVH bleu #000E9C)
+3. Ajouter NAV2 avec Network > Load Balancer actif
+4. Integrer structure LEFT PANEL + RIGHT PANEL
+5. Deplacer les graphiques dans le RIGHT PANEL
+
+## SCORE CONFORMITE: 0/13 (0%)
+
+================================================================================

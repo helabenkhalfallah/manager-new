@@ -1,0 +1,35 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-user-add.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 500 480"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 500px
+- Height: 480px
+- Modal Content: 450x430 at (25,25)
+- Background: #F9FAFB
+- Header: #F3F4F6 with title "Ajouter un User"
+- Close button: Present (x)
+- Shadow filter: Applied
+
+STRUCTURE:
+- Username input field
+- Email input field
+- Role dropdown selector
+- Options checkboxes:
+  - Enable vCenter access (checked)
+  - Enable NSX access (unchecked)
+  - Send password by email (checked)
+- Action buttons: Cancel + Create
+
+CONFORMITY: OK (as modal)
+================================================================================

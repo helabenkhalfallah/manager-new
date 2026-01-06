@@ -1,0 +1,618 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - Private Cloud > Storage (NAS-HA)
+================================================================================
+
+| Element                            | Valeur                                                      |
+|------------------------------------|-------------------------------------------------------------|
+| **Prompt**                         | prompt_target.private-cloud.storage.txt                     |
+| **Destination finale utilisateur** | ~/target_manager_svg/private-cloud/storage/                 |
+| **Destination Claude (outputs)**   | /mnt/user-data/outputs/target_manager_svg/private-cloud/storage/|
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+================================================================================
+
+##############################################################################
+# 0. RAPPEL RÈGLES CRITIQUES (voir prompt_target.txt)
+##############################################################################
+
+INTERDIT : Afficher le SVG dans la conversation
+OBLIGATOIRE : tee vers /mnt/user-data/outputs/ + present_files
+FICHIERS PAR PAIRE : target_.{route}.svg + target_.{route}.txt
+
+##############################################################################
+# 1. VUE D'ENSEMBLE
+##############################################################################
+
+### 1.1 Positionnement
+- **NAV1** : Hosted Private Cloud (Header bleu #000E9C, 50px)
+- **NAV2** : Storage (Sous-header blanc, 40px) - Actif parmi [General, VMware, Nutanix, Managed Bare Metal, SAP, Veeam, Storage]
+- **NAV3** : [Général] (sélecteur dans LEFT PANEL)
+- **NAV4** : Tabs dans RIGHT PANEL
+
+### 1.2 Objectif
+Gestion des espaces de storage NAS-HA on OVHcloud : dashboard, partitions, 
+accès, snapshots, métriques et tâches.
+
+### 1.3 URL Pattern
+```
+/private-cloud/storage                                    → Tous les services dashboard
+/private-cloud/storage?id={serviceName}                   → Dashboard NAS-HA
+/private-cloud/storage?id={serviceName}&tab=partitions    → Partitions
+/private-cloud/storage?id={serviceName}&tab=snapshots     → Snapshots
+/private-cloud/storage?id={serviceName}&tab=accesses      → Accès réseau
+/private-cloud/storage?id={serviceName}&tab=metrics       → Métriques
+/private-cloud/storage?id={serviceName}&tab=tasks         → Tâches
+```
+
+##############################################################################
+# 2. STRUCTURE NAV COMPLÈTE
+##############################################################################
+
+```
+NAV1: Hosted Private Cloud (x=510)
+│
+└── NAV2: Storage (indicateur sous "Storage")
+    │
+    ├── LEFT PANEL (280px)
+    │   │
+    │   ├── NAV3: [Général•] (sélecteur)
+    │   │
+    │   ├── 🔍 Rechercher...
+    │   │
+    │   ├── 📊 Tous les services  ← Vue agrégée tous NAS-HA
+    │   │   ─ ─ ─ ─ ─ ─ ─ ─
+    │   ├── ● zpool-123456
+    │   └── ● zpool-789012
+    │
+    └── RIGHT PANEL (1096px)
+        │
+        ├── Header: Titre NAS-HA + serviceName + [Guides ▼]
+        │
+        └── NAV4: [General][Partitions][Snapshots][Accesses][Metrics][Tasks]
+            │
+            ├── General     → KPIs + infos + partitions preview
+            ├── Partitions  → Liste volumes NFS/CIFS
+            ├── Snapshots   → Gestion des snapshots
+            ├── Accesses    → IPs/ACLs autorisées
+            ├── Metrics     → Graphiques I/O et utilisation
+            └── Tasks       → Historique tâches
+```
+
+##############################################################################
+# 3. STRUCTURE LEFT PANEL
+##############################################################################
+
+### 3.1 Layout vertical
+
+```
+┌─────────────────────────────┐
+│ NAV3 - Groupement           │  y=105
+│ ┌─────────────────────────┐ │
+│ │ Général            ▼  • │ │  40px height
+│ └─────────────────────────┘ │
+├─────────────────────────────┤  y=160
+│ 🔍 Rechercher...            │  40px height
+├─────────────────────────────┤  y=210
+│ ┌─────────────────────────┐ │
+│ │ 📊 Tous les services        │ │  Card spéciale - vue agrégée
+│ │    Vue d'ensemble       │ │  64px height
+│ └─────────────────────────┘ │
+│ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ │  Séparateur
+│ ┌─────────────────────────┐ │
+│ │ 💾 Storage Production  │ │  Card NAS-HA
+│ │    zpool-123456         │ │  80px height
+│ │    Gravelines | 🟢 Actif│ │
+│ └─────────────────────────┘ │
+│ ┌─────────────────────────┐ │
+│ │ 💾 Backup Serveurs      │ │
+│ │    zpool-789012         │ │
+│ │    Roubaix | 🟢 Actif   │ │
+│ └─────────────────────────┘ │
+├─────────────────────────────┤
+│ Affichage 1-2 sur 2         │  Pagination
+└─────────────────────────────┘
+```
+
+### 3.2 Card NAS-HA - Anatomie
+
+```
+┌─────────────────────────────────────────────────┐
+│ 💾  Storage Production                    80px │
+│     zpool-123456                                │
+│     Gravelines | 🟢 Actif                       │
+└─────────────────────────────────────────────────┘
+```
+
+| Élément | Style |
+|---------|-------|
+| Icon | 💾 Disk icon, 20×20px |
+| Display Name | 14px, #1F2937, font-weight: 600 |
+| Service Name | 12px, #6B7280, font-family: monospace |
+| Location | 12px, #6B7280 |
+| Status badge | 10px, pill shape |
+
+##############################################################################
+# 4. STRUCTURE RIGHT PANEL - HEADER
+##############################################################################
+
+### 4.1 Header NAS-HA sélectionné
+
+```
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ← Retour à la liste                                           [Guides ▼]  │
+│                                                                            │
+│ NAS-HA zpool-123456 ✎                                        🟢 Actif     │
+│ 10 To • Gravelines (GRA)                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Élément | Style |
+|---------|-------|
+| Back link | 14px, #0050D7, hover underline |
+| Title | 24px, #1F2937, font-weight: 700 |
+| Edit icon | ✎ 16px, #6B7280 |
+| Status badge | Right aligned |
+| Metadata | 14px, #6B7280 |
+
+##############################################################################
+# 5. NAV4 - TABS
+##############################################################################
+
+### 5.1 Configuration tabs
+
+| Tab | ID | Description |
+|-----|----|-------------|
+| General | `tab-general` | Vue generale avec KPIs et partitions |
+| Partitions | `tab-partitions` | Liste des volumes NFS/CIFS |
+| Snapshots | `tab-snapshots` | Gestion des snapshots |
+| Accesses | `tab-accesses` | IPs et ACLs autorisées |
+| Metrics | `tab-metrics` | Graphiques performance |
+| Tasks | `tab-tasks` | Historique tâches API |
+
+### 5.2 Style tabs
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│  [Dashboard•]  [Partitions]  [Snapshots]  [Accesses]  [Metrics]  [Tasks] │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. TAB: DASHBOARD
+##############################################################################
+
+### 6.1 Layout
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐            │
+│  │ Espace total     │ │ Partitions       │ │ Snapshots        │            │
+│  │     10 To        │ │       5          │ │      42          │            │
+│  │ ████████░░ 60%   │ │ NFS:3 CIFS:1     │ │ Espace: 1.2 To   │            │
+│  │ Utilisé: 6 To    │ │ NFS+CIFS: 1      │ │                  │            │
+│  └──────────────────┘ └──────────────────┘ └──────────────────┘            │
+│                                                                             │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────┐          │
+│  │ Informations générales     │  │ Actions rapides             │          │
+│  │                             │  │                             │          │
+│  │ Service       zpool-xxx    │  │ [+ Créer partition]         │          │
+│  │ Localisation  Gravelines   │  │ [Métriques]                 │          │
+│  │ IP connexion  zpool-xxx... │  │ [Modifier nom]              │          │
+│  │ Capacité      10 To        │  │ [Tâches en cours]           │          │
+│  │ Compression   lz4 (actif)  │  │                             │          │
+│  └─────────────────────────────┘  └─────────────────────────────┘          │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────────┐│
+│  │ Partitions (aperçu)                          Voir toutes les partitions →││
+│  ├─────────────────────────────────────────────────────────────────────────┤│
+│  │ Nom          │ Protocole │ Taille │ Utilisation      │ Snapshots       ││
+│  │ backup-prod  │ NFS       │ 3 To   │ ████████░░ 80%  │ 7               ││
+│  │ data-share   │ CIFS      │ 2 To   │ █████░░░░░ 50%  │ 14              ││
+│  └─────────────────────────────────────────────────────────────────────────┘│
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 6.2 KPI Cards
+
+| KPI | Valeur | Détail |
+|-----|--------|--------|
+| Espace total | 10 To | Progress bar + "Utilisé: 6 To (60%)" |
+| Partitions | 5 | "NFS: 3 • CIFS: 1 • NFS+CIFS: 1" |
+| Snapshots | 42 | "Espace: 1.2 To" |
+
+### 6.3 Tile: Informations générales
+
+| Champ | Valeur exemple |
+|-------|----------------|
+| Service | zpool-123456 |
+| Localisation | Gravelines (GRA) |
+| IP de connexion | zpool-123456.nasha.ovh.net (link) |
+| Capacité | 10 To |
+| Compression ZFS | lz4 (actif) |
+
+### 6.4 Tile: Actions rapides
+
+| Bouton | Style |
+|--------|-------|
+| + Créer une partition | Primary |
+| Métriques | Secondary |
+| Modifier le nom | Secondary |
+| Tâches en cours | Secondary |
+
+##############################################################################
+# 7. TAB: PARTITIONS
+##############################################################################
+
+### 7.1 Toolbar
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Espace utilisé: ████████████░░░░░░░░ 6 To / 10 To (60%)                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ [↻]  🔍 Rechercher...                                [+ Créer une partition]│
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 7.2 Datagrid colonnes
+
+| Colonne | Largeur | Sortable | Description |
+|---------|---------|----------|-------------|
+| Nom | 180px | ✓ | Lien vers détail partition |
+| Description | 200px | - | Texte descriptif |
+| Taille | 100px | ✓ | Capacité allouée |
+| Utilisation | 180px | ✓ | Progress bar + % |
+| Protocole | 100px | ✓ | NFS/CIFS/NFS+CIFS |
+| Accès | 80px | ✓ | Nombre IPs autorisées |
+| Snapshots | 80px | ✓ | Nombre snapshots |
+| Actions | 60px | - | Menu ⋮ |
+
+### 7.3 Données exemple
+
+| Nom | Description | Taille | Utilisation | Protocole | Accès | Snapshots |
+|-----|-------------|--------|-------------|-----------|-------|-----------|
+| backup-prod | Backups serveurs prod | 3 To | 80% | NFS | 3 IPs | 7 |
+| data-share | Partage fichiers équipe | 2 To | 50% | CIFS | 12 IPs | 14 |
+| media-archive | Archives médias | 1 To | 30% | NFS | 5 IPs | 3 |
+
+### 7.4 Badge protocole
+
+| Protocole | Background | Text |
+|-----------|------------|------|
+| NFS | #DBEAFE | #1D4ED8 |
+| CIFS | #E0E7FF | #4338CA |
+| NFS+CIFS | #D1FAE5 | #059669 |
+
+### 7.5 Action menu partition
+
+```
+┌────────────────────┐
+│ Modifier la taille │
+│ ────────────────── │
+│ Gérer les accès    │
+│ ────────────────── │
+│ Options ZFS        │
+│ ────────────────── │
+│ Supprimer          │  (danger red)
+└────────────────────┘
+```
+
+##############################################################################
+# 8. TAB: SNAPSHOTS
+##############################################################################
+
+### 8.1 Toolbar
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [↻]  🔍 Rechercher...     [Partition: Toutes ▼]      [+ Créer un snapshot] │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 8.2 Datagrid colonnes
+
+| Colonne | Largeur | Description |
+|---------|---------|-------------|
+| Nom | 200px | Nom du snapshot |
+| Partition | 150px | Partition source |
+| Date création | 180px | Timestamp |
+| Taille | 100px | Espace occupé |
+| Type | 100px | Manuel/Auto |
+| Actions | 60px | Menu ⋮ |
+
+### 8.3 Données exemple
+
+| Nom | Partition | Date création | Taille | Type |
+|-----|-----------|---------------|--------|------|
+| snap-2024-01-15 | backup-prod | 15/01/2024 14:00 | 200 Go | Auto |
+| snap-before-migration | data-share | 10/01/2024 09:30 | 150 Go | Manuel |
+
+### 8.4 Action menu snapshot
+
+```
+┌────────────────────┐
+│ Restaurer          │
+│ Supprimer          │  (danger red)
+└────────────────────┘
+```
+
+##############################################################################
+# 9. TAB: ACCESSES
+##############################################################################
+
+### 9.1 Info banner
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ℹ️ Les accès sont configurés par partition. Sélectionnez une partition     │
+│    pour voir et modifier ses autorisations.                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.2 Selector
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Partition: [backup-prod ▼]                               [+ Ajouter accès] │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 9.3 Datagrid colonnes
+
+| Colonne | Largeur | Description |
+|---------|---------|-------------|
+| IP / Sous-réseau | 200px | Adresse autorisée |
+| Type | 100px | IP / Sous-réseau |
+| Permissions | 150px | ro / rw |
+| Ajouté le | 150px | Date |
+| Actions | 60px | Menu ⋮ |
+
+### 9.4 Données exemple
+
+| IP / Sous-réseau | Type | Permissions | Ajouté le |
+|------------------|------|-------------|-----------|
+| 192.168.1.100 | IP | rw | 15/01/2024 |
+| 192.168.1.0/24 | Sous-réseau | ro | 10/01/2024 |
+| 10.0.0.50 | IP | rw | 05/01/2024 |
+
+##############################################################################
+# 10. TAB: METRICS
+##############################################################################
+
+### 10.1 Period selector
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Période: [24h] [7j] [30j•] [Personnalisé...]     [Partition: Toutes ▼]     │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 10.2 Graphiques
+
+```
+┌───────────────────────────────────────┐ ┌───────────────────────────────────────┐
+│ Débit lecture/écriture (IOPS)         │ │ Latence (ms)                          │
+│                                       │ │                                       │
+│  ╭──────────────────╮                 │ │  ╭──────────────────╮                 │
+│  │  ~~~Read~~~      │                 │ │  │  ~~~────────     │                 │
+│  │  ___Write___     │                 │ │  │                  │                 │
+│  ╰──────────────────╯                 │ │  ╰──────────────────╯                 │
+└───────────────────────────────────────┘ └───────────────────────────────────────┘
+
+┌───────────────────────────────────────┐ ┌───────────────────────────────────────┐
+│ Utilisation espace (%)                │ │ Connexions actives                    │
+│                                       │ │                                       │
+│  ╭──────────────────╮                 │ │  ╭──────────────────╮                 │
+│  │  █████████░░░░░░ │                 │ │  │  ████            │                 │
+│  │  60%             │                 │ │  │  24 connexions   │                 │
+│  ╰──────────────────╯                 │ │  ╰──────────────────╯                 │
+└───────────────────────────────────────┘ └───────────────────────────────────────┘
+```
+
+##############################################################################
+# 11. TAB: TASKS
+##############################################################################
+
+### 11.1 Toolbar
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [↻]  🔍 Rechercher...     [État: Toutes ▼]     [7 derniers jours]          │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 11.2 Datagrid colonnes
+
+| Colonne | Largeur | Description |
+|---------|---------|-------------|
+| ID | 120px | Task ID |
+| Action | 200px | Type opération |
+| Partition | 150px | Partition concernée |
+| Date | 150px | Timestamp |
+| État | 100px | Badge |
+| Actions | 60px | Menu ⋮ |
+
+### 11.3 Types de tâches
+
+- createPartition
+- deletePartition
+- createSnapshot
+- deleteSnapshot
+- updateAccess
+- extendPartition
+
+### 11.4 États
+
+| État | Background | Text |
+|------|------------|------|
+| 🔵 Running | #DBEAFE | #1D4ED8 |
+| 🟢 Done | #D1FAE5 | #059669 |
+| 🔴 Error | #FEE2E2 | #DC2626 |
+| 🟡 Pending | #FEF3C7 | #D97706 |
+
+##############################################################################
+# 12. VUE GÉNÉRALE (ALL)
+##############################################################################
+
+### 12.1 KPIs agrégés
+
+```
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│   NAS-HA     │ │   STORAGE   │ │  PARTITIONS  │ │  SNAPSHOTS   │
+│      4       │ │    25 To     │ │      18      │ │     156      │
+│   4 actifs   │ │  60% utilisé │ │  NFS:10      │ │   4.5 To     │
+└──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘
+```
+
+### 12.2 Tableau NAS-HA
+
+| NAS-HA | Datacenter | Taille | Utilisation | Partitions | Statut |
+|--------|------------|--------|-------------|------------|--------|
+| zpool-123456 | Gravelines | 10 To | 60% | 5 | 🟢 Actif |
+| zpool-789012 | Roubaix | 1.5 To | 40% | 3 | 🟢 Actif |
+| zpool-345678 | Strasbourg | 10 To | 75% | 8 | 🟡 Maintenance |
+| zpool-901234 | Beauharnois | 500 Go | 20% | 2 | 🟢 Actif |
+
+##############################################################################
+# 13. APIS & ENDPOINTS
+##############################################################################
+
+### 13.1 Liste des NAS-HA
+
+```
+GET /dedicated/nasha
+```
+
+### 13.2 Détails NAS-HA
+
+```
+GET /dedicated/nasha/{serviceName}
+```
+
+### 13.3 Utilisation
+
+```
+GET /dedicated/nasha/{serviceName}/use
+```
+
+### 13.4 Partitions
+
+```
+GET /dedicated/nasha/{serviceName}/partition
+POST /dedicated/nasha/{serviceName}/partition
+DELETE /dedicated/nasha/{serviceName}/partition/{partitionName}
+```
+
+### 13.5 Accès
+
+```
+GET /dedicated/nasha/{serviceName}/partition/{partitionName}/access
+POST /dedicated/nasha/{serviceName}/partition/{partitionName}/access
+DELETE /dedicated/nasha/{serviceName}/partition/{partitionName}/access/{ip}
+```
+
+### 13.6 Snapshots
+
+```
+GET /dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot
+POST /dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot
+DELETE /dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot/{name}
+```
+
+### 13.7 Tâches
+
+```
+GET /dedicated/nasha/{serviceName}/task
+```
+
+##############################################################################
+# 14. TRADUCTIONS (i18n)
+##############################################################################
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `storage_nav2_title` | Storage |
+| `storage_tab_general` | General |
+| `storage_tab_partitions` | Partitions |
+| `storage_tab_snapshots` | Snapshots |
+| `storage_tab_accesses` | Accès |
+| `storage_tab_metrics` | Métriques |
+| `storage_tab_tasks` | Tâches |
+| `storage_back_to_list` | Retour à la liste |
+| `storage_kpi_total_space` | Espace total |
+| `storage_kpi_used` | Utilisé |
+| `storage_kpi_partitions` | Partitions |
+| `storage_kpi_snapshots` | Snapshots |
+| `storage_info_title` | Informations générales |
+| `storage_service` | Service |
+| `storage_location` | Localisation |
+| `storage_ip` | IP de connexion |
+| `storage_capacity` | Capacité |
+| `storage_compression` | Compression ZFS |
+| `storage_actions_title` | Actions rapides |
+| `storage_create_partition` | Créer une partition |
+| `storage_metrics` | Métriques |
+| `storage_rename` | Modifier le nom |
+| `storage_tasks_running` | Tâches en cours |
+| `storage_partition_name` | Nom |
+| `storage_partition_desc` | Description |
+| `storage_partition_size` | Taille |
+| `storage_partition_usage` | Utilisation |
+| `storage_partition_protocol` | Protocole |
+| `storage_partition_access` | Accès |
+| `storage_action_resize` | Modifier la taille |
+| `storage_action_manage_access` | Gérer les accès |
+| `storage_action_zfs` | Options ZFS |
+| `storage_action_delete` | Supprimer |
+| `storage_snapshot_name` | Nom |
+| `storage_snapshot_partition` | Partition |
+| `storage_snapshot_date` | Date création |
+| `storage_snapshot_type` | Type |
+| `storage_snapshot_manual` | Manuel |
+| `storage_snapshot_auto` | Auto |
+| `storage_action_restore` | Restaurer |
+| `storage_access_ip` | IP / Sous-réseau |
+| `storage_access_type` | Type |
+| `storage_access_permissions` | Permissions |
+| `storage_access_readonly` | Lecture seule |
+| `storage_access_readwrite` | Lecture/Écriture |
+| `storage_metric_iops` | Débit (IOPS) |
+| `storage_metric_latency` | Latence |
+| `storage_metric_usage` | Utilisation espace |
+| `storage_metric_connections` | Connexions actives |
+
+##############################################################################
+# 15. ÉCRANS À PRODUIRE
+##############################################################################
+
+| # | Route | Fichier | Description |
+|---|-------|---------|-------------|
+| 1 | `/private-cloud/storage` | `target_.storage.all-services.svg` | Vue générale agrégée |
+| 2 | `/private-cloud/storage?id=zpool-123456` | `target_.storage.general.svg` | General NAS-HA |
+| 3 | `/private-cloud/storage?id=zpool-123456&tab=partitions` | `target_.storage.partitions.svg` | Tab Partitions |
+| 4 | `/private-cloud/storage?id=zpool-123456&tab=snapshots` | `target_.storage.snapshots.svg` | Tab Snapshots |
+| 5 | `/private-cloud/storage?id=zpool-123456&tab=accesses` | `target_.storage.accesses.svg` | Tab Accès |
+| 6 | `/private-cloud/storage?id=zpool-123456&tab=metrics` | `target_.storage.metrics.svg` | Tab Métriques |
+| 7 | `/private-cloud/storage?id=zpool-123456&tab=tasks` | `target_.storage.tasks.svg` | Tab Tâches |
+
+================================================================================
+FIN DU DOCUMENT
+================================================================================

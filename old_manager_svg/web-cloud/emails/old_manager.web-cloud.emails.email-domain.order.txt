@@ -1,0 +1,58 @@
+# Cahier des Charges : web-cloud/email-domain - Orderr MX Plan
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Wizard Order MX Plan
+- **URL** : /email/order
+- **Objectif** : Orderr une offre email MX Plan
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Titre page
+- Stepper 3 étapes
+- Sélection Domain
+- Cartes offres
+- Bouton navigation
+
+## 3. COMPOSANTS UI
+- **OdsStepper** : Étapes Order
+- **OdsSelect** : Choix Domain
+- **OdsCard** : Offres avec radio
+- **OdsButton** : Navigation
+
+## 4. STEPPER
+| Étape | Label | État |
+|-------|-------|------|
+| 1 | Domain | Active |
+| 2 | Offre | Inactive |
+| 3 | Contracts | Inactive |
+
+## 5. SÉLECTION DOMAIN
+| Élément | Type |
+|---------|------|
+| Label | "Domain" |
+| Input | Select dropdown |
+| Aide | "Sélectionnez le Domain pour lequel vous souhaitez Orderr un MX Plan." |
+
+## 6. OFFRES MX PLAN
+| Offre | Comptes | Storage | Prix |
+|-------|---------|----------|------|
+| MX Plan Start | 5 | 5 Go/compte | 0,00 € HT |
+| MX Plan 25 | 25 | 5 Go/compte | 9,99 € HT/an |
+| MX Plan 100 | 100 | 5 Go/compte | 29,99 € HT/an |
+
+## 7. CARTE OFFRE
+| Élément | Type |
+|---------|------|
+| Sélection | Radio button |
+| Nom offre | Texte bold |
+| Détails | Liste features |
+| Prix | Texte bold |
+
+## 8. BOUTON NAVIGATION
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Suivant | Primary | Étape suivante |
+
+## 9. APIS & ENDPOINTS
+- GET /order/cart - Créer panier
+- POST /order/cart/{cartId}/emailDomain - Ajouter produit

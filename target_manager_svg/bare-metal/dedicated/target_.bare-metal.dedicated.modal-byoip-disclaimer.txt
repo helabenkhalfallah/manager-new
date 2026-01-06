@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-byoip-disclaimer.svg
+Route: /bare-metal/ip/byoip/import (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| Terms content                  | Static content                                |
+| Processing time info           | Static content                                |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "BYOIP Terms of Use" (info style - blue accent)
+- Body:
+  - Introduction text
+  - Bullet points:
+    1. Legitimate ownership requirement
+    2. Minimum size requirement (/24 IPv4, /48 IPv6)
+    3. BGP configuration responsibility
+  - Info banner: Processing time notice
+  - Acceptance text
+- Footer: Cancel / Confirm buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Cancel → Close modal
+- Click Confirm → Accept terms, proceed with BYOIP import
+
+# API ENDPOINTS
+POST /ip/byoip/import
+  - Import BYOIP block after accepting terms
+  - Body: { ipBlock: "xxx.xxx.xxx.xxx/24" }
+
+================================================================================

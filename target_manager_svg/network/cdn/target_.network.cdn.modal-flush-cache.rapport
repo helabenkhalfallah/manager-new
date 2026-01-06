@@ -1,0 +1,52 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-flush-cache.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (cache flush confirmation)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 500 280" (500x280)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 500px (overlay), 450px (modal)
+- Height: 280px (overlay), 230px (modal)
+- Header: Warning style (fill=#FEF3C7)
+  - Icon: Orange circle with "!"
+  - Title: "Purger le cache CDN"
+  - Close button (x)
+- Content:
+  - Confirmation question
+  - Domain name (example.com)
+  - Warning box about cache invalidation
+- Buttons: Annuler + Purger (warning #F59E0B)
+
+DESIGN TOKENS CHECK:
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Card background: #FFFFFF
+[OK] Warning header: #FEF3C7
+[OK] Warning border: #FDE68A
+[OK] Warning icon: #F59E0B
+[OK] Warning text: #92400E
+[OK] Warning button: #F59E0B
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Modal dialog - Warning type)
+- Modal dialogs have different dimensions by design
+- Warning styling correctly applied
+- Design tokens correctly applied
+- CSS classes properly defined in defs
+================================================================================

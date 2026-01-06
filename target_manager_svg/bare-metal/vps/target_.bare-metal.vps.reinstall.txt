@@ -1,0 +1,100 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.reinstall.svg
+Route: /bare-metal/vps/{serviceName}/reinstall
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+VPS reinstallation page allowing users to select an operating system and
+configure options like SSH keys and post-installation scripts. Includes
+prominent data loss warning.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123.vps.ovh.net       | GET /vps/{serviceName} → displayName          |
+| Ubuntu 24.04 LTS             | GET /vps/{serviceName}/distribution           |
+|                              | → available distributions                     |
+| My main SSH key              | GET /me/sshKey → list of SSH keys             |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list with selected item
+4. RIGHT PANEL (1096px)
+   - Header: VPS name
+   - NAV4 tabs: General, Snapshots, Automated Backup, Reinstall (active), Monitoring
+   - Warning banner (red): data loss warning
+   - Step 1: OS selection (radio cards grid)
+   - Step 2: Options card (SSH key, post-install script)
+   - Reinstall button
+
+================================================================================
+
+OS SELECTION
+| Distribution | Version       | Card State                              |
+|--------------|---------------|----------------------------------------|
+| Ubuntu       | 24.04 LTS     | Selected (blue border, filled radio)   |
+| Debian       | 12 Bookworm   | Unselected                             |
+| Rocky Linux  | 9             | Unselected                             |
+| CentOS       | Stream 9      | Unselected                             |
+| Fedora       | 40            | Unselected                             |
+
+================================================================================
+
+OPTIONS
+| Field             | Type     | Description                             |
+|-------------------|----------|----------------------------------------|
+| SSH Key           | Dropdown | Select from saved SSH keys              |
+| Post-install script| Dropdown| Optional automation script              |
+| + Add SSH key     | Link     | Opens modal to add new key              |
+
+================================================================================
+
+INTERACTIONS
+| Element              | Action                                         |
+|----------------------|------------------------------------------------|
+| OS cards             | Radio selection, only one active               |
+| SSH Key dropdown     | Select from /me/sshKey list                    |
+| + Add SSH key        | Opens SSH key creation modal                   |
+| Reinstall button     | Opens confirmation modal, then POST reinstall  |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/distribution
+- Returns list of available OS distributions
+
+GET /me/sshKey
+- Returns user's saved SSH keys
+
+POST /vps/{serviceName}/reinstall
+- Body: { templateId: string, sshKeyId: string (optional) }
+- Initiates reinstallation
+- Returns: task object
+
+================================================================================
+
+WARNING CONTENT
+"⚠️ Warning: reinstallation will erase all data
+Make sure to backup your important data before proceeding."
+
+================================================================================
+
+NOTES
+- Reinstallation is destructive - all data will be lost
+- VPS will be unavailable during reinstallation
+- New root password sent via email after completion
+- SSH key strongly recommended for Linux systems
+- Post-install scripts run automatically after OS install
+
+================================================================================

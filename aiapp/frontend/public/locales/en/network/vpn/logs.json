@@ -1,0 +1,23 @@
+{
+  "title": "VPN Logs",
+  "description": "View connection logs.",
+  "loading": "Loading...",
+  "empty": "No logs",
+  "columns": {
+    "timestamp": "Timestamp",
+    "tunnel": "Tunnel",
+    "event": "Event",
+    "details": "Details"
+  },
+  "events": {
+    "connected": "Connection established",
+    "disconnected": "Disconnected",
+    "error": "Error",
+    "rekeying": "Key renewal"
+  },
+  "filters": {
+    "tunnel": "Tunnel",
+    "period": "Period",
+    "all": "All"
+  }
+}

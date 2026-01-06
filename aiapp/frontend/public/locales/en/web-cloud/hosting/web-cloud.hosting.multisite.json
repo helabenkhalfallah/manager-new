@@ -1,0 +1,112 @@
+{
+  "toolbar": {
+    "addDomain": "Add domain",
+    "regenerateSsl": "Regenerate SSL",
+    "search": "Search..."
+  },
+  "table": {
+    "domain": "Domain",
+    "folder": "Root folder",
+    "ssl": "SSL",
+    "cdn": "CDN",
+    "firewall": "Firewall",
+    "logs": "Separate logs",
+    "runtime": "Runtime",
+    "git": "Git",
+    "diagnostic": "Diagnostic",
+    "actions": "Actions",
+    "noResults": "No results",
+    "noDomains": "No domain attached"
+  },
+  "badge": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "disabled": "Disabled",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "actions": {
+    "edit": "Edit",
+    "logs": "View logs",
+    "flushCdn": "Flush CDN",
+    "git": "Configure Git",
+    "detach": "Detach"
+  },
+  "pagination": {
+    "showing": "Showing",
+    "of": "of",
+    "perPage": "Per page:"
+  },
+  "ssl": {
+    "regenerateSuccess": "SSL regeneration started"
+  },
+  "multisite": {
+    "domain": "Domain",
+    "path": "Path",
+    "ssl": "SSL",
+    "cdn": "CDN",
+    "firewall": "Firewall",
+    "logseparate": "Separate logs",
+    "delete": {
+      "title": "Delete domain",
+      "description": "Are you sure you want to detach this domain from the hosting?",
+      "wwwOption": "Also delete www subdomain",
+      "autoconfigureTitle": "Automatic DNS reconfiguration",
+      "autoconfigureDesc": "Automatically reconfigure DNS records",
+      "autoconfigureUnavailable": "Automatic reconfiguration is not available for this domain",
+      "gitWarning": "This domain has an associated Git repository that will also be deleted"
+    },
+    "diagnostic": {
+      "title": "DNS Diagnostic",
+      "correct": "Correct configuration",
+      "editRecord": "Edit record",
+      "addRecord": "Add record",
+      "recordType": "Record type",
+      "currentIp": "Current IP",
+      "notConfigured": "Not configured",
+      "recommendedIp": "Recommended IP",
+      "editRecordLink": "Edit in DNS zone",
+      "otherNic": "This domain is managed by another account",
+      "externalZone": "External DNS zone"
+    },
+    "edit": {
+      "title": "Edit domain",
+      "step1Description": "Configure domain settings",
+      "step2Description": "Confirm changes",
+      "applyToWww": "Also apply to www subdomain",
+      "pathInvalid": "Path must start with /",
+      "options": "Options",
+      "sslHint": "Enable SSL certificate for this domain",
+      "cdnHint": "Enable CDN to improve performance",
+      "firewallHint": "Enable application firewall",
+      "ownLogHint": "Separate logs for this domain",
+      "ownLogDomain": "Domain for logs"
+    },
+    "cdnFlush": {
+      "title": "Flush CDN cache",
+      "description": "Select the type of flush to perform",
+      "domain": "Domain",
+      "optionAll": "Flush all cache",
+      "optionExtension": "Flush by extension",
+      "optionUri": "Flush by URI",
+      "extensionLabel": "File extension",
+      "extensionHint": "E.g.: .css, .js, .jpg",
+      "uriLabel": "URI to flush",
+      "uriHint": "E.g.: /images/logo.png",
+      "confirmDescription": "Confirm CDN cache flush",
+      "purgeType": "Purge type",
+      "pattern": "Pattern",
+      "warning": "Cache flush may take a few minutes to propagate"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "confirm": "Confirm",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  }
+}

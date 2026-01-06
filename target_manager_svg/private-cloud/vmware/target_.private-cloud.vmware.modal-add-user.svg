@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 680" width="620" height="680">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #EFF6FF; }
+      .bg-muted { fill: #F9FAFB; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Overlay -->
+  <rect width="620" height="680" fill="#000000" opacity="0.5"/>
+
+  <!-- Modal -->
+  <rect x="35" y="20" width="550" height="640" rx="8" class="bg-white"/>
+  <rect x="35" y="20" width="550" height="640" rx="8" class="border"/>
+
+  <!-- Header -->
+  <rect x="35" y="20" width="550" height="56" rx="8" class="bg-muted"/>
+  <rect x="35" y="68" width="550" height="8" class="bg-muted"/>
+  <text x="60" y="56" class="text-dark" font-size="16" font-weight="600">Créer un utilisateur</text>
+  <text x="555" y="56" class="text-muted" font-size="20">×</text>
+  <line x1="35" y1="76" x2="585" y2="76" stroke="#E5E7EB"/>
+
+  <!-- Content -->
+  <g transform="translate(60, 95)">
+    <!-- Login -->
+    <text x="0" y="15" class="text-dark" font-size="12" font-weight="500">Login <tspan class="text-error">*</tspan></text>
+    <rect x="0" y="25" width="500" height="40" rx="4" class="bg-white" stroke="#0050D7" stroke-width="2"/>
+    <text x="15" y="52" class="text-dark" font-size="13">dev-user</text>
+
+    <!-- Nom complet -->
+    <text x="0" y="90" class="text-dark" font-size="12" font-weight="500">Nom complet <tspan class="text-error">*</tspan></text>
+    <rect x="0" y="100" width="500" height="40" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="15" y="127" class="text-muted" font-size="13">Nom affiché dans vSphere</text>
+
+    <!-- Email -->
+    <text x="0" y="165" class="text-dark" font-size="12" font-weight="500">Email <tspan class="text-error">*</tspan></text>
+    <rect x="0" y="175" width="500" height="40" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="15" y="202" class="text-muted" font-size="13">email@example.com</text>
+
+    <!-- Téléphone -->
+    <text x="0" y="240" class="text-dark" font-size="12" font-weight="500">Téléphone</text>
+    <rect x="0" y="250" width="500" height="40" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="15" y="277" class="text-muted" font-size="13">+33 6 XX XX XX XX</text>
+
+    <!-- Permissions -->
+    <text x="0" y="320" class="text-dark" font-size="13" font-weight="600">Permissions</text>
+
+    <g transform="translate(0, 340)">
+      <!-- NSX -->
+      <rect x="0" y="0" width="18" height="18" rx="3" class="bg-primary"/>
+      <text x="4" y="14" class="text-white" font-size="12">✓</text>
+      <text x="28" y="14" class="text-dark" font-size="13">Accès NSX</text>
+      <text x="150" y="14" class="text-muted" font-size="11">Gestion du réseau virtuel</text>
+
+      <!-- IP -->
+      <g transform="translate(0, 28)">
+        <rect x="0" y="0" width="18" height="18" rx="3" class="bg-primary"/>
+        <text x="4" y="14" class="text-white" font-size="12">✓</text>
+        <text x="28" y="14" class="text-dark" font-size="13">Accès IP</text>
+        <text x="150" y="14" class="text-muted" font-size="11">Gestion des blocs IP</text>
+      </g>
+
+      <!-- VM Network -->
+      <g transform="translate(0, 56)">
+        <rect x="0" y="0" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+        <text x="28" y="14" class="text-dark" font-size="13">Accès VM Network</text>
+        <text x="180" y="14" class="text-muted" font-size="11">Réseau des VMs</text>
+      </g>
+
+      <!-- Token validation -->
+      <g transform="translate(0, 84)">
+        <rect x="0" y="0" width="18" height="18" rx="3" class="bg-primary"/>
+        <text x="4" y="14" class="text-white" font-size="12">✓</text>
+        <text x="28" y="14" class="text-dark" font-size="13">Validation par token</text>
+        <text x="180" y="14" class="text-muted" font-size="11">Requis pour la sécurité</text>
+      </g>
+    </g>
+
+    <!-- Info banner -->
+    <g transform="translate(0, 460)">
+      <rect x="0" y="0" width="500" height="40" rx="4" class="bg-info" stroke="#BFDBFE"/>
+      <text x="15" y="26" class="text-info" font-size="12">ℹ️ Un email avec les identifiants sera envoyé à l'utilisateur.</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <rect x="35" y="600" width="550" height="60" rx="8" class="bg-muted"/>
+  <line x1="35" y1="600" x2="585" y2="600" stroke="#E5E7EB"/>
+
+  <g transform="translate(60, 615)">
+    <rect x="0" y="0" width="100" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="28" y="23" class="text-dark" font-size="13">Annuler</text>
+
+    <rect x="400" y="0" width="100" height="36" rx="4" class="bg-primary"/>
+    <text x="432" y="23" class="text-white" font-size="13">Créer</text>
+  </g>
+</svg>

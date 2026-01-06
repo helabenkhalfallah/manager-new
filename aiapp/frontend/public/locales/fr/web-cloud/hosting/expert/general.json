@@ -1,0 +1,38 @@
+{
+  "title": "Configuration experte",
+  "description": "Paramètres avancés de l'hébergement.",
+  "loading": "Chargement...",
+  "sections": {
+    "runtime": "Runtime",
+    "firewall": "Firewall",
+    "logs": "Logs",
+    "envvars": "Variables d'environnement"
+  },
+  "runtime": {
+    "title": "Configuration runtime",
+    "phpVersion": "Version PHP",
+    "engine": "Moteur",
+    "environment": "Environnement"
+  },
+  "firewall": {
+    "title": "Firewall applicatif",
+    "enabled": "Activé",
+    "disabled": "Désactivé",
+    "rules": "Règles"
+  },
+  "logs": {
+    "title": "Logs",
+    "access": "Logs d'accès",
+    "error": "Logs d'erreur",
+    "download": "Télécharger"
+  },
+  "envvars": {
+    "title": "Variables d'environnement",
+    "add": "Ajouter une variable",
+    "empty": "Aucune variable définie"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "reset": "Réinitialiser"
+  }
+}

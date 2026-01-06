@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .btn-outline { stroke: #0050D7; stroke-width: 1; fill: #FFFFFF; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" class="text-white" font-size="14" font-weight="600">Web Cloud</text>
+  <rect x="505" y="46" width="75" height="3" fill="#FFFFFF"/>
+  <text x="620" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="700" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Securite</text>
+  <text x="810" y="32" class="text-white" font-size="14" opacity="0.7">Licences</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" fill="#FFFFFF"/>
+  <line x1="0" y1="89" x2="1440" y2="89" stroke="#E5E7EB"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Accueil</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Domains et DNS</text>
+  <text x="240" y="75" class="text-muted" font-size="14">Hosting</text>
+  <text x="345" y="75" class="text-muted" font-size="14">Wordpress</text>
+  <text x="430" y="75" class="text-muted" font-size="14">Emails</text>
+  <text x="500" y="75" class="text-primary" font-size="14" font-weight="600">VoIP</text>
+  <rect x="495" y="85" width="35" height="3" fill="#0050D7"/>
+  <text x="550" y="75" class="text-muted" font-size="14">Access</text>
+  <text x="1350" y="75" class="text-primary" font-size="13">Guides</text>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+      <g transform="translate(6, 80)">
+        <rect x="0" y="0" width="268" height="65" rx="6" fill="#E8F0FE"/>
+        <text x="12" y="22" class="text-dark" font-size="13" font-weight="500">🔢 0033912349999</text>
+      </g>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <!-- HEADER + NAV4 TABS -->
+        <text x="0" y="28" class="text-dark" font-size="18" font-weight="600">0033912349999</text>
+        <g transform="translate(0, 50)">
+          <text x="0" y="17" class="text-muted" font-size="12">...</text>
+          <rect x="50" y="0" width="60" height="26" rx="4" fill="#0050D7"/>
+          <text x="80" y="17" class="text-white" font-size="12" text-anchor="middle">Options</text>
+        </g>
+
+        <!-- OPTIONS CONTENT -->
+        <g transform="translate(0, 90)">
+
+          <!-- Card Options generales -->
+          <rect x="0" y="0" width="500" height="280" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="20" y="30" class="text-dark" font-size="15" font-weight="700">⚙️ Options generales</text>
+
+          <!-- Toggle Enregistrement -->
+          <g transform="translate(20, 50)">
+            <rect x="0" y="0" width="460" height="50" rx="4" fill="#F9FAFB"/>
+            <text x="15" y="20" class="text-dark" font-size="12" font-weight="500">🎙️ Enregistrement des calls</text>
+            <text x="15" y="38" class="text-muted" font-size="10">Enregistre toutes les conversations</text>
+            <rect x="380" y="12" width="60" height="26" rx="13" fill="#059669"/>
+            <circle cx="425" cy="25" r="10" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Toggle Annonce -->
+          <g transform="translate(20, 110)">
+            <rect x="0" y="0" width="460" height="50" rx="4" fill="#F9FAFB"/>
+            <text x="15" y="20" class="text-dark" font-size="12" font-weight="500">📢 Annonce d'enregistrement</text>
+            <text x="15" y="38" class="text-muted" font-size="10">Joue un message prévenant de l'enregistrement</text>
+            <rect x="380" y="12" width="60" height="26" rx="13" fill="#059669"/>
+            <circle cx="425" cy="25" r="10" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Toggle Filtrage -->
+          <g transform="translate(20, 170)">
+            <rect x="0" y="0" width="460" height="50" rx="4" fill="#F9FAFB"/>
+            <text x="15" y="20" class="text-dark" font-size="12" font-weight="500">🚫 Filtrage des calls</text>
+            <text x="15" y="38" class="text-muted" font-size="10">Active les règles de filtrage entrant</text>
+            <rect x="380" y="12" width="60" height="26" rx="13" fill="#E5E7EB"/>
+            <circle cx="395" cy="25" r="10" fill="#FFFFFF"/>
+          </g>
+
+          <rect x="20" y="235" width="130" height="32" rx="4" fill="#0050D7"/>
+          <text x="85" y="256" class="text-white" font-size="11" text-anchor="middle">Save</text>
+
+          <!-- Card Affichage number -->
+          <rect x="520" y="0" width="500" height="280" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="540" y="30" class="text-dark" font-size="15" font-weight="700">📞 Affichage du number</text>
+
+          <g transform="translate(540, 55)">
+            <text x="0" y="15" class="text-dark" font-size="12">Number présenté aux callés :</text>
+
+            <rect x="0" y="30" width="460" height="40" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+            <text x="15" y="55" class="text-dark" font-size="12">+33 9 12 34 99 99</text>
+            <text x="380" y="55" class="text-primary" font-size="11">✎ Edit</text>
+          </g>
+
+          <g transform="translate(540, 140)">
+            <text x="0" y="15" class="text-muted" font-size="11">Options d'affichage :</text>
+
+            <rect x="0" y="25" width="18" height="18" rx="3" fill="#0050D7"/>
+            <text x="10" y="38" class="text-white" font-size="10" text-anchor="middle">✓</text>
+            <text x="30" y="38" class="text-dark" font-size="11">Afficher le number du groupe</text>
+
+            <rect x="0" y="55" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+            <text x="30" y="68" class="text-dark" font-size="11">Afficher le number de l'agent</text>
+
+            <rect x="0" y="85" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#E5E7EB"/>
+            <text x="30" y="98" class="text-dark" font-size="11">Masquer le number (anonyme)</text>
+          </g>
+
+          <!-- Card Sécurité -->
+          <rect x="0" y="300" width="500" height="220" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="20" y="330" class="text-dark" font-size="15" font-weight="700">🔒 Sécurité</text>
+
+          <g transform="translate(20, 350)">
+            <text x="0" y="15" class="text-dark" font-size="12" font-weight="500">Plafond de consommation</text>
+            <text x="0" y="35" class="text-muted" font-size="10">Limite mensuelle de dépenses</text>
+            <rect x="300" y="5" width="120" height="35" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+            <text x="360" y="28" class="text-dark" font-size="12" text-anchor="middle">100,00 € ▾</text>
+          </g>
+
+          <g transform="translate(20, 410)">
+            <text x="0" y="15" class="text-dark" font-size="12" font-weight="500">Alertes dépassement</text>
+            <text x="0" y="35" class="text-muted" font-size="10">Notification à 80% du plafond</text>
+            <rect x="380" y="5" width="60" height="26" rx="13" fill="#059669"/>
+            <circle cx="425" cy="18" r="10" fill="#FFFFFF"/>
+          </g>
+
+          <!-- Card Intégrations -->
+          <rect x="520" y="300" width="500" height="220" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="540" y="330" class="text-dark" font-size="15" font-weight="700">🔗 Intégrations</text>
+
+          <g transform="translate(540, 355)">
+            <rect x="0" y="0" width="460" height="45" rx="4" fill="#F9FAFB"/>
+            <text x="15" y="18" class="text-dark" font-size="12" font-weight="500">CRM Salesforce</text>
+            <text x="15" y="35" class="text-muted" font-size="10">Synchronisation contacts et calls</text>
+            <rect x="350" y="10" width="90" height="25" rx="4" fill="#DEF7EC"/>
+            <text x="395" y="27" fill="#03543F" font-size="10" text-anchor="middle">Connecté</text>
+          </g>
+
+          <g transform="translate(540, 410)">
+            <rect x="0" y="0" width="460" height="45" rx="4" fill="#F9FAFB"/>
+            <text x="15" y="18" class="text-dark" font-size="12" font-weight="500">Webhook</text>
+            <text x="15" y="35" class="text-muted" font-size="10">Notification HTTP sur événements</text>
+            <rect x="350" y="10" width="90" height="25" rx="4" class="btn-outline"/>
+            <text x="395" y="27" class="text-primary" font-size="10" text-anchor="middle">Configurer</text>
+          </g>
+
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

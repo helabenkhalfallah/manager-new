@@ -1,0 +1,775 @@
+# Objectif
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+Générer 2 scripts bash pour créer des archives tar granulaires des managers (new et old), permettant d'uploader uniquement les fichiers nécessaires au travail du jour.
+
+# Emplacement de ce prompt
+Ce fichier se trouve en local : /home/ubuntu/prompt_tar.txt
+
+================================================================================
+# 0. TERMINOLOGIE OFFICIELLE NAV1-NAV4 (rappel)
+================================================================================
+
+Ce prompt utilise la même terminologie que les autres prompts du projet.
+
+| Niveau | Nom | Position | Couverture tar |
+|--------|-----|----------|----------------|
+| **NAV1** | Univers | Header bleu OVH | `{prefix}.{NAV1}.core.tar` |
+| **NAV2** | Produit | Sous-header blanc | `{prefix}.{NAV1}.{NAV2}.tar` |
+| **NAV3** | Groupement | LEFT PANEL (au-dessus recherche) | Inclus dans tar NAV2 |
+| **NAV4** | Fonction | RIGHT PANEL (tabs) | Inclus dans tar NAV2 |
+
+**Règle importante** : Chaque tar NAV2 contient TOUS les NAV3 (groupements) et NAV4 (fonctions) de ce produit.
+
+Exemple pour `new_manager.web-cloud.hosting.tar` :
+```
+src/pages/web-cloud/hosting/
+├── hosting.types.ts
+├── index.tsx
+├── styles.css
+├── general/                    # NAV3 Groupement
+│   ├── general/                # NAV4 Fonction
+│   ├── offer/                  # NAV4 Fonction
+│   └── modules/                # NAV4 Fonction
+├── sites/                      # NAV3 Groupement
+│   ├── multisite/              # NAV4 Fonction
+│   └── ssl/                    # NAV4 Fonction
+└── expert/                     # NAV3 Groupement
+    ├── ftp/                    # NAV4 Fonction
+    ├── database/               # NAV4 Fonction
+    └── ...
+```
+
+================================================================================
+# 1. RÈGLES ABSOLUES (LIRE EN PREMIER)
+================================================================================
+
+## Règle 1 : Extraction stricte - JAMAIS inventer
+INTERDIT d'inventer ou déduire des chemins.
+- Chaque chemin DOIT être extrait VERBATIM des listes fournies
+- Si un fichier/dossier attendu n'existe pas dans la liste -> NE PAS l'inclure
+- En cas de doute -> grep la liste pour vérifier
+
+## Règle 2 : Dossiers plutôt que fichiers individuels
+Utiliser des DOSSIERS entiers pour éviter les erreurs de noms.
+Exception : Fichiers core isolés (index.tsx, styles.css à la racine d'un NAV1)
+
+## Règle 3 : Validation avant génération
+AVANT de générer les scripts, pour chaque tar :
+1. Lister les dossiers/fichiers à inclure
+2. Vérifier que chaque chemin existe dans la liste fournie
+3. Signaler les chemins introuvables
+
+## Règle 4 : Couverture complète - AUCUN fichier oublié
+STRICTEMENT TOUS LES FICHIERS doivent se retrouver dans au moins un tar.
+
+Format du rapport de couverture (OBLIGATOIRE à la fin de l'analyse) :
+=== RAPPORT DE COUVERTURE ===
+Répertoires couverts : [liste]
+Répertoires NON couverts : [liste ou "aucun"]
+Fichiers orphelins : [liste ou "aucun"]
+Action proposée : [tar à créer/modifier pour combler les manques]
+
+## Règle 5 : Mapping 1:1 STRICT new -> old
+UN tar new_manager = UN tar old_manager correspondant. JAMAIS d'options, JAMAIS de partage.
+
+## Règle 6 : Inclure les SERVICES Angular (pas juste les controllers)
+
+### Problème
+Les controllers Angular utilisent des abstractions de services :
+```javascript
+// Controller (dans apps/) - ABSTRACTION
+Domain.getSelected(productId)
+Zone.getRecords(zoneName)
+```
+
+Mais les VRAIS endpoints REST sont définis dans les SERVICES :
+```javascript
+// Service (dans modules/) - VRAI ENDPOINT
+$http.get(`/domain/${serviceName}`)
+$resource('/domain/zone/:zoneName/record')
+```
+
+### Solution OBLIGATOIRE
+Pour chaque tar old_manager, TOUJOURS inclure :
+1. Les **apps** (controllers) : `./packages/manager/apps/{app-name}/`
+2. Les **modules de services** : `./packages/manager/modules/{service-name}/`
+
+### Identification des modules de services
+Chercher dans old_manager_files.txt :
+```bash
+# Modules de services par domaine
+grep -E "modules/(domain|zone|dns)" old_manager_files.txt
+grep -E "modules/(hosting|web-hosting)" old_manager_files.txt
+grep -E "modules/(billing|order|payment)" old_manager_files.txt
+
+# Fichiers de services (définissent les vrais endpoints)
+grep -E "\.(service|resource)\.(js|ts)$" old_manager_files.txt
+grep -E "-api\.(js|ts)$" old_manager_files.txt
+```
+
+### Principe fondamental
+Le mapping se fait par FONCTION (ce que fait le code), PAS par structure de fichiers.
+
+### Processus de mapping OBLIGATOIRE
+Pour chaque NAV2 de new_manager :
+1. Identifier la FONCTION (pas la structure de fichiers)
+2. Chercher dans old_manager les chemins qui remplissent CETTE FONCTION
+3. GREP pour vérifier l'existence EXACTE de chaque chemin
+4. Si le chemin n'existe pas -> tar vide, signaler dans le rapport
+5. NE JAMAIS proposer d'alternatives ou d'options
+
+### Erreurs INTERDITES
+- Proposer "Option A / Option B" pour un mapping
+- Dire qu'un répertoire est "partagé" entre plusieurs tars
+- Inclure un chemin old_manager dans plusieurs tars NAV2 différents (sauf si justifié fonctionnellement)
+- Inventer un chemin sans l'avoir vérifié par grep
+- Sur-compliquer un mapping simple
+
+### Vérification par grep OBLIGATOIRE
+Avant d'inclure un chemin dans un tar old_manager :
+```bash
+grep -E "^\./{chemin_exact}($|/)" old_manager_files.txt
+```
+Si le résultat est vide -> NE PAS inclure, signaler comme absent.
+
+### Format du rapport de mapping (OBLIGATOIRE)
+| NAV2 new | Chemin new | Chemin old proposé | grep vérifié ? | Existe ? |
+|----------|------------|-------------------|----------------|----------|
+
+### Gestion des chemins absents
+Si un chemin old_manager n'existe pas :
+- Créer quand même le tar (peut être vide ou avec ce qui existe)
+- Signaler dans le rapport : "ABSENT dans old_manager"
+- NE PAS chercher d'alternative, NE PAS proposer d'option
+
+================================================================================
+# 2. ENTRÉES ET CHEMINS
+================================================================================
+
+## Entrées
+- Liste de fichiers new_manager (fichier joint)
+- Liste de fichiers old_manager (fichier joint)
+
+## Chemins réels
+- new_manager = /home/ubuntu/aiapp/frontend (React/Vite)
+- old_manager = /home/ubuntu/manager/ (Angular monorepo avec packages/)
+
+================================================================================
+# 3. NOMMAGE DES TARS (CRITIQUE)
+================================================================================
+
+## Format des tars
+Format OBLIGATOIRE : `{prefix}.{NAV1}.{NAV2}.tar`
+- Séparateur entre prefix et domaine : `.` (POINT, pas underscore)
+- Séparateur entre NAV1 et NAV2 : `.` (POINT)
+- JAMAIS de `_` (underscore) après le prefix
+
+Exemples CORRECTS :
+- `new_manager.core.tar`
+- `new_manager.web-cloud.core.tar`
+- `new_manager.web-cloud.hosting.tar`
+- `new_manager.web-cloud.voip.tar`
+
+Exemples INCORRECTS :
+- `new_manager_core.tar` (underscore au lieu de point)
+- `new_manager.web-cloud.telecom.voip.tar` (niveau intermédiaire inutile)
+
+## Distinction avec les fichiers SVG target
+Les fichiers SVG target utilisent un format DIFFÉRENT :
+- Format SVG : `target_.{NAV1}.{NAV2}.{NAV3}.{NAV4}.svg`
+- Underscore après "target", puis points entre niveaux
+- Exemple : `target_.web-cloud.voip.line.general.svg`
+
+Les tars restent au niveau NAV2, les SVG descendent jusqu'à NAV4.
+
+================================================================================
+# 4. STRUCTURE DES TARS
+================================================================================
+
+## Niveaux de granularité
+1. `{prefix}.core.tar` : Config globale + design-system + lib + services + components + contexts + types + hooks + i18n + styles + scripts
+2. `{prefix}.locales.tar` : Toutes les traductions (public/locales/)
+3. `{prefix}.{NAV1}.core.tar` : Structure de base du domaine NAV1 (index, styles, shared, components directs)
+4. `{prefix}.{NAV1}.{NAV2}.tar` : Sous-domaine complet - UN TAR PAR NAV2 (même XS ou S)
+5. `{prefix}.all.tar` : Tous les fichiers (refactoring global)
+
+## Découverte dynamique des NAV1/NAV2
+Le LLM DOIT analyser les listes de fichiers pour :
+1. Identifier tous les NAV1 dans src/pages/{NAV1}/
+2. Pour chaque NAV1, identifier tous les NAV2 dans src/pages/{NAV1}/{NAV2}/
+3. Créer UN tar par NAV2 découvert (peu importe la taille XS, S, M, L, XL)
+4. Créer un tar {NAV1}.core pour les fichiers directs du NAV1
+
+## Contenu des tars NAV1.core
+Inclure les fichiers/dossiers DIRECTS du NAV1 (pas les sous-domaines NAV2) :
+- ./src/pages/{NAV1}/index.tsx
+- ./src/pages/{NAV1}/styles.css (si existe)
+- ./src/pages/{NAV1}/utils.ts ou utils.tsx (si existe)
+- ./src/pages/{NAV1}/types.ts (si existe)
+- ./src/pages/{NAV1}/shared/ (si existe)
+- ./src/pages/{NAV1}/components/ (si existe)
+- ./src/pages/{NAV1}/hooks/ (si existe)
+- ./src/pages/{NAV1}/tabs/ (si existe)
+- ./src/pages/{NAV1}/useHomeData.ts (si existe)
+
+NE PAS inclure les sous-dossiers NAV2 (billing/, account/, etc.)
+
+## Contenu des tars NAV2
+Inclure uniquement le dossier NAV2 complet : ./src/pages/{NAV1}/{NAV2}/
+Le shared du parent est dans le tar NAV1.core.
+
+**Rappel** : Chaque tar NAV2 contient automatiquement tous les NAV3 (groupements) et NAV4 (fonctions) car ce sont des sous-dossiers.
+
+================================================================================
+# 5. CORRESPONDANCE NEW <-> OLD (CRITIQUE)
+================================================================================
+
+old_manager DOIT avoir un tar pour CHAQUE tar de new_manager.
+
+## Mapping par FONCTION (pas par nom)
+Le mapping se base sur ce que FAIT le code, pas sur comment il s'appelle.
+
+Exemple CORRECT :
+- new: `src/pages/web-cloud/alldom/` (gestion des packs alldom)
+- old: `packages/manager/apps/web-domains/src/alldoms/` (même fonction)
+
+Exemple INCORRECT :
+- Inclure `web-domains` entier dans alldom.tar (trop large)
+- Proposer plusieurs options de mapping (interdit)
+
+================================================================================
+# 6. ALGORITHME DE MAPPING old_manager (SOURCE DE VÉRITÉ = new_manager)
+================================================================================
+
+## Source de vérité
+`/home/ubuntu/aiapp/frontend/src/pages/`
+
+La structure des NAV1/NAV2/NAV3/NAV4 est découverte dynamiquement depuis new_manager.
+NE PAS maintenir de liste hardcodée ici - elle devient obsolète.
+
+## Structure NAV
+| Niveau | Chemin | Exemple |
+|--------|--------|---------|
+| NAV1 | `src/pages/{NAV1}/` | src/pages/bare-metal/ |
+| NAV2 | `src/pages/{NAV1}/{NAV2}/` | src/pages/bare-metal/storage/ |
+| NAV3 | `src/pages/{NAV1}/{NAV2}/{NAV3}/` | src/pages/bare-metal/storage/block/ |
+| NAV4 | `src/pages/{NAV1}/{NAV2}/{NAV3}/{NAV4}/` | src/pages/bare-metal/storage/block/ceph/ |
+
+## Algorithme de génération du mapping old_manager (mapping_nav.json)
+
+### Étape 1 : DÉCOUVERTE new_manager
+Scanner `src/pages/` pour lister les NAV1/NAV2/NAV3/NAV4 :
+```bash
+find ./src/pages -mindepth 1 -maxdepth 4 -type d | grep -v _placeholder | sort
+```
+
+### Étape 2 : CHARGER LA STRUCTURE NAV DANS LE LLM
+Exécuter et MÉMORISER le résultat :
+```bash
+find /home/ubuntu/aiapp/frontend/src/pages/ -type d | sort
+```
+Le LLM garde cette liste en mémoire pour savoir quels NAV1/NAV2/NAV3/NAV4 existent.
+
+### Étape 3 : ANALYSER old_manager PAR LOTS DE 50 LIGNES
+
+**RÈGLE CRITIQUE : ANALYSE PAR LE LLM, PAS PAR SCRIPT PYTHON**
+- Le choix du répertoire old_manager → tar DOIT être fait par le LLM
+- Lire old_manager_files.txt par LOTS DE 50 LIGNES
+- Pour chaque lot, le LLM décide : quel chemin va dans quel tar NAV2
+- NE PAS automatiser cette décision avec un script Python
+- Le LLM utilise son jugement basé sur la FONCTION du code et les noms NAV mémorisés
+
+**Processus d'analyse par lots :**
+```bash
+# Lister les répertoires apps/ et modules/ de old_manager
+grep -E "^\./packages/manager/(apps|modules)/[^/]+$" old_manager_files.txt | sort -u
+
+# Si > 50 lignes, paginer :
+# Lot 1 : | head -50
+# Lot 2 : | tail -n +51 | head -50
+# Lot 3 : | tail -n +101 | head -50
+# etc.
+```
+
+Pour chaque lot de 50 lignes :
+1. Le LLM lit les chemins
+2. Pour chaque chemin, il décide dans quel tar NAV2 il va (basé sur la fonction)
+3. Il note : `./packages/manager/apps/nasha → old_manager.bare-metal.storage.tar`
+4. Passer au lot suivant
+
+**RÈGLE SPÉCIALE : ÉVITER "core" PAR DÉFAUT**
+Si la destination initiale est `core`, creuser davantage pour trouver la vraie destination :
+
+1. **Regarder les noms de fichiers** dans le répertoire :
+```bash
+ls ./packages/manager/modules/{module-name}/src/ | head -20
+```
+
+2. **Si les noms ne suffisent pas**, lire 2-3 fichiers par lot de 5 :
+```bash
+# Lot 1 : premiers 5 fichiers
+find ./packages/manager/modules/{module-name} -name "*.ts" -o -name "*.js" | head -5
+# Lire 2-3 fichiers de ce lot pour comprendre la fonction
+```
+
+3. **Décider la vraie destination** basée sur :
+   - Les imports (quel domaine est importé ?)
+   - Les endpoints API (quelle ressource est manipulée ?)
+   - Les noms de composants/services
+
+Exemple :
+- `modules/advices` → regarder les fichiers → conseils pour serveurs → **bare-metal.dedicated** (pas core)
+- `modules/cloud-styles` → styles pour public-cloud → **public-cloud.general** (pas core)
+
+### Étape 4 : REGROUPER ET METTRE À JOUR LE JSON
+Une fois tous les lots analysés :
+- Regrouper les chemins par tar NAV2
+- Mettre à jour `mapping_nav.json` avec les paths old_manager
+- Les scripts Python génèrent les tars depuis ce JSON
+
+**Exemple résultat pour bare-metal.storage.tar :**
+```bash
+tar -cf /home/ubuntu/old_manager.bare-metal.storage.tar $EXCLUDES \
+    ./packages/manager/apps/nasha \
+    ./packages/manager/apps/netapp \
+    ./packages/manager/modules/nasha \
+    ./packages/manager/modules/netapp
+```
+
+## Règles
+- UN tar par NAV2 (pas de tar NAV3 ou NAV4 séparés)
+- Chaque tar NAV2 contient TOUS ses NAV3 et NAV4
+- Vérifier que chaque chemin existe avec grep avant de l'inclure
+- Si un chemin n'existe pas → ne pas l'inclure, signaler
+
+## Tars spéciaux (hors NAV)
+| Tar | new_manager | old_manager |
+|-----|-------------|-------------|
+| core | config + src/components, contexts, hooks, lib, services... | packages/manager/core, modules/core, modules communs |
+| locales | ./public/locales/ | ./packages/manager/modules/common-translations |
+| login | ./src/pages/Login.tsx, Login.css | apps/sign-up, modules/sign-up, apps/account-creation |
+| placeholder | ./src/pages/_placeholder/ | (vide) |
+
+================================================================================
+# 7. SCRIPTS DE GÉNÉRATION
+================================================================================
+
+## Source de vérité : mapping_nav.json
+Le fichier `/home/ubuntu/mapping_nav.json` contient le mapping bidirectionnel
+entre old_manager et new_manager. Tous les scripts lisent ce fichier.
+
+## Scripts Python dynamiques
+
+| Script | Fonction |
+|--------|----------|
+| `gen_tar_new_code.py` | Génère tars new_manager code |
+| `gen_tar_old_code.py` | Génère tars old_manager code |
+| `gen_tar_new_svg.py` | Génère tars new_manager SVG |
+| `gen_tar_old_svg.py` | Génère tars old_manager SVG |
+| `gen_tar_target_svg.py` | Génère tars target SVG |
+
+CRITIQUE - Isolation des rm (géré par les scripts Python) :
+- gen_tar_new_code.py : supprime UNIQUEMENT new_manager.*.tar
+- gen_tar_old_code.py : supprime UNIQUEMENT old_manager.*.tar
+- INTERDIT de supprimer les tars d'un autre type
+
+## Options tar
+- Utiliser `tar -cf` (création simple)
+- NE PAS utiliser `-v` (verbose pollue la sortie)
+- NE PAS utiliser `2>/dev/null` (masque les erreurs)
+
+## Exclusions OBLIGATOIRES pour old_manager
+Les exclusions sont gérées dans gen_tar_old_code.py :
+```
+--exclude='node_modules' --exclude='.git' --exclude='dist' --exclude='coverage' --exclude='*.lock' --exclude='yarn.lock' --exclude='package-lock.json' --exclude='*.map' --exclude='.cache'
+```
+
+================================================================================
+# 8. LISTE DES INTERDIT
+================================================================================
+
+- Wildcards *.ts dans tar (non interprétés)
+- Option -v dans tar
+- 2>/dev/null qui masque les erreurs
+- Chemins ~/new_manager ou ~/old_manager (n'existent pas)
+- Utiliser ~ au lieu de /home/ubuntu
+- Un script qui supprime les tars de l'autre manager
+- Oublier les exclusions dans old_manager
+- Oublier d'inclure les fichiers shared du domaine dans les tars NAV1.core
+- Inclure les sous-dossiers NAV2 dans les tars NAV1.core
+- Utiliser underscore _ après le prefix (DOIT être .)
+- Inventer des chemins non vérifiés dans les listes
+- Oublier des fichiers : chaque fichier DOIT être dans au moins 1 tar
+- Fusionner des NAV2 : chaque NAV2 a son propre tar
+- Proposer des "options" de mapping (Option A / Option B)
+- Dire qu'un répertoire est "partagé" entre tars
+- Sur-compliquer les mappings simples
+- **OUBLIER LES MODULES DE SERVICES** : un tar old_manager avec uniquement des apps/ sans les modules/ correspondants est INCOMPLET (manque les vrais endpoints API)
+
+================================================================================
+# 9. TÂCHES
+================================================================================
+
+## 1. Analyse de structure
+Depuis les listes fournies :
+- Identifier les NAV1 présents dans new_manager (src/pages/{NAV1}/)
+- Identifier les NAV2 pour chaque NAV1 (src/pages/{NAV1}/{NAV2}/)
+- Compter les fichiers par domaine
+- Classifier par taille : XS (<15), S (15-35), M (35-70), L (70-120), XL (>120)
+
+## 2. Mapping new -> old avec GREP
+Pour chaque NAV1 et NAV2 de new_manager :
+- Identifier le(s) chemin(s) équivalent(s) dans old_manager par FONCTION
+- EXÉCUTER grep pour vérifier l'existence EXACTE
+- Si absent -> signaler, créer tar vide
+- NE JAMAIS proposer d'alternatives
+
+## 3. Validation des chemins (CRITIQUE)
+Pour chaque tar proposé :
+- Lister les chemins à inclure
+- Vérifier chaque chemin dans la liste fournie (grep)
+- Si un chemin n'existe pas -> NE PAS l'inclure + signaler
+
+## 4. Tableau récapitulatif
+| Tar | Chemins new_manager | Chemins old_manager | Vérifié par grep |
+
+## 5. Attendre confirmation
+NE PAS générer les scripts avant mon "GO".
+
+## 6. Générer les scripts
+Après le "GO" :
+- Générer les 2 scripts avec cp+tee
+- Chaque script dans un bloc markdown séparé
+- Facile à copier-coller
+
+## 7. Vérification d'exhaustivité (OBLIGATOIRE après GO)
+Après génération des scripts, TOUJOURS exécuter le script de vérification Python.
+
+================================================================================
+# 10. FORMAT DE GÉNÉRATION (cp+tee)
+================================================================================
+
+Pattern OBLIGATOIRE pour les scripts :
+```
+cp --backup=numbered /home/ubuntu/{script}.sh /home/ubuntu/action-target/tmp/ 2>/dev/null || true
+tee /home/ubuntu/{script}.sh > /dev/null << 'ENDSCRIPT'
+#!/bin/bash
+set -e
+[contenu]
+ENDSCRIPT
+chmod +x /home/ubuntu/{script}.sh
+```
+
+**Règle CRITIQUE :** Le `cp` est OBLIGATOIRE même si le fichier n'existe pas. La commande peut échouer (`|| true`), ce n'est pas grave. Cela garantit une sauvegarde systématique si le fichier existe.
+
+Rappels anti-casse cp+tee :
+- ENDSCRIPT final en début de ligne, sans espace
+- Apostrophes simples 'ENDSCRIPT' (pas de guillemets intelligents)
+- Pas d'indentation avant tee ni avant ENDSCRIPT final
+- Toujours /home/ubuntu, jamais ~
+- **ATTENTION aux délimiteurs doubles** : si le fichier généré contient lui-même un heredoc (ex: `<<'EOF'`), utiliser un délimiteur DIFFÉRENT pour l'enveloppe externe
+
+**Exemples de conflits de délimiteurs :**
+
+MAUVAIS (ENDSCRIPT dans ENDSCRIPT) :
+```bash
+tee /home/ubuntu/script.sh > /dev/null << 'ENDSCRIPT'
+#!/bin/bash
+cat > config.txt << 'ENDSCRIPT'   # <-- CONFLIT !
+contenu
+ENDSCRIPT
+ENDSCRIPT
+```
+
+BON (délimiteurs différents) :
+```bash
+tee /home/ubuntu/script.sh > /dev/null << 'OUTER_SCRIPT'
+#!/bin/bash
+cat > config.txt << 'ENDSCRIPT'
+contenu
+ENDSCRIPT
+OUTER_SCRIPT
+```
+
+## Format de modification (super-patch)
+
+Pour modifier un fichier existant sans le réécrire entièrement :
+```
+super-patch <<'PATCH_EOF'
+--- /chemin/absolu/fichier.sh
++++ /chemin/absolu/fichier.sh
+@@
+ ligne de contexte avant
+-ancienne ligne à supprimer
++nouvelle ligne à ajouter
+ ligne de contexte après
+PATCH_EOF
+```
+
+**Rappels anti-casse super-patch :**
+- Délimiteur final colonne 0, sans espace
+- TOUJOURS une ligne de contexte (sans `-/+`) avant ET après `@@`
+- Utiliser des chemins absolus /home/ubuntu (pas ~)
+- **ATTENTION aux délimiteurs doubles** : si le contenu du patch contient `EOF`, utiliser `PATCH_EOF` ou `PATCH_END`
+
+## Choix cp+tee vs super-patch
+
+| Situation | Outil |
+|-----------|-------|
+| Nouveau fichier | cp+tee |
+| Réécriture complète | cp+tee |
+| Modification < 30 lignes | super-patch |
+| Ajout de section | super-patch |
+| Correction ponctuelle | super-patch |
+
+================================================================================
+# 11. VÉRIFICATION D'EXHAUSTIVITÉ
+================================================================================
+
+## Principe
+Après génération des scripts tar, un script Python vérifie que 100% des fichiers sont couverts.
+
+## Script de vérification : /home/ubuntu/verify_tar_coverage.py
+```python
+#!/usr/bin/env python3
+"""
+verify_tar_coverage.py
+Vérifie que tous les fichiers sont couverts par au moins un tar.
+Usage: python3 verify_tar_coverage.py <files_list.txt> <generate_script.sh> [--excludes node_modules,dist,.git]
+"""
+
+import sys
+import re
+from pathlib import Path
+
+def parse_file_list(filepath):
+    """Lit la liste des fichiers et retourne un set de chemins."""
+    files = set()
+    with open(filepath, 'r') as f:
+        for line in f:
+            line = line.strip()
+            if line and line != '.':
+                files.add(line)
+    return files
+
+def parse_tar_script(filepath):
+    """Extrait les chemins des commandes tar du script."""
+    tar_contents = {}
+
+    with open(filepath, 'r') as f:
+        content = f.read()
+
+    lines = content.replace('\\\n', ' ').split('\n')
+
+    for line in lines:
+        line = line.strip()
+        if line.startswith('tar -cf'):
+            match = re.search(r'tar -cf\s+(/[^\s]+\.tar)', line)
+            if match:
+                tar_path = match.group(1)
+                tar_name = Path(tar_path).name
+
+                paths_part = re.sub(r'--exclude=\'[^\']+\'', '', line)
+                paths_part = re.sub(r'\$EXCLUDES', '', paths_part)
+                paths_part = re.sub(r'tar -cf\s+/[^\s]+\.tar', '', paths_part)
+
+                paths = [p.strip() for p in paths_part.split() if p.strip().startswith('./')]
+
+                tar_contents[tar_name] = paths
+
+    return tar_contents
+
+def expand_directories(paths, all_files):
+    """Expand les dossiers en liste de fichiers contenus."""
+    covered = set()
+    for path in paths:
+        path = path.rstrip('/')
+        if path in all_files:
+            covered.add(path)
+        for f in all_files:
+            if f == path or f.startswith(path + '/'):
+                covered.add(f)
+    return covered
+
+def should_exclude(filepath, excludes):
+    """Vérifie si un fichier doit être exclu."""
+    for exc in excludes:
+        if exc in filepath:
+            return True
+    return False
+
+def main():
+    if len(sys.argv) < 3:
+        print("Usage: python3 verify_tar_coverage.py <files_list.txt> <generate_script.sh> [--excludes node_modules,dist,.git]")
+        sys.exit(1)
+
+    files_list = sys.argv[1]
+    script_path = sys.argv[2]
+
+    excludes = ['node_modules', '.git', 'dist', 'coverage', '.cache', 'package-lock.json', 'yarn.lock']
+
+    for i, arg in enumerate(sys.argv):
+        if arg == '--excludes' and i + 1 < len(sys.argv):
+            excludes = sys.argv[i + 1].split(',')
+
+    print(f"=== Vérification de couverture ===")
+    print(f"Liste fichiers : {files_list}")
+    print(f"Script tar     : {script_path}")
+    print(f"Exclusions     : {excludes}")
+    print()
+
+    all_files = parse_file_list(files_list)
+    print(f"Fichiers totaux dans la liste : {len(all_files)}")
+
+    filtered_files = {f for f in all_files if not should_exclude(f, excludes)}
+    print(f"Fichiers après exclusions     : {len(filtered_files)}")
+
+    only_files = {f for f in filtered_files if not any(
+        other.startswith(f + '/') for other in filtered_files if other != f
+    )}
+    print(f"Fichiers (feuilles uniquement): {len(only_files)}")
+    print()
+
+    tar_contents = parse_tar_script(script_path)
+    print(f"Tars trouvés : {len(tar_contents)}")
+    for tar_name, paths in sorted(tar_contents.items()):
+        print(f"  - {tar_name}: {len(paths)} chemins")
+    print()
+
+    all_covered = set()
+    coverage_by_tar = {}
+
+    for tar_name, paths in tar_contents.items():
+        covered = expand_directories(paths, only_files)
+        coverage_by_tar[tar_name] = covered
+        all_covered.update(covered)
+
+    orphans = only_files - all_covered
+
+    print(f"=== RAPPORT DE COUVERTURE ===")
+    print(f"Fichiers couverts   : {len(all_covered)} / {len(only_files)}")
+    if only_files:
+        print(f"Couverture          : {100 * len(all_covered) / len(only_files):.1f}%")
+    print(f"Fichiers orphelins  : {len(orphans)}")
+    print()
+
+    if orphans:
+        print("=== FICHIERS ORPHELINS (non couverts) ===")
+        for f in sorted(orphans)[:100]:
+            print(f"  {f}")
+        if len(orphans) > 100:
+            print(f"  ... et {len(orphans) - 100} autres")
+        print()
+
+        print("=== SUGGESTION ===")
+        orphan_dirs = set()
+        for f in orphans:
+            parts = f.split('/')
+            if len(parts) >= 3:
+                orphan_dirs.add('/'.join(parts[:3]))
+        print("Dossiers racine des orphelins :")
+        for d in sorted(orphan_dirs):
+            count = sum(1 for f in orphans if f.startswith(d))
+            print(f"  {d} ({count} fichiers)")
+    else:
+        print("COUVERTURE 100% - Aucun fichier orphelin")
+
+    sys.exit(0 if not orphans else 1)
+
+if __name__ == '__main__':
+    main()
+```
+
+## Utilisation du script de vérification
+
+Après avoir exécuté les scripts Python, vérifier :
+```bash
+# Vérifier new_manager
+python3 /home/ubuntu/verify_tar_coverage.py \
+    /home/ubuntu/new_manager_files.txt \
+    /home/ubuntu/gen_tar_new_code.py
+
+# Vérifier old_manager
+python3 /home/ubuntu/verify_tar_coverage.py \
+    /home/ubuntu/old_manager_files.txt \
+    /home/ubuntu/gen_tar_old_code.py \
+    --excludes node_modules,.git,dist,coverage,.cache
+```
+
+## Critère de succès
+- Couverture 100% pour new_manager (aucun orphelin)
+- Couverture ~100% pour old_manager (orphelins acceptés si justifiés : .github, fichiers racine CI/CD)
+
+## En cas d'échec
+1. Analyser les fichiers orphelins listés
+2. Identifier le tar qui devrait les couvrir
+3. Modifier le script de génération
+4. Relancer la vérification
+
+================================================================================
+# 12. SORTIE ATTENDUE
+================================================================================
+
+1. Tableau NAV1/NAV2 de new_manager avec comptage fichiers
+2. Tableau mapping new -> old avec vérification grep (OBLIGATOIRE)
+3. Liste des fichiers core détectés par domaine NAV1
+4. Liste des fichiers shared détectés par domaine
+5. Signalement des chemins introuvables
+6. RAPPORT DE COUVERTURE : répertoires/fichiers non couverts par aucun tar
+7. Proposition de stratégie
+8. Attente du GO
+9. (après GO) Scripts avec cp+tee, chacun dans un markdown séparé
+10. (après GO) Exécution du script de vérification Python
+11. (après GO) Confirmation couverture 100% ou liste des ajustements
+
+================================================================================
+# 13. CHECKLIST FINALE AVANT SCRIPTS
+================================================================================
+
+Avant de générer, vérifier :
+- [ ] Tous les chemins existent dans les listes fournies (vérifiés par grep)
+- [ ] Format des noms : {prefix}.{NAV1}.{NAV2}.tar avec POINT (pas underscore)
+- [ ] Exclusions présentes pour old_manager
+- [ ] Utilisation de dossiers plutôt que fichiers individuels
+- [ ] Shared du domaine parent inclus dans les tars NAV1.core
+- [ ] Pas de wildcards dans tar
+- [ ] Pas d'option -v
+- [ ] Chemins absolus /home/ubuntu (pas ~)
+- [ ] Chaque script supprime UNIQUEMENT ses propres tars
+- [ ] COUVERTURE 100% : tous les fichiers sont dans au moins 1 tar
+- [ ] TOUS les NAV2 ont leur propre tar (même XS et S)
+- [ ] Mapping 1:1 strict (pas d'options, pas de partage)
+- [ ] Chaque chemin old_manager vérifié par grep avant inclusion
+- [ ] Script de vérification Python exécuté après génération
+- [ ] **SERVICES ANGULAR INCLUS** : chaque tar old_manager contient les modules de services correspondants (pas juste les apps/controllers)
+- [ ] **VRAIS ENDPOINTS VÉRIFIÉS** : les modules dans ./packages/manager/modules/{domain}/ sont inclus pour accéder aux fichiers *.service.js, *.resource.js
+
+================================================================================
+# 14. RÉFÉRENCES CROISÉES
+================================================================================
+
+Ce prompt est utilisé en complément de :
+
+| Fichier | Contenu | Lien avec prompt_tar.txt |
+|---------|---------|--------------------------|
+| `prompt_target.txt` | Design system SVG (NAV1-NAV4) | Structure des écrans cibles |
+| `prompt_split.txt` | Architecture React/TypeScript | Structure des fichiers dans les tars NAV2 |
+| `prompt_target_sidecar_left.txt` | LEFT PANEL (NAV3 selector) | Contenu des dossiers NAV3 |
+| `prompt_split_layout_method.txt` | CSS layout cohérent | Structure CSS dans les tars |
+| `CLAUDE.md` | Instructions générales | Terminologie NAV1-NAV4 |
+
+**Cohérence importante** :
+- Les tars NAV2 contiennent la structure définie dans `prompt_split.txt`
+- Chaque tar NAV2 inclut tous les NAV3 (groupements) et NAV4 (fonctions)
+- Les fichiers SVG générés par `prompt_target.txt` suivent la structure des tars
+
+================================================================================
+FIN PROMPT TAR v2.0 (2026-01-02)
+================================================================================

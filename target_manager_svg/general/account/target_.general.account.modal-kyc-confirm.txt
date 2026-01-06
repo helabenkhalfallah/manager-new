@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-kyc-confirm.svg
+Route:   /general/account/profile/documents/kyc/confirm (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| (confirmation)        | User action trigger             |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (500x200)
+   - Header: Primary style - Confirm submission
+   - Content: Confirmation question
+   - Buttons: Cancel / Submit
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Submit → POST /me/document/kyc
+
+API ENDPOINTS
+- POST /me/document/kyc - Submit KYC documents
+
+================================================================================

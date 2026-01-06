@@ -1,0 +1,23 @@
+/* IAM / KEYS / HSM - UsersTab Styles */
+.hsm-users-tab { padding: 0; }
+.users-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.users-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.users-table-container { background: white; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+.users-table { width: 100%; border-collapse: collapse; }
+.users-table th { text-align: left; padding: 12px 16px; background: #f8f9fa; font-size: 12px; font-weight: 600; color: #666; text-transform: uppercase; border-bottom: 1px solid #e0e0e0; }
+.users-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+.users-table tr:last-child td { border-bottom: none; }
+.user-info { display: flex; flex-direction: column; gap: 2px; }
+.user-name { font-weight: 500; }
+.user-email { font-size: 12px; color: #666; }
+.role-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: capitalize; }
+.role-admin { background: #f8d7da; color: #721c24; }
+.role-operator { background: #fff3cd; color: #856404; }
+.role-user { background: #d4edda; color: #155724; }
+.partition-count { font-family: monospace; }
+.last-login { font-size: 13px; color: #666; }
+.action-buttons { display: flex; gap: 8px; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.btn-sm.btn-danger { color: #dc3545; border-color: #dc3545; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

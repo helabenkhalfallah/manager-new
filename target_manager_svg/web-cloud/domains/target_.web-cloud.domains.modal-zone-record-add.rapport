@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.modal-zone-record-add.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (standalone component, not full page)
+
+CONFORMITY CHECK:
+--------------------------------------------------------------------------------
+| Criterion                  | Expected        | Actual          | Status      |
+|----------------------------|-----------------|-----------------|-------------|
+| viewBox                    | 0 0 1440 900    | 0 0 800 600     | N/A (MODAL) |
+| Canvas width               | 1440            | 800             | N/A (MODAL) |
+| Canvas height              | 900             | 600             | N/A (MODAL) |
+| NAV1 (y=0, h=50)           | Required        | Not present     | N/A (MODAL) |
+| NAV2 (y=50, h=40)          | Required        | Not present     | N/A (MODAL) |
+| Content (y=105)            | Required        | Not present     | N/A (MODAL) |
+| LEFT PANEL (x=24, w=280)   | Required        | Not present     | N/A (MODAL) |
+| RIGHT PANEL (x=320, w=1096)| Required        | Not present     | N/A (MODAL) |
+--------------------------------------------------------------------------------
+
+VERDICT: CONFORME (Modal)
+--------------------------------------------------------------------------------
+Modal dialogs are standalone components with their own dimensions.
+This is a modal for adding DNS record with:
+- Modal dimensions: 700x560
+- Header "Add une entree DNS"
+- Record type selection by category:
+  - Pointing: A, AAAA, NS, CNAME, DNAME
+  - Advanced: CAA, TXT, NAPTR, SRV, LOC
+  - Mail: MX, SPF, DKIM, DMARC
+- Dynamic form for selected record type (A record shown)
+- Subdomain, target IP, TTL fields
+- Cancel/Create buttons
+
+================================================================================

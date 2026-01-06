@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-license-enable-legacy.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal d'activation des licences SPLA (version legacy).
+Affiche les contrats à accepter avant activation.
+
+# STRUCTURE MODAL
+- Header gris: "Activer les licences SPLA"
+- Body: Message explicatif + checkbox CGV
+- Liste des contrats à accepter (liens)
+- Footer: Annuler / Confirmer (grisé tant que non accepté)
+
+# CONTRATS À ACCEPTER
+- Conditions Générales SPLA Microsoft
+- Conditions Particulières Licences OVHcloud
+- Annexe Tarification SPLA
+
+# INTERACTIONS
+- Checkbox obligatoire pour activer le bouton "Confirmer"
+- Clic liens → Ouverture nouvelle fenêtre
+- Clic "Confirmer" → POST API + fermeture modal
+
+# API ENDPOINTS
+- POST /dedicatedCloud/{sn}/spla/enable → activer SPLA
+
+================================================================================

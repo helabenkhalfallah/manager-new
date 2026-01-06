@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-delete-l7-policy.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/listener/{listenerId}/l7Policy/{policyId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| policy-redirect-https    | GET /cloud/.../l7Policy/{id} → name           |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 180px
+- Border radius: 8px
+
+# MODAL HEADER
+- Warning icon: yellow circle (#FEF3C7) with ⚠ symbol
+- Title: "Delete une L7 policy"
+- Separator line below
+
+# MODAL BODY
+- Confirmation text: "Delete la policy \"policy-redirect-https\" ?"
+- Policy name in quotes
+
+# BUTTONS
+| Button | Type   | Position | Color   |
+|--------|--------|----------|---------|
+| Cancel | Ghost  | Left     | Gray    |
+| Delete | Danger | Right    | #DC2626 |
+
+# BUTTON STYLES
+- Cancel: transparent background, gray border and text
+- Delete: red background (#DC2626), white text
+
+# INTERACTIONS
+- Click "Cancel" → Close modal without action
+- Click "Delete" → Delete L7 policy and associated rules
+
+# API ENDPOINTS
+DELETE /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}/l7Policy/{policyId}
+
+================================================================================

@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-token-create.svg
+Route:   /general/account/profile/security/api/tokens/create (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| (token name)          | User input                      |
+| (description)         | User input                      |
+| GET, POST, PUT, DELETE| User selection (checkboxes)     |
+| 1 year                | User selection (dropdown)       |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (700x540)
+   - Header: Create API token
+   - Form fields:
+     - Token name input
+     - Description textarea (optional)
+     - Permissions checkboxes (GET, POST, PUT, DELETE)
+     - Validity period dropdown
+   - Buttons: Cancel / Create
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Create → POST /me/api/application
+
+API ENDPOINTS
+- POST /me/api/application - Create new API token
+
+================================================================================

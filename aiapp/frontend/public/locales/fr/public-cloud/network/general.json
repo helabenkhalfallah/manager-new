@@ -1,0 +1,10 @@
+{
+  "title": "Réseau",
+  "description": "Vue d'ensemble du réseau.",
+  "loading": "Chargement...",
+  "quickLinks": {
+    "privateNetwork": "Créer un réseau privé",
+    "floatingIp": "Allouer une IP flottante",
+    "loadBalancer": "Créer un load balancer"
+  }
+}

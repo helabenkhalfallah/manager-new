@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="650" height="550" viewBox="0 0 650 550" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Licence - Upgrade Virtuozzo Licence Modal</title>
+  <rect width="650" height="550" fill="black" fill-opacity="0.5"/>
+  <rect x="50" y="20" width="550" height="510" rx="8" fill="white"/>
+  <g transform="translate(50, 20)"><rect x="0" y="0" width="550" height="55" rx="8" fill="#F9FAFB"/><text x="25" y="35" fill="#1F2937" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Changer de formule Virtuozzo</text><text x="520" y="35" fill="#6B7280" font-family="system-ui, sans-serif" font-size="18" cursor="pointer">&#x00D7;</text></g>
+  <g transform="translate(75, 90)">
+    <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Licence actuelle</text>
+    <text x="0" y="22" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Virtuozzo 4 Linux - 10 containers (2 CPU)</text>
+    <text x="380" y="22" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">&#8364; 15.00 HT/mois</text>
+  </g>
+  <g transform="translate(75, 135)">
+    <text x="0" y="0" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Selectionnez votre nouvelle formule *</text>
+    <g transform="translate(0, 20)">
+      <rect x="0" y="0" width="500" height="55" rx="4" fill="white" stroke="#E5E7EB"/>
+      <circle cx="30" cy="27" r="10" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+      <text x="55" y="22" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">3 containers (2 CPU)</text>
+      <text x="55" y="42" fill="#6B7280" font-family="system-ui, sans-serif" font-size="11">Pour les petits projets</text>
+      <text x="420" y="32" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13" font-weight="600">&#8364; 10/mois</text>
+    </g>
+    <g transform="translate(0, 85)">
+      <rect x="0" y="0" width="500" height="55" rx="4" fill="#EFF6FF" stroke="#0050D7" stroke-width="2"/>
+      <circle cx="30" cy="27" r="10" fill="#0050D7"/>
+      <circle cx="30" cy="27" r="4" fill="white"/>
+      <text x="55" y="22" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13" font-weight="500">30 containers (2 CPU)</text>
+      <text x="55" y="42" fill="#6B7280" font-family="system-ui, sans-serif" font-size="11">Pour les projets de taille moyenne</text>
+      <text x="420" y="32" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13" font-weight="600">&#8364; 30/mois</text>
+    </g>
+    <g transform="translate(0, 150)">
+      <rect x="0" y="0" width="500" height="55" rx="4" fill="white" stroke="#E5E7EB"/>
+      <circle cx="30" cy="27" r="10" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+      <text x="55" y="22" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13">100 containers (2 CPU)</text>
+      <text x="55" y="42" fill="#6B7280" font-family="system-ui, sans-serif" font-size="11">Pour les gros projets</text>
+      <text x="420" y="32" fill="#1F2937" font-family="system-ui, sans-serif" font-size="13" font-weight="600">&#8364; 60/mois</text>
+    </g>
+  </g>
+  <g transform="translate(75, 380)">
+    <rect x="0" y="0" width="500" height="70" rx="4" fill="#DEF7EC"/>
+    <text x="20" y="22" fill="#059669" font-family="system-ui, sans-serif" font-size="12" font-weight="500">&#x2713; Upgrade disponible</text>
+    <text x="20" y="45" fill="#047857" font-family="system-ui, sans-serif" font-size="11">Le changement sera effectif immediatement.</text>
+    <text x="20" y="60" fill="#047857" font-family="system-ui, sans-serif" font-size="11">Difference : +&#8364; 15.00 HT/mois</text>
+  </g>
+  <g transform="translate(75, 470)"><rect x="0" y="0" width="100" height="36" rx="4" fill="white" stroke="#E5E7EB"/><text x="25" y="24" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Annuler</text><rect x="400" y="0" width="100" height="36" rx="4" fill="#0050D7"/><text x="420" y="24" fill="white" font-family="system-ui, sans-serif" font-size="13">Valider</text></g>
+</svg>

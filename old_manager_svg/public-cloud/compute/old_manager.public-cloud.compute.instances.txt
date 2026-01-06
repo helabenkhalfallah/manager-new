@@ -1,0 +1,94 @@
+# Cahier des Charges : public-cloud/instances - Page List
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page liste instances Public Cloud
+- **Contexte** : Public Cloud Compute
+- **Objectif** : Gérer les instances Public Cloud
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1200px |
+| Background | #F9FAFB |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et breadcrumb
+- **OdsButton** : Créer instance
+- **OdsInput** : Recherche
+- **OdsDatagrid** : Liste instances
+- **OdsBadge** : Statut
+- **OdsActionMenu** : Menu actions
+
+## 4. SIDEBAR
+| Section | Contenu |
+|---------|---------|
+| Project | Nom du Project |
+| COMPUTE | Instances (actif) |
+| | Block Storage |
+| | Object Storage |
+| | Volume Backup |
+| | Volume Snapshot |
+| NETWORK | Private Network |
+| | Load Balancer |
+| | Public IPs |
+| CONTAINERS | Kubernetes |
+| | Private Registry |
+
+## 5. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Breadcrumb | Public Cloud / Project / Instances |
+| Titre | "Instances" |
+
+### Bouton principal
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "+ Créer une instance" |
+| Style | Primary #0050D7 |
+
+## 6. BARRE FILTRES
+| Propriété | Valeur |
+|-----------|--------|
+| Recherche | Input avec placeholder |
+
+## 7. DATAGRID
+| Colonne | Description |
+|---------|-------------|
+| Nom/ID | Nom + UUID tronqué |
+| Région | GRA11, SBG5, etc. |
+| Modèle | b2-15, c2-30, r2-60, etc. |
+| Image | Ubuntu, Debian, etc. |
+| IP publique(s) | Adresses IP masquées |
+| Statut | Badge Activée/Éteinte |
+| Facturation | Horaire/Mensuel |
+| Actions | Menu ⋮ |
+
+## 8. BADGES STATUT
+| Statut | Fond | Texte |
+|--------|------|-------|
+| Activée | #DEF7EC | #03543F |
+| Éteinte | #FEF3C7 | #92400E |
+
+## 9. MENU ACTIONS (⋮)
+| Option | Description |
+|--------|-------------|
+| Modifier | Modifier l'instance |
+| Éteindre | Stop instance |
+| Redémarrer à chaud | Soft reboot |
+| Redémarrer à froid | Hard reboot |
+| --- | Séparateur |
+| Mode rescue | Boot rescue |
+| Réinstaller | Reinstall OS |
+| Créer un backup | Create backup |
+| --- | Séparateur |
+| Supprimer | Delete instance (rouge) |
+
+## 10. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/instance - Liste instances
+- POST /cloud/project/{projectId}/instance - Créer
+- DELETE /cloud/project/{projectId}/instance/{id} - Supprimer
+- POST /cloud/project/{projectId}/instance/{id}/start - Démarrer
+- POST /cloud/project/{projectId}/instance/{id}/stop - Arrêter
+- POST /cloud/project/{projectId}/instance/{id}/reboot - Redémarrer
+
+

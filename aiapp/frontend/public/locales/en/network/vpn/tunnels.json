@@ -1,0 +1,43 @@
+{
+  "title": "VPN Tunnels",
+  "description": "Manage your VPN tunnels.",
+  "loading": "Loading...",
+  "empty": "No tunnels",
+  "create": "Create a tunnel",
+  "columns": {
+    "name": "Name",
+    "remoteIp": "Remote IP",
+    "remoteGateway": "Remote gateway",
+    "localSubnet": "Local subnet",
+    "remoteSubnet": "Remote subnet",
+    "subnets": "Subnets",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "up": "Connected",
+    "down": "Disconnected",
+    "connecting": "Connecting"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "restart": "Restart",
+    "create": "Create a tunnel"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a tunnel",
+      "name": "Tunnel name",
+      "remoteIp": "Remote IP",
+      "psk": "Pre-shared key",
+      "localSubnet": "Local subnet",
+      "remoteSubnet": "Remote subnet",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete tunnel",
+      "confirm": "Do you really want to delete this tunnel?"
+    }
+  }
+}

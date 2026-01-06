@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-error.svg
+Route: /license (modal: error)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Generic error modal for failed operations.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Error modal with:
+   - Red header
+   - Error icon (X in circle)
+   - Error message
+   - Error code reference
+   - Action buttons (Close, Retry)
+
+# MODAL STYLE
+- Header: bg-error (#FEE2E2), text-error (#DC2626)
+- Error icon with X symbol
+- Actionable retry option
+
+# ERROR CODES (examples)
+- ERR_BC_GENERATION_FAILED: Order generation failed
+- ERR_NETWORK_TIMEOUT: Network timeout
+- ERR_VALIDATION_FAILED: Validation error
+- ERR_PERMISSION_DENIED: Permission denied
+
+# USER ACTIONS
+- Close: Dismiss modal and return to previous state
+- Retry: Attempt the operation again
+
+================================================================================

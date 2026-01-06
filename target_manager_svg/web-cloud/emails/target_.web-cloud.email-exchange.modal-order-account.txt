@@ -1,0 +1,66 @@
+# Cahier des Charges : web-cloud/email-exchange - Modal Orderr des comptes
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Orderr des comptes Exchange supplémentaires
+- **Type** : Formulaire de Order
+- **Objectif** : Acheter des licences Exchange additionnelles
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Sélection type de compte (Standard/Basic)
+- Nombre de comptes
+- Durée d'engagement
+- Summary avec prix
+- Note
+- Boutons Annuler / Orderr
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur (550x490)
+- **OdsRadio** : Type de compte (cartes radio)
+- **OdsInput** : Quantité (number avec stepper)
+- **OdsSelect** : Durée d'engagement
+- **OdsCard** : Summary
+- **OdsText** : Note
+- **OdsButton** : Annuler, Orderr
+
+## 4. TITRE
+"Orderr des comptes Exchange"
+
+## 5. TYPES DE COMPTE
+| Type | Sélection | Description | Prix |
+|------|-----------|-------------|------|
+| Standard | ● (sélectionné) | 50 Go, Exchange complet | 4,00 €/mois HT |
+| Basic | ○ | 5 Go, webmail uniquement | 1,00 €/mois HT |
+
+## 6. QUANTITÉ ET DURÉE
+| Champ | Type | Valeur exemple |
+|-------|------|----------------|
+| Nombre de comptes | Number stepper | 5 |
+| Durée d'engagement | Select | 12 mois |
+
+## 7. OPTIONS DURÉE
+| Durée | Description |
+|-------|-------------|
+| 1 mois | Sans engagement |
+| 12 mois | Engagement annuel |
+| 24 mois | Engagement 2 ans |
+
+## 8. SUMMARY
+| Élément | Détail | Prix |
+|---------|--------|------|
+| 5 x Compte Standard | - | 20,00 €/mois |
+| **Total HT** | - | **20,00 €/mois** |
+
+## 9. NOTE
+"En cliquant sur Orderr, vous serez redirigé vers le bon de Order."
+
+## 10. BOUTONS
+| Bouton | Type | Action |
+|--------|------|--------|
+| Annuler | Secondaire | Ferme la modal |
+| Orderr | Primaire bleu | Redirige vers Order |
+
+## 11. APIS & ENDPOINTS
+- GET /email/exchange/{org}/service/{service}/orderableAccount : Types de comptes disponibles
+- POST /order/email/exchange/{org}/service/{service}/account : Créer bon de Order
+

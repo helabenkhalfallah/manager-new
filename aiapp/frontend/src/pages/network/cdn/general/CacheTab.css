@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK CDN GENERAL CACHETAB - Tab styles
+   ============================================================ */
+
+.cache-tab { padding: 0; }
+.cache-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.cache-tab .info-text { color: #666; }

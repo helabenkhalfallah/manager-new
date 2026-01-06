@@ -1,0 +1,19 @@
+{
+  "title": "Block Storage NetApp",
+  "description": "Gérez vos volumes de stockage NetApp.",
+  "loading": "Chargement...",
+  "empty": "Aucun service Block Storage NetApp",
+  "noService": {
+    "title": "Aucun service NetApp sélectionné"
+  },
+  "error": {
+    "loading": "Erreur lors du chargement"
+  },
+  "tabs": {
+    "general": "Informations générales",
+    "volumes": "Volumes",
+    "snapshots": "Snapshots",
+    "acl": "ACL",
+    "policies": "Politiques"
+  }
+}

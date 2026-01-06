@@ -1,0 +1,59 @@
+# Cahier des Charges : public-cloud/instances - Modal Stop
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal arrêt instance Public Cloud
+- **Contexte** : Public Cloud Instances
+- **Objectif** : Éteindre une instance (ressources toujours facturées)
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 600px |
+| Modal hauteur | 340px |
+| Overlay | rgba(0,0,0,0.5) |
+| Border radius | 12px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsText** : Titres et infos
+- **OdsMessage** : Bannière info
+- **OdsButton** : Annuler, Confirmer
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Éteindre votre instance" |
+| Bouton fermer | × |
+
+## 5. CONTENU
+| Propriété | Valeur |
+|-----------|--------|
+| Intro | "Vous allez éteindre votre instance {nom}." |
+
+### Bannière info
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | #DBEAFE |
+| Bordure | #3B82F6 |
+| Point 1 | "Les ressources dédiées sont toujours réservées (IP incluse)" |
+| Point 2 | "Vous pouvez redémarrer à tout moment" |
+| Point 3 | "Dans l'intervalle, vous êtes toujours facturé au même prix" |
+
+### Conseil
+| Propriété | Valeur |
+|-----------|--------|
+| Icône | 💡 |
+| Texte 1 | "Pour arrêter la facturation, utilisez l'option 'Suspendre'" |
+| Texte 2 | "qui libère les ressources tout en conservant l'IP." |
+| Couleur | #6B7280 |
+
+## 6. BOUTONS FOOTER
+| Bouton | Style | Largeur |
+|--------|-------|---------|
+| Annuler | Outline #E5E7EB | 100px |
+| Confirmer | Primary #0050D7 | 110px |
+
+## 7. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/instance/{instanceId}/stop - Arrêter
+
+

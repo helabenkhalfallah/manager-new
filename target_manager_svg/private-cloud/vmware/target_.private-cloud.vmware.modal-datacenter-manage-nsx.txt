@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-datacenter-manage-nsx.svg
+Route:   /private-cloud/vmware/{serviceName}/datacenter/{dc}/nsx/manage
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Page de modification/redimensionnement des noeuds NSX Edge pour un datacenter.
+Permet de passer d'une taille à une autre (upgrade/downgrade).
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Hosted Private Cloud actif)
+2. NAV2 - VMware actif
+3. LEFT PANEL
+   - Recherche
+   - Service sélectionné
+4. RIGHT PANEL
+   - Lien retour
+   - Titre "Modifier les noeuds NSX Edge"
+   - Description tarification
+   - Bannière info ressources
+   - Cartes de sélection taille (Medium, Large, Extra Large)
+   - Boutons action
+
+# CARTES NSX EDGE
+| Taille | vCPU | RAM | Disk | Usage | État |
+|--------|------|-----|------|-------|------|
+| Medium | 4 | 8 Go | 200 Go | L2-L4, < 2 Gbits/s | Current |
+| Large | 8 | 32 Go | 200 Go | L7, 2-10 Gbits/s | Selected |
+| Extra Large | 16 | 64 Go | 200 Go | BGP avancé | Available |
+
+# INTERACTIONS
+- Clic carte → Sélection taille cible
+- Clic "Confirmer" → PUT API + redirection
+- Clic "Annuler" → Retour page précédente
+- Cartes grisées si ressources insuffisantes
+
+# PRÉREQUIS
+- Ressources CPU, RAM et stockage suffisantes dans le VDC
+- Pas d'opération en cours sur le NSX Edge
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge → configuration actuelle
+- PUT /dedicatedCloud/{sn}/datacenter/{dc}/nsxEdge/resize → redimensionner
+
+================================================================================

@@ -1,0 +1,60 @@
+# Cahier des Charges : home/billing - Modal alerte de balance
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal configuration
+- **Contexte** : Page account prepaid
+- **Objectif** : Configurer l'alerte de balance bas
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 500px |
+| Modal hauteur | 330px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsInput** : Seuil d'alerte
+- **OdsToggle** : Activer/désactiver alerte
+- **OdsButton** : Cancel, Save
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Icône | 🔔 |
+| Titre | "Configurer l'alerte de balance" |
+
+## 5. DESCRIPTION
+| Élément | Description |
+|---------|-------------|
+| Texte | "Recevez une notification lorsque le balance de votre account prepaid descend sous un certain seuil." |
+
+## 6. CHAMP SEUIL
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Seuil d'alerte" |
+| Type | Input numérique |
+| Suffixe | € |
+| Valeur par défaut | 50,00 |
+
+## 7. INFOS CONTEXTUELLES
+| Info | Description |
+|------|-------------|
+| Balance actuel | Affichage du balance courant |
+| Alerte actuelle | Seuil configuré |
+
+## 8. TOGGLE ACTIVATION
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Activer l'alerte par email" |
+| État par défaut | ON |
+
+## 9. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Ferme modal |
+| Save | Primary | Sauvegarde configuration |
+
+## 10. APIS & ENDPOINTS
+- GET /me/fidelityAccount/alert - Configuration alerte actuelle
+- PUT /me/fidelityAccount/alert - Edit alerte
+

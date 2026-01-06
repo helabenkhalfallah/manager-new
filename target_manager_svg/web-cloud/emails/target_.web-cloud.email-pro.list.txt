@@ -1,0 +1,91 @@
+# Cahier des Charges : web-cloud/email-pro - Liste services
+
+## 1. RESUME EXECUTIF
+
+### Perimetre
+Liste de tous les services Email Pro du compte.
+
+### Objectif fonctionnel
+- Voir tous les services Email Pro
+- Rechercher un service
+- Orderr un nouveau service
+
+---
+
+## 2. LAYOUT
+
+### Structure page avec bouton Order + recherche + tableau
+
+---
+
+## 3. COMPOSANTS UI
+
+### Bouton Order
+| Element | Description |
+|---------|-------------|
+| Type | Primary |
+| Texte | + Orderr Email Pro |
+
+### Barre recherche
+| Element | Description |
+|---------|-------------|
+| Type | Input text |
+| Placeholder | Rechercher un service... |
+| Icone | Loupe |
+
+### Tableau services
+| Colonne | Description |
+|---------|-------------|
+| Service | Nom du service (lien) |
+| Domain principal | Domain associe |
+| Comptes | X / Y utilises |
+| Espace utilise | X.X Go / Y Go |
+| Statut | Badge Actif |
+| Actions | Menu ⋮ |
+
+---
+
+## 4. APIS & DONNEES
+
+### Endpoints
+```
+GET /email/pro
+GET /email/pro/{service}
+```
+
+### Modele
+```typescript
+interface EmailProListItem {
+  service: string;
+  domain: string;
+  currentAccounts: number;
+  maxAccounts: number;
+  currentUsage: number;
+  maxQuota: number;
+  state: string;
+}
+```
+
+---
+
+## 5. TRADUCTIONS (i18n)
+
+```json
+{
+  "email_pro_list_title": "Mes services Email Pro",
+  "email_pro_list_order": "Orderr Email Pro",
+  "email_pro_list_search": "Rechercher un service...",
+  "email_pro_list_col_service": "Service",
+  "email_pro_list_col_domain": "Domain principal",
+  "email_pro_list_col_accounts": "Comptes",
+  "email_pro_list_col_space": "Espace utilise"
+}
+```
+
+---
+
+## 6. REGLES METIER
+
+- Un compte peut Refund plusieurs services Email Pro
+- Chaque service a un Domain principal
+- Order via processus order OVH

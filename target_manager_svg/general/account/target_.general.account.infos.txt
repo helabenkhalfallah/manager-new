@@ -1,0 +1,45 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.infos.svg
+Route:   /general/account/profile/identity/infos
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| Jean                  | GET /me → firstname             |
+| DUPONT                | GET /me → name                  |
+| jean.dupont@email.com | GET /me → email                 |
+| +33 6 12 34 56 78     | GET /me → phone                 |
+| French                | GET /me → language              |
+| new@email.com         | GET /me/task/emailChange → newEmail |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: [Identite*]
+4. RIGHT PANEL
+   - Header: Personal information
+   - NAV4: [Information*] [Address] [Password]
+   - Info banner (if email change pending)
+   - Form: First name, Last name, Email, Phone, Language
+   - Buttons: Cancel / Save
+
+INTERACTIONS
+- Got token → Go to email validation page
+- Resend → POST /me/task/emailChange/resend
+- Save → PUT /me
+- Cancel → Reset form
+
+API ENDPOINTS
+- GET /me - Get user info
+- PUT /me - Update user info
+- GET /me/task/emailChange - Check pending email change
+
+================================================================================

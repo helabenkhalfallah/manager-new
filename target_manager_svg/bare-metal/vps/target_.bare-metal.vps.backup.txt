@@ -1,0 +1,84 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.backup.svg
+Route:   /bare-metal/vps/{serviceName}/backup
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| vps-abc123.vps.ovh.net   | GET /vps → serviceName                        |
+| Enabled                  | GET /vps/{sn}/automatedBackup → state         |
+| 2.00 € excl. VAT/month   | → price                                       |
+| 7 restore points         | → maxNb                                       |
+| Daily                    | → schedule.frequency                          |
+| 03:00 (UTC+1)            | → schedule.time                               |
+| 2025-12-27 03:00         | → lastBackupDate                              |
+| 15.2 GB                  | GET /vps/{sn}/automatedBackup/restorePoints → size |
+| Available                | → status                                      |
+
+================================================================================
+
+# PAGE STRUCTURE
+
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (VPS active)
+3. LEFT PANEL
+   - Search
+   - VPS list with selection
+4. RIGHT PANEL
+   - Title: VPS service name
+   - NAV4 tabs: General | Snapshots | Automated Backup* | Reinstall | Monitoring
+   - Cards row: Option + Schedule
+   - Restore points table
+
+# OPTION CARD
+
+| Field      | Description                    |
+|------------|--------------------------------|
+| Status     | Badge: Enabled (green)         |
+| Toggle     | Enable/disable automated backup|
+| Price      | Monthly cost excl. VAT         |
+| Retention  | Number of restore points kept  |
+
+# SCHEDULE CARD
+
+| Field       | Description                   |
+|-------------|-------------------------------|
+| Frequency   | Daily, Weekly, etc.           |
+| Time        | Backup time with timezone     |
+| Last backup | Date of most recent backup    |
+
+# RESTORE POINTS TABLE
+
+| Column  | Description                        |
+|---------|------------------------------------|
+| Date    | Backup creation date/time          |
+| Size    | Backup size in GB                  |
+| Status  | Badge: Available (green)           |
+| Actions | Restore | Mount links              |
+
+# INTERACTIONS
+
+- Click toggle → Enable/disable automated backup
+- Click "Restore" → Open restore confirmation modal
+- Click "Mount" → Mount backup for file-level recovery
+- Click NAV4 tab → Switch to different section
+
+# API ENDPOINTS
+
+GET /vps/{serviceName}/automatedBackup
+  → Get automated backup configuration
+
+PUT /vps/{serviceName}/automatedBackup
+  → Enable/disable automated backup
+
+GET /vps/{serviceName}/automatedBackup/restorePoints
+  → List available restore points
+
+POST /vps/{serviceName}/automatedBackup/restore
+  → Restore from a backup point
+
+================================================================================

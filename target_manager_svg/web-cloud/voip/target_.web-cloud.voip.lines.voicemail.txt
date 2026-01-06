@@ -1,0 +1,70 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.voicemail.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}/voicemail
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033912345678         | Route param {serviceName}                     |
+| Poste Direction       | GET /telephony/{ba}/line/{sn} → description   |
+| Activé                | GET /telephony/{ba}/line/{sn}/voicemail → active |
+| ••••••                | GET /telephony/{ba}/line/{sn}/voicemail → password (masqué) |
+| 30/12/2025 14:32      | GET /telephony/{ba}/voicemail/{vm}/directories → datetime |
+| +33 6 12 34 56 78     | voicemail directories → caller                |
+| 0:45                  | voicemail directories → duration (seconds → mm:ss) |
+| Nouveau/Lu            | voicemail directories → status                |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Email
+   - NAV3: General | Phone | Calls | Transferts | [Email] | Consommation | Options
+   - NAV4: [Options] | Messages | Annonce
+   - Cards config: Email par défaut | Mot de passe | Configuration
+   - Table messages récents
+   - Pagination + lien "Voir tous"
+   - Bannière info access
+
+# ÉTATS MESSAGES
+| État     | Badge Color | Description            |
+|----------|-------------|------------------------|
+| Nouveau  | #DBEAFE     | Message non écouté     |
+| Lu       | #DEF7EC     | Message écouté         |
+
+# INTERACTIONS
+- Clic NAV4 sous-tab → Navigation Options/Messages/Annonce
+- Clic "Edit →" → Modal modification config
+- Clic "▶ Écouter" → Lecture message audio
+- Clic "📥 Télécharger" → Téléloading fichier audio
+- Clic "🗑️" → Deletion message
+- Clic "Voir tous →" → Liste complète messages
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}/voicemail                    → Config email
+PUT /telephony/{ba}/line/{sn}/voicemail                    → Edit config
+GET /telephony/{ba}/voicemail/{vm}/directories             → Liste messages
+GET /telephony/{ba}/voicemail/{vm}/directories/{id}/download → Télécharger
+DELETE /telephony/{ba}/voicemail/{vm}/directories/{id}     → Delete
+POST /telephony/{ba}/line/{sn}/voicemail/changePassword    → Changer MDP
+
+# CONFIG MESSAGERIE (API)
+| Champ              | Type    | Description                    |
+|--------------------|---------|--------------------------------|
+| active             | boolean | Email activée             |
+| audioFormat        | string  | Format audio (wav, mp3)        |
+| doNotRecord        | boolean | Ne pas save             |
+| forcePassword      | boolean | Forcer mot de passe            |
+| fromEmail          | string  | Email émetteur notifications   |
+| fromEmailCustom    | string  | Email personnalisé             |
+| keepMessage        | boolean | Garder messages après écoute   |
+| redirectionEmails  | array   | Emails de redirection          |
+
+================================================================================

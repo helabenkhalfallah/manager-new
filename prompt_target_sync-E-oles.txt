@@ -1,0 +1,15 @@
+E) verifier: syncroniser / changer l'arbo de repertoires du new_manager avec l'arbo NAV1.NAV2.NAV3.NAV4 sur l'arbo de prompt_target.NAV1.NAV2.txt
+    8) quand il n'y a plus de fichier TODO à effectuer, on passe en verification
+       cd /home/ubuntu/aiapp/frontend; npm run build:dev; puis detecter les eventuels erreurs de compilation.
+       fixer les erreurs qui doivent venir des mauvais repertoires d'import.
+       tu peux retrouver l'ancien repertoire de chaque fichier dans action-code/todo/sync-arbo-global-current-files.txt
+       et tu as action-code/todo/sync-arbo-done*.txt pour savoir ce qui a été fait.
+       finir la tache 8) ENTIEREMENT avant de passer à la tache 9)
+    9) quand tout le code compile et il n'y a plus d'erreurs
+       lire l'arbo du new_manager actuel: find aiapp/frontend/src/pages/ aiapp/frontend/public/locales/ -type d
+       write action-code/todo/sync-arbo-global.new.txt
+       finir la tache 9) ENTIEREMENT avant de passer à la tache 10)
+    10) comparer action-code/todo/sync-arbo-global.target.txt et action-code/todo/sync-arbo-global.new.txt
+       pour detecter les incoherences de repertoires entre les 2. normalement, on devrait avoir 0 differences
+    AUCUN SCRIPT BASH PYTHON NE EST PAS AUTORISE. tout doit se faire avec l'aide de LLM.
+    AUCUNE HALUCINATION !

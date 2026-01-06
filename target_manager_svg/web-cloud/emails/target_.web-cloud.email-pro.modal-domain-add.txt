@@ -1,0 +1,59 @@
+# Cahier des Charges : web-cloud/email-pro - Modal Ajouter un Domain
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Assistant d'ajout de Domain Email Pro
+- **Type** : Modal formulaire multi-étapes
+- **Objectif** : Associer un Domain au service Email Pro
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Indicateur d'étape
+- Sélection source Domain (radio)
+- Select Domain OVH ou input externe
+- Type de configuration (radio)
+- Boutons Annuler / Suivant
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur (500x390)
+- **OdsText** : Indicateur étape
+- **OdsRadio** : Source Domain, type config
+- **OdsSelect** : Domain OVH
+- **OdsInput** : Domain externe
+- **OdsButton** : Annuler, Suivant
+
+## 4. TITRE
+"Ajouter un Domain"
+
+## 5. INDICATEUR D'ÉTAPE
+"Étape 1/2 - Sélection du Domain"
+
+## 6. SOURCE DU DOMAIN
+| Option | Description | État |
+|--------|-------------|------|
+| ○ Domain OVHcloud | Domain géré par OVH | Sélectionné |
+| ○ Domain externe | Non géré par OVHcloud | - |
+
+## 7. SÉLECTION DOMAIN OVH
+| Composant | Description |
+|-----------|-------------|
+| OdsSelect | Liste des Domains disponibles |
+| Exemple | example.com ▼ |
+
+## 8. TYPE DE CONFIGURATION
+| Option | Description | Recommandé |
+|--------|-------------|------------|
+| ○ Autoritatif | OVH gère tous les emails | Oui |
+| ○ Non autoritatif | Coexistence avec autre serveur | Non |
+
+## 9. BOUTONS
+| Bouton | Type | Action |
+|--------|------|--------|
+| Annuler | Secondaire | Ferme la modal |
+| Suivant | Primaire bleu | Passe à l'étape 2 |
+
+## 10. APIS & ENDPOINTS
+- GET /domain : Lister Domains OVH
+- POST /email/pro/{service}/domain : Ajouter Domain
+  - name: string
+  - type: "authoritative" | "nonAuthoritative"
+

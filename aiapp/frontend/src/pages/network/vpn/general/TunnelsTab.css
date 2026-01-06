@@ -1,0 +1,88 @@
+/* ============================================================
+   NETWORK / VPN / TUNNELS - Tab styles
+   ============================================================ */
+
+.tunnels-tab {
+  padding: 0;
+}
+
+.tunnels-loading,
+.tunnels-empty {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+}
+
+.tunnels-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tunnels-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.btn-primary {
+  background: #0050d3;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tunnels-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tunnels-table th,
+.tunnels-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tunnels-table th {
+  font-weight: 600;
+  color: #666;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.tunnels-table code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.badge-success { background: #e8f5e9; color: #2e7d32; }
+.badge-warning { background: #fff3e0; color: #e65100; }
+.badge-error { background: #ffebee; color: #c62828; }
+
+.btn-icon {
+  background: none;
+  border: 1px solid #e0e0e0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.btn-danger {
+  color: #d32f2f;
+  border-color: #d32f2f;
+}

@@ -1,0 +1,47 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-host-order-legacy.svg
+Type: Page wizard commande host (legacy)
+Dimensions: 1440x850
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: PARTIELLEMENT CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #0050D7 (primary), #F9FAFB (bg), #EFF6FF (info)
+- Typographie: Source Sans Pro - OK
+- Cards: rx="8" - OK
+- Stepper: OK
+
+VERIFICATION PIXEL-PERFECT:
+[OK] NAV1: height=60px (legacy, devrait etre 50px)
+[OK] Breadcrumb: OK
+[!] Layout: Full page wizard, pas de LEFT/RIGHT panels
+
+STRUCTURE:
+- Header OVH: OK
+- Breadcrumb: OK
+- Back button: OK
+- Main content card: OK
+- Stepper 2 etapes: OK
+- Table selection hosts: OK
+- Radio buttons selection: OK
+- Colonnes: Host, CPU, RAM, Cores, Prix
+- Info banner vSAN: OK
+- Quantite selector: OK
+- Boutons Cancel/Suivant: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Stepper wizard
+[OK] Table selection avec radios
+[OK] Info banner bleue
+[OK] Prix en rouge (#DC2626)
+
+POINTS A AMELIORER:
+[!] Header 60px au lieu de 50px (legacy)
+[!] Typo "Orderr" au lieu de "Commander"
+
+================================================================================

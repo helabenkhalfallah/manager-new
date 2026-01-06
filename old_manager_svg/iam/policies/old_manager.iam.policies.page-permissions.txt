@@ -1,0 +1,122 @@
+# Cahier des Charges : iam/policies - Page Permissions
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page constructeur de permissions
+- **Contexte** : IAM Policies
+- **Objectif** : Créer des règles de permission granulaires
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1100px |
+| Page hauteur | 650px |
+| Background | #F9FAFB |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et labels
+- **OdsInput** : Filtre recherche
+- **OdsCard** : Panneaux (3 colonnes)
+- **OdsCheckbox** : Sélection ressources/actions
+- **Terminal** : Aperçu règle JSON
+- **OdsButton** : Ajouter règle
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Constructeur de permissions" |
+| Description | "Créez des règles de permission granulaires." |
+
+## 5. PANNEAU SERVICES (colonne 1)
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 350px |
+| Hauteur | 520px |
+| Titre | "Services disponibles" |
+
+### Filtre
+| Propriété | Valeur |
+|-----------|--------|
+| Placeholder | "🔍 Filtrer les services..." |
+
+### Liste services
+| Élément | Description |
+|---------|-------------|
+| Icône | Emoji représentatif |
+| Nom | Nom du service |
+| Chevron | › à droite |
+
+### Services exemples
+| Service | Icône |
+|---------|-------|
+| publicCloud | ☁️ |
+| domain | 🌐 |
+| dedicatedServer | 🖥️ |
+| billing | 💰 |
+| iam | 🔐 |
+| vps | 📦 |
+| email | 📧 |
+
+### Style sélectionné
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | #EFF6FF |
+| Texte | #0050D7 |
+
+## 6. PANNEAU RESSOURCES (colonne 2)
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 350px |
+| Hauteur | 520px |
+| Titre | "Ressources: {serviceName}" |
+
+### Liste ressources (checkboxes)
+| Ressource | Description |
+|-----------|-------------|
+| instance | Instances VM |
+| volume | Volumes Storage |
+| network | Networkx |
+| snapshot | Snapshots |
+| image | Images |
+| sshkey | Clés SSH |
+| kubernetes | Clusters K8s |
+| database | Bases de données |
+
+## 7. PANNEAU ACTIONS (colonne 3)
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 300px |
+| Hauteur | 520px |
+| Titre | "Actions" |
+
+### Actions disponibles
+| Action | Description |
+|--------|-------------|
+| get | Lire |
+| list | Lister |
+| create | Créer |
+| update | Modifier |
+| delete | Supprimer |
+| * | Toutes |
+
+## 8. APERÇU RÈGLE
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Règle générée" |
+| Largeur | 260px |
+| Hauteur | 80px |
+| Background | #1F2937 |
+| Police | Monospace 10px |
+
+## 9. BOUTON AJOUTER
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "+ Ajouter la règle" |
+| Largeur | 260px |
+| Style | Primary #0050D7 |
+
+## 10. APIS & ENDPOINTS
+- GET /me/iam/catalog/services - Liste services
+- GET /me/iam/catalog/services/{service}/resources - Ressources
+- GET /me/iam/catalog/services/{service}/actions - Actions
+
+

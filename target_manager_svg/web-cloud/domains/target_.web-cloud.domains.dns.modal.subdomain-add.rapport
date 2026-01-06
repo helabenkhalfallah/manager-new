@@ -1,0 +1,54 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.subdomain-add.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (form dialog)
+--------------------------------------------------------------------------------
+This SVG represents a subdomain creation modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 220)
+[OK] Modal dimensions: 600x460px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Add un sous-domain" (line 36)
+- Info banner explaining subdomain purpose (bg-info)
+- Subdomain name input with domain suffix
+- IP address input field
+- Quick options buttons (Hosting OVH, Serveur dedie, VPS OVH)
+- DNS record preview
+- Footer: Cancel + Add buttons
+
+FORM VALIDATION INDICATORS:
+--------------------------------------------------------------------------------
+[OK] Required field markers (text-error asterisk)
+[OK] Helper text for character restrictions
+[OK] Preview of generated DNS record
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Info banner: bg-info (#DBEAFE), text-info (#1E40AF)
+[OK] Input styles: input-border, input-addon
+[OK] Text colors: text-dark, text-muted, text-primary, text-error
+
+VERDICT: CONFORME (Modal/Form type)
+================================================================================

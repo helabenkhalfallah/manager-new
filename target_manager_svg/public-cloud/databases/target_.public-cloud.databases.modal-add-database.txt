@@ -1,0 +1,44 @@
+# Cahier des Charges : public-cloud/databases - Modal Create base de données
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Create une base de données
+- **Type** : Modal formulaire
+- **Objectif** : Add une base de données au service
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 450x220px
+- Header avec titre et description
+- Formulaire avec 1 champ
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom de la base de données
+- **OdsButton** : Cancel, Create la base de données
+
+## 4. TITRE
+"Create une base de données"
+
+## 5. DESCRIPTION
+"Add une base de données à votre service"
+
+## 6. CHAMPS DU FORMULAIRE
+| Champ | Type | Placeholder | Requis |
+|-------|------|-------------|--------|
+| Nom de la base de données | Input | my_database | Oui |
+
+### Validation
+- Caractères alphanumériques et underscores
+- Longueur maximale selon l'engine
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Create la base de données | Primary | Droite | POST database |
+
+## 8. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/database/{engine}/{serviceId}/database
+  - Body: { name }
+  - Create une base de données

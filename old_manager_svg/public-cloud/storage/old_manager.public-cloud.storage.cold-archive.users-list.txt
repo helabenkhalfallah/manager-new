@@ -1,0 +1,69 @@
+# Cahier des Charges : public-cloud/cold-archive - Gestion Users S3
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Cold Archive - Gestion des credentials Object Storage
+- **Type** : Page listing
+- **Objectif** : Gérer les Users S3 pour Cold Archive
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec "Users S3" actif
+- Titre et description
+- Bouton ajouter User
+- Barre recherche/filtres
+- Tableau des Users
+- ActionMenu ouvert avec dropdown
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsButton** : "+ Ajouter un User" (primaire)
+- **OdsButton** : Refresh (↻) (outline)
+- **OdsInput** : Recherche
+- **OdsButton** : "Filtrer" (outline)
+- **OdsTable** : Liste des Users
+- **OdsActionMenu** : Actions par User
+
+## 4. TITRE
+"Gestion des credentials Object Storage"
+
+## 5. DESCRIPTION
+"Dans cette section, vous pouvez ajouter un nouvel User Object Storage, obtenir votre clé d'accès et votre clé secrète, et gérer les politiques d'accès."
+
+## 6. TABLEAU USERS
+### Colonnes
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Nom d'User | Texte | Identifiant User |
+| Date de création | Date | Format: JJ/MM/AAAA HH:MM |
+| Description | Texte | Description de l'User |
+| Clé d'accès | Monospace | Access Key (tronquée) |
+| Actions | Menu ⋮ | ActionMenu |
+
+### Données exemple
+| Nom | Date création | Description | Clé d'accès |
+|-----|---------------|-------------|-------------|
+| user-s3-abc123 | 27/12/2024 14:30 | Cold Archive User | AKIAIOSFODNN7EXAMPLE |
+| backup-user-xyz | 15/11/2024 09:15 | Backup automation | BKIAIOSFODNN8BACKUP |
+| archive-reader | 01/10/2024 11:00 | Read-only access | CKIAIOSFODNN9READER |
+
+## 7. ACTION MENU (ouvert)
+| Action | Type |
+|--------|------|
+| Importer une politique d'accès (JSON) | Standard |
+| Télécharger la politique d'accès (JSON) | Standard |
+| Télécharger le fichier rclone | Standard |
+| Voir la clé secrète | Standard |
+| Supprimer | Danger (rouge) |
+
+## 8. PAGINATION
+"1-3 sur 3 résultats"
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/user
+  - Liste des Users S3
+- POST /cloud/project/{projectId}/user
+  - Créer un User
+- GET /cloud/project/{projectId}/user/{userId}/s3Credentials
+  - Récupérer les credentials S3
+- DELETE /cloud/project/{projectId}/user/{userId}
+  - Supprimer un User

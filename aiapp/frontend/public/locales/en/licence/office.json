@@ -1,0 +1,94 @@
+{
+  "title": "Office 365 License",
+  "description": "Manage your Microsoft 365 licenses.",
+  "loading": "Loading...",
+  "fields": {
+    "plan": "Plan",
+    "users": "Users",
+    "maxUsers": "Max users"
+  },
+  "tabs": {
+    "general": "Information",
+    "users": "Users"
+  },
+  "plans": {
+    "business": "Business",
+    "businessBasic": "Business Basic",
+    "businessStandard": "Business Standard",
+    "businessPremium": "Business Premium",
+    "enterprise": "Enterprise"
+  },
+  "users": {
+    "title": "Users",
+    "add": "Add a user",
+    "empty": "No users",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    }
+  },
+  "orderModal": {
+    "title": "Order Office 365 License",
+    "fields": {
+      "plan": "Plan",
+      "users": "Number of users"
+    },
+    "submit": "Order"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "adding": "Adding...",
+    "creating": "Creating..."
+  },
+  "addUser": {
+    "title": "Add a user",
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "licenseType": "License type"
+    },
+    "placeholders": {
+      "firstName": "Enter first name",
+      "lastName": "Enter last name",
+      "email": "user@domain.com"
+    },
+    "hints": {
+      "email": "This email will be used for login"
+    },
+    "errors": {
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
+      "emailInvalid": "Invalid email address",
+      "generic": "An error occurred"
+    },
+    "submit": "Add user"
+  },
+  "createTenant": {
+    "title": "Create a tenant",
+    "fields": {
+      "tenantName": "Tenant name",
+      "adminEmail": "Admin email",
+      "plan": "Plan"
+    },
+    "placeholders": {
+      "tenantName": "my-company",
+      "adminEmail": "admin@domain.com"
+    },
+    "hints": {
+      "tenantName": "Choose a unique name for your tenant",
+      "adminEmail": "Email of the first administrator"
+    },
+    "errors": {
+      "tenantNameRequired": "Tenant name is required",
+      "adminEmailInvalid": "Invalid admin email",
+      "generic": "An error occurred"
+    },
+    "submit": "Create tenant"
+  }
+}

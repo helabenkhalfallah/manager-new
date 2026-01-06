@@ -1,0 +1,82 @@
+{
+  "title": "Public Cloud",
+  "subtitle": "Gérez votre infrastructure cloud",
+  "description": "Gérez vos ressources Public Cloud.",
+  "loading": "Chargement...",
+  "selectProject": "Sélectionnez un projet",
+  "noProjects": "Aucun projet",
+  "createProject": "Créer un projet",
+  "tabs": {
+    "compute": "Compute",
+    "storage": "Stockage",
+    "network": "Réseau",
+    "containers": "Containers",
+    "databases": "Bases de données",
+    "aiMl": "IA & ML"
+  },
+  "common": {
+    "region": "Région",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "cards": {
+    "instances": {
+      "title": "Instances",
+      "description": "Machines virtuelles dans le cloud"
+    },
+    "projects": {
+      "title": "Projets",
+      "description": "Gérez vos projets Public Cloud"
+    },
+    "storage": {
+      "title": "Stockage",
+      "description": "Stockage bloc, objet et archive"
+    },
+    "blockStorage": {
+      "title": "Block Storage",
+      "description": "Volumes bloc haute performance"
+    },
+    "objectStorage": {
+      "title": "Object Storage",
+      "description": "Stockage objet compatible S3"
+    },
+    "network": {
+      "title": "Réseau",
+      "description": "Réseaux privés, IPs flottantes, load balancers"
+    },
+    "containers": {
+      "title": "Containers",
+      "description": "Kubernetes, registre, serverless"
+    },
+    "kubernetes": {
+      "title": "Kubernetes",
+      "description": "Clusters Kubernetes managés"
+    },
+    "registry": {
+      "title": "Container Registry",
+      "description": "Registre Docker privé"
+    },
+    "databases": {
+      "title": "Bases de données",
+      "description": "Bases de données managées"
+    },
+    "ai": {
+      "title": "IA & Machine Learning",
+      "description": "Services IA et ML"
+    },
+    "aiMl": {
+      "title": "IA & ML",
+      "description": "Notebooks, entraînement, inférence"
+    }
+  },
+  "quicklinks": {
+    "title": "Accès rapide",
+    "instances": "Instances",
+    "storage": "Stockage",
+    "network": "Réseau",
+    "kubernetes": "Kubernetes",
+    "compute": "Compute",
+    "containers": "Containers",
+    "databases": "Bases de données"
+  }
+}

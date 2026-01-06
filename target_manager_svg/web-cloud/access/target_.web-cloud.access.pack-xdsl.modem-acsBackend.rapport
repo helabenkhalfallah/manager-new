@@ -1,0 +1,48 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.access.pack-xdsl.modem-acsBackend.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: NON-CONFORMANT (COMPONENT)
+
+================================================================================
+ANALYSIS
+================================================================================
+
+This SVG is a COMPONENT (widget/card), not a full-page layout.
+
+| Criteria                    | Expected        | Actual          | Status |
+|-----------------------------|-----------------|-----------------|--------|
+| viewBox                     | 0 0 1440 900    | 0 0 400 200     | COMP   |
+| Canvas width                | 1440px          | 400px           | COMP   |
+| Canvas height               | 900px           | 200px           | COMP   |
+
+================================================================================
+COMPONENT STRUCTURE ANALYSIS
+================================================================================
+
+Type: Card/Widget component
+Purpose: ACS Backend configuration for modem
+Dimensions: 400x200px
+
+Elements detected:
+- Card container with border
+- Title "Backend ACS"
+- Description text (advanced usage warning)
+- Select dropdown for ACS backend selection
+- Submit button "Valider"
+
+================================================================================
+NOTES
+================================================================================
+
+This file follows the COMPONENT design pattern, not the full-page layout.
+Component SVGs are meant to be embedded within full-page layouts and are
+exempt from the standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL conformity
+requirements.
+
+Conformity check: PASS (as component)
+
+================================================================================

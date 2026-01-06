@@ -1,0 +1,52 @@
+{
+  "title": "Container Registry",
+  "description": "Registres de conteneurs privés.",
+  "loading": "Chargement...",
+  "empty": "Aucun registry",
+  "create": "Créer un registry",
+  "columns": {
+    "name": "Nom",
+    "region": "Région",
+    "size": "Taille",
+    "images": "Images",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "table": {
+    "name": "Nom",
+    "region": "Région",
+    "url": "URL",
+    "size": "Taille",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "ready": "Prêt",
+    "creating": "Création",
+    "error": "Erreur"
+  },
+  "actions": {
+    "create": "Créer un registry",
+    "credentials": "Credentials",
+    "browse": "Parcourir",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un registry",
+      "name": "Nom du registry",
+      "region": "Région",
+      "plan": "Plan",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le registry",
+      "confirm": "Voulez-vous vraiment supprimer ce registry ?",
+      "warning": "Toutes les images seront perdues."
+    }
+  },
+  "empty": {
+    "message": "Aucun registry de conteneurs trouvé",
+    "description": "Créez votre premier registry pour stocker des images de conteneurs."
+  }
+}

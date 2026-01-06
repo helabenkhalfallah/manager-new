@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-quota-order.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Wizard (quota order - full page overlay)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 1440 900" (1440x900)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: CONFORME - Correct dimensions
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=50px, y=0, fill=#000E9C)
+  [OK] Height: 50px
+  [OK] Position: y=0
+  [OK] Background: #000E9C
+  [OK] Active item: "Bare Metal Cloud" with white indicator
+- NAV2 (Section): Present (height=40px, y=50, fill=#FFFFFF)
+  [OK] Height: 40px
+  [OK] Position: y=50
+  [OK] Border-bottom: y=89
+  [OK] Active item: "CDN" with #0050D7 indicator
+- Modal Overlay: Present (full page rgba(0,0,0,0.5))
+- Modal Container: 800x500 at translate(320, 180)
+
+MODAL SPECIFICATIONS:
+- Width: 800px
+- Height: 500px
+- Position: Centered (x=320, y=180)
+- Header: Blue accent bar (4px #0050D7)
+  - Title: "Orderr du quota supplementaire"
+  - Close button (x)
+- Stepper: 3 steps
+  - Step 1: "Choix du quota" (active #0050D7)
+  - Step 2: "Confirmation" (inactive)
+  - Step 3: "Bon de Order" (inactive)
+- Content: Radio options for quota (100Go to 10To)
+- Info text: Quota validity explanation
+- Buttons: Annuler + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] NAV2 background: #FFFFFF
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal background: #FFFFFF
+[OK] Primary accent: #0050D7
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB
+[OK] Radio selected: #0050D7
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Full page modal wizard)
+- Full page layout with NAV1/NAV2 visible behind overlay
+- Modal centered properly
+- Design tokens correctly applied
+================================================================================

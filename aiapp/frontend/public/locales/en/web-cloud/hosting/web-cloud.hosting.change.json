@@ -1,0 +1,33 @@
+{
+  "title": "Change offer",
+  "description": "Modify your hosting plan.",
+  "loading": "Loading...",
+  "currentOffer": "Current offer",
+  "selectOffer": "Select a new offer",
+  "noOffers": "No offers available",
+  "select": "Select",
+  "offers": {
+    "starter": "Starter",
+    "perso": "Perso",
+    "pro": "Pro",
+    "performance": "Performance"
+  },
+  "features": {
+    "diskSpace": "Disk space",
+    "domains": "Domains",
+    "databases": "Databases",
+    "emails": "Emails"
+  },
+  "price": {
+    "monthly": "per month",
+    "yearly": "per year"
+  },
+  "actions": {
+    "upgrade": "Switch to this offer",
+    "downgrade": "Downgrade",
+    "cancel": "Cancel"
+  },
+  "warnings": {
+    "downgrade": "Warning: downgrading may result in data loss if you exceed the limits of the new offer."
+  }
+}

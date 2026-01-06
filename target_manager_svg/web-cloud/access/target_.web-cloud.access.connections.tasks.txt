@@ -1,0 +1,88 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.tasks.svg
+Route:   /web-cloud/access/connections/{id}/tasks
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| #12345                   | GET /tasks → tasks[].id                          |
+| 30/12/2024 15:30         | → tasks[].date                                   |
+| Mise à jour firmware     | → tasks[].type                                   |
+| Mise à jour modem...     | → tasks[].description                            |
+| En cours                 | → tasks[].status                                 |
+| 24 tasks                | → total                                          |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Section (Access actif)
+3. LEFT PANEL - Liste connexions
+4. RIGHT PANEL
+   - Header: Nom connexion
+   - NAV3: 7 tabs (Tasks actif)
+   - Contenu:
+     - TOOLBAR:
+       - Bouton refresh
+       - Recherche
+       - Filtre statut
+     - HISTORIQUE DES TÂCHES (table):
+       - ID
+       - Date
+       - Type
+       - Description
+       - Statut
+       - Actions (Details/Réessayer)
+       - Pagination
+
+# TYPES DE TÂCHES
+- Mise à jour firmware
+- Configuration WiFi
+- Configuration DHCP
+- Configuration NAT
+- Redémarrage modem
+- Diagnostic line
+- Backup config
+- Restauration config
+- Maintenance planifiée
+
+# STATUTS TÂCHE
+- Planifié: Task programmée (bleu)
+- En cours: Exécution en cours (jaune)
+- Terminé: Success (vert)
+- Échec: Error (rouge)
+- Annulé: Annulé par l'user (gris)
+
+# FILTRES DISPONIBLES
+- Tous
+- En cours
+- Terminé
+- Échec
+- Planifié
+
+# INTERACTIONS
+- ↻ Refresh → Recharge la liste
+- Recherche → Filtre par ID ou description
+- Filtre statut → Dropdown
+- Details → Modal detail task
+- Réessayer → POST /tasks/{id}/retry (si échec)
+
+# API ENDPOINTS
+GET  /access/connections/{id}/tasks           - Liste tasks
+GET  /access/connections/{id}/tasks/{taskId}  - Detail task
+POST /access/connections/{id}/tasks/{taskId}/retry - Réessayer task
+
+# DÉTAIL TÂCHE (modal)
+- ID + Date creation
+- Type + Description complète
+- Statut + Progression
+- Logs d'exécution
+- Message d'error (si échec)
+- Durée d'exécution
+
+================================================================================

@@ -1,0 +1,49 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal.dnssec-enable.svg
+Date: 2026-01-05
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE NAV1 (Header OVH)
+   [WARN] NAV1 present mais non-standard (height=60px au lieu de 50px)
+   [WARN] Couleur header: #000E9C - Conforme mais structure simplifiee
+
+3. STRUCTURE NAV2 (Sous-header)
+   [WARN] NAV2 absent - remplace par left panel simplifie
+
+4. STRUCTURE CONTENT
+   [WARN] Structure non-standard - Left panel 240px au lieu de 280px
+   [WARN] Modal overlay sur right panel uniquement
+
+5. STRUCTURE MODAL
+   [OK] Modal avec overlay partiel
+   [OK] Largeur modal: 600px - Conforme
+   [OK] Hauteur modal: 580px - Conforme
+   [OK] Icone bouclier succes
+   [OK] Titre "Activer DNSSEC"
+   [OK] Footer avec boutons Annuler/Activer DNSSEC
+
+6. ELEMENTS VISUELS
+   [OK] Icone bouclier vert (DEF7EC + 10B981)
+   [OK] Box info bleue explicative
+   [OK] Liste fonctionnalites avec checkmarks verts
+   [OK] Banniere warning temps activation
+   [OK] Affichage domaine concerne
+
+7. COULEURS
+   [OK] bg-muted: #F9FAFB
+   [OK] bg-white: #FFF
+   [OK] btn-primary: #0050D7
+   [OK] icon-shield: #10B981
+   [OK] Couleurs info/warning correctes
+
+================================================================================
+VERDICT: CONFORME PARTIEL
+- Modal: CONFORME
+- Page background: NON-STANDARD (structure legacy avec header 60px)
+================================================================================

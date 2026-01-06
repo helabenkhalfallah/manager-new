@@ -1,0 +1,195 @@
+# Cahier des Charges : home/billing/modal-credit
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.home.billing.modal-credit.svg |
+| **NAV1** | home (Accueil) |
+| **NAV2** | billing |
+| **Type** | Modal formulaire avec sélection |
+| **Description** | Modal pour créditer le compte prepaid OVH |
+
+---
+
+## 2. MODAL
+
+### 2.1 Dimensions
+
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 600px |
+| Hauteur | 380px |
+| Position | Centrée (x: 420, y: 200) |
+| Border radius | 8px |
+| Background | #FFFFFF |
+
+### 2.2 Overlay
+
+| Propriété | Valeur |
+|-----------|--------|
+| Background | rgba(0, 0, 0, 0.5) |
+
+---
+
+## 3. HEADER
+
+| Propriété | Valeur |
+|-----------|--------|
+| Hauteur | 50px |
+| Background | #F9FAFB |
+| Border radius | 8px 8px 0 0 |
+| Titre | Créditer mon compte |
+| Couleur titre | #1F2937 |
+| Font-size | 16px |
+| Font-weight | 600 |
+| Bouton fermeture | × |
+
+---
+
+## 4. SÉLECTION MONTANT PRÉDÉFINI
+
+### 4.1 Label
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Montant à créditer |
+| Font-size | 12px |
+
+### 4.2 Options
+
+| Montant | Sélectionné | Largeur |
+|---------|-------------|---------|
+| 10 € | Non | 100px |
+| 50 € | Oui | 100px |
+| 100 € | Non | 100px |
+| 200 € | Non | 100px |
+
+### 4.3 Style option sélectionnée
+
+| Propriété | Valeur |
+|-----------|--------|
+| Background | #0050D7 |
+| Couleur texte | #FFFFFF |
+
+### 4.4 Style option non sélectionnée
+
+| Propriété | Valeur |
+|-----------|--------|
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Couleur texte | #6B7280 |
+
+---
+
+## 5. MONTANT PERSONNALISÉ
+
+### 5.1 Label
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Ou saisissez un montant personnalisé |
+| Font-size | 12px |
+
+### 5.2 Input
+
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Number input |
+| Dimensions | 200×40px |
+| Background | #F3F4F6 |
+| Border | 1px #E5E7EB |
+| Suffixe | € |
+
+---
+
+## 6. MODE DE PAYMENT
+
+### 6.1 Label
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Mode de Payment |
+| Font-size | 12px |
+
+### 6.2 Select
+
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Select dropdown |
+| Dimensions | 560×40px |
+| Background | #F3F4F6 |
+| Border | 1px #E5E7EB |
+| Valeur exemple | 💳 Visa •••• 4242 |
+| Icône | ▼ |
+
+---
+
+## 7. FOOTER
+
+### 7.1 Boutons
+
+| Bouton | Style | Dimensions | Texte |
+|--------|-------|------------|-------|
+| Annuler | Secondary | 100×40px | Annuler |
+| Payer | Primary | 100×40px | Payer 50 € |
+
+---
+
+## 8. COMPORTEMENT
+
+| Action | Résultat |
+|--------|----------|
+| Clic × | Fermer modal |
+| Clic Annuler | Fermer modal |
+| Sélection montant prédéfini | Mettre à jour le montant et le bouton |
+| Saisie montant personnalisé | Mettre à jour le montant et le bouton |
+| Clic Payer | Effectuer le Payment |
+
+---
+
+## 9. VALIDATIONS
+
+| Champ | Règles |
+|-------|--------|
+| Montant | ≥ 10 €, ≤ 1000 € |
+
+---
+
+## 10. APIS & ENDPOINTS
+
+### 10.1 Créditer le compte
+
+```
+POST /me/ovhAccount/credit
+```
+
+Body:
+```json
+{
+  "amount": 50.00,
+  "paymentMethodId": "pm-card-001"
+}
+```
+
+Response:
+```json
+{
+  "orderId": "ORD-2026-001234",
+  "amount": 50.00,
+  "newBalance": 175.50
+}
+```
+
+---
+
+## 11. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `billing_credit_title` | Créditer mon compte |
+| `billing_credit_amount` | Montant à créditer |
+| `billing_credit_custom` | Ou saisissez un montant personnalisé |
+| `billing_credit_payment_method` | Mode de Payment |
+| `billing_credit_cancel` | Annuler |
+| `billing_credit_submit` | Payer {amount} € |

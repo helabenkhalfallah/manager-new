@@ -1,0 +1,52 @@
+{
+  "title": "Container Registry",
+  "description": "Private container registries.",
+  "loading": "Loading...",
+  "empty": "No registries",
+  "create": "Create a registry",
+  "columns": {
+    "name": "Name",
+    "region": "Region",
+    "size": "Size",
+    "images": "Images",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "table": {
+    "name": "Name",
+    "region": "Region",
+    "url": "URL",
+    "size": "Size",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "ready": "Ready",
+    "creating": "Creating",
+    "error": "Error"
+  },
+  "actions": {
+    "create": "Create a registry",
+    "credentials": "Credentials",
+    "browse": "Browse",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a registry",
+      "name": "Registry name",
+      "region": "Region",
+      "plan": "Plan",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete registry",
+      "confirm": "Do you really want to delete this registry?",
+      "warning": "All images will be lost."
+    }
+  },
+  "empty": {
+    "message": "No container registries found",
+    "description": "Create your first registry to store container images."
+  }
+}

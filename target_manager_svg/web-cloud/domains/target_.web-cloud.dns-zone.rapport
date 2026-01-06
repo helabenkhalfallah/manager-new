@@ -1,0 +1,51 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1440 800" (expected: "0 0 1440 900")
+[FAIL] Canvas height: 800px (expected: 900px)
+[FAIL] NAV1 Header: height=60px at y=0 (expected: height=50px)
+[PASS] NAV1 Background: #000E9C (correct)
+[FAIL] NAV2 Sub-header: NOT PRESENT as standard structure
+[FAIL] LEFT PANEL: width=240px at x=0 (expected: width=280px at x=24)
+[FAIL] RIGHT PANEL: Non-standard layout (expected: x=320, width=1096px)
+
+ANALYSIS
+================================================================================
+Type: DETAIL PAGE
+Description: DNS Zone general information page.
+Layout issues:
+- Canvas height is 800px instead of 900px
+- Header height is 60px instead of 50px
+- Left panel at x=0 with width=240px
+- No standard margins
+- Main content at transform translate(280, 100) instead of (320, 105)
+
+Content structure:
+- OVHcloud logo header
+- Left sidebar navigation with domain list
+- Page title "Zone DNS - monDomain.fr"
+- Tabs: Informations generales (active), Zone DNS, Historique, DNSSEC
+- Three info tiles:
+  - Informations generales (Domain, Statut, Enregistrements, etc.)
+  - Serveurs DNS (primaire, secondaire, tertiaire)
+  - DNSSEC (Statut, Algorithme, Cle publique)
+
+RECOMMENDATION
+================================================================================
+Needs adjustment to match standard layout:
+1. Change viewBox to "0 0 1440 900"
+2. Reduce NAV1 height to 50px
+3. Add NAV2 at y=50 with height=40px
+4. Move LEFT PANEL to x=24 with width=280px
+5. Move RIGHT PANEL to x=320 with width=1096px
+6. Content should start at y=105
+
+STATUS: NON-CONFORMANT
+================================================================================

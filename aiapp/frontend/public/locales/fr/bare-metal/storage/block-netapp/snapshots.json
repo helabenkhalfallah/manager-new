@@ -1,0 +1,35 @@
+{
+  "title": "Snapshots",
+  "description": "Gérez les snapshots de vos volumes.",
+  "loading": "Chargement des snapshots...",
+  "empty": "Aucun snapshot",
+  "create": "Créer un snapshot",
+  "columns": {
+    "name": "Nom",
+    "volume": "Volume",
+    "createdAt": "Date de création",
+    "size": "Taille",
+    "actions": "Actions"
+  },
+  "actions": {
+    "restore": "Restaurer",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un snapshot",
+      "name": "Nom du snapshot",
+      "volume": "Volume source",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le snapshot",
+      "confirm": "Voulez-vous vraiment supprimer ce snapshot ?"
+    },
+    "restore": {
+      "title": "Restaurer le snapshot",
+      "confirm": "Voulez-vous restaurer ce snapshot ?",
+      "warning": "Les données actuelles du volume seront remplacées."
+    }
+  }
+}

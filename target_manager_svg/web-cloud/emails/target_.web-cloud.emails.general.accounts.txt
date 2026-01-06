@@ -1,0 +1,81 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.accounts.svg
+Route:   /web-cloud/emails/{domain}/accounts
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| example.com           | GET /email/domains → domain                   |
+| ceo@example.com       | GET /email/domains/{d}/accounts → email       |
+| 3 alias               | GET /email/domains/{d}/accounts/{e} → aliases |
+| MFA activé            | GET /email/domains/{d}/accounts/{e} → mfa     |
+| Exchange              | GET /email/domains/{d}/accounts/{e} → offer   |
+| Pack Biz 10 (1/10)    | GET /email/licenses/packs/{id} → name,used    |
+| 35/50 Go              | GET /email/domains/{d}/accounts/{e} → quota   |
+| Active                 | GET /email/domains/{d}/accounts/{e} → status  |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px)
+   - Toggle vue: Par domain / Par licence
+   - Recherche domain
+   - Liste domains avec breakdown offres
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain + compteurs
+   - NAV3: 8 tabs (Mailboxs mail ACTIF)
+   - Toolbar: Create, Importer, Exporter, Recherche, Refresh
+   - Filtres offre (badges colorés)
+   - Table comptes avec checkboxes pour actions bulk
+   - Colonnes: Email, Offre, Licence/Pack, Quota, Statut, Actions
+   - Pagination
+
+# COLONNES TABLE
+
+| Colonne     | Largeur | Contenu                           |
+|-------------|---------|-----------------------------------|
+| Checkbox    | 32px    | Sélection multiple                |
+| Email       | 260px   | Adresse + sous-texte (alias, MFA) |
+| Offre       | 120px   | Badge couleur + nom offre         |
+| Licence/Pack| 160px   | Nom pack + utilisation            |
+| Quota       | 140px   | Barre + texte                     |
+| Statut      | 80px    | Badge Active/Inactive/Error        |
+| Actions     | 180px   | Icônes selon offre                |
+
+# ACTIONS PAR OFFRE
+
+| Icône | Action        | MX Plan | Pro | Exchange | Zimbra |
+|-------|---------------|:-------:|:---:|:--------:|:------:|
+| ✎     | Edit      | ✅      | ✅  | ✅       | ✅     |
+| 🔑    | Mot de passe  | ✅      | ✅  | ✅       | ✅     |
+| 📧    | Alias         | ❌      | ✅  | ✅       | ✅     |
+| 📤    | Délégation    | ❌      | ✅  | ✅       | ❌     |
+| 🔐    | MFA           | ❌      | ❌  | ✅       | ❌     |
+| ⋯     | Plus actions  | ✅      | ✅  | ✅       | ✅     |
+
+# INTERACTIONS
+
+- Checkbox → Sélection pour actions bulk
+- Clic email → Detail compte (slide panel ou page)
+- Clic filtre offre → Filtre table
+- Clic action → Modal correspondante
+- Clic ⋯ → Menu dropdown (Upgrade, Downgrade, Delete)
+
+# API ENDPOINTS
+
+GET    /email/domains/{domain}/accounts        → Liste comptes
+GET    /email/domains/{d}/accounts/{email}     → Details compte
+POST   /email/domains/{domain}/accounts        → Create compte
+PUT    /email/domains/{d}/accounts/{email}     → Edit compte
+DELETE /email/domains/{d}/accounts/{email}     → Delete compte
+POST   /email/domains/{d}/accounts/{e}/password→ Changer MDP
+GET    /email/domains/{d}/accounts/{e}/aliases → Liste alias
+
+================================================================================

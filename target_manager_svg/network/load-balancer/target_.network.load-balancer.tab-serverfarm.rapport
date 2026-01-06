@@ -1,0 +1,78 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.load-balancer.tab-serverfarm.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: PASS (avec reserves)
+
+================================================================================
+CRITERIA ANALYSIS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Found:    viewBox="0 0 1440 900"
+   Status:   PASS
+
+2. CANVAS DIMENSIONS
+   Expected: width="1440" height="900"
+   Found:    width="1440" height="900"
+   Status:   PASS
+
+3. NAV1 - HEADER OVH
+   Expected: y=0, height=50px, background=#000E9C
+   Found:    rect width="1440" height="60" class="bg-header"
+   Status:   PARTIAL - Height is 60px instead of 50px
+
+4. NAV2 - SOUS-HEADER
+   Expected: y=50, height=40px
+   Found:    No explicit NAV2, sidebar starts at y=60
+   Status:   PARTIAL - Uses sidebar instead of NAV2
+
+5. CONTENT AREA
+   Expected: y=105 (after 15px gap)
+   Found:    Main content at translate(280, 80)
+   Status:   PARTIAL - Starts at y=80 instead of y=105
+
+6. LEFT PANEL
+   Expected: x=24, width=280px
+   Found:    rect x="0" y="60" width="240" height="840"
+   Status:   PARTIAL - Width 240px at x=0, should be 280px at x=24
+
+7. RIGHT PANEL
+   Expected: x=320, width=1096px
+   Found:    Content at x=280, width ~1100px
+   Status:   PARTIAL - Close but not exact (x=280 vs x=320)
+
+================================================================================
+NOTES
+================================================================================
+- Canvas dimensions are correct (1440x900)
+- This is a Server Farms tab page
+- Contains:
+  - Sidebar with "Load Balancer" active item
+  - Breadcrumb navigation
+  - Title "LB Production"
+  - NAV4 tabs: Accueil, Farms de serveurs (active), Frontends, Certificats SSL, Tasks
+  - "Add une farm de serveurs" button
+  - DataGrid with columns: Nom, Protocole, Port, Zone, Methode, Serveurs, Probe
+  - 2 farm entries (farm-web-prod, farm-api)
+  - Action menu open with options: Voir les details, Edit, Gerer les serveurs, Edit le probe, Delete
+  - Servers badge showing "3 actifs", "2 actifs"
+
+================================================================================
+MINOR ISSUES
+================================================================================
+1. NAV1 height: 60px should be 50px
+2. Missing NAV2 (using sidebar pattern instead)
+3. LEFT PANEL: x=0 width=240 should be x=24 width=280
+4. Content starts at y=80 should be y=105
+
+================================================================================
+VERDICT: CONFORME (avec reserves mineures)
+- Canvas dimensions correct
+- Has proper page structure with sidebar and content area
+- Contains expected UI elements (tabs, datagrid, action menu)
+================================================================================

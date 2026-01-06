@@ -1,0 +1,7 @@
+/* ============================================================
+   WEB-CLOUD DOMAINS DNS DNSINFOTAB - Tab styles
+   ============================================================ */
+
+.dnsinfo-tab { padding: 0; }
+.dnsinfo-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.dnsinfo-tab .info-text { color: #666; }

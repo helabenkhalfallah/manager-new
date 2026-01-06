@@ -1,0 +1,76 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.general.svg
+Route:   /web-cloud/voip/number/{serviceNumber}
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| 09 72 10 XX XX            | GET /telephony/{ba}/number → item       |
+| Standard principal        | GET /telephony/{ba}/number/{sn} → description |
+| Contact Center Solution   | GET /telephony/{ba}/number/{sn} → featureType |
+| 3 / 5                     | GET /telephony/{ba}/easyHunting/{sn}/agent → count |
+| Active                     | GET /telephony/{ba}/number/{sn} → status |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk]
+   - Recherche
+   - Liste des numbers
+4. RIGHT PANEL
+   - Header: Number + description + badge status
+   - NAV4: [General][Agents][Sons][Horaires][Filtrage]
+   - Card infos number
+   - Card info fonctionnalité (CCS)
+   - Tiles configuration:
+     * Gestion des agents
+     * Sons et musique d'attente
+     * Plages horaires
+     * Filtrage des calls
+     * Statistics
+     * Delete (danger)
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic number → Charge les details du number
+- Clic NAV4 → Navigation vers l'onglet
+- Clic ✎ description → Modal édition description
+- Clic tile → Navigation vers la fonctionnalité
+- Clic Delete → Modal confirmation deletion
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{ba}/number → Liste numbers
+GET /telephony/{ba}/number/{sn} → Details number
+PUT /telephony/{ba}/number/{sn} → Edit number
+GET /telephony/{ba}/easyHunting/{sn} → Config CCS
+GET /telephony/{ba}/easyHunting/{sn}/agent → Liste agents
+DELETE /telephony/{ba}/number/{sn}/changeFeatureType → Delete config
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

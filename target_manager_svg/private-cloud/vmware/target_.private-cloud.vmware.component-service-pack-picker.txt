@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.component-service-pack-picker.svg
+Type:    Composant (Picker avec Radio)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Picker de sélection de Service Pack VMware.
+Permet de changer de pack (Essentials, Standard, Premier).
+
+# DIMENSIONS
+- Largeur: 1056px (width du RIGHT PANEL content)
+- Hauteur: 300px
+
+# PACKS
+
+| Pack | Prix | Description |
+|------|------|-------------|
+| Essentials | +0,00€/mois | Pack de base |
+| Standard | +50,00€/mois | Backup et monitoring avancés |
+| Premier | +150,00€/mois | Toutes fonctionnalités + support |
+
+# ÉTATS CARDS
+- Non sélectionné: Border gris + radio vide
+- Sélectionné: Border bleu + radio bleu filled
+- Pack actuel: Badge vert "Option actuelle"
+
+# API
+- GET /dedicatedCloud/{sn}/servicePacks → available packs
+- PUT /dedicatedCloud/{sn}/servicePacks → change pack
+
+# USAGE
+Modal de changement de Service Pack.
+
+================================================================================

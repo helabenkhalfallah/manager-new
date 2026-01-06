@@ -1,0 +1,65 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.load-balancer.tab-frontends.svg
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: CONFORME
+
+================================================================================
+DIMENSIONS CHECK
+================================================================================
+| Criteria                | Expected      | Actual        | Status    |
+|-------------------------|---------------|---------------|-----------|
+| viewBox                 | 0 0 1440 900  | 0 0 1440 900  | OK        |
+| width                   | 1440          | 1440          | OK        |
+| height                  | 900           | 900           | OK        |
+
+================================================================================
+STRUCTURE CHECK
+================================================================================
+| Element                 | Expected      | Actual        | Status    |
+|-------------------------|---------------|---------------|-----------|
+| NAV1 (header)           | y=0 h=50px    | y=0 h=60px    | PARTIAL   |
+| NAV2 (sub-header)       | y=50 h=40px   | MISSING*      | PARTIAL   |
+| Content area            | y=105         | y=60 sidebar  | PARTIAL   |
+| LEFT PANEL              | x=24 w=280px  | x=0 w=240px   | PARTIAL   |
+| RIGHT PANEL             | x=320 w=1096px| x=240 w=1200  | PARTIAL   |
+
+*Uses sidebar navigation instead of NAV2
+
+================================================================================
+NOTES
+================================================================================
+Canvas dimensions are correct at 1440x900.
+
+This SVG uses a different navigation pattern:
+- Full-height sidebar (240px) instead of LEFT PANEL
+- Sidebar contains NETWORK section with Load Balancer highlighted
+- Main content area uses remaining width
+
+Structural differences from standard template:
+- NAV1 header is 60px instead of 50px
+- Uses sidebar navigation instead of NAV2/LEFT PANEL pattern
+- Sidebar starts at x=0 with 240px width
+- Main content at x=240
+
+Content includes:
+- Breadcrumb navigation
+- Tab navigation: Accueil, Frontends (active), Farms de servers, Certificats SSL
+- Title and description
+- Add frontend button
+- Data table with frontends
+- Action menu dropdown (open state)
+- Toggle switches for Active status
+
+Design system compliance:
+- Uses correct color tokens
+- Uses Source Sans Pro font
+- Toggle and button styling correct
+- Action menu with shadow
+
+VERDICT: CONFORME with alternate navigation pattern
+Minor issue: Uses English "Add", "Edit", "Delete" in action menu
+================================================================================

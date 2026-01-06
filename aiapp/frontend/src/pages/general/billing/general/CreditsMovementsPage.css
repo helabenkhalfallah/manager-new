@@ -1,0 +1,235 @@
+/* ============================================================
+   CREDITS MOVEMENTS PAGE STYLES - Préfixe .credits-movements-
+   ============================================================ */
+
+.credits-movements-page {
+  padding: 0;
+}
+
+/* --- Loading & Error States --- */
+.credits-movements-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-neutral-500);
+}
+
+.credits-movements-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-500);
+  border-radius: 50%;
+  animation: credits-movements-spin 0.8s linear infinite;
+}
+
+@keyframes credits-movements-spin {
+  to { transform: rotate(360deg); }
+}
+
+.credits-movements-error {
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Header --- */
+.credits-movements-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.credits-movements-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-neutral-700);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.credits-movements-back-btn:hover {
+  background: var(--color-neutral-100);
+}
+
+.credits-movements-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+/* --- Balance Card --- */
+.credits-movements-balance-card {
+  background: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-700) 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  color: #FFFFFF;
+}
+
+.credits-movements-balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.credits-movements-balance-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.credits-movements-balance-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.credits-movements-balance-details {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.credits-movements-balance-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.credits-movements-expiring {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* --- Empty State --- */
+.credits-movements-empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-neutral-600);
+}
+
+.credits-movements-empty svg {
+  color: var(--color-neutral-400);
+  margin-bottom: 1rem;
+}
+
+.credits-movements-empty h3 {
+  margin: 0 0 0.5rem;
+  font-size: 16px;
+  color: var(--color-neutral-700);
+}
+
+.credits-movements-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* --- Table --- */
+.credits-movements-table-container {
+  overflow-x: auto;
+}
+
+.credits-movements-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.credits-movements-table th,
+.credits-movements-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.credits-movements-table th {
+  font-weight: 600;
+  color: var(--color-neutral-700);
+  background: var(--color-neutral-050);
+}
+
+.credits-movements-table tbody tr:hover {
+  background: var(--color-neutral-050);
+}
+
+/* --- Badge --- */
+.credits-movements-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.credits-movements-badge-credit {
+  background: #D1FAE5;
+  color: #10B981;
+}
+
+.credits-movements-badge-debit {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.credits-movements-badge-expiration {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+/* --- Amount --- */
+.credits-movements-amount {
+  font-weight: 600;
+}
+
+.credits-movements-amount-credit {
+  color: #10B981;
+}
+
+.credits-movements-amount-debit,
+.credits-movements-amount-expiration {
+  color: #DC2626;
+}
+
+/* --- Buttons --- */
+.credits-movements-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.credits-movements-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.credits-movements-btn-secondary:hover {
+  background: var(--color-neutral-100);
+}

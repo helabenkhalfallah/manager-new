@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.onboarding.svg
+Route: /license (empty state / onboarding)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Empty state / onboarding page when user has no licenses.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with centered onboarding content:
+   - Key icon in gray circle
+   - Welcome title
+   - Description text
+   - Order button (CTA)
+
+# VISUAL ELEMENTS
+- Large key emoji icon (🔑) in light gray circle
+- Bold welcome title
+- Two-line description explaining available features
+- Primary blue "Order a License" button
+
+# USE CASE
+Displayed when:
+- User has no licenses
+- User visits /license for the first time
+- All licenses have been terminated
+
+# ACTIONS
+- Click "Order a License" button -> Navigate to order flow
+- Can also access guides/documentation from NAV2
+
+# API ENDPOINTS
+GET /license - Returns empty array if no licenses
+Redirects to order flow when CTA clicked
+
+================================================================================

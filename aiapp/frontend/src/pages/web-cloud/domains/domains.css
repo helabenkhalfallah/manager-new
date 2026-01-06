@@ -1,0 +1,495 @@
+/* ============================================================
+   CSS ISOLÉ : DomainsPage - Préfixe .dom-
+   Basé sur target SVG general-informations.svg
+   Layout: LEFT PANEL (280px) + RIGHT PANEL
+   ============================================================ */
+
+/* ============================================================
+   VARIABLES COULEURS (basées sur target SVG)
+   ============================================================ */
+:root {
+  --dom-primary: #0050D7;
+  --dom-primary-hover: #003da8;
+  --dom-bg: #F6F6F9;
+  --dom-surface: #FFFFFF;
+  --dom-border: #E5E7EB;
+  --dom-text-dark: #1F2937;
+  --dom-text-muted: #6B7280;
+  --dom-success-bg: #DEF7EC;
+  --dom-success-text: #03543F;
+  --dom-warning-bg: #FEF3C7;
+  --dom-warning-text: #D97706;
+  --dom-error-bg: #FEE2E2;
+  --dom-error-text: #991B1B;
+  --dom-selected-bg: #E8F0FE;
+  --dom-table-header: #F9FAFB;
+}
+
+/* ============================================================
+   CONTAINER PRINCIPAL
+   ============================================================ */
+.dom-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--dom-bg);
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ============================================================
+   DETAIL CONTAINER (sidebar + panel)
+   Basé sur general-informations.svg
+   ============================================================ */
+.dom-detail-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 15px 24px 24px 24px;
+  gap: 16px;
+}
+
+/* ============================================================
+   LEFT PANEL - SIDEBAR (280px selon SVG)
+   ============================================================ */
+.dom-sidebar {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  flex-shrink: 0;
+  background: var(--dom-surface);
+  border: 1px solid var(--dom-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Search bar (dans sidebar selon SVG) */
+.dom-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px;
+  padding: 8px 12px;
+  background: var(--dom-table-header);
+  border: 1px solid var(--dom-border);
+  border-radius: 4px;
+}
+
+.dom-sidebar-search svg {
+  color: var(--dom-text-muted);
+  flex-shrink: 0;
+}
+
+.dom-sidebar-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--dom-text-dark);
+  outline: none;
+}
+
+.dom-sidebar-search input::placeholder {
+  color: var(--dom-text-muted);
+}
+
+/* Filter row */
+.dom-sidebar-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px 12px;
+  font-size: 11px;
+  color: var(--dom-text-muted);
+}
+
+.dom-sidebar-filter select {
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  color: var(--dom-text-muted);
+  cursor: pointer;
+  outline: none;
+}
+
+.dom-sidebar-count {
+  text-align: right;
+}
+
+/* List */
+.dom-sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 6px;
+}
+
+/* Item (basé sur row-selected du SVG) */
+.dom-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.dom-sidebar-item:hover {
+  background: var(--dom-table-header);
+}
+
+.dom-sidebar-item.selected {
+  background: var(--dom-selected-bg);
+}
+
+.dom-sidebar-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.dom-sidebar-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dom-sidebar-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dom-text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dom-sidebar-type {
+  font-size: 10px;
+  color: var(--dom-text-muted);
+}
+
+/* Badge statut */
+.dom-sidebar-badge {
+  padding: 4px 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--dom-success-bg);
+  color: var(--dom-success-text);
+  flex-shrink: 0;
+}
+
+.dom-sidebar-badge.expiring {
+  background: var(--dom-warning-bg);
+  color: var(--dom-warning-text);
+}
+
+.dom-sidebar-badge.expired {
+  background: var(--dom-error-bg);
+  color: var(--dom-error-text);
+}
+
+/* Empty sidebar */
+.dom-sidebar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  color: var(--dom-text-muted);
+  text-align: center;
+  gap: 12px;
+}
+
+/* ============================================================
+   RIGHT PANEL - MAIN CONTENT
+   ============================================================ */
+.dom-main-panel {
+  flex: 1;
+  min-width: 0;
+  background: var(--dom-surface);
+  border: 1px solid var(--dom-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header (nom du domaine) */
+.dom-panel-header {
+  padding: 16px 20px 0;
+}
+
+.dom-panel-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dom-text-dark);
+}
+
+/* ============================================================
+   NAV3 GROUP SELECTOR - SUPPRIMÉ (utilise LeftPanel .lp-nav3-*)
+   Voir src/components/LeftPanel/LeftPanel.css
+   ============================================================ */
+
+/* ============================================================
+   NAV4 - TABS RIGHT PANEL (Fonction: Info DNS, Zone, DNSSEC...)
+   Ref: prompt_target.txt section 6
+   ============================================================ */
+.dom-nav4 {
+  display: flex;
+  gap: 4px;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.dom-nav4-btn {
+  padding: 7px 12px;  /* Spec prompt_target.txt: NAV4 height ~26px */
+  border: 1px solid var(--dom-primary);
+  border-radius: 4px;
+  background: var(--dom-surface);
+  color: var(--dom-primary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.dom-nav4-btn:hover {
+  background: #EFF6FF;
+}
+
+.dom-nav4-btn.active {
+  background: var(--dom-primary);
+  color: #fff;
+}
+
+/* ============================================================
+   TAB CONTENT
+   ============================================================ */
+.dom-tab-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ============================================================
+   TILES LAYOUT (pour GeneralTab)
+   ROW 1: 3 tuiles | ROW 2: 2 tuiles
+   ============================================================ */
+.dom-tiles-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dom-tiles-row.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 1200px) {
+  .dom-tiles-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .dom-tiles-row, .dom-tiles-row.two-cols { grid-template-columns: 1fr; }
+}
+
+.dom-tile {
+  background: var(--dom-surface);
+  border: 1px solid var(--dom-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.dom-tile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.dom-tile-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dom-text-dark);
+  margin: 0;
+}
+
+.dom-tile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12px;
+}
+
+.dom-tile-label {
+  color: var(--dom-text-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.dom-tile-value {
+  color: var(--dom-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dom-tile-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.dom-tile-badge.success { background: var(--dom-success-bg); color: var(--dom-success-text); }
+.dom-tile-badge.warning { background: var(--dom-warning-bg); color: var(--dom-warning-text); }
+.dom-tile-badge.error { background: var(--dom-error-bg); color: var(--dom-error-text); }
+.dom-tile-badge.info { background: #DBEAFE; color: #1E40AF; }
+
+.dom-tile-action {
+  color: var(--dom-primary);
+  font-size: 11px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.dom-tile-action:hover { text-decoration: underline; }
+
+.dom-tile-link {
+  color: var(--dom-primary);
+  font-size: 11px;
+  text-decoration: none;
+  margin-top: 12px;
+  display: inline-block;
+}
+
+.dom-tile-link:hover { text-decoration: underline; }
+
+/* Bouton More (⋮) dans tiles */
+.dom-tile-more {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dom-text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dom-tile-more:hover {
+  background: var(--dom-table-header);
+  color: var(--dom-text-dark);
+}
+
+/* ============================================================
+   STATUS BADGE
+   ============================================================ */
+.dom-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.dom-status-badge.active {
+  background: var(--dom-success-bg);
+  color: var(--dom-success-text);
+}
+
+.dom-status-badge.expiring {
+  background: var(--dom-warning-bg);
+  color: var(--dom-warning-text);
+}
+
+.dom-status-badge.expired {
+  background: var(--dom-error-bg);
+  color: var(--dom-error-text);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.dom-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  color: var(--dom-text-muted);
+  text-align: center;
+}
+
+.dom-empty-icon {
+  margin-bottom: 16px;
+  color: var(--dom-text-muted);
+}
+
+.dom-empty h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--dom-text-dark);
+}
+
+.dom-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ============================================================
+   SKELETON LOADING
+   ============================================================ */
+.dom-skeleton {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: dom-skeleton-shimmer 1.5s infinite;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+@keyframes dom-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   LOADING STATE
+   ============================================================ */
+.dom-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: var(--dom-text-muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .dom-detail-container {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .dom-sidebar {
+    width: 100%;
+    max-height: 200px;
+  }
+
+  .dom-main-panel {
+    min-height: 400px;
+  }
+}

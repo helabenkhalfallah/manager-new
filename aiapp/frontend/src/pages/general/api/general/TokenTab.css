@@ -1,0 +1,215 @@
+/* ============================================================
+   TOKEN TAB - Gestion des tokens API
+   Préfixe OBLIGATOIRE : .token-
+   ============================================================ */
+
+.token-content {
+  padding: 0;
+}
+
+.token-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.token-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ods-color-text, #333);
+  margin: 0 0 0.25rem 0;
+}
+
+.token-header p {
+  color: var(--ods-color-text-secondary, #666);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* ---------- Loading ---------- */
+.token-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--ods-color-text-secondary, #666);
+}
+
+.token-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--ods-color-border, #e5e5e5);
+  border-top-color: var(--ods-color-primary, #0050d7);
+  border-radius: 50%;
+  animation: token-spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes token-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Error ---------- */
+.token-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 6px;
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.token-error button {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+/* ---------- Empty State ---------- */
+.token-empty {
+  text-align: center;
+  padding: 3rem;
+  background: var(--ods-color-surface-alt, #f9f9f9);
+  border-radius: 8px;
+}
+
+.token-empty p {
+  margin: 0;
+  color: var(--ods-color-text, #333);
+}
+
+.token-empty-hint {
+  color: var(--ods-color-text-secondary, #666) !important;
+  font-size: 0.875rem;
+  margin-top: 0.5rem !important;
+}
+
+/* ---------- Table ---------- */
+.token-list {
+  background: var(--ods-color-surface, #fff);
+  border: 1px solid var(--ods-color-border, #e5e5e5);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.token-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.token-table th,
+.token-table td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--ods-color-border, #e5e5e5);
+}
+
+.token-table th {
+  background: var(--ods-color-surface-alt, #f9f9f9);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ods-color-text-secondary, #666);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.token-table td {
+  font-size: 0.875rem;
+  color: var(--ods-color-text, #333);
+}
+
+.token-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.token-table tbody tr:hover {
+  background: var(--ods-color-surface-alt, #f9f9f9);
+}
+
+.token-app-name {
+  font-weight: 500;
+}
+
+/* ---------- Status Badge ---------- */
+.token-status {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.token-status-validated {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.token-status-expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.token-status-pendingvalidation {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ---------- Actions ---------- */
+.token-btn-revoke {
+  padding: 0.375rem 0.75rem;
+  background: transparent;
+  border: 1px solid #dc2626;
+  border-radius: 4px;
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.token-btn-revoke:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* ---------- Info Section ---------- */
+.token-info {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--ods-color-surface-alt, #f9f9f9);
+  border-radius: 8px;
+}
+
+.token-info h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: var(--ods-color-text, #333);
+}
+
+.token-info p {
+  font-size: 0.875rem;
+  color: var(--ods-color-text-secondary, #666);
+  margin: 0 0 0.75rem 0;
+}
+
+.token-link {
+  color: var(--ods-color-primary, #0050d7);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.token-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-zerto-datacenter-selection.svg
+Type: Modal selection datacenter Zerto
+Dimensions: 1440x900
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #000E9C (header), #0050D7 (primary), #F6F6F9 (bg), #DBEAFE (info), #E5E7EB (border)
+- Typographie: Source Sans Pro - OK
+- Modal: rx="8" - OK
+
+STRUCTURE COMPOSANT:
+- Overlay sombre: OK (rgba(0,0,0,0.5))
+- NAV1 + NAV2 en arriere-plan: OK
+- Modal centree (600x380): OK
+- Header modal: OK
+- Bouton fermeture X: OK
+- Banniere info Zerto: OK
+- Select datacenter: OK
+- Info datacenter (localisation, hosts, statut): OK
+- Boutons Annuler/Continuer: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Modal structure
+[OK] Info banner
+[OK] Formulaire selection
+
+================================================================================

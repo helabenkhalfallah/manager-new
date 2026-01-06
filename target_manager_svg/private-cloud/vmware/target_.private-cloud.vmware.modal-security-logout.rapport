@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-security-logout.svg
+Type: Full Page with Modal (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Modal overlay: rgba(0,0,0,0.5)
+[OK] Modal: Dimensions 600x240, position centree
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page avec modal superpose
+- Modal: Modifier la politique de deconnexion
+- Select dropdown avec options visibles:
+  - Deconnexion du premier User connecte (selectionne)
+  - Deconnexion du dernier User connecte
+- Boutons Annuler / Modifier
+
+================================================================================

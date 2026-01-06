@@ -1,0 +1,24 @@
+/* IAM / KEYS / HSM - ActivityTab Styles */
+.hsm-activity-tab { padding: 0; }
+.activity-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.activity-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.activity-filters { display: flex; gap: 12px; align-items: center; }
+.activity-filters select { padding: 8px 12px; border: 1px solid #e0e0e0; border-radius: 4px; min-width: 150px; }
+.btn-refresh { padding: 8px 16px; background: white; border: 1px solid #e0e0e0; border-radius: 4px; cursor: pointer; }
+.activity-list { display: flex; flex-direction: column; gap: 8px; }
+.activity-item { display: flex; gap: 12px; padding: 16px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; }
+.activity-item.status-success { border-left: 3px solid #28a745; }
+.activity-item.status-error { border-left: 3px solid #dc3545; }
+.activity-item.status-warning { border-left: 3px solid #ffc107; }
+.activity-icon { font-size: 20px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 50%; }
+.activity-content { flex: 1; }
+.activity-main { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.activity-action { font-weight: 500; }
+.activity-status { font-size: 11px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+.activity-status.status-success { background: #d4edda; color: #155724; }
+.activity-status.status-error { background: #f8d7da; color: #721c24; }
+.activity-status.status-warning { background: #fff3cd; color: #856404; }
+.activity-details { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #666; }
+.activity-separator { color: #ccc; }
+.activity-partition { font-family: monospace; background: #e9ecef; padding: 2px 6px; border-radius: 3px; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

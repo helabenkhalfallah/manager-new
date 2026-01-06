@@ -1,0 +1,30 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-upgrade-redirect.svg
+Route: /license (modal: upgrade redirect for Plesk)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Info modal displayed before redirecting user to Plesk upgrade page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Info modal with:
+   - Blue header
+   - Warning icon (yellow circle)
+   - Info message box
+   - Action buttons (Cancel, Continue)
+
+# MODAL STYLE
+- Header: bg-info (#DBEAFE), text-info (#1E40AF)
+- Warning icon: yellow circle with exclamation mark
+- Info box: light blue background with explanation
+
+# API ENDPOINTS
+GET /license/plesk/{serviceName}/upgrade - Get upgrade options
+POST /order/cart - Create cart for upgrade
+
+================================================================================

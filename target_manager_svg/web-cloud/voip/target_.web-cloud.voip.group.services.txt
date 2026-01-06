@@ -1,0 +1,52 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.services.svg
+Route:   /web-cloud/voip/group/{billingAccount}/services
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| +33 1 23 45 67 89         | GET /telephony/{ba}/service → item      |
+| Poste Accueil             | GET /telephony/{ba}/service/{sn} → description |
+| Line/Number/Fax          | GET /telephony/{ba}/service/{sn} → serviceType |
+| VoIP Pro                  | GET /telephony/{ba}/line/{sn}/offer → offerType |
+| Active                     | GET /telephony/{ba}/serviceInfos → status |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - VoIP actif
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk]
+   - Liste des groupes VoIP
+4. RIGHT PANEL
+   - Header: "Services du groupe"
+   - NAV4: [General][Groupes][Lines][Numbers][Services]
+   - Toolbar: Refresh + Recherche + Filtres (Lines/Numbers/Fax/Tous)
+   - Table: Number, Description, Type, Fonctionnalité, Statut, Actions
+   - Pagination
+
+================================================================================
+
+INTERACTIONS
+
+- Clic filtre → Filtre la liste par type de service
+- Clic line table → Navigue vers le detail du service
+- Clic "Voir →" → Navigue vers la configuration du service
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{ba}/service → Liste tous les services
+GET /telephony/{ba}/service/{sn} → Details service
+GET /telephony/{ba}/line → Liste lines
+GET /telephony/{ba}/number → Liste numbers
+GET /telephony/{ba}/fax → Liste fax
+
+================================================================================

@@ -1,0 +1,16 @@
+{
+  "title": "Quantum Computing",
+  "description": "Vue d'ensemble du calcul quantique.",
+  "loading": "Chargement...",
+  "features": {
+    "title": "Fonctionnalités",
+    "simulators": "Simulateurs quantiques",
+    "qpu": "Accès QPU",
+    "sdk": "SDK Qiskit"
+  },
+  "quickStart": {
+    "title": "Démarrage rapide",
+    "documentation": "Documentation",
+    "examples": "Exemples"
+  }
+}

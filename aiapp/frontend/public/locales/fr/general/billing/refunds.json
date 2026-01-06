@@ -1,0 +1,85 @@
+{
+  "loading": "Chargement des avoirs...",
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "months": {
+    "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+    "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+  },
+  "nav": {
+    "previous": "Période précédente",
+    "next": "Période suivante",
+    "reset": "Retour à la période initiale"
+  },
+  "export": {
+    "csv": "Exporter en CSV",
+    "pdf": "Exporter en PDF"
+  },
+  "count": "{{count}} avoir(s)",
+  "columns": {
+    "id": "N° Avoir",
+    "reference": "Référence",
+    "date": "Date",
+    "amount": "Montant",
+    "amountHT": "Montant HT",
+    "amountTTC": "Montant TTC",
+    "tax": "TVA",
+    "originalBill": "Facture d'origine",
+    "actions": "Actions"
+  },
+  "actions": {
+    "downloadPdf": "Télécharger PDF",
+    "viewOnline": "Voir en ligne"
+  },
+  "empty": {
+    "title": "Aucun avoir",
+    "description": "Vous n'avez pas d'avoir sur votre compte."
+  },
+  "invoices": {
+    "months": {
+      "short": ["Janv.", "Fév.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."],
+      "full": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+    },
+    "nav": {
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "reset": "Retour à la période initiale"
+    },
+    "export": {
+      "csv": "Exporter en CSV",
+      "pdf": "Exporter en PDF"
+    },
+    "total": "Total",
+    "currency": "Devise",
+    "generatedOn": "Généré le",
+    "fromManager": "depuis OVHcloud Manager"
+  },
+  "refunds": {
+    "count": "{{count}} avoir(s)",
+    "countProgress": "{{loaded}}/{{total}} avoir(s)",
+    "exportFilename": "avoirs",
+    "pdfTitle": "Historique des avoirs",
+    "refundUnit": "avoir(s)",
+    "originalBill": "Facture d'origine",
+    "totalAmount": "Total avoirs",
+    "empty": {
+      "title": "Aucun avoir",
+      "description": "Vous n'avez pas d'avoir sur votre compte."
+    }
+  },
+  "modal": {
+    "refund": {
+      "loadError": "Erreur de chargement",
+      "title": "Détail de l'avoir",
+      "id": "N° Avoir",
+      "date": "Date",
+      "originalBill": "Facture d'origine",
+      "orderId": "N° Commande",
+      "amountHT": "Montant HT",
+      "tax": "TVA",
+      "amountTTC": "Montant TTC",
+      "downloadPdf": "Télécharger PDF"
+    }
+  }
+}

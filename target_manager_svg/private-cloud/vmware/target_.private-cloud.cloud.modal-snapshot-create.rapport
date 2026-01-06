@@ -1,0 +1,31 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-snapshot-create.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 550 380"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 550px
+- Height: 380px
+- Modal Content: 450x320 at (50,30)
+- Background: Semi-transparent overlay (black, 0.5 opacity)
+- Header: #F9FAFB with title "Creer un snapshot"
+- Close button: Present (x)
+
+STRUCTURE:
+- VM info display (read-only)
+- Snapshot name input field
+- Description textarea
+- Include memory checkbox (checked)
+- Action buttons: Cancel + Create
+
+CONFORMITY: OK (as modal)
+================================================================================

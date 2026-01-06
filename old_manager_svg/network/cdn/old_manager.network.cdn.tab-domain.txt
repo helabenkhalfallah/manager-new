@@ -1,0 +1,55 @@
+# Cahier des Charges : bare-metal/cdn - Onglet Domains
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Liste des Domains du CDN
+- **Type** : Onglet tableau
+- **Objectif** : Gérer les Domains servis par le CDN
+
+## 2. STRUCTURE PAGE
+- Breadcrumb avec retour
+- Titre "Domains"
+- Onglets navigation
+- Bouton ajout
+- Tableau Domains
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation
+- **OdsButton** : Ajouter un Domain
+- **OdsDatagrid** : Tableau Domains
+- **OdsBadge** : Statut SSL, État
+- **OdsActionMenu** : Menu par ligne
+- **OdsPagination** : Navigation
+
+## 4. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Domain | Link | Nom du Domain |
+| Backend | Text | Serveur origin:port |
+| SSL | Badge | Actif (vert), En attente (orange) |
+| Règles cache | Text | Nombre de règles |
+| État | Badge | Actif, Validation |
+| Actions | ActionMenu | Menu ⋮ |
+
+## 5. ACTIONMENU (⋮)
+| Action | Style | Description |
+|--------|-------|-------------|
+| Voir statistiques | Normal | Stats du Domain |
+| Gérer les règles | Normal | Règles de cache |
+| Modifier le backend | Normal | Changer origin |
+| Purger le cache | Normal | Vider le cache |
+| Supprimer | Danger | Retire le Domain |
+
+## 6. BOUTONS
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Ajouter un Domain | Primary | Haut |
+
+## 7. APIS & ENDPOINTS
+- GET /cdn/dedicated/{serviceName}/domains
+  - Liste des Domains
+- POST /cdn/dedicated/{serviceName}/domains
+  - Ajouter Domain
+- DELETE /cdn/dedicated/{serviceName}/domains/{domain}
+  - Supprimer Domain
+

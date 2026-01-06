@@ -1,0 +1,31 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-vm-console.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 500 300"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 500px
+- Height: 300px
+- Modal Content: 400x240 at (50,30)
+- Background: Semi-transparent overlay (black, 0.5 opacity)
+- Header: #F9FAFB with title "Acces console"
+- Close button: Present (x)
+
+STRUCTURE:
+- Title explaining console choice for VM
+- Console type selection (radio-style buttons):
+  - HTML5 Console (selected, blue border)
+  - VMRC Console (external application)
+- Action buttons: Cancel + Open
+
+CONFORMITY: OK (as modal)
+================================================================================

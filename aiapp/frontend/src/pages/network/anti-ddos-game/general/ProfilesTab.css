@@ -1,0 +1,64 @@
+/* ============================================================
+   NETWORK / ANTI-DDOS-GAME / PROFILS - Tab styles
+   ============================================================ */
+
+.profils-tab { padding: 0; }
+.info-text { color: #666; margin-bottom: 20px; }
+
+.profils-tab h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.profile-card {
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-card:hover {
+  border-color: #0050d3;
+}
+
+.profile-card.selected {
+  border-color: #0050d3;
+  background: #f0f4ff;
+}
+
+.profile-name {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.profile-ports {
+  font-size: 12px;
+  color: #666;
+}
+
+.profile-actions {
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-primary {
+  background: #0050d3;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}

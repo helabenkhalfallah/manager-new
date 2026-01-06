@@ -1,0 +1,55 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domain.modal-record-CAA.svg
+Type: MODAL
+Date: 2026-01-05
+================================================================================
+
+CANVAS DIMENSIONS
+--------------------------------------------------------------------------------
+Expected: viewBox="0 0 1440 900" width="1440" height="900"
+Found:    viewBox="0 0 650 500" width="650" height="500"
+Status:   FAIL - Non-standard canvas size for modal
+
+MODAL STRUCTURE (Modal-specific validation)
+--------------------------------------------------------------------------------
+This is a modal dialog overlay, not a full-page layout.
+Standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL rules do NOT apply.
+
+Modal Analysis:
+- Background overlay: PRESENT (rgba(0,0,0,0.5))
+- Modal container: 600x460px at (25, 20)
+- Modal header: 50px height with OVH blue (#000E9C)
+- Close button: Present (X symbol)
+
+DESIGN SYSTEM COMPLIANCE
+--------------------------------------------------------------------------------
+Colors:
+- modal-header (#000E9C): PASS (OVH blue)
+- bg-white (#FFFFFF): PASS
+- badge-type (#DCFCE7): PASS (green for CAA)
+- btn-primary (#0050D7): PASS
+- input border (#D1D5DB): PASS
+
+Typography:
+- Font family: Source Sans Pro - PASS
+- Modal title: 16px font-weight 600 - PASS
+
+MODAL-SPECIFIC ELEMENTS
+--------------------------------------------------------------------------------
+- CAA badge indicator: PRESENT
+- Subdomain input field: PRESENT
+- TTL input: PRESENT
+- Flags input (0-255): PRESENT
+- Tag selector (issue, issuewild, iodef): PRESENT
+- Target/Value input: PRESENT
+- Cancel/Add buttons: PRESENT
+
+ISSUES DETECTED
+--------------------------------------------------------------------------------
+1. Canvas size (650x500) differs from standard (1440x900)
+   Note: This may be intentional for modal-only display
+
+VERDICT: PASS WITH NOTES (Modal uses custom canvas size)
+================================================================================

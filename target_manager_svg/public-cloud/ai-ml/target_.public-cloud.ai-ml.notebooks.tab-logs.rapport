@@ -1,0 +1,18 @@
+RAPPORT: target_.public-cloud.ai-ml.notebooks.tab-logs.svg
+
+STATUS: DEVIATIONS FOUND
+
+DEVIATIONS:
+- Canvas: viewBox="0 0 1440 900" - OK
+- NAV1: height=60px (expected 50px), y=0 OK, fill=#000E9C OK
+- NAV2: Not present as separate 40px section at y=50
+- Content area: y=60 (expected y=105)
+- LEFT PANEL: x=0, width=240px (expected x=24, width=280px)
+- RIGHT PANEL: x=280 (expected x=320), width differs
+
+FIXES NEEDED:
+1. Reduce NAV1 height from 60px to 50px
+2. Add proper NAV2 at y=50 with height=40px
+3. Adjust LEFT PANEL to x=24, width=280px
+4. Adjust RIGHT PANEL to x=320, width=1096px
+5. Content area should start at y=105

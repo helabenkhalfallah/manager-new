@@ -1,0 +1,45 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-intervention.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/interventions
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| dedicated-cluster-01           | GET /dedicated/cluster/{clusterId} → name     |
+| node-01                        | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| Dec 15, 2024, 14:32:10         | GET /dedicated/server/{serviceName}/intervention → date |
+| Hard Drive Replacement         | → intervention.type                           |
+| Preventive Maintenance         | → intervention.type                           |
+| Power Supply Replacement       | → intervention.type                           |
+| 1 - 5 of 12 interventions      | → pagination (count, total)                   |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Breadcrumb: cluster / node / Interventions
+   - Title: Datacenter Interventions
+   - Subtitle: Technical intervention history for this server
+   - Datagrid: Date, Intervention Type
+   - Pagination: Page navigation
+
+# INTERACTIONS
+- Click page number → Navigate to page
+- Click < > → Previous/Next page
+
+# API ENDPOINTS
+GET /dedicated/server/{serviceName}/intervention
+  - List of datacenter interventions
+  - Response: array of intervention objects
+  - Fields: date, type, description
+
+================================================================================

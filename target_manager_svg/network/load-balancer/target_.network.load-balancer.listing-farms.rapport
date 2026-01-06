@@ -1,0 +1,42 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.load-balancer.listing-farms.svg
+Date: 2026-01-04
+================================================================================
+
+## RESULTATS CONFORMITE
+
+| Critere                  | Attendu              | Trouve               | Status |
+|--------------------------|----------------------|----------------------|--------|
+| viewBox                  | 0 0 1440 900         | 0 0 1100 600         | ECHEC  |
+| Largeur                  | 1440                 | 1100                 | ECHEC  |
+| Hauteur                  | 900                  | 600                  | ECHEC  |
+| NAV1 y                   | 0                    | 0                    | OK     |
+| NAV1 height              | 50px                 | 56px                 | ECHEC  |
+| NAV1 background          | #000E9C              | #000E9C              | OK     |
+| NAV2 y                   | 50                   | ABSENT               | ECHEC  |
+| NAV2 height              | 40px                 | ABSENT               | ECHEC  |
+| Content y                | 105                  | N/A                  | ECHEC  |
+| LEFT PANEL x             | 24                   | ABSENT               | ECHEC  |
+| LEFT PANEL width         | 280px                | ABSENT               | ECHEC  |
+| RIGHT PANEL x            | 320                  | ABSENT               | ECHEC  |
+| RIGHT PANEL width        | 1096px               | ABSENT               | ECHEC  |
+
+## DIAGNOSTIC
+
+Type: Page listing fermes de serveurs
+Structure: Header OVH (56px), accordeon avec farms et servers
+Probleme: Canvas 1100x600, NAV1 height=56px, pas de NAV2/panels
+
+## RECOMMANDATIONS
+
+1. Redimensionner le canvas a 1440x900
+2. Corriger NAV1 height a 50px
+3. Ajouter NAV2 avec Network > Load Balancer actif
+4. Integrer structure LEFT PANEL + RIGHT PANEL
+5. Placer l'accordeon farms dans RIGHT PANEL
+
+## SCORE CONFORMITE: 2/13 (15%)
+
+================================================================================

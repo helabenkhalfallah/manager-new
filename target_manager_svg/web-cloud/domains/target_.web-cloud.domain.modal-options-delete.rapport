@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-options-delete.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions libres)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 550 300"
+- width: 550
+- height: 300
+
+CONFORMITE MODAL: CONFORME
+- Structure modal correcte de confirmation suppression
+- Header bleu OVH #000E9C
+- Warning banner present
+- Boutons Annuler/Supprimer
+
+STRUCTURE DETECTEE:
+- Overlay semi-transparent
+- Modal 500x240 avec offset
+- Header bleu "Supprimer une option"
+- Question de confirmation avec option et domaine
+- Warning alert irreversible
+- Footer avec boutons
+
+DESIGN SYSTEM:
+- [OK] Header bleu OVH #000E9C
+- [OK] Warning banner #FEF3C7 avec stroke #F59E0B
+- [OK] Texte warning #92400E
+- [OK] Bouton danger #DC2626
+- [OK] Police Source Sans Pro
+
+NOTE: SVG modal - dimensions libres acceptees
+================================================================================
+STATUT: CONFORME
+================================================================================

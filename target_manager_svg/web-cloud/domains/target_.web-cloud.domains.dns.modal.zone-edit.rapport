@@ -1,0 +1,64 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-edit.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (wizard edit dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS record edit wizard modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(270, 100)
+[OK] Modal dimensions: 900x700px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+WIZARD STRUCTURE:
+--------------------------------------------------------------------------------
+- Step indicators: 2 steps (Modification, Resume)
+- Current step: 1 (active with #0050D7 circle)
+- Step connectors with lines
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Edit une entree DNS" (line 33)
+- Wizard steps (line 38-48)
+- Form fields:
+  * Record type (readonly)
+  * Subdomain (editable)
+  * TTL (editable)
+  * Target/IP (editable)
+- Current value info box (bg-info)
+- Help panel on right side (280x305px)
+- Footer: Cancel + Suivant buttons
+
+HELP PANEL CONTENT:
+--------------------------------------------------------------------------------
+[OK] Explanation of A record
+[OK] TTL explanation
+[OK] Propagation time information
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Wizard step circles: active (#0050D7), inactive (#E5E7EB)
+[OK] Input styles: input-border, input-disabled
+[OK] Help panel: bg-help (#F9FAFB)
+[OK] Text colors: text-dark, text-muted, text-primary, text-info
+
+VERDICT: CONFORME (Modal/Wizard edit type)
+================================================================================

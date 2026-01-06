@@ -1,0 +1,59 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-firewall-add-rule.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 700 500     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 700x500px (larger form modal)
+- Modal container: 650x450px
+- Header: Blue #000E9C (OVH style) - CORRECT
+- Close button: Present (x)
+- Stepper: 2-step indicator (Step 1 active)
+
+FORM FIELDS:
+Row 1:
+- Position: Dropdown (0)
+- Mode: Dropdown (permit)
+- Protocol: Dropdown (TCP)
+
+Row 2:
+- IP source: Full-width input (optional)
+
+Row 3:
+- Port source: Half-width input
+- Port destination: Half-width input
+
+Row 4:
+- TCP Options: Dropdown (established)
+- Fragments: Checkbox
+
+ACTIONS:
+- Cancel button: Outline style
+- Add button: Primary blue "Ajouter"
+
+DESIGN NOTES:
+- Uses Source Sans Pro font - CORRECT
+- Header uses OVH blue #000E9C - CORRECT
+- Well-organized form layout
+- Proper use of dropdowns and text inputs
+- Good spacing between form sections
+
+VERDICT: CONFORME (Modal type - Form modal)
+- This is a firewall rule creation form modal
+- Follows OVH design patterns correctly
+- Proper header with OVH blue
+- Good form layout with logical grouping
+
+================================================================================

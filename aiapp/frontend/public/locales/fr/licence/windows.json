@@ -1,0 +1,91 @@
+{
+  "title": "Licence Windows",
+  "description": "Gérez votre licence Windows Server.",
+  "loading": "Chargement...",
+  "fields": {
+    "version": "Version Windows",
+    "edition": "Édition",
+    "type": "Type de licence"
+  },
+  "tabs": {
+    "general": "Informations",
+    "activation": "Activation"
+  },
+  "editions": {
+    "standard": "Standard",
+    "datacenter": "Datacenter"
+  },
+  "types": {
+    "server": "Serveur",
+    "rds": "Remote Desktop Services"
+  },
+  "activation": {
+    "title": "Activation de la licence",
+    "productKey": "Clé produit",
+    "hideKey": "Masquer la clé",
+    "showKey": "Afficher la clé",
+    "copyKey": "Copier la clé",
+    "copied": "Copié !",
+    "copy": "Copier",
+    "confirmRegenerate": "Êtes-vous sûr de vouloir régénérer la clé produit ? La clé actuelle sera invalidée.",
+    "fields": {
+      "status": "Statut d'activation",
+      "expiration": "Expiration"
+    },
+    "noKey": "Aucune clé produit disponible",
+    "actions": {
+      "title": "Actions",
+      "regenerate": "Régénérer la clé",
+      "regenerateWarning": "Attention : Cela invalidera la clé actuelle."
+    },
+    "instructions": {
+      "title": "Instructions d'activation",
+      "step1": "Ouvrez l'invite de commandes en tant qu'administrateur",
+      "step2": "Exécutez : slmgr /ipk VOTRE-CLE-PRODUIT",
+      "step3": "Exécutez : slmgr /ato",
+      "step4": "Redémarrez le serveur si nécessaire"
+    }
+  },
+  "orderModal": {
+    "title": "Commander une licence Windows",
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "sqlVersion": "Version SQL Server"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur",
+      "sqlVersion": "Optionnel : Ajouter une licence SQL Server"
+    },
+    "sqlVersions": {
+      "none": "Aucune"
+    },
+    "submit": "Commander"
+  },
+  "order": {
+    "title": "Commander une licence Windows",
+    "description": "Obtenez une licence Windows Server pour votre serveur.",
+    "durations": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel"
+    },
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide"
+    },
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "confirm": {
+      "title": "Confirmer la commande",
+      "terms": "J'accepte les conditions générales"
+    },
+    "actions": {
+      "confirm": "Confirmer la commande"
+    }
+  }
+}

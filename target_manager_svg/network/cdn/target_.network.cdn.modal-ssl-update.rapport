@@ -1,0 +1,53 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-ssl-update.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (SSL certificate update)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 700 580" (700x580)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 700px (overlay), 550px (modal)
+- Height: 580px (overlay), 520px (modal)
+- Position: x=75, y=30
+- Header: Standard style (fill=#F9FAFB)
+  - Title: "Mettre a jour le certificat SSL"
+  - Close button (x)
+- Content:
+  - Certificate textarea (500x100)
+  - Private key textarea (500x100)
+  - Certificate chain textarea (500x70, optional)
+  - Placeholder text showing PEM format
+- Buttons: Cancel + Confirm
+
+DESIGN TOKENS CHECK:
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal background: #FFFFFF
+[OK] Header background: #F9FAFB
+[OK] Input background: #FFFFFF
+[OK] Input border: #E5E7EB
+[OK] Placeholder text: #9CA3AF
+[OK] Primary button: #0050D7
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Modal dialog - Form type)
+- Modal dialogs have different dimensions by design
+- Form layout for SSL certificate input
+- Proper textarea dimensions for PEM content
+- Design tokens correctly applied
+================================================================================

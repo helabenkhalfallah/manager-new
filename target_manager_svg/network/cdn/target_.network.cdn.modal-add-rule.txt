@@ -1,0 +1,63 @@
+# Cahier des Charges : network/cdn - Modal add rule de cache
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal wizard (2 étapes)
+- **Contexte** : Page rules de cache CDN
+- **Objectif** : Create une nouvelle rule de cache
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 500px |
+| Modal hauteur | 420px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsStepper** : Indicateur étapes (1-2)
+- **OdsSelect** : Type de fichier
+- **OdsInput** : Correspondance, TTL
+- **OdsRadio** : Type de cache
+- **OdsButton** : Cancel, Suivant
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Create une rule de cache" |
+| Bouton close | × |
+
+## 5. STEPPER
+| Étape | État |
+|-------|------|
+| 1 | Active (bleu) |
+| 2 | Inactive (gris) |
+
+## 6. FORMULAIRE ÉTAPE 1
+
+### Description
+| Texte |
+|-------|
+| "Configurez les paramètres de la rule de cache :" |
+
+### Champs
+| Champ | Type | Options/Placeholder |
+|-------|------|---------------------|
+| Type de fichier | Select | Extension, URI, Header... |
+| Correspondance | Input | "Ex: .jpg, .png, .css" |
+| Type de cache | Radio | Forcer le cache (défaut), Pas de cache |
+| TTL (durée de vie) | Input + suffix | 3600 secondes |
+
+## 7. OPTIONS TYPE DE CACHE
+| Option | Description |
+|--------|-------------|
+| Forcer le cache | Met en cache selon le TTL défini |
+| Pas de cache | Désactive le cache pour ces fichiers |
+
+## 8. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Farm modal |
+| Suivant | Primary | Passe à l'étape 2 |
+
+## 9. APIS & ENDPOINTS
+- POST /cdn/{serviceName}/domains/{domain}/cacheRules - Create rule de cache
+

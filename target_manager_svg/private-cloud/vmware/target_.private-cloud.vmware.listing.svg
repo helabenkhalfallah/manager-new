@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-table-header { fill: #F9FAFB; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="210" y="32" class="text-white" font-size="14" font-weight="600">Hosted Private Cloud</text>
+  <rect x="205" y="46" width="130" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">VMware</text>
+  <rect x="105" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- Content -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(40, 0)">
+      <!-- Header Row -->
+      <g transform="translate(0, 20)">
+        <text x="0" y="0" class="text-dark" font-size="22" font-weight="600">VMware on OVHcloud</text>
+
+        <!-- Action Buttons -->
+        <rect x="1080" y="-15" width="100" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+        <text x="1100" y="8" class="text-muted" font-size="12">Changelog</text>
+
+        <rect x="1190" y="-15" width="110" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+        <text x="1210" y="8" class="text-dark" font-size="12">📘 Guides</text>
+      </g>
+
+      <!-- Table Services -->
+      <g transform="translate(0, 70)">
+        <rect x="0" y="0" width="1360" height="600" rx="4" class="bg-white"/>
+        <rect x="0" y="0" width="1360" height="600" rx="4" class="border"/>
+
+        <!-- Header -->
+        <rect x="0" y="0" width="1360" height="40" rx="4" class="bg-table-header"/>
+        <text x="20" y="26" class="text-dark" font-size="11" font-weight="600">Description</text>
+        <text x="280" y="26" class="text-dark" font-size="11" font-weight="600">Nom du service</text>
+        <text x="520" y="26" class="text-dark" font-size="11" font-weight="600">Solution</text>
+        <text x="720" y="26" class="text-dark" font-size="11" font-weight="600">Gamme</text>
+        <text x="900" y="26" class="text-dark" font-size="11" font-weight="600">Localisation</text>
+        <text x="1100" y="26" class="text-dark" font-size="11" font-weight="600">État</text>
+        <text x="1260" y="26" class="text-dark" font-size="11" font-weight="600">Actions</text>
+
+        <!-- Row 1 -->
+        <g transform="translate(0, 50)">
+          <text x="20" y="15" class="text-primary" font-size="12">Production Infrastructure</text>
+          <text x="280" y="15" class="text-muted" font-size="11">pcc-192-0-2-1</text>
+          <text x="520" y="15" class="text-muted" font-size="11">VMware vSphere</text>
+          <text x="720" y="15" class="text-muted" font-size="11">Premier</text>
+          <text x="900" y="15" class="text-muted" font-size="11">🇫🇷 Strasbourg</text>
+          <rect x="1100" y="2" width="50" height="20" rx="4" fill="#DEF7EC"/>
+          <text x="1112" y="16" fill="#059669" font-size="10">Actif</text>
+          <text x="1260" y="15" class="text-muted" font-size="14">⋮</text>
+        </g>
+        <line x1="0" y1="90" x2="1360" y2="90" class="divider"/>
+
+        <!-- Row 2 -->
+        <g transform="translate(0, 100)">
+          <text x="20" y="15" class="text-primary" font-size="12">Development Environment</text>
+          <text x="280" y="15" class="text-muted" font-size="11">pcc-192-0-2-2</text>
+          <text x="520" y="15" class="text-muted" font-size="11">VMware vSphere</text>
+          <text x="720" y="15" class="text-muted" font-size="11">Essentials</text>
+          <text x="900" y="15" class="text-muted" font-size="11">🇫🇷 Roubaix</text>
+          <rect x="1100" y="2" width="50" height="20" rx="4" fill="#DEF7EC"/>
+          <text x="1112" y="16" fill="#059669" font-size="10">Actif</text>
+          <text x="1260" y="15" class="text-muted" font-size="14">⋮</text>
+        </g>
+        <line x1="0" y1="140" x2="1360" y2="140" class="divider"/>
+
+        <!-- Row 3 -->
+        <g transform="translate(0, 150)">
+          <text x="20" y="15" class="text-primary" font-size="12">DR Site Frankfurt</text>
+          <text x="280" y="15" class="text-muted" font-size="11">pcc-192-0-2-3</text>
+          <text x="520" y="15" class="text-muted" font-size="11">VMware vSphere</text>
+          <text x="720" y="15" class="text-muted" font-size="11">Premier</text>
+          <text x="900" y="15" class="text-muted" font-size="11">🇩🇪 Frankfurt</text>
+          <rect x="1100" y="2" width="50" height="20" rx="4" fill="#DEF7EC"/>
+          <text x="1112" y="16" fill="#059669" font-size="10">Actif</text>
+          <text x="1260" y="15" class="text-muted" font-size="14">⋮</text>
+        </g>
+        <line x1="0" y1="190" x2="1360" y2="190" class="divider"/>
+
+        <!-- Row 4 -->
+        <g transform="translate(0, 200)">
+          <text x="20" y="15" class="text-primary" font-size="12">Testing Platform</text>
+          <text x="280" y="15" class="text-muted" font-size="11">pcc-192-0-2-4</text>
+          <text x="520" y="15" class="text-muted" font-size="11">VMware vSphere</text>
+          <text x="720" y="15" class="text-muted" font-size="11">Essentials</text>
+          <text x="900" y="15" class="text-muted" font-size="11">🇫🇷 Gravelines</text>
+          <rect x="1100" y="2" width="50" height="20" rx="4" fill="#DEF7EC"/>
+          <text x="1112" y="16" fill="#059669" font-size="10">Actif</text>
+          <text x="1260" y="15" class="text-muted" font-size="14">⋮</text>
+        </g>
+
+        <!-- Pagination -->
+        <g transform="translate(0, 560)">
+          <text x="20" y="16" class="text-muted" font-size="11">1-4 sur 4 services</text>
+          <text x="400" y="16" class="text-muted" font-size="11">Par page:</text>
+          <rect x="450" y="0" width="50" height="26" rx="4" stroke="#E5E7EB" fill="#FFFFFF"/>
+          <text x="468" y="17" class="text-dark" font-size="11">10</text>
+          <text x="490" y="17" class="text-muted" font-size="10">▼</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

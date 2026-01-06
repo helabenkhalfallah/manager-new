@@ -1,0 +1,42 @@
+{
+  "title": "General information",
+  "description": "Manage your account information",
+  "loading": "Loading...",
+  "errors": {
+    "updateFailed": "Error updating"
+  },
+  "sections": {
+    "identity": "Identity",
+    "address": "Address",
+    "preferences": "Preferences"
+  },
+  "fields": {
+    "firstname": "First name",
+    "name": "Last name",
+    "email": "Email address",
+    "phone": "Phone",
+    "address": "Address",
+    "zip": "Zip code",
+    "city": "City",
+    "country": "Country",
+    "language": "Language",
+    "nichandle": "Customer ID"
+  },
+  "hints": {
+    "emailDisabled": "Email cannot be modified here",
+    "countryDisabled": "Country cannot be modified",
+    "languageDisabled": "Language cannot be modified here",
+    "nichandleDisabled": "Customer ID cannot be modified"
+  },
+  "buttons": {
+    "reset": "Reset",
+    "saving": "Saving...",
+    "save": "Save"
+  },
+  "nichandle": "Customer ID",
+  "edit": "Edit",
+  "save": "Save",
+  "cancel": "Cancel",
+  "success": "Changes saved",
+  "error": "Error saving changes"
+}

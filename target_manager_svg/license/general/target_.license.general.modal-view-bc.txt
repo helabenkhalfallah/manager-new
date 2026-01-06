@@ -1,0 +1,45 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-view-bc.svg
+Route: /license (modal: view purchase order)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Info modal to display purchase order details for a license.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Info modal with:
+   - Blue header with product name
+   - Order details box
+   - Download links
+   - Close button
+
+# ORDER DETAILS
+- Order Number (BC-YYYY-XXXXXXXXX format)
+- Order Date
+- Product name
+- Duration
+- Amount (excl. VAT)
+- Status (Paid, Pending, etc.)
+
+# ACTIONS
+- Download purchase order (PDF)
+- View associated invoice
+
+# DYNAMIC ELEMENTS
+- Order number from API
+- Order date formatted
+- Product name from license type
+- Amount with currency
+- Status badge
+
+# API ENDPOINTS
+GET /me/order/{orderId} - Get order details
+GET /me/order/{orderId}/details - Get order line items
+GET /me/order/{orderId}/pdf - Get order PDF
+
+================================================================================

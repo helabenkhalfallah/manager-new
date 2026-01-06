@@ -1,0 +1,104 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.secondary-dns.svg
+Route: /bare-metal/vps/{serviceName}/secondary-dns
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Secondary DNS configuration page for VPS. OVHcloud can act as a secondary DNS
+server for domains hosted on the VPS, providing DNS redundancy.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123.vps.ovh.net       | GET /vps/{serviceName} → displayName          |
+| mysite.com                   | GET /vps/{serviceName}/secondaryDnsDomains    |
+|                              | → domain                                      |
+| 51.178.123.45                | GET /vps/{serviceName}/secondaryDnsDomains    |
+|                              | → ipMaster                                    |
+| 2026-01-03 04:00             | → lastSynchronization                         |
+| Synchronized                 | → status                                      |
+| sdns1.ovh.net, sdns2.ovh.net | Constants (OVHcloud secondary DNS servers)    |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. LEFT PANEL (280px)
+   - Section title: VPS
+   - Search input
+   - VPS list
+4. RIGHT PANEL (1096px)
+   - Header: VPS name
+   - NAV4 tabs: General, Snapshots, ..., Secondary DNS (active)
+   - Configuration card (description + Add Domain button)
+   - Configured Domains table
+   - OVHcloud DNS Servers info card
+
+================================================================================
+
+CONFIGURED DOMAINS TABLE
+| Column              | Description                                    |
+|---------------------|------------------------------------------------|
+| Domain              | Domain name (monospace font)                   |
+| Primary DNS Server IP| IP of the master DNS server                   |
+| Last Sync           | Date/time of last synchronization              |
+| Status              | Badge: Synchronized, Pending, Error            |
+| Actions             | Force sync, Delete links                       |
+
+================================================================================
+
+STATUS BADGES
+| Status        | Color  | Description                                 |
+|---------------|--------|---------------------------------------------|
+| Synchronized  | Green  | DNS zone successfully synced                |
+| Pending       | Yellow | Sync in progress or scheduled               |
+| Error         | Red    | Sync failed, needs attention                |
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| Add a Domain     | Opens modal with domain and IP input                |
+| Force sync       | POST to trigger immediate DNS sync                  |
+| Delete           | Opens confirmation modal, removes domain            |
+
+================================================================================
+
+API ENDPOINTS
+GET /vps/{serviceName}/secondaryDnsDomains
+- Returns list of configured secondary DNS domains
+
+POST /vps/{serviceName}/secondaryDnsDomains
+- Body: { domain: string, ip: string }
+- Adds new domain for secondary DNS
+
+DELETE /vps/{serviceName}/secondaryDnsDomains/{domain}
+- Removes domain from secondary DNS
+
+POST /vps/{serviceName}/secondaryDnsDomains/{domain}/sync
+- Forces immediate synchronization
+
+================================================================================
+
+DNS SERVERS INFO
+"OVHcloud Secondary DNS Servers to Use:
+sdns1.ovh.net, sdns2.ovh.net
+Add these servers to your registrar's DNS configuration."
+
+================================================================================
+
+NOTES
+- Secondary DNS provides redundancy for self-hosted DNS
+- Master DNS server must allow zone transfers to OVH IPs
+- Sync happens automatically every few hours
+- Force sync available for immediate updates
+- Domain must be properly configured on VPS before adding
+
+================================================================================

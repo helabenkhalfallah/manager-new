@@ -1,0 +1,61 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.modal-byoip-disclaimer.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900" (full page) or modal dimensions
+   Actual:   viewBox="0 0 600 450"
+   Status:   [N/A] Modal component - uses custom dimensions
+
+2. MODAL TYPE
+   This is a MODAL component, not a full page layout.
+   Modal dimensions: 600x450px
+   Status:   [MODAL] Layout checks not applicable
+
+3. MODAL STRUCTURE
+   - Overlay: Present (rgba(0,0,0,0.5))
+   - Modal container: Present (550x400 at position 25,25)
+   - Header: Present (info style #EFF6FF with blue border)
+   - Info icon: Present (blue circle with "i")
+   - Content area: Present with disclaimer points
+   - Footer buttons: Present (Annuler, Valider)
+   Status:   [PASS] Modal structure is correct
+
+4. DESIGN TOKENS
+   - Info background: #EFF6FF [PASS]
+   - Info border: #BFDBFE [PASS]
+   - Info text: #1E40AF [PASS]
+   - Primary button: #0050D7 [PASS]
+   - Body text: #1F2937 [PASS]
+   - Border color: #E5E7EB [PASS]
+   Status:   [PASS] Design tokens are correct
+
+5. CONTENT ELEMENTS
+   - Declaration checkbox items
+   - IP ownership statement
+   - Multi-homing commitment
+   - IP reputation statement
+   - Processing time info banner
+   Status:   [PASS] Content properly structured
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog (Confirmation/Disclaimer)
+Purpose: BYOIP Import Disclaimer and Confirmation
+
+CONFORMITY: COMPLIANT (Modal Component)
+
+NOTES:
+- This is a modal overlay component for BYOIP disclaimer
+- Standard page layout checks (NAV1, NAV2, panels) do not apply
+- Modal follows OVH design system for confirmation dialogs
+- Contains legal/compliance declaration points
+- Info banner about processing time (3 weeks)
+================================================================================

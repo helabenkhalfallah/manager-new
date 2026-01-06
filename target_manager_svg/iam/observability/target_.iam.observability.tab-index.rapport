@@ -1,0 +1,17 @@
+CONFORME
+
+Fichier: target_.iam.observability.tab-index.svg
+
+Criteres verifies:
+- viewBox: "0 0 1440 900" - CONFORME
+- NAV1 height: 50px - CONFORME
+- NAV2 y: 50 - CONFORME
+- LEFT PANEL x=24 w=280: CONFORME
+- RIGHT PANEL x=320 w=1096: CONFORME
+
+Notes:
+- Structure LEFT PANEL + RIGHT PANEL correcte
+- Content area y=105 (apres NAV1+NAV2+gap)
+- NAV4 tabs presents dans RIGHT PANEL (Accueil, Streams, Inputs, Index, Alias, Dashboards)
+- Index tab actif avec indicateur
+- Design system respecte

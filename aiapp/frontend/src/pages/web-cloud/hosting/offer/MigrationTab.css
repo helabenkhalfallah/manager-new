@@ -1,0 +1,73 @@
+/* ============================================================
+   MIGRATION TAB STYLES
+   ============================================================ */
+
+.migration-tab {
+  padding: 24px;
+}
+
+.migration-header {
+  margin-bottom: 24px;
+}
+
+.migration-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.migration-header p {
+  margin: 0;
+  color: #666;
+}
+
+.migration-form {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 500px;
+}
+
+.migration-field {
+  margin-bottom: 20px;
+}
+
+.migration-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.migration-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.migration-field input:focus {
+  outline: none;
+  border-color: #0050d7;
+}
+
+.migration-btn {
+  padding: 12px 24px;
+  background: #0050d7;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.migration-btn:hover:not(:disabled) {
+  background: #003da5;
+}
+
+.migration-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

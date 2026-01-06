@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.listing.svg
+Route: /license (main listing page)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Main license listing page with data table and pagination.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title and action buttons (Order, Add SPLA)
+   - Search field
+   - Data table with licenses
+   - Pagination controls
+
+# TABLE COLUMNS
+- Type: License type (cPanel, Plesk, SQL Server, Windows, SPLA)
+- Name: License name/edition
+- License ID: Unique identifier
+- IP: Associated IP address
+- Service: Linked service name
+- Expiration: Expiration date
+- Status: Active, Expiring, Expired badges
+- Actions: Row action menu (⋮)
+
+# STATUS BADGES
+- Active (green): bg-success, text-success
+- Expiring (orange): bg-warning, text-warning
+- Expired (red): bg-error, text-error
+
+# API ENDPOINTS
+GET /license - List all licenses
+GET /license?type={type} - Filter by type
+GET /license?search={query} - Search licenses
+
+================================================================================

@@ -1,0 +1,77 @@
+# Cahier des Charges : public-cloud/cold-archive - Onglet Users
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Cold Archive - Onglet Users Object Storage
+- **Type** : Page listing (onglet)
+- **Objectif** : Gérer les Users S3 pour Cold Archive
+
+## 2. STRUCTURE PAGE
+- Header OVH
+- Sidebar avec Cold Archive actif
+- Breadcrumb avec "Users Object Storage"
+- Titre "Cold Archive"
+- Description
+- Onglets (Users Object Storage actif)
+- Bouton créer User
+- Barre recherche
+- Tableau des Users
+- ActionMenu ouvert
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : My Project / Cold Archive / Users Object Storage
+- **OdsTabs** : 2 onglets
+- **OdsButton** : "+ Créer un User" (outline)
+- **OdsButton** : Refresh (↻)
+- **OdsInput** : Recherche
+- **OdsButton** : 🔍 (primaire)
+- **OdsTable** : Liste des Users
+- **OdsActionMenu** : Actions par User
+
+## 4. TITRE
+"Cold Archive"
+
+## 5. ONGLETS
+| Onglet | État |
+|--------|------|
+| Mes conteneurs | Inactif |
+| Users Object Storage | Actif (souligné bleu) |
+
+## 6. TABLEAU USERS
+### Colonnes
+| Colonne | Type | Description |
+|---------|------|-------------|
+| User | Texte | Nom User |
+| Description | Texte | Description |
+| Rôles | Texte | Role (ObjectStore operator, Administrator) |
+| Access Key | Monospace | Clé d'accès S3 |
+| Actions | Menu ⋮ | ActionMenu |
+
+### Données exemple
+| User | Description | Rôles | Access Key |
+|-------------|-------------|-------|------------|
+| user-cold-archive-prod | Production backup user | ObjectStore operator | AKIAIOSFODNN7EXAMPLE |
+| admin-storage | Admin storage account | Administrator | AKIAI44QH8DHBEXAMPLE |
+| backup-service | Automated backup service | ObjectStore operator | AKIAIOSFEXAMPLE123 |
+
+## 7. ACTION MENU (ouvert)
+| Action | Type |
+|--------|------|
+| Télécharger rClone | Standard |
+| Générer un token S3 | Standard |
+| Importer une policy S3 | Standard |
+| Régénérer le mot de passe | Standard |
+| Supprimer l'User | Danger (rouge) |
+
+## 8. PAGINATION
+"1-3 sur 3 résultats"
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/user
+  - Liste des Users
+- POST /cloud/project/{projectId}/user/{userId}/s3Credentials
+  - Générer token S3
+- POST /cloud/project/{projectId}/user/{userId}/regeneratePassword
+  - Régénérer mot de passe
+- DELETE /cloud/project/{projectId}/user/{userId}
+  - Supprimer User

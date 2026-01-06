@@ -1,0 +1,80 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.page-images.svg
+Route:   /public-cloud/compute/images
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| Ubuntu                   | GET /cloud/project/{serviceName}/image → [].name |
+| 22.04 LTS                | GET /cloud/project/{serviceName}/image → [].version |
+| x86_64                   | GET /cloud/project/{serviceName}/image → [].architecture |
+| 10 GB                    | GET /cloud/project/{serviceName}/image → [].minDisk |
+| Officielle               | GET /cloud/project/{serviceName}/image → [].type |
+| Actuelle                 | GET /cloud/project/{serviceName}/image → [].status |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page header with title and description
+2. Category tabs (filter)
+3. Images table
+
+# PAGE HEADER
+- Title: "Images système"
+- Description: "Images disponibles pour créer des instances."
+
+# CATEGORY TABS
+| Tab           | Active |
+|---------------|--------|
+| Linux         | Yes    |
+| Windows       | No     |
+| Apps          | No     |
+| Mes snapshots | No     |
+
+# TABLE COLUMNS
+| Column       | Content              |
+|--------------|----------------------|
+| Image        | Logo + Name          |
+| Version      | Version string       |
+| Architecture | x86_64 / arm64       |
+| Taille min.  | Minimum disk size    |
+| Type         | Type badge           |
+| Statut       | Status badge         |
+
+# IMAGE LOGOS (circular with initial)
+| Image       | Color   | Initial |
+|-------------|---------|---------|
+| Ubuntu      | #E95420 | U       |
+| Debian      | #A80030 | D       |
+| Rocky Linux | #10B981 | R       |
+| AlmaLinux   | #EE0000 | A       |
+
+# TYPE BADGE
+- Officielle: green (#DCFCE7, #16A34A)
+
+# STATUS BADGE
+- Actuelle: blue (#EFF6FF, #0050D7)
+
+# SAMPLE IMAGES (Linux category)
+| Image       | Version       | Arch   | Min Disk | Type      | Status   |
+|-------------|---------------|--------|----------|-----------|----------|
+| Ubuntu      | 22.04 LTS     | x86_64 | 10 GB    | Officielle| Actuelle |
+| Ubuntu      | 24.04 LTS     | x86_64 | 10 GB    | Officielle| Actuelle |
+| Debian      | 12 (Bookworm) | x86_64 | 8 GB     | Officielle| Actuelle |
+| Rocky Linux | 9.3           | x86_64 | 10 GB    | Officielle| Actuelle |
+| AlmaLinux   | 9.3           | x86_64 | 10 GB    | Officielle| Actuelle |
+
+# INTERACTIONS
+- Click category tab → Filter table by category
+- Click image row → View image details
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/image
+GET /cloud/project/{serviceName}/image/{imageId}
+GET /cloud/project/{serviceName}/snapshot
+
+================================================================================

@@ -1,0 +1,52 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITÉ
+================================================================================
+Fichier analysé : target_.public-cloud.compute.compute.modal-instance-delete.svg
+Date d'analyse  : 2026-01-05
+--------------------------------------------------------------------------------
+
+RÉSULTAT GLOBAL : ✅ CONFORME (Modal)
+
+--------------------------------------------------------------------------------
+VÉRIFICATIONS EFFECTUÉES :
+--------------------------------------------------------------------------------
+
+[1] Type de fichier
+    - Type    : Standalone modal dialog (delete confirmation)
+    - Canvas  : 500x320
+    - Statut  : ✅ OK - modal exempt des specs page layout
+
+[2] Structure Modal
+    - Overlay sombre ✅
+    - Error header rouge #FEE2E2 ✅
+    - Instance info card ✅
+    - Warning message ✅
+    - Footer avec boutons Annuler/Supprimer ✅
+
+[3] Dimensions Modal
+    - Width: 400px (modal interne) ✅
+    - Height: 260px ✅
+    - Position: x=50, y=30 ✅
+
+[4] Design System
+    - Background: #FFFFFF ✅
+    - Error header: #FEE2E2 ✅
+    - Error button: #DC2626 ✅
+    - Warning text: #DC2626 ✅
+
+--------------------------------------------------------------------------------
+NOTES :
+--------------------------------------------------------------------------------
+Modal de confirmation de suppression d'instance avec pattern error (rouge).
+Inclut avertissement sur les volumes attachés.
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIÉS :
+--------------------------------------------------------------------------------
+- SVG     : target_.public-cloud.compute.compute.modal-instance-delete.svg
+- TXT     : (présent: NON)
+- RAPPORT : (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

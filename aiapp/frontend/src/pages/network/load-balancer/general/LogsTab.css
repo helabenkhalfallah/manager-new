@@ -1,0 +1,7 @@
+/* ============================================================
+   NETWORK LOAD-BALANCER GENERAL LOGSTAB - Tab styles
+   ============================================================ */
+
+.logs-tab { padding: 0; }
+.logs-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.logs-tab .info-text { color: #666; }

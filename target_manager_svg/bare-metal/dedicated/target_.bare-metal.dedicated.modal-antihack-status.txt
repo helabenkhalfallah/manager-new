@@ -1,0 +1,50 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.modal-antihack-status.svg
+Route: /bare-metal/ip/{ip}/antihack (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| Blocked                        | GET /ip/{ip}/antihack → status                |
+| 2026-01-02 14:32:15            | → blockedSince                                |
+| 2h 45min                       | → timeRemaining (calculated)                  |
+| Incident logs                  | → logs (array)                                |
+
+================================================================================
+
+# MODAL STRUCTURE
+- Overlay: Dark semi-transparent background
+- Header: Title "Anti-Hack Status" + close button
+- Body:
+  - Status badge: Blocked (red)
+  - Blocked Since: datetime
+  - Time Remaining: duration
+  - Incident Logs section:
+    - Monospace log display
+    - Scrollable if many logs
+- Footer: Unblock IP (primary) / Close buttons
+
+# INTERACTIONS
+- Click × → Close modal
+- Click Close → Close modal
+- Click Unblock IP → POST unblock, refresh status
+
+# STATUS BADGES
+| Status   | Color  |
+|----------|--------|
+| Blocked  | Red    |
+| Clear    | Green  |
+
+# API ENDPOINTS
+GET /ip/{ip}/antihack
+  - Get anti-hack status for IP
+  - Response: status, blockedSince, reason, logs
+
+POST /ip/{ip}/antihack/{ipBlocked}/unblock
+  - Unblock IP from anti-hack
+
+================================================================================

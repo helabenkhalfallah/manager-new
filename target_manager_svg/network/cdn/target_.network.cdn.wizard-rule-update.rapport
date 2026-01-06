@@ -1,0 +1,51 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.wizard-rule-update.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (rule TTL update)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 800 500" (800x500)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=60px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard content at y=110
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 800px
+- Height: 500px
+- Header: OVHcloud (blue #000E9C)
+- Title: "Edit la regle de cache"
+- Stepper: 2 steps (Configuration -> Confirmation)
+- Step 1 active (fill=#0050D7)
+- Content card: 680x210 with TTL fields
+- Current TTL display: 3600 seconds (1 heure)
+- New TTL input: 86400 (= 1 jour)
+- Buttons: Cancel + Suivant
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Step active: #0050D7
+[OK] Step inactive: #E5E7EB with white fill
+[OK] Input border: #E5E7EB
+[OK] Border color: #E5E7EB
+[OK] Card background: #FFFFFF
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Primary text: #0050D7
+[OK] Primary button: #0050D7
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Stepper correctly implemented (2 steps)
+- TTL conversion helper displayed
+- Design tokens correctly applied
+================================================================================

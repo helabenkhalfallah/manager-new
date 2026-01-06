@@ -1,0 +1,45 @@
+# Cahier des Charges : network/cdn - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Empty state CDN
+- **URL** : /network/cdn
+- **Objectif** : Inviter à commander un CDN
+
+## 2. STRUCTURE PAGE
+- Sidebar avec menu Network (CDN actif)
+- Zone centrale avec empty state
+- Illustration
+- Texte explicatif
+- CTA commander
+
+## 3. COMPOSANTS UI
+- **OdsEmptyState** : Conteneur principal
+- **OdsIcon** : Illustration 🚀
+- **OdsText** : Titre et description
+- **OdsButton** : Commander un CDN (primary)
+- **OdsLink** : En savoir plus
+
+## 4. CONTENU EMPTY STATE
+| Élément | Valeur |
+|---------|--------|
+| Icône | 🚀 (cercle bleu clair) |
+| Titre | "Aucun service CDN" |
+| L1 | "Vous n'avez pas encore de CDN configuré." |
+| L2 | "Commencez par commander un CDN pour accélérer vos sites web." |
+
+## 5. ACTIONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Commander un CDN | Primary bleu (200x50px) | Redirection commande |
+| En savoir plus sur le CDN OVHcloud | Link souligné | Documentation externe |
+
+## 6. AVANTAGES CDN (implicites)
+- Accélération des sites web
+- Distribution mondiale du contenu
+- Réduction de la charge server
+- Protection DDoS incluse
+
+## 7. APIS & ENDPOINTS
+- GET /cdn/dedicated - Liste des services CDN (vide)
+
+

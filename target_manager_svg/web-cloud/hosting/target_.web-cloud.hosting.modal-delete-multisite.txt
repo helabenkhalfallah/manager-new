@@ -1,0 +1,65 @@
+# Cahier des Charges : web/hosting - Modal déTaskr Domain multisite
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de configuration avec options
+- **Contexte** : Hébergement web - Multisite
+- **Objectif** : DéTaskr un Domain de l'hébergement
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 600px |
+| Hauteur | 450px |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre, description
+- **OdsCard** : Détails du Domain
+- **OdsCheckbox** : Options de déTaskment
+- **OdsMessage** : Warning fichiers
+- **OdsButton** : Annuler, DéTaskr
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "DéTaskr un Domain" |
+
+## 5. DESCRIPTION
+| Texte |
+|-------|
+| "Vous êtes sur le point de déTaskr ce Domain de votre hébergement." |
+
+## 6. CARTE DÉTAILS DOMAIN
+| Champ | Exemple |
+|-------|---------|
+| Domain | blog.example.com |
+| Répertoire racine | /www/blog |
+
+## 7. OPTIONS
+
+### Option www
+| Propriété | Valeur |
+|-----------|--------|
+| Checkbox | Coché par défaut |
+| Label | "DéTaskr également www.{domain}" |
+
+### Option DNS
+| Propriété | Valeur |
+|-----------|--------|
+| Checkbox | Non coché par défaut |
+| Label | "Supprimer également l'entrée DNS" |
+| Description | "Retire l'enregistrement A/AAAA de la zone DNS de ce Domain." |
+
+## 8. MESSAGE WARNING
+| Type | Contenu |
+|------|---------|
+| Warning (jaune) | "⚠ Cette action ne supprime pas les fichiers du répertoire associé." |
+
+## 9. FOOTER
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Retour |
+| DéTaskr | Danger (rouge) | DéTask le Domain |
+
+## 10. APIS & ENDPOINTS
+- DELETE /hosting/web/{serviceName}/atTaskdDomain/{domain} - DéTaskr Domain
+

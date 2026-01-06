@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-table-header { fill: #F9FAFB; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="210" y="32" class="text-white" font-size="14" font-weight="600">Hosted Private Cloud</text>
+  <rect x="205" y="46" width="130" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">VMware</text>
+  <rect x="105" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- Content -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <rect x="0" y="0" width="280" height="44" rx="8" class="bg-table-header"/>
+      <rect x="12" y="10" width="80" height="24" rx="4" class="bg-primary"/>
+      <text x="52" y="26" class="text-white" font-size="11" text-anchor="middle">Général</text>
+      <line x1="0" y1="44" x2="280" y2="44" class="divider"/>
+
+      <rect x="12" y="56" width="256" height="34" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+      <text x="26" y="78" class="text-muted" font-size="12">🔍 Rechercher...</text>
+
+      <rect x="12" y="102" width="256" height="50" rx="4" fill="#E8F0FE"/>
+      <text x="26" y="122" class="text-dark" font-size="12" font-weight="500">pcc-192-0-2-1</text>
+      <text x="26" y="138" class="text-muted" font-size="10">Roubaix │ 🟢</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <text x="0" y="28" class="text-dark" font-size="18" font-weight="600">dc-rbx-001 - General</text>
+
+        <!-- NAV4 Datacenter Tabs -->
+        <g transform="translate(0, 42)">
+          <rect x="0" y="0" width="65" height="26" rx="4" class="bg-primary"/>
+          <text x="32" y="17" class="text-white" font-size="12" text-anchor="middle">General</text>
+
+          <rect x="75" y="0" width="55" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="102" y="17" class="text-muted" font-size="12" text-anchor="middle">Hosts</text>
+
+          <rect x="140" y="0" width="80" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="180" y="17" class="text-muted" font-size="12" text-anchor="middle">Datastores</text>
+
+          <rect x="230" y="0" width="60" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="260" y="17" class="text-muted" font-size="12" text-anchor="middle">Network</text>
+
+          <rect x="300" y="0" width="55" height="26" rx="4" class="bg-white" stroke="#E5E7EB"/>
+          <text x="327" y="17" class="text-muted" font-size="12" text-anchor="middle">Backup</text>
+        </g>
+
+        <!-- Tiles Row 1 -->
+        <g transform="translate(0, 90)">
+          <!-- Tile 1: Informations générales -->
+          <rect x="0" y="0" width="340" height="320" rx="8" class="bg-white"/>
+          <rect x="0" y="0" width="340" height="320" rx="8" class="border"/>
+          <text x="20" y="30" class="text-dark" font-size="15" font-weight="600">Informations générales</text>
+
+          <text x="20" y="60" class="text-muted" font-size="11">Nom</text>
+          <text x="20" y="80" class="text-dark" font-size="13">dc-rbx-001</text>
+          <text x="310" y="70" class="text-muted" font-size="14">⋮</text>
+          <line x1="20" y1="95" x2="320" y2="95" class="divider"/>
+
+          <text x="20" y="120" class="text-muted" font-size="11">Description</text>
+          <text x="20" y="140" class="text-dark" font-size="13">Datacenter principal production</text>
+          <line x1="20" y1="155" x2="320" y2="155" class="divider"/>
+
+          <text x="20" y="180" class="text-muted" font-size="11">Gamme commerciale</text>
+          <text x="20" y="200" class="text-dark" font-size="13">Premier</text>
+          <line x1="20" y1="215" x2="320" y2="215" class="divider"/>
+
+          <text x="20" y="240" class="text-muted" font-size="11">Hosts</text>
+          <text x="20" y="260" class="text-dark" font-size="13">4</text>
+          <line x1="20" y1="275" x2="320" y2="275" class="divider"/>
+
+          <text x="20" y="300" class="text-muted" font-size="11">Datastores</text>
+          <text x="280" y="300" class="text-dark" font-size="13">6</text>
+
+          <!-- Tile 2: Options -->
+          <rect x="360" y="0" width="340" height="140" rx="8" class="bg-white"/>
+          <rect x="360" y="0" width="340" height="140" rx="8" class="border"/>
+          <text x="380" y="30" class="text-dark" font-size="15" font-weight="600">Options</text>
+
+          <text x="380" y="60" class="text-muted" font-size="11">Veeam Backup</text>
+          <rect x="380" y="70" width="50" height="18" rx="4" class="bg-success"/>
+          <text x="392" y="83" class="text-success" font-size="10">Actif</text>
+
+          <text x="500" y="60" class="text-muted" font-size="11">Zerto</text>
+          <rect x="500" y="70" width="50" height="18" rx="4" class="bg-success"/>
+          <text x="512" y="83" class="text-success" font-size="10">Actif</text>
+
+          <text x="380" y="120" class="text-primary" font-size="12">Gérer les options →</text>
+
+          <!-- Tile 3: NSX Edge -->
+          <rect x="360" y="160" width="340" height="160" rx="8" class="bg-white"/>
+          <rect x="360" y="160" width="340" height="160" rx="8" class="border"/>
+          <text x="380" y="190" class="text-dark" font-size="15" font-weight="600">NSX Edge</text>
+
+          <text x="380" y="220" class="text-muted" font-size="11">Niveau</text>
+          <text x="380" y="240" class="text-dark" font-size="13">Medium</text>
+          <text x="670" y="230" class="text-muted" font-size="14">⋮</text>
+          <line x1="380" y1="255" x2="680" y2="255" class="divider"/>
+
+          <text x="380" y="280" class="text-muted" font-size="11">Quantité</text>
+          <text x="380" y="300" class="text-dark" font-size="13">2</text>
+
+          <!-- Tile 4: Interfaces de gestion -->
+          <rect x="720" y="0" width="340" height="160" rx="8" class="bg-white"/>
+          <rect x="720" y="0" width="340" height="160" rx="8" class="border"/>
+          <text x="740" y="30" class="text-dark" font-size="15" font-weight="600">Interfaces de gestion</text>
+
+          <text x="740" y="70" class="text-primary" font-size="12">Accéder à vScope ↗</text>
+          <text x="740" y="100" class="text-primary" font-size="12">Accéder à l'interface web vSphere ↗</text>
+          <text x="740" y="130" class="text-primary" font-size="12">Ouvrir vCenter ↗</text>
+        </g>
+
+        <!-- Resources Overview -->
+        <g transform="translate(0, 440)">
+          <text x="0" y="0" class="text-dark" font-size="15" font-weight="600">Ressources</text>
+
+          <rect x="0" y="20" width="520" height="120" rx="8" class="bg-white"/>
+          <rect x="0" y="20" width="520" height="120" rx="8" class="border"/>
+
+          <text x="20" y="50" class="text-muted" font-size="11">CPU</text>
+          <rect x="20" y="60" width="200" height="8" rx="4" fill="#E5E7EB"/>
+          <rect x="20" y="60" width="90" height="8" rx="4" fill="#10B981"/>
+          <text x="230" y="68" class="text-muted" font-size="10">45% (180/400 vCPU)</text>
+
+          <text x="20" y="100" class="text-muted" font-size="11">RAM</text>
+          <rect x="20" y="110" width="200" height="8" rx="4" fill="#E5E7EB"/>
+          <rect x="20" y="110" width="124" height="8" rx="4" fill="#10B981"/>
+          <text x="230" y="118" class="text-muted" font-size="10">62% (800/1280 GB)</text>
+
+          <rect x="540" y="20" width="520" height="120" rx="8" class="bg-white"/>
+          <rect x="540" y="20" width="520" height="120" rx="8" class="border"/>
+
+          <text x="560" y="50" class="text-muted" font-size="11">Stockage</text>
+          <rect x="560" y="60" width="200" height="8" rx="4" fill="#E5E7EB"/>
+          <rect x="560" y="60" width="140" height="8" rx="4" fill="#F59E0B"/>
+          <text x="770" y="68" class="text-muted" font-size="10">70% (14/20 TB)</text>
+
+          <text x="560" y="100" class="text-muted" font-size="11">VMs actives</text>
+          <text x="560" y="120" class="text-dark" font-size="14" font-weight="600">24</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

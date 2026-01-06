@@ -1,0 +1,45 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-dnssec-disable.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL FULL-SCREEN (avec overlay)
+
+DIMENSIONS DETECTEES:
+- viewBox: "0 0 1440 900"
+- width: 1440
+- height: 900
+
+CONFORMITE FULL-SCREEN: CONFORME
+- Canvas 1440x900 correct
+- Overlay rgba(0,0,0,0.4)
+- Modal centree 550x400
+
+STRUCTURE DETECTEE:
+- Background #F6F6F9 avec overlay
+- Modal centree (translate 445,220)
+- Header erreur style #FEE2E2
+- Warning banner "Reduction de la securite"
+- Texte confirmation avec nom de domaine
+- Liste des consequences
+- Footer avec Annuler/Desactiver
+
+DESIGN SYSTEM:
+- [OK] Canvas 1440x900
+- [OK] Overlay correct
+- [OK] Header erreur #FEE2E2
+- [OK] Warning banner #FEF3C7
+- [OK] Bouton danger #DC2626
+- [OK] Police Source Sans Pro
+- [OK] Couleurs conformes
+
+REMARQUES:
+- Modal full-screen avec overlay correct
+- Header rouge pour action destructive (bon pattern)
+
+NOTE: SVG modal full-screen conforme
+================================================================================
+STATUT: CONFORME
+================================================================================

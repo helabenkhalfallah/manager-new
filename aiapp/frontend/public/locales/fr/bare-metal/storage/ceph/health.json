@@ -1,0 +1,23 @@
+{
+  "title": "Santé du cluster",
+  "description": "État de santé du cluster Ceph.",
+  "loading": "Chargement...",
+  "status": {
+    "healthy": "Sain",
+    "warning": "Attention",
+    "critical": "Critique"
+  },
+  "checks": {
+    "title": "Vérifications",
+    "osds": "OSDs",
+    "monitors": "Monitors",
+    "pgs": "Placement Groups",
+    "rados": "RADOS"
+  },
+  "metrics": {
+    "readOps": "Ops lecture/s",
+    "writeOps": "Ops écriture/s",
+    "readBandwidth": "Bande passante lecture",
+    "writeBandwidth": "Bande passante écriture"
+  }
+}

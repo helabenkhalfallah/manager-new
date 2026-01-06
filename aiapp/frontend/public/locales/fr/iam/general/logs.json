@@ -1,0 +1,32 @@
+{
+  "title": "Journaux",
+  "description": "Consultez les journaux d'audit IAM",
+  "loading": "Chargement...",
+  "error": "Erreur lors du chargement",
+  "empty": "Aucun journal trouvé",
+  "field": {
+    "date": "Date",
+    "identity": "Identité",
+    "action": "Action",
+    "resource": "Ressource",
+    "result": "Résultat",
+    "ip": "Adresse IP",
+    "details": "Détails"
+  },
+  "result": {
+    "success": "Succès",
+    "failure": "Échec",
+    "denied": "Refusé"
+  },
+  "filter": {
+    "dateRange": "Période",
+    "identity": "Identité",
+    "action": "Action",
+    "result": "Résultat"
+  },
+  "action": {
+    "refresh": "Actualiser",
+    "export": "Exporter",
+    "viewDetails": "Voir détails"
+  }
+}

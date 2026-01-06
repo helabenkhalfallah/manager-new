@@ -1,0 +1,228 @@
+# PROMPT: Generation SVG (manager -> old_manager_svg)
+# Version: v2.0 - Multi-instance safe
+
+---
+
+## MULTI-INSTANCE (8 instances paralleles max)
+
+**Ce script supporte l'execution parallele** a condition que chaque instance ait un NAV1 different.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-old-svg/svg.{NAV1}.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Exemple d'execution parallele
+
+```bash
+# Terminal 1            # Terminal 2               # Terminal 3
+NAV1=web-cloud          NAV1=public-cloud          NAV1=bare-metal
+# → svg.web-cloud.lock  # → svg.public-cloud.lock  # → svg.bare-metal.lock
+```
+
+---
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+
+Version: v1.0
+Prompts requis: CLAUDE.md + prompt_svg.txt
+
+---
+
+## PRINCIPE D'EXECUTION AUTONOME
+
+**EXECUTION PROGRESSIVE PAR LOTS DE 5 FICHIERS**
+
+Ce prompt est concu pour tourner plusieurs heures sans intervention humaine.
+Apres chaque lot de 5 fichiers :
+- Marquer les fichiers traites dans le fichier todo
+- Passer automatiquement au lot suivant
+- Continuer jusqu'a epuisement de la liste
+
+**AUCUNE HALLUCINATION** : Ne generer que ce qui existe reellement dans le code source.
+
+---
+
+## PHASE 0 : VERIFICATION ET LOCK
+
+### 0.1 Verifier qu'aucun process ne traite ce NAV1
+
+```bash
+LOCK_FILE="/home/ubuntu/action-old-svg/svg.${NAV1}.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process traite deja NAV1=${NAV1}"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+```
+
+### 0.2 Creer le fichier lock
+
+```bash
+mkdir -p /home/ubuntu/action-old-svg
+echo "PID=$$ NAV1=${NAV1} NAV2=${NAV2} START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+```
+
+### 0.3 Trap pour nettoyage
+
+```bash
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+---
+
+## PHASE 1 : INVENTAIRE ET PLANIFICATION
+
+### 1.1 Lister les fichiers source
+
+```
+SOURCE: /home/ubuntu/manager/
+DESTINATION: /home/ubuntu/old_manager_svg/{NAV1}/{NAV2}/
+```
+
+Pour chaque parametre NAV1/NAV2/NAV3/NAV4 fourni :
+- Si NAV(x) = `*` → tous les fichiers lies a NAV(x-1)
+- Traiter par lots de 20 fichiers pour l'inventaire
+
+### 1.2 Comparer avec l'existant
+
+```
+EXISTANT: /home/ubuntu/old_manager_svg/{NAV1}/{NAV2}/*.svg
+```
+
+Creer la **liste diff** :
+- Fichiers source SANS SVG correspondant = a generer
+- Fichiers source AVEC SVG correspondant = ignorer
+
+### 1.3 Ecrire le fichier TODO
+
+```
+FICHIER TODO: /home/ubuntu/action-old-svg/todo/todo-{NAV1}.{NAV2}.{NAV3}.{NAV4}.txt
+```
+
+Format du fichier TODO :
+```
+# TODO SVG Generation - {NAV1}/{NAV2}
+# Generated: {DATE}
+# Total: {N} fichiers
+
+[ ] {chemin_source_1} -> {nom_svg_1}.svg
+[ ] {chemin_source_2} -> {nom_svg_2}.svg
+...
+```
+
+Convention de nommage SVG :
+- Basee sur la page du fichier source + son repertoire
+- Pattern: `old_.{NAV1}.{NAV2}.{NAV3}.{NAV4}.svg`
+
+---
+
+## PHASE 2 : GENERATION SVG (LOTS DE 5)
+
+### 2.1 Lecture du fichier TODO
+
+Lire : `/home/ubuntu/action-old-svg/todo/todo-{NAV1}.{NAV2}.txt`
+(ou version courte si NAV3/NAV4 non specifies)
+
+### 2.2 Boucle de generation
+
+```
+POUR chaque lot de 5 fichiers non traites [ ] :
+
+    1. Extraire les 5 prochains fichiers [ ]
+
+    2. Pour chaque fichier du lot :
+       - Lire le fichier source dans /home/ubuntu/manager/
+       - Appliquer prompt_svg.txt pour generer le SVG
+       - Ecrire le SVG dans /home/ubuntu/old_manager_svg/{NAV1}/{NAV2}/
+       - Marquer [x] dans le fichier TODO
+
+    3. Afficher progression :
+       "Lot {N}: {5} fichiers traites. Restant: {X}"
+
+    4. Passer au lot suivant automatiquement
+
+FIN POUR
+```
+
+### 2.3 Gestion des erreurs
+
+Si erreur sur un fichier :
+- Marquer [!] dans le TODO (au lieu de [x])
+- Logger l'erreur
+- Continuer avec le fichier suivant
+- NE PAS arreter le processus
+
+---
+
+## PHASE 3 : VERIFICATION FINALE
+
+### 3.1 Analyse de completion
+
+Comparer :
+- Fichier TODO : `/home/ubuntu/action-old-svg/todo/todo-{NAV1}.{NAV2}.txt`
+- Repertoire SVG : `/home/ubuntu/old_manager_svg/{NAV1}/{NAV2}/`
+
+### 3.2 Rapport de synthese
+
+```
+=== RAPPORT GENERATION SVG ===
+NAV: {NAV1}/{NAV2}
+Date: {DATE}
+
+Total fichiers TODO  : {N}
+Generes [x]          : {OK}
+Erreurs [!]          : {ERR}
+Restants [ ]         : {REST}
+
+Fichiers en erreur :
+- {fichier1} : {raison}
+- {fichier2} : {raison}
+===
+```
+
+---
+
+## EXEMPLE D'UTILISATION
+
+```
+# Generer tous les SVG pour web-cloud/hosting
+prompt_svg_gen.txt NAV1=web-cloud NAV2=hosting NAV3=* NAV4=*
+
+# Generer uniquement les SVG du groupement "sites"
+prompt_svg_gen.txt NAV1=web-cloud NAV2=hosting NAV3=sites NAV4=*
+
+# Generer un seul onglet specifique
+prompt_svg_gen.txt NAV1=web-cloud NAV2=hosting NAV3=sites NAV4=ftp
+```
+
+---
+
+## REGLES ABSOLUES
+
+1. **LOTS DE 5** : Jamais plus de 5 fichiers a la fois
+2. **PROGRESSION AUTOMATIQUE** : Enchainer les lots sans pause
+3. **PERSISTENCE** : Marquer chaque fichier traite immediatement
+4. **ZERO HALLUCINATION** : SVG = reflet exact du code source
+5. **RESILIENCE** : Une erreur n'arrete pas le processus
+6. **AUTONOMIE** : Aucune intervention humaine requise entre les lots
+
+---
+
+## FIN : SUPPRESSION DU LOCK
+
+```bash
+rm -f "/home/ubuntu/action-old-svg/svg.${NAV1}.lock"
+echo "[LOCK] Supprime - NAV1=${NAV1} termine"
+```

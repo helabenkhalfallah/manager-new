@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="120" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>VMware - Component Activation Status</title>
+  <defs>
+    <style>
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .bg-error { fill: #FEE2E2; }
+      .bg-info { fill: #DBEAFE; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="120" fill="white"/>
+
+  <!-- Status: Enabled -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="60" height="24" rx="4" class="bg-success"/>
+    <text x="12" y="16" class="text-success" font-size="11">Activé</text>
+  </g>
+
+  <!-- Status: Enabling -->
+  <g transform="translate(100, 20)">
+    <rect x="0" y="0" width="90" height="24" rx="4" class="bg-warning"/>
+    <text x="12" y="16" class="text-warning" font-size="11">En cours...</text>
+  </g>
+
+  <!-- Status: Disabled -->
+  <g transform="translate(210, 20)">
+    <rect x="0" y="0" width="80" height="24" rx="4" class="bg-error"/>
+    <text x="12" y="16" class="text-error" font-size="11">Désactivé</text>
+  </g>
+
+  <!-- Enabled with datacenter badges -->
+  <g transform="translate(20, 65)">
+    <rect x="0" y="0" width="60" height="24" rx="4" class="bg-success"/>
+    <text x="12" y="16" class="text-success" font-size="11">Activé</text>
+
+    <rect x="75" y="0" width="90" height="24" rx="4" class="bg-info"/>
+    <text x="85" y="16" class="text-info" font-size="10">Hébergé sur dc-1</text>
+
+    <rect x="180" y="0" width="90" height="24" rx="4" class="bg-info"/>
+    <text x="190" y="16" class="text-info" font-size="10">Hébergé sur dc-2</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-snapshot-restore.svg
+Route:   /bare-metal/vps/{serviceName}/snapshot (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| 2025-12-15 14:30         | GET /vps/{sn}/snapshot → creationDate         |
+| vps-abc123.ovh.net       | Context: selected VPS                         |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+Restore VPS from snapshot confirmation.
+
+1. Header: "Restore Snapshot"
+2. Close button (×)
+3. Body:
+   - Confirmation message with date and VPS name
+   - Warning about data loss (3 lines)
+4. Footer: Cancel + Confirm buttons
+
+# WARNING MESSAGE
+
+"Warning: This action will erase the current version of your
+VPS and restore it to the state of the last snapshot.
+This action is irreversible."
+
+# MODAL TYPE
+
+High-impact confirmation with destructive warning.
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Click Confirm → Restore VPS from snapshot
+
+# API ENDPOINTS
+
+POST /vps/{serviceName}/snapshot/restore
+  → Restore VPS from snapshot
+  Response: Task ID for tracking
+
+================================================================================

@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.banner-vmware-cloud-director-migration.svg
+Type:    Composant (Banner)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Bannière d'information pour la migration vers VMware Cloud Director.
+Affichée lorsque l'infrastructure est éligible à la migration.
+
+# DIMENSIONS
+- Largeur: 1056px (width du RIGHT PANEL content)
+- Hauteur: 80px
+
+# COULEURS
+- Background: #DBEAFE (info)
+- Border: #BFDBFE
+- Text: #1E40AF
+- Button: #0050D7
+
+# USAGE
+Affiché en haut du RIGHT PANEL quand:
+- Infrastructure éligible à VCD
+- Migration non encore planifiée
+
+# INTERACTIONS
+- Clic sur "En savoir plus" → Documentation VCD
+- Clic sur "Planifier ma migration" → Wizard migration
+- Clic sur × → Ferme la bannière (session)
+
+================================================================================

@@ -1,0 +1,44 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-kms-add.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal d'ajout d'un nouveau serveur KMS (Key Management Server) pour le chiffrement VM.
+Formulaire en 2 étapes avec validation de la documentation.
+
+# STRUCTURE MODAL
+- Header gris: "Ajouter un nouveau serveur KMS"
+- Stepper: Étape 1/2
+- Formulaire:
+  - IP (requis)
+  - Description (optionnel)
+  - SSL Thumbprint (requis)
+  - Checkbox validation documentation
+  - Lien documentation
+- Footer: Annuler / Suivant
+
+# CHAMPS FORMULAIRE
+| Champ | Type | Requis | Format |
+|-------|------|--------|--------|
+| IP | text | Oui | IPv4 valide |
+| Description | text | Non | Texte libre |
+| SSL Thumbprint | text | Oui | XX:XX:XX:XX:XX:XX:XX:XX... |
+
+# INTERACTIONS
+- Remplissage formulaire
+- Checkbox obligatoire pour continuer
+- Clic "Suivant" → Validation + étape 2
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- POST /dedicatedCloud/{sn}/kms → ajouter serveur KMS
+
+# PRÉREQUIS
+- Lecture documentation VM Encryption
+- Serveur KMS accessible depuis le Private Cloud
+
+================================================================================

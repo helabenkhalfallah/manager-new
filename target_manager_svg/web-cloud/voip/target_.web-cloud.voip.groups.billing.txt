@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.billing.svg
+Route:   /web-cloud/voip/{billingAccount}/billing
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| {nicHandle}           | Session user                           |
+| 1,245 calls          | Somme calls entrants + sortants              |
+| 876 entrants (70%)    | GET /telephony/{ba}/historyConsumption        |
+| 369 sortants (30%)    | GET /telephony/{ba}/historyConsumption        |
+| 12,50 € hors forfait  | Somme hors forfait par service                |
+| Details services      | GET /telephony/{ba}/line/{sn}/consumption     |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste groupes
+4. RIGHT PANEL
+   - Header: Nom groupe + breadcrumb /Facturation
+   - NAV3: Dashboard | Services | Répertoire | [Facturation] | Administration
+   - NAV4: [Consommation] | Dépôt de garantie | Relevés
+   - Cards résumé:
+     * Total calls ce mois
+     * Calls entrants (%)
+     * Calls sortants (%)
+   - Table detail services:
+     * Service + description
+     * Entrants/Sortants/Transférés/Total
+     * Hors forfait (rouge si > 0)
+   - Row TOTAL en bas
+   - Pagination
+
+# INTERACTIONS
+- Clic NAV4 sous-tab → Navigation section facturation
+- Clic service → Detail consommation service
+- Pagination → Navigation pages
+
+# API ENDPOINTS
+GET /telephony/{ba}/historyConsumption          → History conso
+GET /telephony/{ba}/line/{sn}/consumption       → Detail conso line
+GET /telephony/{ba}/number/{sn}/consumption     → Detail conso number
+GET /telephony/{ba}/fax/{sn}/consumption        → Detail conso fax
+
+================================================================================

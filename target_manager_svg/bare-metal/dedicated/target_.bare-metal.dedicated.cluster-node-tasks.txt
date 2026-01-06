@@ -1,0 +1,54 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-tasks.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/tasks
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| dedicated-cluster-01           | GET /dedicated/cluster/{clusterId} → name     |
+| node-01                        | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| Jan 02, 2026, 10:15:32         | GET /dedicated/server/{serviceName}/task → lastUpdate |
+| reinstallServer                | → task.function                               |
+| Installation in progress...    | → task.comment                                |
+| Running / Completed / Pending  | → task.status                                 |
+| 1 - 5 of 23 Tasks              | → pagination (count, total)                   |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Breadcrumb: cluster / node / Tasks
+   - Title: Running Tasks
+   - Toolbar: Status filter dropdown, Refresh button
+   - Datagrid: Last Action, Function, Comment, Status
+   - Pagination: Page navigation
+
+# INTERACTIONS
+- Click status dropdown → Filter by status
+- Click Refresh → Reload task list
+- Click page number → Navigate to page
+- Click < > → Previous/Next page
+
+# STATUS BADGES
+| Status    | Color   |
+|-----------|---------|
+| Running   | Blue    |
+| Completed | Green   |
+| Pending   | Yellow  |
+
+# API ENDPOINTS
+GET /dedicated/server/{serviceName}/task
+  - List all tasks for the server
+  - Response: array of task objects
+  - Fields: taskId, function, status, comment, startDate, doneDate, lastUpdate
+
+================================================================================

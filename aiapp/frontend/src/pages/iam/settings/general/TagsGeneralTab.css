@@ -1,0 +1,15 @@
+/* IAM / SETTINGS / TAGS - GeneralTab Styles */
+.tags-general-tab { padding: 0; }
+.tab-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tab-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.tags-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.tag-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.tag-key { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.tag-values { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag-value { padding: 4px 8px; background: #e3f2fd; color: #1565c0; border-radius: 4px; font-size: 12px; }
+.tag-more { padding: 4px 8px; background: #e9ecef; color: #666; border-radius: 4px; font-size: 12px; }
+.tag-stats { font-size: 13px; color: #666; margin-bottom: 12px; }
+.tag-actions { display: flex; gap: 8px; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

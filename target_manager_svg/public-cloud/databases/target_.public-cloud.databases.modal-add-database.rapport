@@ -1,0 +1,43 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-add-database.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITE LAYOUT (MODAL)
+
+| Critere                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| viewBox                    | 0 0 1440 900     | 0 0 550 300      | ERREUR |
+| Type                       | Modal overlay    | Modal standalone | ERREUR |
+| Modal centree              | Via translate    | translate(50,40) | OK     |
+| Background overlay         | rgba noir        | rgba(0,0,0,0.5)  | OK     |
+
+## STRUCTURE MODAL
+
+- viewBox: 550x300 (modal seule, pas page complete)
+- Dimensions modal: 450x220px
+- Position: translate(50, 40)
+- Header: "Create une base de donnees"
+- Description: "Add une base de donnees a votre service"
+- Form: Input nom de la base de donnees
+- Footer: Cancel + Create la base de donnees buttons
+
+## ELEMENTS DETECTES
+
+- Input: "my_database" (placeholder)
+- Boutons: Cancel (outline) + Create la base de donnees (primary)
+
+## PROBLEMES IDENTIFIES
+
+1. viewBox 550x300 au lieu de 1440x900 (modal standalone)
+2. Pas de page complete en arriere-plan
+3. Modal isolee sans contexte
+
+## VERDICT
+
+PARTIELLEMENT CONFORME - Modal simple mais viewBox non standard
+(Devrait etre integree dans une page complete 1440x900)
+
+================================================================================

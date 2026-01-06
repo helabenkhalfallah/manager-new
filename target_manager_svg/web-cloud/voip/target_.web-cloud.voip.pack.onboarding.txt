@@ -1,0 +1,64 @@
+#!/bin/bash
+# old_manager.telecom.pack.onboarding.txt
+# Onboarding pack xDSL (première visite)
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.onboarding.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Onboarding
+
+DESCRIPTION:
+Page d'accueil pour les nouveaux Users sans pack xDSL.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack xDSL                                 │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│                                                                 │
+│                    📦                                           │
+│                                                                 │
+│           Bienvenue dans l'univers Pack xDSL                    │
+│                                                                 │
+│    Vous n'avez pas encore de pack Internet OVHcloud.            │
+│    Découvrez nos offres xDSL et Fibre pour particuliers         │
+│    et professionnels.                                           │
+│                                                                 │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │                                                             ││
+│  │  🏠 Offre Particulier        🏢 Offre Pro                   ││
+│  │                                                             ││
+│  │  • ADSL/VDSL2 jusqu'à       • SDSL débit garanti           ││
+│  │    100 Mbps                 • GTR 4h                       ││
+│  │  • Fibre jusqu'à 1 Gbps     • IP fixe incluse              ││
+│  │  • Ligne VoIP incluse       • Support prioritaire          ││
+│  │  • Modem WiFi 6             • Fibre Pro 1 Gbps             ││
+│  │                                                             ││
+│  │  À partir de 19.99€/mois    À partir de 49.99€/mois        ││
+│  │                                                             ││
+│  │  [Tester mon éligibilité]   [Tester mon éligibilité]       ││
+│  │                                                             ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  ℹ️ Vous avez déjà une ligne ?                                  │
+│     [Transférer mon accès vers OVHcloud]                        │
+│                                                                 │
+│  📚 [Consulter nos guides]  💬 [Contacter le support]           │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /pack/xdsl (returns empty)
+GET /connectivity/eligibility/search/lines
+GET /order/cart
+
+COMPONENTS:
+- oui-empty-state (état vide)
+- oui-tile (offres)
+- oui-button (actions)
+- oui-message (info transfert)
+
+STATE: pack-onboarding
+EOF

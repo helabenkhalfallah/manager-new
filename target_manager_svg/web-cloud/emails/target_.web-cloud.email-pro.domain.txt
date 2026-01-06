@@ -1,0 +1,87 @@
+# Cahier des Charges : web-cloud/email-pro - Domains associés
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Gestion des Domains associés Email Pro
+- **Type** : Page liste avec tableau
+- **Objectif** : Associer et gérer les Domains pour les comptes email
+
+## 2. STRUCTURE DE LA PAGE
+- Header OVHcloud avec navigation
+- Sidebar Email Pro (menu)
+- Titre "Domains associés"
+- Bouton ajouter Domain
+- Barre de recherche
+- Tableau des Domains
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : Navigation principale
+- **OdsSidebar** : Menu Email Pro
+- **OdsButton** : Ajouter un Domain
+- **OdsInput** : Recherche Domain
+- **OdsTable** : Liste des Domains
+- **OdsBadge** : Diagnostic (MX, SRV, SPF, DKIM), Statut
+- **OdsActionMenu** : Menu actions (⋮)
+
+## 4. TITRE
+"Domains associés"
+
+## 5. BOUTON D'ACTION PRINCIPAL
+| Bouton | Position | Action |
+|--------|----------|--------|
+| Ajouter un Domain | Haut droite | Ouvre modal création |
+
+## 6. COLONNES DU TABLEAU
+| Colonne | Description | Exemple |
+|---------|-------------|---------|
+| Domain | Nom du Domain | example.com |
+| Type | Type de gestion | Autoritatif / Non autoritatif |
+| Comptes | Nombre de comptes | 5 |
+| Diagnostic | Badges MX, SRV, SPF, DKIM | Badges colorés |
+| Statut | État global | OK, En cours, Validation |
+| Actions | Menu ⋮ | Modifier, Supprimer |
+
+## 7. BADGES DIAGNOSTIC
+| Badge | Vert | Rouge | Orange |
+|-------|------|-------|--------|
+| MX | Configuré | Non configuré | - |
+| SRV | Configuré | Non configuré | - |
+| SPF | Configuré | Non configuré | - |
+| DKIM | Configuré | Non configuré | En attente |
+| CNAME | - | Non configuré | - |
+
+## 8. BADGES STATUT
+| Statut | Couleur | Description |
+|--------|---------|-------------|
+| OK | Vert (#10B981) | Domain actif |
+| En cours | Bleu (#3B82F6) | Configuration en cours |
+| Validation | Bleu (#3B82F6) | En attente de validation |
+
+## 9. MENU ACTIONS (⋮)
+| Action | Description |
+|--------|-------------|
+| Modifier | Ouvre modal modification |
+| Supprimer | Ouvre modal suppression (rouge) |
+
+## 10. PAGINATION
+"Affichage X-Y sur Z Domains"
+
+## 11. SIDEBAR MENU
+| Élément | État |
+|---------|------|
+| Informations générales | - |
+| Comptes e-mail | - |
+| **Domains associés** | Actif (bleu) |
+| Contacts externes | - |
+| Redirections | - |
+| Listes de diffusion | - |
+| Tasks récentes | - |
+
+## 12. APIS & ENDPOINTS
+- GET /email/pro/{service}/domain : Lister Domains
+- POST /email/pro/{service}/domain : Ajouter Domain
+- PUT /email/pro/{service}/domain/{domain} : Modifier
+- DELETE /email/pro/{service}/domain/{domain} : Supprimer
+- GET /email/pro/{service}/domain/{domain}/dkim : Récupérer DKIM
+- GET /email/pro/{service}/domain/{domain}/diagnostic : Récupérer diagnostic
+

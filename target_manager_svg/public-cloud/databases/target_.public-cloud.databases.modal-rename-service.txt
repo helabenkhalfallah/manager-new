@@ -1,0 +1,45 @@
+# Cahier des Charges : public-cloud/databases - Modal Edit le nom
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Edit le nom
+- **Type** : Modal formulaire
+- **Objectif** : Changer le nom d'affichage du service
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 450x220px
+- Header avec titre et description
+- Formulaire avec 1 champ
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Nom
+- **OdsButton** : Cancel, Edit
+
+## 4. TITRE
+"Edit le nom"
+
+## 5. DESCRIPTION
+"Modifie le nom affiché dans l'en-tête"
+
+## 6. CHAMPS DU FORMULAIRE
+| Champ | Type | Valeur actuelle | Requis |
+|-------|------|-----------------|--------|
+| Nom | Input | my-postgresql-db | Oui |
+
+### Notes
+- Ce nom est uniquement pour l'affichage
+- N'affecte pas l'identifiant technique du service
+- Caractères alphanumériques et tirets autorisés
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Edit | Primary | Droite | PUT description |
+
+## 8. APIS & ENDPOINTS
+- PUT /cloud/project/{projectId}/database/service/{serviceId}
+  - Body: { description }
+  - Edit le nom d'affichage

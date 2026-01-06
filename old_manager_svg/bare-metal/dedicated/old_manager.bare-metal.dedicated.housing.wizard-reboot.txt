@@ -1,0 +1,69 @@
+# Cahier des Charges : bare-metal/housing - Wizard redémarrage électrique
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page wizard multi-étapes avec Order
+- **Contexte** : Housing Dedicated
+- **Objectif** : Orderr un redémarrage électrique APC
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 700px |
+| Hauteur | 550px |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titre, labels, prix
+- **OdsStepper** : Indicateur 2 étapes
+- **OdsCard** : Sections Contract, détails, total
+- **OdsLink** : Lien vers Contract
+- **OdsButton** : Annuler, Orderr
+
+## 4. HEADER
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Redémarrage électrique" |
+
+## 5. INDICATEUR D'ÉTAPES
+| Étape | Description |
+|-------|-------------|
+| 1 | Configuration (fait) |
+| 2 | Contract & Prix (active) |
+
+## 6. SECTION CONTRACT
+
+### Informations
+| Champ | Valeur |
+|-------|--------|
+| Nom du Contract | "Conditions générales APC" |
+| Contenu | Lien "Cliquez ici pour lire le Contract ↗" |
+
+## 7. SECTION DÉTAILS ORDER
+
+### Informations
+| Champ | Valeur |
+|-------|--------|
+| Service | housing-123456 |
+| Description | Redémarrage électrique APC |
+| Quantité | 1 |
+| Prix unitaire | 5,00 € HT |
+
+## 8. SECTION TOTAL
+
+### Summary prix
+| Ligne | Montant |
+|-------|---------|
+| Montant HT | 5,00 € |
+| TVA (20%) | 1,00 € |
+| **Total TTC** | **6,00 €** |
+
+## 9. FOOTER
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary | Retour |
+| Orderr | Primary (bleu) | Passe la Order |
+
+## 10. APIS & ENDPOINTS
+- GET /housing/{serviceName}/task - Tasks en cours
+- POST /housing/{serviceName}/task/{type} - Orderr intervention
+- GET /me/order - Historique Orders
+

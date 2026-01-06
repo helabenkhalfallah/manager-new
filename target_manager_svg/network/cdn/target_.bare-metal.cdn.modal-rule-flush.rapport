@@ -1,0 +1,40 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-rule-flush.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (small confirmation)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 600 280" (600x280)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 600px
+- Height: 280px
+- Header: Present (OVH blue #000E9C, height=60px)
+- Title: "Vider le cache de la regle"
+- Buttons: Cancel + Confirm (standard layout)
+- Content: Confirmation message for cache rule flush
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Button primary: #0050D7
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Modal dialog)
+- Modal dialogs have different dimensions by design
+- Design tokens correctly applied
+================================================================================

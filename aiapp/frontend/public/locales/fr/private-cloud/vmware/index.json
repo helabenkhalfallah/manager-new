@@ -1,0 +1,26 @@
+{
+  "loading": "Chargement...",
+  "noService": {
+    "title": "Sélectionnez un service VMware",
+    "description": "Choisissez un Dedicated Cloud dans la liste."
+  },
+  "error": {
+    "retry": "Réessayer"
+  },
+  "states": {
+    "delivered": "Actif",
+    "toDeliver": "En cours",
+    "disabled": "Désactivé"
+  },
+  "tabs": {
+    "general": "Général",
+    "datacenters": "Datacenters",
+    "hosts": "Hôtes",
+    "datastores": "Datastores",
+    "users": "Utilisateurs",
+    "security": "Sécurité",
+    "license": "Licences",
+    "operations": "Opérations",
+    "tasks": "Tâches"
+  }
+}

@@ -1,0 +1,85 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.admin.svg
+Route:   /web-cloud/voip/group/{billingAccount}/admin
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| OVH-TELECOM-12345         | GET /telephony → item                   |
+| Telephony Bureau Paris   | GET /telephony/{ba} → description       |
+| Active                     | GET /telephony/{ba}/serviceInfos → status |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk]
+   - Recherche
+   - Liste des groupes VoIP
+4. RIGHT PANEL
+   - Header: Nom groupe + description + badge status
+   - NAV4: [General][Groupes][Lines][Numbers][Services]
+   - Sous-tabs: Dashboard, Administration (actif), Facturation
+   - Titre: Administration du groupe
+   - Grille de tuiles d'actions:
+     * Portabilités
+     * Groupes de lines
+     * White Label Manager
+     * Gestion des contacts
+     * Delete le groupe (rouge)
+     * Options du groupe
+     * Add au groupe
+     * Renommer le groupe
+     * Sécurité
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic groupe → Charge les details du groupe
+- Clic NAV4 → Navigation vers l'onglet
+- Clic sous-tab → Navigation vers la section
+- Clic tuile Portabilités → Page portabilité
+- Clic tuile Groupes de lines → Page groupes
+- Clic tuile White Label → Configuration personnalisation
+- Clic tuile Gestion contacts → Modal modification contacts
+- Clic tuile Delete → Modal confirmation deletion
+- Clic tuile Options → Page paramètres avancés
+- Clic tuile Add → Modal rattachement services
+- Clic tuile Renommer → Modal renommage
+- Clic tuile Sécurité → Page restrictions/plafonds
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony → Liste billingAccounts
+GET /telephony/{ba} → Details groupe
+PUT /telephony/{ba} → Edit groupe (description)
+DELETE /telephony/{ba} → Delete groupe
+GET /telephony/{ba}/portability → Liste portabilités
+GET /telephony/{ba}/line/options → Options du groupe
+POST /telephony/{ba}/service → Add service au groupe
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

@@ -1,0 +1,62 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-record-edit.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (edit form dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS record edit modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 170)
+[OK] Modal dimensions: 600x560px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Edit l'enregistrement DNS" (line 37)
+- Record type (readonly with type badge)
+- Subdomain (readonly with note about deletion)
+- TTL dropdown (editable)
+- Target/IP field (editable)
+- Current value display (F9FAFB background)
+- New value preview (E8F0FE background with #0050D7 border)
+- Footer: Cancel + Save buttons
+
+FIELD STATES:
+--------------------------------------------------------------------------------
+[OK] Readonly fields: input-disabled class with (non modifiable) note
+[OK] Editable fields: input-border class
+[OK] Type badge in readonly field
+[OK] Comparison display: current vs new values
+
+VALUE COMPARISON:
+--------------------------------------------------------------------------------
+[OK] Current value: neutral background (F9FAFB)
+[OK] New value: highlighted (E8F0FE) with primary border
+[OK] Clear differentiation between old and new
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Badge: badge-type (#DBEAFE), text-badge (#1E40AF)
+[OK] Input styles: input-border, input-addon, input-disabled
+[OK] Text colors: text-dark, text-muted, text-primary, text-error
+
+VERDICT: CONFORME (Modal/Edit form type)
+================================================================================

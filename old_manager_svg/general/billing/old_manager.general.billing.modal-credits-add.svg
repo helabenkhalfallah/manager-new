@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <!-- Background page (dimmed) -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- Overlay -->
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <!-- Modal Container -->
+  <g transform="translate(420, 320)" class="modal-shadow">
+    <!-- Modal Background -->
+    <rect x="0" y="0" width="600" height="260" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="260" rx="8" class="border"/>
+
+    <!-- Modal Header -->
+    <rect x="0" y="0" width="600" height="55" rx="8" fill="#F9FAFB"/>
+    <rect x="0" y="47" width="600" height="8" fill="#F9FAFB"/>
+    <line x1="0" y1="55" x2="600" y2="55" stroke="#E5E7EB"/>
+
+    <!-- Modal Title -->
+    <text x="25" y="35" class="text-dark" font-size="16" font-weight="600">Ajouter un code crédit</text>
+
+    <!-- Close button -->
+    <g transform="translate(555, 12)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">×</text>
+    </g>
+
+    <!-- Modal Content -->
+    <g transform="translate(25, 75)">
+      <!-- Label -->
+      <text x="0" y="0" class="text-dark" font-size="13" font-weight="500">Code crédit</text>
+
+      <!-- Input field -->
+      <rect x="0" y="15" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="42" class="text-muted" font-size="13">Entrez votre code crédit...</text>
+    </g>
+
+    <!-- Modal Footer -->
+    <g transform="translate(25, 190)">
+      <!-- Secondary button (Cancel) -->
+      <rect x="0" y="0" width="120" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="26" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+
+      <!-- Primary button (disabled state - no code entered) -->
+      <rect x="430" y="0" width="120" height="40" rx="4" fill="#E5E7EB"/>
+      <text x="490" y="26" fill="#9CA3AF" font-size="13" font-family="Source Sans Pro" text-anchor="middle">Ajouter</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.cdn.modal-add-domain.svg
+Date:    2026-01-04
+================================================================================
+
+# ANALYSE CONFORMITE
+
+## 1. DIMENSIONS CANVAS
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| viewBox          | 0 0 1440 900 | 0 0 1440 900 | OK     |
+| width            | 1440         | 1440         | OK     |
+| height           | 900          | 900          | OK     |
+
+## 2. STRUCTURE NAV1 (Header OVH)
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| y position       | 0            | 0            | OK     |
+| height           | 50px         | 60px         | ERREUR |
+| background       | #000E9C      | #000E9C      | OK     |
+
+## 3. STRUCTURE NAV2
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| y position       | 50           | N/A (modal)  | N/A    |
+| height           | 40px         | N/A (modal)  | N/A    |
+
+## 4. ZONE CONTENT
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| y start          | 105          | N/A (modal)  | N/A    |
+
+## 5. LEFT PANEL
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| x position       | 24           | N/A (modal)  | N/A    |
+| width            | 280px        | 240px (bg)   | N/A    |
+
+## 6. RIGHT PANEL
+| Critere          | Attendu      | Trouve       | Status |
+|------------------|--------------|--------------|--------|
+| x position       | 320          | N/A (modal)  | N/A    |
+| width            | 1096px       | N/A (modal)  | N/A    |
+
+## 7. TYPE DE PAGE
+Type: MODAL (overlay)
+- Modal centree avec overlay sombre
+- Dimensions modal: 600x500px
+
+## RESUME
+| Total Criteres | Conformes | Non-Conformes | N/A    |
+|----------------|-----------|---------------|--------|
+| 11             | 4         | 1             | 6      |
+
+## ERREURS DETECTEES
+1. NAV1 height: 60px au lieu de 50px
+
+## REMARQUES
+- Page de type modal, les criteres LEFT/RIGHT PANEL ne s'appliquent pas
+- Le header de fond est en opacity 0.5 (design modal)
+
+================================================================================

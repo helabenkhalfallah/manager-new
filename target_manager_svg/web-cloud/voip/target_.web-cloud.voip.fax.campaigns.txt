@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.fax.campaigns.svg
+Route:   /web-cloud/voip/{billingAccount}/fax/{serviceName}/campaigns
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033972999888         | Route param {serviceName}                     |
+| Promotion Janvier     | GET /telephony/{ba}/fax/{sn}/campaigns → name |
+| 15/01/2025            | campaigns → creationDatetime                  |
+| 250                   | campaigns → recipientsCount                   |
+| 245                   | campaigns → sentCount                         |
+| 5                     | campaigns → failedCount                       |
+| Terminée/En cours/... | campaigns → status                            |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des fax
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Campagnes
+   - NAV3: General | Paramètres | [Campagnes] | Consommation | Filtrage | Logo | Notifications
+   - Toolbar: Refresh + Nouvelle campagne
+   - Table campagnes
+   - Pagination
+
+# STATUTS CAMPAGNE
+| Statut     | Badge Color | Description              |
+|------------|-------------|--------------------------|
+| Planifiée  | #F3F4F6     | Programmée pour plus tard|
+| En cours   | #FEF3C7     | Envoi en progression     |
+| Terminée   | #DEF7EC     | Tous envois effectués    |
+| Annulée    | #FEE2E2     | Campagne annulée         |
+
+# INTERACTIONS
+- Clic "Nouvelle campagne" → Modal creation campagne
+- Clic "👁️" → Modal details campagne
+- Clic "📋" → Dupliquer campagne
+- Clic "⏸️" → Pause campagne en cours
+- Clic "✎" → Éditer campagne planifiée
+- Clic "🗑️" → Confirmation deletion
+
+# API ENDPOINTS
+GET /telephony/{ba}/fax/{sn}/campaigns              → Liste campagnes
+POST /telephony/{ba}/fax/{sn}/campaigns             → Create campagne
+GET /telephony/{ba}/fax/{sn}/campaigns/{id}         → Detail campagne
+PUT /telephony/{ba}/fax/{sn}/campaigns/{id}         → Edit campagne
+DELETE /telephony/{ba}/fax/{sn}/campaigns/{id}      → Delete campagne
+POST /telephony/{ba}/fax/{sn}/campaigns/{id}/start  → Démarrer
+POST /telephony/{ba}/fax/{sn}/campaigns/{id}/stop   → Arrêter
+
+================================================================================

@@ -1,0 +1,7 @@
+/* ============================================================
+   BARE-METAL STOCKAGE BLOCK CEPH IPSTAB - Tab styles
+   ============================================================ */
+
+.ips-tab { padding: 0; }
+.ips-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.ips-tab .info-text { color: #666; }

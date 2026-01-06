@@ -1,0 +1,23 @@
+/* IAM / KEYS / HSM - PartitionsTab Styles */
+.hsm-partitions-tab { padding: 0; }
+.partitions-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.partitions-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.partitions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.partition-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; }
+.partition-card.active { border-left: 4px solid #28a745; }
+.partition-card.inactive { border-left: 4px solid #6c757d; opacity: 0.7; }
+.partition-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.partition-name { font-weight: 600; font-size: 16px; }
+.state-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: capitalize; }
+.state-badge.active { background: #d4edda; color: #155724; }
+.state-badge.inactive { background: #e9ecef; color: #6c757d; }
+.partition-info { margin-bottom: 16px; }
+.partition-serial { font-size: 12px; color: #666; font-family: monospace; }
+.partition-usage { margin-bottom: 16px; }
+.usage-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+.usage-bar { height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden; }
+.usage-fill { height: 100%; background: #0050d7; transition: width 0.3s; }
+.partition-actions { display: flex; gap: 8px; }
+.btn-sm { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

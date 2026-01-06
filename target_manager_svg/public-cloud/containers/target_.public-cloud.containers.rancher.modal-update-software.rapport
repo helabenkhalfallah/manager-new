@@ -1,0 +1,45 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-update-software.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITE LAYOUT (MODAL)
+
+| Critere                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| viewBox                    | 0 0 1440 900     | 0 0 1440 900     | OK     |
+| Type                       | Modal overlay    | Modal overlay    | OK     |
+| Modal centree              | Oui              | Oui (x=420)      | OK     |
+| Background overlay         | rgba noir        | rgba(0,0,0,0.5)  | OK     |
+
+## STRUCTURE MODAL
+
+- Dimensions: 600x420px
+- Position: translate(420, 200)
+- Header: Titre "Mettre a jour la version"
+- Content: Version actuelle + select nouvelle version + warning
+- Footer: Cancel + Mettre a jour buttons
+
+## ELEMENTS DETECTES
+
+- Version actuelle: v2.8.4
+- Select nouvelle version: v2.8.5 (recommandee)
+- Warning box: Interruption de service quelques minutes
+- Conseil: Preparer clusters downstream
+
+## CONFORMITE MODAL
+
+| Element                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| Border radius              | 8-12px           | 12px             | OK     |
+| Shadow                     | drop-shadow      | Oui              | OK     |
+| Close button               | X en haut droite | Oui              | OK     |
+| Overlay sombre             | Oui              | Oui              | OK     |
+
+## VERDICT
+
+CONFORME - Modal de mise a jour version correctement structuree
+
+================================================================================

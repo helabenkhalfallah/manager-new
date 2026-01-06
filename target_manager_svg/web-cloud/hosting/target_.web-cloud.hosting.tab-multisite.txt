@@ -1,0 +1,63 @@
+# Cahier des Charges : web - Onglet Multisite
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion multisites
+- **Type** : Onglet avec datagrid
+- **Objectif** : Gérer les Domains attachés à l'hébergement
+
+## 2. STRUCTURE PAGE
+- Onglet "Multisite" actif
+- Titre + description
+- Bouton ajout
+- Datagrid des Domains
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation
+- **OdsButton** : Ajouter un Domain
+- **OdsDatagrid** : Liste Domains
+- **OdsActionMenu** : Actions par ligne
+
+## 4. HEADER SECTION
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Multisite" |
+| Description | "Gérez les Domains et sous-Domains attachés à votre hébergement." |
+| Bouton | "+ Ajouter un Domain" (primary) |
+
+## 5. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Domain | Link bleu | Nom du Domain |
+| Dossier racine | Text | Chemin (/www, /blog...) |
+| SSL | Text | Actif (vert) / Inactif |
+| Firewall | Text | Actif (vert) / Inactif |
+| CDN | Text | Actif / Inactif |
+| IP pays | Text | - ou pays |
+| Actions | Menu ⋮ | ActionMenu |
+
+## 6. EXEMPLES DONNÉES
+| Domain | Dossier | SSL | Firewall | CDN |
+|---------|---------|-----|----------|-----|
+| monsite.fr | /www | Actif | Actif | Inactif |
+| www.monsite.fr | /www | Actif | Actif | Inactif |
+| blog.monsite.fr | /blog | Actif | Inactif | Inactif |
+| api.monsite.fr | /api | Actif | Actif | Actif |
+
+## 7. ACTIONMENU OPTIONS
+| Option | Style | Description |
+|--------|-------|-------------|
+| Modifier | Normal | Modifier configuration |
+| Activer le CDN | Normal | Activer CDN |
+| Activer le firewall | Normal | Activer firewall |
+| Régénérer SSL | Normal | Régénérer certificat |
+| --- | Séparateur | |
+| Supprimer | Rouge | DéTaskr le Domain |
+
+## 8. APIS & ENDPOINTS
+- GET /hosting/web/{serviceName}/atTaskdDomain - Liste Domains
+- POST /hosting/web/{serviceName}/atTaskdDomain - AtTaskr Domain
+- GET /hosting/web/{serviceName}/atTaskdDomain/{domain} - Détails
+- PUT /hosting/web/{serviceName}/atTaskdDomain/{domain} - Modifier
+- DELETE /hosting/web/{serviceName}/atTaskdDomain/{domain} - Supprimer
+- POST /hosting/web/{serviceName}/atTaskdDomain/{domain}/regenerateSsl - Régénérer SSL
+

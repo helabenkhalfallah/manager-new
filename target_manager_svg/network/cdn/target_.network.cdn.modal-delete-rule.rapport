@@ -1,0 +1,43 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-delete-rule.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (delete confirmation)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 500 220" (500x220)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 500px (overlay), 400px (modal)
+- Height: 220px (overlay), 160px (modal)
+- Header: Error style (fill=#FEE2E2, red theme)
+- Title: "Delete la rule de cache" (text=#DC2626)
+- Close button: Present (x icon)
+- Buttons: Cancel + Delete (red #DC2626)
+- Content: Warning message with rule pattern
+
+DESIGN TOKENS CHECK:
+[OK] Error background: #FEE2E2
+[OK] Error text: #DC2626
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Overlay: rgba(0,0,0,0.5)
+
+VERDICT: CONFORME (Modal dialog - Delete type)
+- Modal dialogs have different dimensions by design
+- Error/danger styling correctly applied
+- Design tokens correctly applied
+================================================================================

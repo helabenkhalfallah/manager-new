@@ -1,0 +1,62 @@
+# Cahier des Charges : home/billing - Actions groupées renewal
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de confirmation groupée
+- **URL** : /billing/autorenew/bulk
+- **Objectif** : Activer le renewal automatique pour plusieurs services
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 600px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Mon account / Invoicing / Renewal / Actions groupées
+- **OdsLink** : Retour
+- **OdsMessage** : Info moyen de payment, Warning services indisponibles
+- **OdsText** : Accountur services
+- **OdsButton** : Cancel, Confirm
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Lien retour | "← Activer le renewal automatique" |
+
+## 5. MESSAGE INFO
+| Type | Contenu |
+|------|---------|
+| Info (bleu) | Moyen de payment : "Carte bancaire - •••• 4242" |
+| | "Il s'agit de votre moyen de payment par défaut." |
+| | "Le renewal automatique sera effectué tous les mois selon la fréquence de chaque service." |
+
+## 6. COMPTEUR SERVICES
+| Élément | Description |
+|---------|-------------|
+| Titre | "5 services sélectionnés" |
+| Description | "Le renewal automatique sera activé pour tous ces services." |
+
+## 7. MESSAGE WARNING
+| Type | Contenu |
+|------|---------|
+| Warning (jaune) | "⚠️ 2 services ne peuvent pas être modifiés :" |
+| | "Services en cours de termination." |
+| Lien | "Voir plus" |
+
+## 8. LISTE SERVICES
+| Élément | Description |
+|---------|-------------|
+| Lien toggle | "Voir les 5 services disponibles" |
+| Liste | ns1234567.ip-123-45-67.eu, example-domain.com, vps-abc123.vps.ovh.net, ... |
+
+## 9. ACTIONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Retour liste |
+| Confirm | Primary | Active le renewal |
+
+## 10. APIS & ENDPOINTS
+- PUT /services/{serviceId}/autoRenew - Activer renewal (par service)
+- GET /me/paymentMean/default - Moyen de payment par défaut
+

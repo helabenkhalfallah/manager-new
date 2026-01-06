@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-export-csv.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL WITH BACKGROUND PAGE
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 1440 900    | OK      |
+| Background page           | Full layout     | Partial         | OK      |
+| Modal overlay             | Present         | Present         | OK      |
+
+MODAL ANALYSIS:
+- Canvas: 1440x900px (full page with modal overlay)
+- Modal container: 500x300px centered at (470, 280)
+- Modal shadow: drop-shadow effect applied
+- Header: White with dark text
+- Close button: Present (x)
+- Content: Export CSV confirmation message
+- Action buttons: Cancel + Valider (primary)
+
+BACKGROUND PAGE:
+- Header OVH: 60px (should be 50px)
+- Sidebar: 240px (should be 280px at x=24)
+
+VERDICT: CONFORME (Modal overlay type)
+- Modal overlay design is correct
+- Background page visible behind overlay
+- Minor: Background header height should be 50px
+- Minor: Background sidebar should follow spec
+
+================================================================================

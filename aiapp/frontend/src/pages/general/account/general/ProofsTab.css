@@ -1,0 +1,13 @@
+/* GENERAL / ACCOUNT / PROFILE / DOCUMENTS / PROOFS - Styles */
+.proofs-tab { padding: 0; }
+.proofs-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.proofs-list { border: 1px solid #e0e0e0; border-radius: 8px; }
+.proof-item { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+.proof-item:last-child { border-bottom: none; }
+.proof-type { font-weight: 500; }
+.proof-date { color: #666; font-size: 12px; }
+.status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; }
+.status-badge.valid { background: #d4edda; color: #155724; }
+.status-badge.pending { background: #fff3cd; color: #856404; }
+.status-badge.rejected { background: #f8d7da; color: #721c24; }
+.upload-section { margin-top: 24px; }

@@ -1,0 +1,23 @@
+/* IAM / OBSERVABILITY / LOGS - AlertsTab Styles */
+.logs-alerts-tab { padding: 0; }
+.alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.alerts-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.alerts-list { display: flex; flex-direction: column; gap: 12px; }
+.alert-card { display: flex; align-items: center; gap: 16px; padding: 16px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; }
+.alert-card.disabled { opacity: 0.6; }
+.alert-status { flex-shrink: 0; }
+.toggle-btn { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 12px; min-width: 50px; }
+.toggle-btn.on { background: #28a745; color: white; }
+.toggle-btn.off { background: #6c757d; color: white; }
+.alert-content { flex: 1; }
+.alert-content h4 { font-size: 15px; font-weight: 600; margin: 0 0 8px 0; }
+.alert-condition, .alert-threshold { font-size: 13px; color: #666; margin-bottom: 4px; }
+.alert-condition .label, .alert-threshold .label { font-weight: 500; margin-right: 8px; }
+.alert-condition code { background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+.alert-actions { display: flex; gap: 8px; }
+.btn-edit, .btn-delete { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 13px; }
+.btn-delete { color: #dc3545; border-color: #dc3545; }
+.btn-delete:hover { background: #dc3545; color: white; }
+.empty-state { padding: 60px; text-align: center; color: #666; background: #f8f9fa; border-radius: 8px; }
+.loading-state { padding: 40px; text-align: center; color: #666; }

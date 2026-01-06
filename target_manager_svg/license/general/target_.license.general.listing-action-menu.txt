@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.listing-action-menu.svg
+Route: /license (state: action menu open)
+Version: v1 (2026-01-04)
+================================================================================
+
+# License listing page with action menu dropdown open.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title and action buttons (Order, Add SPLA)
+   - Search field
+   - Data table with licenses
+   - Row 1 selected with action menu open
+   - Pagination
+
+# ACTION MENU ITEMS
+- View Details (primary color)
+- Upgrade
+- Move (change IP)
+- Renew
+- View Order
+- Terminate (error/red color)
+
+# VISUAL STATE
+- Selected row has blue background (#E8F0FE)
+- Action button highlighted with border
+- Dropdown positioned below button
+
+# API ENDPOINTS
+GET /license
+
+================================================================================

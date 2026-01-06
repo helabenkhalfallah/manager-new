@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-domain-bypass.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Wizard Dialog (domain bypass)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 600 300" (600x300)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: WIZARD - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): Present (height=60px, y=0, fill=#000E9C)
+- NAV2 (Section): NOT APPLICABLE - Wizard overlay
+- Content Area: Wizard content at y=100
+- LEFT PANEL: NOT APPLICABLE - Wizard overlay
+- RIGHT PANEL: NOT APPLICABLE - Wizard overlay
+
+WIZARD SPECIFICATIONS:
+- Width: 600px
+- Height: 300px
+- Header: OVHcloud (blue #000E9C)
+- Title: "Bypass CDN pour le Domain"
+- Content: Warning box with domain name
+- Warning style: #FEF3C7 background, #FDE68A border
+- Buttons: Annuler + Bypass (warning #F59E0B)
+
+DESIGN TOKENS CHECK:
+[OK] Header background: #000E9C
+[OK] Warning background: #FEF3C7
+[OK] Warning border: #FDE68A
+[OK] Warning text: #92400E
+[OK] Warning button: #F59E0B
+[OK] Border color: #E5E7EB
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+
+VERDICT: CONFORME (Wizard dialog)
+- Wizard dialogs have different dimensions by design
+- Warning styling correctly applied
+- Design tokens correctly applied
+================================================================================

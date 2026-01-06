@@ -1,0 +1,66 @@
+/* ============================================================
+   NETWORK / ANTI-DDOS-GAME / RECAPITULATIF - Tab styles
+   ============================================================ */
+
+.summary-tab { padding: 0; }
+
+.summary-loading,
+.summary-empty {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+}
+
+.summary-header {
+  margin-bottom: 20px;
+}
+
+.summary-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.summary-table th,
+.summary-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-table th {
+  font-weight: 600;
+  color: #666;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.summary-table code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.profile-badge {
+  background: #e3f2fd;
+  color: #1565c0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.status-badge.enabled { background: #e8f5e9; color: #2e7d32; }
+.status-badge.disabled { background: #ffebee; color: #c62828; }

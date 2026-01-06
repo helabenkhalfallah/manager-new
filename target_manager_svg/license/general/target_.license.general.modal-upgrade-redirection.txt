@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-upgrade-redirection.svg
+Route: /license (modal: upgrade redirection warning)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Warning modal displayed before redirecting user to cPanel upgrade page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Warning modal with:
+   - Yellow header
+   - Warning emoji icon
+   - Explanation text
+   - Confirmation question
+   - Action buttons (Cancel, Continue)
+
+# MODAL STYLE
+- Header: bg-warning (#FEF3C7), text-warning (#D97706)
+- Warning emoji displayed prominently
+- Centered action buttons in footer
+
+# USE CASES
+- Upgrade cPanel license
+- Upgrade Plesk license
+- Change license edition
+
+# API ENDPOINTS
+GET /license/cpanel/{serviceName}/upgrade - Get upgrade options
+POST /order/cart - Create cart for upgrade
+
+================================================================================

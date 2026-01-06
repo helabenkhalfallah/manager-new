@@ -1,0 +1,21 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.general.billing.modal-terminate.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+SPECIFICATIONS CHECK:
+[OK] Dimensions: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Modal page (no LEFT/RIGHT PANEL required)
+
+NOTES:
+- Modal dialog page with proper NAV1/NAV2 structure
+- Service termination confirmation modal
+- Correct canvas dimensions and header structure
+
+================================================================================

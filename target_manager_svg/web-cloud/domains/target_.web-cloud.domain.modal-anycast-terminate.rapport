@@ -1,0 +1,55 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.domain.modal-anycast-terminate.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900"
+   Found:    viewBox="0 0 550 340"
+   Status:   FAIL - This is a standalone modal component (550x340)
+
+2. NAV1 (Header OVH)
+   Expected: y=0, height=50px, fill=#000E9C
+   Found:    No header (standalone modal)
+   Status:   N/A - Standalone modal component
+
+3. NAV2 (Sous-header)
+   Expected: y=50, height=40px
+   Found:    No NAV2 (standalone modal)
+   Status:   N/A - Standalone modal component
+
+4. CONTENT AREA
+   Expected: y=105
+   Found:    Modal content starts at y=76
+   Status:   N/A - Standalone modal component
+
+5. LEFT PANEL
+   Expected: x=24, width=280px
+   Found:    No left panel (standalone modal)
+   Status:   N/A - Standalone modal component
+
+6. RIGHT PANEL
+   Expected: x=320, width=1096px
+   Found:    No right panel (standalone modal)
+   Status:   N/A - Standalone modal component
+
+================================================================================
+SUMMARY
+================================================================================
+Conformity Score: N/A
+Status: STANDALONE MODAL
+
+Note: This is a standalone modal component (550x340px) intended to be
+rendered as an overlay. Standard page conformity checks do not apply.
+
+The modal should be embedded within a conformant page with proper overlay.
+Consider creating a full-page version with viewBox="0 0 1440 900" and
+overlay background.
+
+Recommendation: Either mark as standalone modal or embed in full page template
+================================================================================

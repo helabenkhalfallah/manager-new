@@ -1,0 +1,20 @@
+/* IAM / KEYS / KMS - GeneralTab Styles */
+.kms-general-tab { padding: 0; }
+.service-selector { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.service-selector label { font-weight: 500; font-size: 14px; }
+.service-selector select { padding: 8px 12px; border: 1px solid #e0e0e0; border-radius: 4px; min-width: 250px; }
+.btn-create { margin-left: auto; padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.keys-table { width: 100%; border-collapse: collapse; }
+.keys-table th { text-align: left; padding: 12px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0; font-weight: 600; font-size: 13px; }
+.keys-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+.key-name { font-weight: 500; }
+.key-type { display: inline-block; padding: 4px 8px; background: #e9ecef; border-radius: 4px; font-size: 12px; font-family: monospace; }
+.date { font-size: 13px; color: #666; }
+.state-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; text-transform: capitalize; }
+.state-active { background: #d4edda; color: #155724; }
+.state-warning { background: #fff3cd; color: #856404; }
+.state-error { background: #f8d7da; color: #721c24; }
+.actions { display: flex; gap: 8px; }
+.btn-sm { padding: 4px 10px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+.btn-sm:hover { background: #f8f9fa; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

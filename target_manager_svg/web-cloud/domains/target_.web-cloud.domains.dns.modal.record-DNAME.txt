@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-record-DNAME.svg
+Route:   /web-cloud/domain/{domainName}/zone/add/DNAME
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| exemple.com           | /domain/zone → zoneName                 |
+| alias                 | Input user                       |
+| autre-domain.com.    | Input user (cible)               |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Add une entrée DNS - DNAME" + badge DNAME (fond OVH bleu)
+2. CONTENT
+   - Sous-domain + suffixe
+   - TTL (secondes)
+   - Cible (FQDN obligatoire)
+   - Texte d'aide explicatif
+3. FOOTER - Boutons Cancel / Add l'entrée
+
+# MODAL TYPE
+- Type: Formulaire DNAME
+- Dimensions: 600x420px
+- Header: Fond OVH bleu (#000E9C)
+- Badge: Rouge pour type DNAME
+
+# CHAMPS
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| Sous-domain | text | Non | Préfixe à rediriger |
+| TTL | number | Non | Durée de cache |
+| Cible | text | Oui | FQDN du domain cible |
+
+# DIFFÉRENCE CNAME vs DNAME
+| Type | Portée |
+|------|--------|
+| CNAME | Un seul nom |
+| DNAME | Tout le sous-arbre DNS |
+
+# CAS D'USAGE DNAME
+- Renommage de domain
+- Alias de zone entière
+- Migration de domain
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/record - Create enregistrement DNAME
+POST /domain/zone/{zone}/refresh - Rafraîchir zone
+
+================================================================================

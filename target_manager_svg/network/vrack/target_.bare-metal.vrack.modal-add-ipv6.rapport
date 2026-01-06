@@ -1,0 +1,30 @@
+VERIFICATION RAPPORT: target_.bare-metal.vrack.modal-add-ipv6.svg
+================================================================================
+
+SPECIFICATION CHECK:
+--------------------------------------------------------------------------------
+
+[FAIL] Canvas: viewBox="0 0 600 420" (expected 0 0 1440 900)
+       - Width: 600 (expected 1440)
+       - Height: 420 (expected 900)
+
+NOTE: This is a MODAL component, not a full page.
+Modals typically have smaller canvas sizes and do not include NAV1/NAV2/panels.
+
+[N/A] NAV1: Not applicable for modal components
+[N/A] NAV2: Not applicable for modal components
+[N/A] LEFT PANEL: Not applicable for modal components
+[N/A] RIGHT PANEL: Not applicable for modal components
+
+MODAL STRUCTURE CHECK:
+[OK] Overlay background with opacity
+[OK] Modal container with rounded corners
+[OK] Modal header with info styling (blue)
+[OK] Content area with IPv6 addition details and warning box
+[OK] Footer with Annuler and Confirmer buttons
+
+SUMMARY: PASS (as modal component)
+- This is a modal overlay component
+- Canvas size is appropriate for modal display
+- Standard modal structure is implemented correctly
+- Would need to be displayed over a full-page background

@@ -1,0 +1,33 @@
+{
+  "title": "Changer d'offre",
+  "description": "Modifiez votre formule d'hébergement.",
+  "loading": "Chargement...",
+  "currentOffer": "Offre actuelle",
+  "selectOffer": "Sélectionnez une nouvelle offre",
+  "noOffers": "Aucune offre disponible",
+  "select": "Sélectionner",
+  "offers": {
+    "starter": "Starter",
+    "perso": "Perso",
+    "pro": "Pro",
+    "performance": "Performance"
+  },
+  "features": {
+    "diskSpace": "Espace disque",
+    "domains": "Domaines",
+    "databases": "Bases de données",
+    "emails": "Emails"
+  },
+  "price": {
+    "monthly": "par mois",
+    "yearly": "par an"
+  },
+  "actions": {
+    "upgrade": "Passer à cette offre",
+    "downgrade": "Rétrograder",
+    "cancel": "Annuler"
+  },
+  "warnings": {
+    "downgrade": "Attention : la rétrogradation peut entraîner une perte de données si vous dépassez les limites de la nouvelle offre."
+  }
+}

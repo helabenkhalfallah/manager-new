@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-delete-database.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (Dialog Confirmation)
+Note: Modale de confirmation de suppression
+
+## DIMENSIONS
+- viewBox: "0 0 550 240" (MODAL - dimensions adaptees)
+- width: 550
+- height: 240
+
+## STRUCTURE MODAL
+- Overlay: OK (rgba(0,0,0,0.5))
+- Container: 450x160px avec rx="8"
+- Header: Titre "Delete la base de donnees"
+- Message: "Voulez-vous vraiment delete la base de donnees my_database ?"
+- Footer: Boutons Cancel/Delete la base de donnees
+
+## CONFORMITE MODALE
+[OK] Overlay semi-transparent
+[OK] Container avec border-radius
+[OK] Shadow effect
+[OK] Header avec titre
+[OK] Message de confirmation avec nom
+[OK] Boutons d'action (Cancel/Delete la base de donnees)
+[OK] Couleurs conformes (#0050D7, #FFFFFF, #E5E7EB)
+[OK] Font-family: Source Sans Pro
+
+## VERDICT: CONFORME (Modal Confirmation)
+================================================================================

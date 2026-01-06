@@ -1,0 +1,39 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.onboarding.svg
+Route:   /web-cloud/voip (état sans service)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| {nicHandle}           | Session user                           |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif avec indicateur bleu x=495)
+3. CONTENT - Card onboarding centrée
+   - Illustration (emoji phone)
+   - Titre "Forfait VoIP"
+   - Description des avantages
+   - Liste des features (4 points)
+   - Bouton CTA "Découvrir les offres"
+4. GUIDES - 3 cartes de guides pour démarrer
+
+# CONDITION D'AFFICHAGE
+Cette page s'affiche quand :
+- GET /telephony retourne une liste vide
+- L'user n'a aucun groupe VoIP
+
+# INTERACTIONS
+- Clic "Découvrir les offres" → Redirection vers page commande
+- Clic guide → Ouverture documentation externe
+
+# API ENDPOINTS
+GET /telephony → [] (liste vide = onboarding)
+
+================================================================================

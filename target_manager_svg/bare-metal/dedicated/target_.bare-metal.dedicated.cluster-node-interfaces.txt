@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-interfaces.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/network
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| dedicated-cluster-01           | GET /dedicated/cluster/{clusterId} → name     |
+| node-01                        | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| Active (OLA)                   | GET /dedicated/server/{serviceName}/ola → status |
+| LACP (802.3ad)                 | → ola.mode                                    |
+| 1 Gbps (Public)                | GET /dedicated/server/{serviceName}/specifications/network → bandwidth.public |
+| 10 Gbps (Private)              | → bandwidth.private                           |
+| eth0, eth1, eth2               | GET /dedicated/server/{serviceName}/virtualNetworkInterface → interfaces |
+| 00:1A:2B:3C:4D:5E              | → interface.mac                               |
+| Public / vRack                 | → interface.mode                              |
+| Up                             | → interface.status                            |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Breadcrumb: cluster / node / Network
+   - Title: Network Interfaces
+   - Tiles Row:
+     - OLA Tile: Status, Mode, Guide link
+     - Bandwidth Tile: Public/Private speeds, Order link
+   - Interfaces Table: Interface, MAC, Type, Speed, Status
+   - MRTG Graphs placeholder
+
+# INTERACTIONS
+- Click View Guide → External link to OLA guide
+- Click Order → Navigate to bandwidth order wizard
+- Click interface row → View interface details (optional)
+
+# API ENDPOINTS
+GET /dedicated/server/{serviceName}/ola
+GET /dedicated/server/{serviceName}/specifications/network
+GET /dedicated/server/{serviceName}/virtualNetworkInterface
+GET /dedicated/server/{serviceName}/mrtg (graph data)
+
+================================================================================

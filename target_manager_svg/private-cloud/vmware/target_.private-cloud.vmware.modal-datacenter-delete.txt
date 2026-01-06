@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-datacenter-delete.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de confirmation de suppression d'un datacenter VMware.
+Affiche un avertissement sur l'irréversibilité de l'action.
+
+# STRUCTURE MODAL
+- Barre danger rouge en haut
+- Header: "Supprimer le datacenter"
+- Body: Message de confirmation + nom DC
+- Warning: Action irréversible
+- Footer: Annuler / Supprimer (bouton danger)
+
+# INTERACTIONS
+- Clic "Supprimer" → DELETE API + fermeture modal
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- DELETE /dedicatedCloud/{sn}/datacenter/{dc} → supprimer datacenter
+
+# PRÉREQUIS SUPPRESSION
+- Tous les hosts doivent être supprimés
+- Tous les datastores doivent être supprimés
+- Aucune VM en cours d'exécution
+
+================================================================================

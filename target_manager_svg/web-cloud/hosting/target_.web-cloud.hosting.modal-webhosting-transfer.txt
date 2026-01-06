@@ -1,0 +1,63 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-webhosting-transfer.svg
+Route:   /web-cloud/hosting/{serviceName}/general (modal transfer)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Service name                 | GET /hosting/web/{serviceName}                |
+| Offre                        | hosting → offer                               |
+| Titulaire actuel             | GET /me → nichandle                           |
+| Databases             | GET /hosting/web/{sn}/database                |
+| Comptes FTP                  | GET /hosting/web/{sn}/user                    |
+| Emails associés              | GET /hosting/web/{sn}/email                   |
+| Domains attachés            | GET /hosting/web/{sn}/attachedDomain          |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Header avec titre
+2. Bannière info transfert
+3. Informations hosting actuel
+4. Champ destinataire
+5. Liste éléments à transférer (checkboxes)
+6. Warning délai validation
+7. Footer avec boutons
+
+ELEMENTS TRANSFERABLES
+| Élément           | Obligatoire | Note                      |
+|-------------------|-------------|---------------------------|
+| Hosting       | Oui         | Toujours inclus           |
+| Databases  | Non         | Par défaut sélectionné    |
+| Comptes FTP       | Non         | Par défaut sélectionné    |
+| Emails            | Non         | Optionnel                 |
+| Domains          | Non         | Optionnel                 |
+
+VALIDATION
+- NIC-handle valide requis
+- Acceptation par destinataire
+- Délai: 7 jours max
+
+BOUTONS FOOTER
+| Bouton     | Action                     |
+|------------|----------------------------|
+| Cancel    | Close sans transférer     |
+| Transférer | POST transfer request      |
+
+INTERACTIONS
+- Input → Saisir NIC destinataire
+- Checkboxes → Sélectionner éléments
+- Clic Transférer → POST transfer
+
+API ENDPOINTS
+GET /hosting/web/{serviceName}                   → Info hosting
+POST /hosting/web/{serviceName}/changeContact    → Initier transfert
+GET /hosting/web/{sn}/database                   → Liste BDD
+GET /hosting/web/{sn}/user                       → Liste FTP
+GET /hosting/web/{sn}/attachedDomain             → Liste domains
+
+================================================================================

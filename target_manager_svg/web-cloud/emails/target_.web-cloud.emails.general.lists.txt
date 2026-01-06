@@ -1,0 +1,71 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.lists.svg
+Route:   /web-cloud/emails/{domain}/lists
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG               | Source API                            |
+|---------------------------|---------------------------------------|
+| equipe@example.com        | GET /email/domains/{d}/lists → email  |
+| Groupe Exchange           | → type (group/mailing-list)           |
+| 12 membres                | → membersCount                        |
+| 2 modérateurs             | → moderatorsCount                     |
+| Active                     | → status                              |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Listes ACTIF)
+   - Toolbar: Create liste, Recherche, Refresh
+   - Bannière info
+   - Table listes
+   - Pagination
+
+# TYPES DE LISTES
+
+| Type              | Badge     | Offres             | Description                    |
+|-------------------|-----------|--------------------|---------------------------------|
+| Groupe Exchange   | 🟠 Orange | Exchange           | Groupe de distribution Outlook |
+| Mailing list Pro  | 🔵 Bleu   | Email Pro          | Liste de diffusion modérée     |
+| Mailing list MX   | ⚪ Gris   | MX Plan            | Liste simple sans modération   |
+
+# COLONNES TABLE
+
+| Colonne      | Largeur | Contenu                      |
+|--------------|---------|------------------------------|
+| Adresse      | 280px   | Adresse de la liste          |
+| Type         | 150px   | Badge couleur + type         |
+| Membres      | 130px   | Nombre de membres            |
+| Modérateurs  | 140px   | Nombre ou "-"                |
+| Statut       | 140px   | Badge Active/Inactive          |
+| Actions      | 176px   | 👥 Membres, ✎ Edit, × Sup|
+
+# INTERACTIONS
+
+- Clic "+ Create liste" → Modal creation liste
+- Clic 👥 → Page/Modal gestion membres
+- Clic ✎ → Modal edit liste
+- Clic × → Modal confirm deletion
+
+# API ENDPOINTS
+
+GET    /email/domains/{domain}/lists           → Liste des listes
+POST   /email/domains/{domain}/lists           → Create liste
+GET    /email/domains/{d}/lists/{l}            → Details liste
+PUT    /email/domains/{d}/lists/{l}            → Edit liste
+DELETE /email/domains/{d}/lists/{l}            → Delete liste
+GET    /email/domains/{d}/lists/{l}/members    → Membres liste
+POST   /email/domains/{d}/lists/{l}/members    → Add membre
+DELETE /email/domains/{d}/lists/{l}/members/{m}→ Retirer membre
+GET    /email/domains/{d}/lists/{l}/moderators → Modérateurs
+
+================================================================================

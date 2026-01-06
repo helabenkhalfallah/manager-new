@@ -1,0 +1,93 @@
+{
+  "errors": {
+    "loadError": "Erreur de chargement"
+  },
+  "columns": {
+    "date": "Date",
+    "description": "Description",
+    "credit": "Crédit",
+    "debit": "Débit",
+    "balance": "Solde",
+    "amount": "Montant"
+  },
+  "prepaid": {
+    "balance": "Solde du compte prépayé",
+    "alertThreshold": "Seuil d'alerte",
+    "movementsHistory": "Historique des mouvements",
+    "noMovements": "Aucun mouvement",
+    "notAvailable": {
+      "title": "Compte prépayé non disponible",
+      "description": "Le compte prépayé n'est pas activé pour votre compte OVH."
+    }
+  },
+  "actions": {
+    "credit": "Créditer",
+    "processing": "Traitement...",
+    "requestRefund": "Demander un remboursement",
+    "requesting": "Demande en cours..."
+  },
+  "credits": {
+    "back": "Retour",
+    "columns": {
+      "amount": "Montant",
+      "balance": "Solde",
+      "date": "Date",
+      "description": "Description",
+      "operation": "Opération"
+    },
+    "credit": "Crédit",
+    "currentBalance": "Solde actuel",
+    "debit": "Débit",
+    "empty": {
+      "description": "Aucun crédit trouvé",
+      "title": "Pas de crédit"
+    },
+    "expiration": "Expiration",
+    "expires": "Expire le",
+    "loading": "Chargement...",
+    "title": "Crédits"
+  },
+  "movements": {
+    "back": "Retour",
+    "columns": {
+      "amount": "Montant",
+      "balance": "Solde",
+      "date": "Date",
+      "description": "Description",
+      "operation": "Opération"
+    },
+    "credit": "Crédit",
+    "debit": "Débit",
+    "empty": {
+      "description": "Aucun mouvement trouvé",
+      "title": "Pas de mouvement"
+    },
+    "loading": "Chargement...",
+    "title": "Mouvements"
+  },
+  "modal": {
+    "credit": {
+      "customAmount": "Montant personnalisé",
+      "description": "Ajoutez du crédit à votre compte prépayé",
+      "error": "Erreur lors du crédit",
+      "info": "Le montant sera débité de votre moyen de paiement",
+      "minAmount": "Montant minimum : {{amount}}",
+      "selectAmount": "Sélectionnez un montant",
+      "title": "Créditer le compte",
+      "total": "Total"
+    },
+    "refund": {
+      "amount": "Montant",
+      "currentBalance": "Solde actuel",
+      "description": "Demander le remboursement du solde",
+      "error": "Erreur lors de la demande",
+      "invalidAmount": "Montant invalide",
+      "max": "Maximum",
+      "maxAmount": "Montant maximum : {{amount}}",
+      "reason": "Motif",
+      "reasonPlaceholder": "Indiquez le motif de votre demande",
+      "title": "Demande de remboursement",
+      "warning": "Le remboursement peut prendre plusieurs jours"
+    }
+  }
+}

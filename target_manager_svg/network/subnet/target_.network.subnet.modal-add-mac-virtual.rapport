@@ -1,0 +1,33 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-add-mac-virtual.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 550 340" (modal standalone)
+- Dimensions: 550x340px
+- Type: Modal de formulaire
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond bleu clair (#EFF6FF)
+[OK] Bouton fermeture (x)
+[OK] Zone contenu avec formulaire
+[OK] Boutons action (Cancel / Add)
+
+CONTENU FONCTIONNEL:
+- Titre: "Add une MAC virtuelle"
+- Champs: Type de MAC (select), Nom VM (input)
+- Affichage IP readonly
+- Actions: Cancel, Add
+
+VERDICT: CONFORME (modal standalone)
+================================================================================

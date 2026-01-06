@@ -1,0 +1,30 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.private-cloud.cloud.modal-vm-delete.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+VIEWBOX CHECK:
+- Expected: viewBox="0 0 1440 900" (full-page)
+- Actual: viewBox="0 0 500 320"
+- Status: N/A - Modal dialog (different specification)
+
+MODAL SPECIFICATIONS:
+- Width: 500px
+- Height: 320px
+- Modal Content: 400x260 at (50,30)
+- Background: Semi-transparent overlay (black, 0.5 opacity)
+- Header: #FEE2E2 (error/danger color) with title "Supprimer la VM"
+- Close button: Present (x) in error color
+
+STRUCTURE:
+- Confirmation question text
+- VM info display (dev-env with IP)
+- Warning box (#FEE2E2) with irreversibility message
+- Action buttons: Cancel + Delete (red button)
+
+CONFORMITY: OK (as danger modal)
+================================================================================

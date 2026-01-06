@@ -1,0 +1,70 @@
+# Cahier des Charges : public-cloud/ai-notebooks - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Page d'accueil AI Notebooks (état vide)
+- **Type** : Onboarding centré
+- **Objectif** : Présenter AI Notebooks et guider vers la création
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (AI Notebooks actif)
+- Breadcrumb
+- Contenu centré
+- Illustration
+- Description
+- Features list
+- CTA
+- Section frameworks
+- Section GPU
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Titre, description
+- **OdsButton** : CTA principal
+- **OdsCard** : Cartes frameworks
+
+## 4. BREADCRUMB
+"Public Cloud / Mon Project Cloud / AI Notebooks"
+
+## 5. ILLUSTRATION
+- Placeholder violet clair (#EDE9FE)
+- Emoji 🧠 centré
+
+## 6. TITRE
+"AI Notebooks"
+
+## 7. DESCRIPTION
+"Environnements Jupyter managés pour le Machine Learning.
+GPU NVIDIA inclus, frameworks pré-installés."
+
+## 8. FEATURES LIST
+| Colonne 1 | Colonne 2 |
+|-----------|-----------|
+| ✓ JupyterLab pré-configuré | ✓ PyTorch, TensorFlow, JAX |
+| ✓ GPU NVIDIA V100S / A100 | ✓ HuggingFace, scikit-learn |
+| ✓ Storage persistant | ✓ Facturation à la minute |
+
+## 9. BOUTON CTA
+- **Label** : "Créer un notebook"
+- **Style** : Primary bleu
+
+## 10. SECTION FRAMEWORKS
+**Titre** : "Frameworks disponibles"
+
+| Framework | Icône | Versions |
+|-----------|-------|----------|
+| PyTorch | 🔥 | 2.1, 2.0, 1.13 |
+| TensorFlow | 📊 | 2.15, 2.14, 2.13 |
+| HuggingFace | 🤗 | Transformers 4.36 |
+| JAX | ⚡ | 0.4.23, 0.4.20 |
+
+## 11. SECTION GPU
+**Titre** : "Ressources GPU"
+- Fond gris (#F3F4F6)
+- "NVIDIA V100S (32 Go) • NVIDIA A100 (80 Go) • T4 (16 Go)"
+
+## 12. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/ai/notebook
+  - Vérifie si notebooks existent
+- GET /cloud/project/{projectId}/ai/capabilities/notebook
+  - Frameworks et GPU disponibles

@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.domain-add.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| {nicHandle}           | Session user                            |
+| www.mondomain.com    | User input                              |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 500x440
+- Header: Titre + bouton close
+- Banniere info (bleue): Description association domain
+- Champs:
+  - Nom de domain (input, required)
+  - Certificate SSL (radio buttons)
+    - Let's Encrypt (gratuit) - default
+    - Certificate personnalise
+- Footer: Cancel + Add
+
+# CHAMPS FORMULAIRE
+| Champ              | Type   | Validation       |
+|--------------------|--------|------------------|
+| Nom de domain     | Input  | Required, FQDN   |
+| Certificate SSL     | Radio  | Required         |
+
+# OPTIONS SSL
+| Option               | Description                    |
+|----------------------|--------------------------------|
+| Let's Encrypt        | Certificate gratuit automatique |
+| Personnalise         | Import certificate custom       |
+
+# INTERACTIONS
+- Clic radio → Change selection SSL
+- Clic Cancel → Ferme modal
+- Clic Add → POST API add domain
+- Clic X → Ferme modal
+
+# API ENDPOINTS
+POST /hosting/wordpress/{serviceName}/website/{id}/domain
+Payload: { domain, sslType }
+
+================================================================================

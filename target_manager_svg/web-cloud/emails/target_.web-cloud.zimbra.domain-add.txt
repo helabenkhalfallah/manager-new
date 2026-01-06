@@ -1,0 +1,113 @@
+# Cahier des Charges : web-cloud/zimbra - Ajouter Domain
+
+## 1. RESUME EXECUTIF
+
+### Perimetre
+Formulaire d'ajout d'un Domain a la plateforme Zimbra.
+
+### Objectif fonctionnel
+- Ajouter un Domain OVHcloud ou externe
+- Configurer la zone DNS
+- Associer a une organisation
+
+---
+
+## 2. LAYOUT
+
+### Structure page avec breadcrumb + formulaire multi-etapes
+
+---
+
+## 3. COMPOSANTS UI
+
+### Navigation
+| Element | Description |
+|---------|-------------|
+| Breadcrumb | Zimbra > Domains > Ajouter un Domain |
+| Lien retour | Retour vers les noms de Domain |
+| Titre | Ajouter un Domain |
+
+### Formulaire
+| Champ | Type | Description |
+|-------|------|-------------|
+| Organisation * | Select | Selectionner une organisation |
+| Type de Domain | Radio | OVHcloud / Externe |
+| Nom de Domain * | Select ou Input | Selon type |
+| Configuration | Radio | ReOrdere / Personnalisee |
+
+### Types de Domain (Radio)
+| Option | Description |
+|--------|-------------|
+| OVHcloud | Selectionner un Domain dans la liste |
+| Externe | Saisir un nom de Domain non gere par OVHcloud |
+
+### Configuration DNS (Radio)
+| Option | Description |
+|--------|-------------|
+| ReOrdere | Configuration automatique securisee |
+| Personnalisee | Configuration manuelle |
+
+### Message warning
+| Element | Description |
+|---------|-------------|
+| Type | Warning (jaune) |
+| Texte | En optant pour la configuration reOrdere, vous acceptez que l'ensemble de vos emails soient achemines vers le service Zimbra |
+
+### Bouton
+| Element | Description |
+|---------|-------------|
+| Type | Primary |
+| Texte | Confirmer |
+
+---
+
+## 4. APIS & DONNEES
+
+### Endpoints
+```
+GET /zimbra/platform/{platformId}/organization
+GET /domain
+POST /zimbra/platform/{platformId}/domain
+```
+
+### Modele
+```typescript
+interface AddZimbraDomain {
+  organization: string;
+  domainType: 'ovhcloud' | 'external';
+  domainName: string;
+  dnsConfiguration: 'recommended' | 'custom';
+}
+```
+
+---
+
+## 5. TRADUCTIONS (i18n)
+
+```json
+{
+  "zimbra_domain_add_title": "Ajouter un Domain",
+  "zimbra_domain_add_organization": "Organisation",
+  "zimbra_domain_add_type": "Type de Domain",
+  "zimbra_domain_add_type_ovh": "Selectionner un Domain dans la liste",
+  "zimbra_domain_add_type_external": "Saisir un nom de Domain non gere par votre compte OVHcloud",
+  "zimbra_domain_add_name": "Nom de Domain",
+  "zimbra_domain_add_config": "Configuration",
+  "zimbra_domain_add_config_recommended": "Configuration reOrdere",
+  "zimbra_domain_add_config_recommended_desc": "Nous configurons votre service pour assurer le meilleur niveau de securite",
+  "zimbra_domain_add_config_custom": "Configuration personnalisee",
+  "zimbra_domain_add_config_custom_desc": "Vous pouvez personnaliser la configuration et choisir quand basculer vos emails vers ce service",
+  "zimbra_domain_add_warning": "En optant pour la configuration reOrdere, vous acceptez que l'ensemble de vos emails soient achemines vers le service Zimbra",
+  "zimbra_domain_add_confirm": "Confirmer"
+}
+```
+
+---
+
+## 6. REGLES METIER
+
+- Organisation obligatoire
+- Domain OVHcloud = selection dans liste
+- Domain externe = verification CNAME requise
+- Config reOrdere = MX automatiques
+- Config personnalisee = configuration manuelle

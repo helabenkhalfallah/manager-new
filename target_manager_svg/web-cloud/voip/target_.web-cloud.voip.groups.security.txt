@@ -1,0 +1,93 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.security.svg
+Route:   /web-cloud/voip/{billingAccount}/security
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| ovh-telecom-123       | Route param {billingAccount}                  |
+| 500,00 €              | GET security/limits → outgoingLimit           |
+| Activé                | GET security/international → enabled          |
+| 192.168.1.0/24        | GET security/allowedIps → ip                  |
+| Réseau bureau Paris   | allowedIps[].description                      |
+| 185.234.67.89         | GET security/alerts → sourceIp                |
+| 5 tentatives          | alerts[].attemptCount                         |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des groupes
+4. RIGHT PANEL
+   - Header: Groupe + breadcrumb /Sécurité
+   - NAV3: Dashboard | General | Services | Facturation | [Sécurité]
+   - Section protection anti-fraude (limites, international)
+   - Section IP autorisées (whitelist)
+   - Section alertes tentatives suspectes
+
+# SECTIONS DE LA PAGE
+
+## 1. Protection anti-fraude
+Configurez les seuils de protection :
+- Limite calls sortants (€ HT / mois)
+- Toggle calls internationaux
+- Gestion des pays autorisés
+
+## 2. Adresses IP autorisées
+Restriction de l'access SIP par IP :
+- Liste blanche d'IP/CIDR
+- Description pour chaque entrée
+- Actions: edit, delete
+
+## 3. Tentatives suspectes
+Monitoring sécurité en temps réel :
+- Tentatives bloquées (IP non autorisée)
+- Tentatives échouées (mauvais mot de passe)
+- History 24h/7j
+
+# COLONNES TABLE IP
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Adresse IP/CIDR | 310px | Format IP ou CIDR (monospace) |
+| Description | 300px | Texte libre |
+| Créée le | 200px | Date creation |
+| Actions | 100px | ✎ Edit ✕ Delete |
+
+# TYPES D'ALERTES
+| Type | Couleur | Description |
+|------|---------|-------------|
+| Bloquée (IP) | Rouge #FEE2E2 | IP non dans whitelist |
+| Échouée (MDP) | Orange #FEF3C7 | Mauvais mot de passe |
+| Suspecte | Orange #FEF3C7 | Pattern anormal détecté |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic "Edit" limite → Modal édition limite
+- Toggle international → Activer/désactiver
+- Clic "Gérer pays" → Modal liste pays autorisés
+- Clic "+ Add IP" → Modal ajout IP
+- Clic ✎ sur IP → Modal édition
+- Clic ✕ sur IP → Delete (confirmation)
+
+# API ENDPOINTS
+GET /telephony/{ba}/security → Configuration sécurité
+PUT /telephony/{ba}/security → Edit config
+GET /telephony/{ba}/security/allowedIp → Liste IP autorisées
+POST /telephony/{ba}/security/allowedIp → Add IP
+DELETE /telephony/{ba}/security/allowedIp/{id} → Delete IP
+GET /telephony/{ba}/security/alerts → Alertes récentes
+GET /telephony/{ba}/security/countries → Pays internationaux
+
+# BONNES PRATIQUES SÉCURITÉ
+1. Définir une limite de consommation réaliste
+2. Restreindre les calls internationaux si non utilisés
+3. Configurer une whitelist IP si environnement fixe
+4. Surveiller régulièrement les alertes
+5. Changer les mots de passe SIP régulièrement
+
+================================================================================

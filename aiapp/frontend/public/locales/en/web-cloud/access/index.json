@@ -1,0 +1,69 @@
+{
+  "title": "Internet Access",
+  "description": "Manage your xDSL, Fiber and OverTheBox internet access.",
+  "breadcrumb": {
+    "webCloud": "Web Cloud",
+    "access": "Access"
+  },
+  "sections": {
+    "packXdsl": "xDSL / Fiber Pack",
+    "overthebox": "OverTheBox"
+  },
+  "categories": {
+    "all": "All",
+    "general": "General",
+    "connections": "Connections",
+    "overthebox": "OTB",
+    "packXdsl": {
+      "title": "xDSL / Fiber Pack",
+      "description": "Internet access and associated services"
+    },
+    "overtheboxDetail": {
+      "title": "OverTheBox",
+      "description": "Connection aggregation"
+    }
+  },
+  "filter": {
+    "all": "Filter",
+    "status": "Status",
+    "type": "Type"
+  },
+  "services": "services",
+  "status": {
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "active": "Active",
+    "syncing": "Syncing"
+  },
+  "loading": "Loading...",
+  "error": "Error",
+  "retry": "Retry",
+  "search": {
+    "placeholder": "Search..."
+  },
+  "counter": {
+    "connections": "connection(s)",
+    "overthebox": "OverTheBox",
+    "results": "service(s)"
+  },
+  "empty": {
+    "noResults": "No results found",
+    "noConnections": "No internet connections",
+    "orderConnection": "Order an internet access",
+    "noOverthebox": "No OverTheBox service",
+    "orderOverthebox": "Order an OverTheBox"
+  },
+  "noSelection": "Select a service to view details",
+  "connections": {
+    "noSelection": {
+      "title": "No connection selected",
+      "message": "Select a connection from the list to view its details."
+    }
+  },
+  "overthebox": {
+    "noSelection": {
+      "title": "No service selected",
+      "message": "Select an OverTheBox service from the list."
+    }
+  }
+}

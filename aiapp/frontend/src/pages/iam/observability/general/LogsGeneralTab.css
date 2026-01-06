@@ -1,0 +1,24 @@
+/* IAM / OBSERVABILITY / LOGS - GeneralTab Styles */
+.logs-general-tab { padding: 0; }
+.logs-service-selector { margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.logs-service-selector label { font-weight: 500; font-size: 14px; }
+.logs-service-selector select { padding: 8px 12px; border: 1px solid #e0e0e0; border-radius: 4px; min-width: 250px; }
+.service-info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.info-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.info-label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; }
+.info-value { font-size: 16px; font-weight: 600; }
+.state-badge { display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.state-badge.running { background: #d4edda; color: #155724; }
+.state-badge.stopped { background: #f8d7da; color: #721c24; }
+.state-badge.pending { background: #fff3cd; color: #856404; }
+.streams-section { margin-top: 24px; }
+.streams-section h4 { font-size: 16px; font-weight: 600; margin: 0 0 16px 0; }
+.streams-table { width: 100%; border-collapse: collapse; }
+.streams-table th { text-align: left; padding: 12px; background: #f8f9fa; border-bottom: 2px solid #e0e0e0; font-weight: 600; font-size: 13px; }
+.streams-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+.stream-name { font-weight: 500; }
+.stream-desc { font-size: 12px; color: #666; margin-top: 2px; }
+.badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.badge.enabled { background: #d4edda; color: #155724; }
+.badge.disabled { background: #e9ecef; color: #6c757d; }
+.loading-state, .empty-state { padding: 40px; text-align: center; color: #666; }

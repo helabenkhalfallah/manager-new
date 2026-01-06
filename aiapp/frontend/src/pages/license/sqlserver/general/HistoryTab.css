@@ -1,0 +1,281 @@
+/* LICENCE / SQLSERVER / GENERAL - HistoriqueTab Styles
+   ============================================================
+   Styles STRICTEMENT isoles avec prefixe .historique-tab-
+   ============================================================ */
+
+.historique-tab {
+  padding: var(--space-4);
+}
+
+.historique-tab-loading,
+.historique-tab-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.historique-tab-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  gap: var(--space-4);
+  color: var(--color-danger);
+}
+
+.historique-tab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.historique-tab-header h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Timeline view */
+.historique-tab-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: var(--space-6);
+  padding-left: var(--space-2);
+}
+
+.historique-tab-event {
+  display: flex;
+  gap: var(--space-3);
+  position: relative;
+  padding-bottom: var(--space-4);
+}
+
+.historique-tab-event:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 20px;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.historique-tab-event-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.historique-tab-icon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.historique-tab-event-icon.historique-tab-status-done {
+  color: var(--color-success);
+  background: var(--color-success-light);
+}
+
+.historique-tab-event-icon.historique-tab-status-doing {
+  color: var(--color-primary-500);
+  background: var(--color-primary-100);
+}
+
+.historique-tab-event-icon.historique-tab-status-error {
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+}
+
+.historique-tab-event-icon.historique-tab-status-cancelled {
+  color: var(--color-text-secondary);
+  background: var(--color-bg-tertiary);
+}
+
+.historique-tab-event-icon.historique-tab-status-default {
+  color: var(--color-text-secondary);
+  background: var(--color-bg-tertiary);
+}
+
+.historique-tab-event-content {
+  flex: 1;
+}
+
+.historique-tab-event-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.historique-tab-event-action {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.historique-tab-event-status {
+  font-size: var(--font-size-xs);
+  padding: var(--space-0-5) var(--space-1-5);
+  border-radius: var(--radius-sm);
+}
+
+.historique-tab-event-status.historique-tab-status-done {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.historique-tab-event-status.historique-tab-status-doing {
+  background: var(--color-primary-100);
+  color: var(--color-primary-600);
+}
+
+.historique-tab-event-status.historique-tab-status-error {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.historique-tab-event-status.historique-tab-status-cancelled {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.historique-tab-event-meta {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.historique-tab-event-date {
+  color: var(--color-text-tertiary);
+}
+
+.historique-tab-event-details {
+  color: var(--color-text-secondary);
+}
+
+/* Table view */
+.historique-tab-table-container {
+  overflow-x: auto;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.historique-tab-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.historique-tab-table th,
+.historique-tab-table td {
+  padding: var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.historique-tab-table th {
+  background: var(--color-bg-tertiary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.historique-tab-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.historique-tab-table tbody tr:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.historique-tab-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.historique-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.historique-tab-badge.historique-tab-status-done {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.historique-tab-badge.historique-tab-status-doing {
+  background: var(--color-primary-100);
+  color: var(--color-primary-600);
+}
+
+.historique-tab-badge.historique-tab-status-error {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.historique-tab-badge.historique-tab-status-cancelled {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.historique-tab-badge.historique-tab-status-default {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+/* Buttons */
+.historique-tab-btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.historique-tab-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.historique-tab-btn-primary {
+  background: var(--color-primary-500);
+  color: white;
+  border-color: var(--color-primary-500);
+}
+
+.historique-tab-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+}
+
+.historique-tab-btn-outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.historique-tab-btn-outline:hover:not(:disabled) {
+  background: var(--color-bg-tertiary);
+}

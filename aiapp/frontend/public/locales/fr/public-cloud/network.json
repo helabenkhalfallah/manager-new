@@ -1,0 +1,19 @@
+{
+  "title": "Réseau",
+  "description": "Services réseau Public Cloud.",
+  "loading": "Chargement...",
+  "tabs": {
+    "general": "Vue d'ensemble",
+    "privateNetworks": "Réseaux privés",
+    "floatingIps": "IPs flottantes",
+    "floatingIPs": "IPs flottantes",
+    "loadBalancers": "Load Balancers",
+    "securityGroups": "Groupes de sécurité",
+    "gateways": "Gateways",
+    "vrack": "vRack"
+  },
+  "noProject": {
+    "title": "Aucun projet sélectionné",
+    "description": "Sélectionnez un projet pour voir les services réseau."
+  }
+}

@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.detail.svg
+Route: /license/{type}/{serviceName}
+Version: v1 (2026-01-04)
+================================================================================
+
+# Generic license detail page template.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title with license type
+   - Back link
+   - License image/logo placeholder
+   - License details (IP, Service, Expiration, Version, ID)
+   - License key display with copy functionality
+   - Creation date and termination settings
+   - Actions (Move, Upgrade)
+
+# FIELDS
+- IP Address
+- Service
+- Expiration with status badge
+- Version
+- License ID
+- License Key (multi-line)
+- Creation Date
+- Terminate at Expiration setting
+
+# API ENDPOINTS
+GET /license/{type}/{serviceName}
+
+================================================================================

@@ -1,0 +1,20 @@
+{
+  "title": "Connections",
+  "noSelection": "Select a connection to view details",
+  "loading": "Loading...",
+  "error": "Error",
+  "tabs": {
+    "general": "General",
+    "line": "Line",
+    "modem": "Modem",
+    "services": "Services",
+    "voip": "VoIP",
+    "options": "Options",
+    "tasks": "Tasks"
+  },
+  "actions": {
+    "move": "Move",
+    "migrate": "Migrate"
+  },
+  "save": "Save"
+}

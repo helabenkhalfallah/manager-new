@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-change-ip.svg
+Route: /license (modal: change IP)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Modal to change the IP address associated with a license.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Modal with:
+   - Info header (blue)
+   - Current IP display
+   - New IP input field
+   - Service destination dropdown
+   - Info banner
+   - Action buttons (Cancel, Confirm)
+
+# FORM FIELDS
+- Current IP: Read-only display of current IP
+- New IP: Text input for new IP address
+- Destination: Dropdown to select target service
+
+# VALIDATION
+- New IP must be valid IPv4/IPv6 format
+- New IP must belong to user's services
+- Cannot be same as current IP
+
+# API ENDPOINTS
+PUT /license/{licenseType}/{serviceName}/changeIp
+  Body: { ip: "new.ip.address" }
+
+================================================================================

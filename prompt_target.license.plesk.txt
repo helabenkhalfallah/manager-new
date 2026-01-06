@@ -1,0 +1,385 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - License > Plesk
+================================================================================
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.license.txt (NAV1 License)
+Route:   /license/plesk
+
+CHANGELOG v1.0:
+- Création initiale
+- NAV3: [Général] dans sidebar
+- NAV4 dynamiques: Récapitulatif/Tâches (All) ou Général/Extensions/Tâches (spécifique)
+- Gestion des extensions Plesk (options additionnelles)
+
+================================================================================
+
+##############################################################################
+# 1. STRUCTURE PAGE
+##############################################################################
+
+```
+NAV1: License (actif)
+│
+└── NAV2: General │ cPanel │ Plesk● │ DirectAdmin │ ...
+    │
+    ├── LEFT PANEL (280px)
+    │   ┌───────────────────┐
+    │   │ NAV3: [Général●]  │
+    │   ├───────────────────┤
+    │   │ 🔍 Rechercher...  │
+    │   ├───────────────────┤
+    │   │ ★ Général (All)   │
+    │   │ ○ plesk-123456    │
+    │   │ ● plesk-789012 ←  │
+    │   │ ○ plesk-345678    │
+    │   └───────────────────┘
+    │
+    └── RIGHT PANEL
+        ├── SI "Général (All)" sélectionné:
+        │   Header: "Licenses Plesk - Vue d'ensemble"
+        │   NAV4: [Récapitulatif●] [Tâches]
+        │
+        └── SI license spécifique sélectionnée:
+            Header: "License Plesk Web Pro - {serviceName}"
+            NAV4: [Général●] [Extensions] [Tâches]
+```
+
+##############################################################################
+# 2. SPÉCIFICITÉ PLESK: EXTENSIONS
+##############################################################################
+
+### Extensions disponibles
+
+| Extension | Description | Prix/mois |
+|-----------|-------------|-----------|
+| Power Pack | Fonctionnalités avancées | €5.00 HT |
+| Reseller Pack | Gestion revendeur | €8.00 HT |
+| WordPress Toolkit | Gestion WordPress | €3.00 HT |
+| Backup Manager | Backup avancé | €2.50 HT |
+| Security Advisor | Audit sécurité | €2.00 HT |
+| Email Pack | Email pro | €1.50 HT |
+| SEO Toolkit | Outils SEO | €2.00 HT |
+| Speed Kit | Performance | €3.00 HT |
+
+### Tab Extensions
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Extensions pour plesk-123456                               [+ Extension]    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Extensions actives (3)                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Extension          │ Activée le   │ Prix/mois   │ Actions           │   │
+│  ├────────────────────┼──────────────┼─────────────┼───────────────────┤   │
+│  │ ✓ Power Pack       │ 15/06/2024   │ €5.00 HT    │ [Désactiver]      │   │
+│  │ ✓ WordPress Toolkit│ 15/06/2024   │ €3.00 HT    │ [Désactiver]      │   │
+│  │ ✓ Backup Manager   │ 01/09/2024   │ €2.50 HT    │ [Désactiver]      │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Coût total extensions: €10.50 HT/mois                                     │
+│                                                                             │
+│  ─────────────────────────────────────────────────────────────────────     │
+│                                                                             │
+│  Extensions disponibles                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ○ Reseller Pack         €8.00 HT/mois    Gestion reven...  [Activer]│   │
+│  │ ○ Security Advisor      €2.00 HT/mois    Audit sécurit...  [Activer]│   │
+│  │ ○ Email Pack            €1.50 HT/mois    Email profess...  [Activer]│   │
+│  │ ○ SEO Toolkit           €2.00 HT/mois    Outils SEO in...  [Activer]│   │
+│  │ ○ Speed Kit             €3.00 HT/mois    Optimisation ...  [Activer]│   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 3. RIGHT PANEL - VUE "GÉNÉRAL (ALL)"
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Licenses Plesk - Vue d'ensemble                         [+ Commander]       │
+│ 8 licenses • Coût total: €189.50 HT/mois (incl. extensions)                │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Récapitulatif●] [Tâches]
+
+#### Tab Récapitulatif
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐               │
+│  │ ✓ Actives  │ │ ⏰ Expirant│ │ € Coût/mois│ │ 🧩 Extensi.│               │
+│  │     8      │ │     0      │ │   €189     │ │    12      │               │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘               │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ License      │ Serveur   │ Version    │ Extensions│ Exp.     │ ⋮    │   │
+│  ├──────────────┼───────────┼────────────┼───────────┼──────────┼──────┤   │
+│  │ plesk-123456 │ ns385421  │ Web Pro    │ 3         │ 25 déc   │ ⋮    │   │
+│  │ plesk-789012 │ ns412789  │ Web Admin  │ 1         │ 3 jan    │ ⋮    │   │
+│  │ plesk-345678 │ ns398654  │ Web Host   │ 5         │ 15 fév   │ ⋮    │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Affichage 1-8 sur 8                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 4. RIGHT PANEL - VUE LICENSE SPÉCIFIQUE
+##############################################################################
+
+### Header
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ License Plesk Web Pro - plesk-123456                        [⋮ Actions]     │
+│ IP: 192.168.1.100 • Version: 18.0 • ✓ Actif • 3 extensions                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### NAV4: [Général●] [Extensions] [Tâches]
+
+#### Tab Général
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Informations générales          │  │ Fonctionnalités incluses        │  │
+│  │ ───────────────────────────────│  │ ─────────────────────────────── │  │
+│  │                                 │  │                                 │  │
+│  │ Nom service:   plesk-123456     │  │ ✓ 30 domains                   │  │
+│  │ Serveur:       ns385421.ip-...  │  │ ✓ SSL Let's Encrypt             │  │
+│  │ IP:            192.168.1.100 📋 │  │ ✓ WordPress Toolkit (basic)     │  │
+│  │ Version:       Plesk Web Pro    │  │ ✓ Node.js & Git                 │  │
+│  │ Plesk version: 18.0.58          │  │ ✓ Email illimité                │  │
+│  │ Création:      15/06/2024       │  │ ✓ Docker support                │  │
+│  │ Expiration:    15/06/2025       │  │ ✓ Multi-PHP                     │  │
+│  │                                 │  │                                 │  │
+│  │ Renewal auto: ●──○ On    │  │ Extensions actives: 3           │  │
+│  │                                 │  │ Coût extensions: €10.50 HT/mois │  │
+│  │ Coût license:  €12.99 HT/mois   │  │                                 │  │
+│  │ Coût total:    €23.49 HT/mois   │  │           [Gérer extensions →]  │  │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ Actions rapides                                                      │   │
+│  │ [Renouveler] [Changer IP] [Upgrade] [+ Extension] [Résilier]        │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 5. MODALS SPÉCIFIQUES PLESK
+##############################################################################
+
+### Modal Ajouter extension
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter une extension                                                   ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  License: plesk-123456                                                      │
+│                                                                             │
+│  Sélectionnez une extension                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ○ Reseller Pack         €8.00 HT/mois                               │   │
+│  │   Gestion multi-comptes revendeur                                   │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ● Security Advisor      €2.00 HT/mois                               │   │
+│  │   Audit de sécurité et recommandations                              │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │ ○ Email Pack            €1.50 HT/mois                               │   │
+│  │   Email professionnel avec antispam avancé                          │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Coût actuel extensions: €10.50 HT/mois                                    │
+│  Nouvelle extension:     +€2.00 HT/mois                                    │
+│  ─────────────────────────────────────                                     │
+│  Nouveau total:          €12.50 HT/mois                                    │
+│                                                                             │
+│                                    [Annuler]  [Activer l'extension]        │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Désactiver extension
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Désactiver l'extension                                                  ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ⚠️ Attention                                                               │
+│                                                                             │
+│  Vous êtes sur le point de désactiver:                                     │
+│  Power Pack sur plesk-123456                                               │
+│                                                                             │
+│  Les fonctionnalités suivantes ne seront plus disponibles:                 │
+│  • Gestion de permissions avancée                                          │
+│  • Accounts multiples                                                      │
+│  • API étendue                                                             │
+│                                                                             │
+│  Économie: -€5.00 HT/mois                                                  │
+│                                                                             │
+│                                    [Annuler]  [Désactiver]                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Modal Commander (avec options)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Commander une license Plesk                                             ✕   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  Sélectionnez l'offer                                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ○ Web Admin      €9.99 HT/mois    10 domains                       │   │
+│  │ ● Web Pro        €12.99 HT/mois   30 domains                       │   │
+│  │ ○ Web Host       €19.99 HT/mois   Illimité                          │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Extensions (optionnel)                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ ☑ Power Pack           +€5.00 HT/mois                               │   │
+│  │ ☐ WordPress Toolkit    +€3.00 HT/mois                               │   │
+│  │ ☐ Backup Manager       +€2.50 HT/mois                               │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Adresse IP du serveur                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │ 192.168.1.100                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  Récapitulatif                                                              │
+│  License:     €12.99 HT/mois                                               │
+│  Extensions:  €5.00 HT/mois                                                │
+│  Total:       €17.99 HT/mois                                               │
+│                                                                             │
+│                                    [Annuler]  [Commander]                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 6. APIS & ENDPOINTS
+##############################################################################
+
+### Liste et détails
+
+```
+GET /license/plesk
+→ Response: ["plesk-123456", "plesk-789012", ...]
+
+GET /license/plesk/{serviceName}
+→ Response: {
+    serviceName: "plesk-123456",
+    ip: "192.168.1.100",
+    version: "PLESK_WEB_PRO",
+    creation: "2024-06-15",
+    expiration: "2025-06-15",
+    status: "ok"
+  }
+```
+
+### Extensions
+
+```
+GET /license/plesk/{serviceName}/option
+→ Response: [{
+    label: "PLESK_POWERPACK",
+    version: "18.0",
+    activationDate: "2024-06-15"
+  }, ...]
+
+POST /license/plesk/{serviceName}/option
+Body: { label: "PLESK_SECURITY_ADVISOR", version: "18.0" }
+
+DELETE /license/plesk/{serviceName}/option/{optionId}
+```
+
+### Actions
+
+```
+POST /license/plesk/{serviceName}/changeIp
+Body: { destinationIp: "192.168.1.200" }
+
+PUT /license/plesk/{serviceName}
+Body: { autoRenew: true }
+
+DELETE /license/plesk/{serviceName}/terminate
+```
+
+### Catalogue
+
+```
+GET /order/catalog/product/licensesplesk
+→ Response: {
+    plans: [
+      { planCode: "plesk-license-web-admin", ... },
+      { planCode: "plesk-license-web-pro", ... },
+      { planCode: "plesk-license-web-host", ... }
+    ],
+    addons: [
+      { planCode: "plesk-powerpack", ... },
+      { planCode: "plesk-wordpress-toolkit", ... }
+    ]
+  }
+```
+
+##############################################################################
+# 7. MAPPING VERSIONS
+##############################################################################
+
+| API version | Label affiché | Domains |
+|-------------|---------------|----------|
+| PLESK_WEB_ADMIN | Plesk Web Admin | 10 |
+| PLESK_WEB_PRO | Plesk Web Pro | 30 |
+| PLESK_WEB_HOST | Plesk Web Host | Illimité |
+
+##############################################################################
+# 8. INTERACTIONS
+##############################################################################
+
+| Action | Résultat |
+|--------|----------|
+| Clic "Général (All)" | Affiche vue récapitulative |
+| Clic license dans liste | Affiche détails license |
+| Clic tab "Extensions" | Affiche gestion extensions |
+| Clic "+ Extension" | Ouvre modal ajout extension |
+| Clic "Désactiver" extension | Ouvre modal confirmation |
+| Clic "+ Commander" | Ouvre modal commande avec options |
+
+##############################################################################
+# 9. COLONNES SPÉCIFIQUES PLESK
+##############################################################################
+
+| Colonne | Description |
+|---------|-------------|
+| Extensions | Nombre d'extensions actives |
+| Coût total | License + extensions |
+
+================================================================================
+FIN PROMPT TARGET LICENSE > PLESK
+================================================================================

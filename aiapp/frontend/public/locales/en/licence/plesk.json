@@ -1,0 +1,84 @@
+{
+  "title": "Plesk License",
+  "description": "Manage your Plesk license.",
+  "loading": "Loading...",
+  "fields": {
+    "version": "Plesk version",
+    "domains": "Domains",
+    "maxDomains": "Max domains"
+  },
+  "tabs": {
+    "general": "Information",
+    "options": "Options"
+  },
+  "tiers": {
+    "webAdmin": "Web Admin",
+    "webPro": "Web Pro",
+    "webHost": "Web Host"
+  },
+  "options": {
+    "title": "Options",
+    "antivirus": "Antivirus",
+    "backup": "Backup",
+    "firewall": "Firewall",
+    "empty": "No options",
+    "add": "Add option"
+  },
+  "extensions": {
+    "title": "Extensions",
+    "empty": "No extensions available",
+    "fields": {
+      "version": "Version",
+      "releaseDate": "Release date"
+    },
+    "actions": {
+      "enable": "Enable",
+      "disable": "Disable"
+    }
+  },
+  "orderModal": {
+    "title": "Order Plesk License",
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "tier": "Plan"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "submit": "Order"
+  },
+  "order": {
+    "title": "Order Plesk License",
+    "description": "Get a Plesk license for your server.",
+    "durations": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address",
+      "ipInvalid": "Invalid IP address",
+      "generic": "An error occurred"
+    },
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "domainNumber": "Number of domains"
+    },
+    "domainUnlimited": "Unlimited",
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "confirm": {
+      "title": "Confirm order",
+      "terms": "I accept the terms and conditions"
+    },
+    "confirmMessage": "Your order will be processed.",
+    "successMessage": "Your Plesk license has been ordered successfully.",
+    "actions": {
+      "confirm": "Confirm order",
+      "continue": "Continue"
+    }
+  }
+}

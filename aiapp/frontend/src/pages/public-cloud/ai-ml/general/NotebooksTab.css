@@ -1,0 +1,19 @@
+/* PUBLIC-CLOUD / AI-ML / NOTEBOOKS - Styles */
+.notebooks-tab { padding: 0; }
+.notebooks-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.notebooks-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.btn-create-notebook { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.notebooks-list { display: flex; flex-direction: column; gap: 12px; }
+.notebook-item { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.notebook-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.notebook-name { font-weight: 600; font-size: 15px; }
+.notebook-status { padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.notebook-status.RUNNING { background: #d4edda; color: #155724; }
+.notebook-status.STOPPED { background: #e0e0e0; color: #666; }
+.notebook-status.STARTING, .notebook-status.STOPPING { background: #fff3cd; color: #856404; }
+.notebook-status.ERROR { background: #f8d7da; color: #721c24; }
+.notebook-info { display: flex; gap: 16px; font-size: 13px; color: #666; margin-bottom: 8px; }
+.notebook-url { font-size: 12px; font-family: monospace; background: #e9ecef; padding: 6px 8px; border-radius: 4px; margin-bottom: 8px; }
+.notebook-actions { display: flex; gap: 8px; }
+.btn-nb-action { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.btn-nb-delete { background: #f8d7da; color: #721c24; }

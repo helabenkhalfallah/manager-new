@@ -1,0 +1,57 @@
+# Cahier des Charges : web-cloud/domains - Modal Désactiver DNSSEC
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Désactivation DNSSEC
+- **Type** : Modal de confirmation danger
+- **Objectif** : Désactiver DNSSEC avec avertissements
+
+## 2. STRUCTURE MODAL
+- Header avec titre (fond bleu foncé) + bouton fermer
+- Description de l'action
+- Bandeau warning (propagation)
+- Bandeau danger (sécurité)
+- Boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Modal principale
+- **OdsText** : Description action
+- **OdsMessage** : Warning (orange)
+- **OdsMessage** : Danger (rouge)
+- **OdsButton** : Annuler, Désactiver (danger)
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | Bleu OVH (#000E9C) |
+| Titre | Désactiver DNSSEC |
+| Texte | Blanc |
+
+## 5. DESCRIPTION
+| Élément | Texte |
+|---------|-------|
+| Intro | Vous êtes sur le point de désactiver DNSSEC pour le Domain : |
+| Domain | {nom-Domain} (bold) |
+
+## 6. BANDEAU WARNING
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Warning (orange) |
+| Icône | ⚠ |
+| Texte | La désactivation de DNSSEC peut entraîner une période d'indisponibilité du Domain pendant la propagation DNS (jusqu'à 48h) |
+
+## 7. BANDEAU DANGER
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Danger (rouge) |
+| Icône | 🔓 |
+| Texte | Sans DNSSEC, votre Domain sera moins protégé contre les attaques de type DNS spoofing et cache poisoning |
+
+## 8. BOUTONS
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline | Gauche |
+| Désactiver | Danger (rouge) | Droite |
+
+## 9. APIS & ENDPOINTS
+- DELETE /domain/{serviceName}/dnssec - Désactiver DNSSEC
+

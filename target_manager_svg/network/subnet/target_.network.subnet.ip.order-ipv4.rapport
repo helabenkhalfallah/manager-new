@@ -1,0 +1,46 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.order-ipv4.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: FULL PAGE (Order wizard)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 1200 850    | FAIL    |
+| NAV1 height               | 50px            | 56px            | FAIL    |
+| NAV1 y position           | 0               | 0               | OK      |
+| NAV1 background           | #000E9C         | #000E9C         | OK      |
+| NAV2                      | Present         | Missing         | FAIL    |
+| LEFT PANEL                | N/A (wizard)    | N/A             | N/A     |
+| RIGHT PANEL               | N/A (wizard)    | N/A             | N/A     |
+
+ISSUES DETECTED:
+1. Non-standard canvas size: 1200x850px instead of 1440x900px
+2. NAV1 height is 56px instead of 50px
+3. Missing NAV2 horizontal navigation bar
+4. No LEFT PANEL (acceptable for wizard flow)
+
+WIZARD CONTENT ANALYSIS:
+- Breadcrumb: Network > IP > Order Additional IP IPv4
+- Back link: Present
+- Page title: "Order Additional IP"
+- Stepper: 4 steps (Service, Offre, Localisation, Organisation)
+- Current step: Step 2 - Offre selection
+- Offer cards: Additional IP / Bloc Additional IP
+- Quantity selector: +/- buttons with price
+- Info box: Blue information banner
+- Navigation: Previous / Next buttons
+
+VERDICT: PARTIALLY CONFORME
+- Order wizard layout is acceptable without LEFT PANEL
+- Canvas dimensions should be 1440x900
+- NAV1 height should be 50px
+- Should include NAV2 for consistency
+
+================================================================================

@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD STORAGE GENERAL OBJECTTAB - Tab styles
+   ============================================================ */
+
+.object-tab { padding: 0; }
+.object-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.object-tab .info-text { color: #666; }

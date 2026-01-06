@@ -1,0 +1,60 @@
+{
+  "title": "Offer Information",
+  "description": "Details of your web hosting",
+  "loading": "Loading information...",
+
+  "sections": {
+    "service": "Service Information",
+    "offer": "Your Offer",
+    "features": "Features",
+    "languages": "Supported Languages"
+  },
+
+  "labels": {
+    "serviceName": "Service Name",
+    "displayName": "Display Name",
+    "offer": "Offer",
+    "state": "Status",
+    "creationDate": "Creation Date",
+    "expirationDate": "Expiration Date",
+    "renewal": "Renewal",
+    "dataCenter": "Datacenter",
+    "primaryLogin": "Primary Login",
+    "diskSize": "Disk Space",
+    "traffic": "Traffic",
+    "emailsQuota": "Email Accounts",
+    "databasesCount": "Databases",
+    "ftpUsersCount": "FTP Users",
+    "attachedDomains": "Attached Domains",
+    "ssl": "SSL Certificate",
+    "cdn": "CDN",
+    "boost": "Boost"
+  },
+
+  "values": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "expired": "Expired",
+    "automatic": "Automatic",
+    "manual": "Manual",
+    "included": "Included",
+    "notIncluded": "Not Included",
+    "unlimited": "Unlimited",
+    "yes": "Yes",
+    "no": "No"
+  },
+
+  "actions": {
+    "upgrade": "Change Offer",
+    "upgradeDescription": "Upgrade to a higher offer for more resources"
+  },
+
+  "empty": {
+    "title": "Information Not Available",
+    "description": "Offer information is not available at this time."
+  },
+
+  "error": {
+    "loading": "Error loading information"
+  }
+}

@@ -1,0 +1,25 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.cloud.page-vm-listing.svg
+Type: Component (page section)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Page section component (dimensions variables OK)
+- Couleurs conformes au design system OVH
+- Table header #F9FAFB (OK)
+- Typographie: Source Sans Pro (OK)
+
+STRUCTURE:
+- VM listing table
+- Status badges
+- Action menu per row
+- Pagination
+
+REMARQUES:
+- Component page section conforme au design system
+================================================================================

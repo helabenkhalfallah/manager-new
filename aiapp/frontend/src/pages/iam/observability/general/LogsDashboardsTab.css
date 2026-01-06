@@ -1,0 +1,19 @@
+/* IAM / OBSERVABILITY / LOGS - DashboardsTab Styles */
+.logs-dashboards-tab { padding: 0; }
+.dashboards-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.dashboards-header h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.btn-create { padding: 8px 16px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; }
+.btn-create:hover { background: #003d9e; }
+.dashboards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.dashboard-card { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.dashboard-icon { font-size: 32px; }
+.dashboard-content h4 { font-size: 16px; font-weight: 600; margin: 0 0 8px 0; }
+.dashboard-content p { font-size: 13px; color: #666; margin: 0; }
+.dashboard-date { font-size: 12px; color: #999; }
+.dashboard-actions { display: flex; gap: 8px; margin-top: auto; }
+.btn-view, .btn-edit { padding: 6px 12px; border: 1px solid #e0e0e0; border-radius: 4px; background: white; cursor: pointer; font-size: 13px; }
+.btn-view:hover, .btn-edit:hover { background: #f8f9fa; }
+.empty-state { padding: 60px; text-align: center; background: #f8f9fa; border-radius: 8px; }
+.empty-state p { color: #666; margin-bottom: 16px; }
+.btn-primary { padding: 10px 20px; background: #0050d7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.loading-state { padding: 40px; text-align: center; color: #666; }

@@ -1,0 +1,41 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.ip.wizard-order-ipv4-step3.svg
+Check Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: PARTIAL CONFORMITY
+
+================================================================================
+EXPECTED FULL-PAGE LAYOUT:
+--------------------------------------------------------------------------------
+| Criteria                    | Expected        | Actual          | Status    |
+|-----------------------------|-----------------|-----------------|-----------|
+| viewBox                     | 0 0 1440 900    | 0 0 1440 900    | OK        |
+| width                       | 1440            | (not specified) | WARN      |
+| height                      | 900             | (not specified) | WARN      |
+| NAV1 y=0 height=50px        | Yes             | Yes (h=50)      | OK        |
+| NAV2 y=50 height=40px       | Yes             | Yes (h=40)      | OK        |
+| Content y=105               | Yes             | No (y=130)      | FAIL      |
+| LEFT PANEL x=24 w=280       | Yes             | No              | FAIL      |
+| RIGHT PANEL x=320 w=1096    | Yes             | No              | FAIL      |
+================================================================================
+
+ISSUES DETECTED:
+1. Missing explicit width/height attributes (only viewBox)
+2. NAV1 and NAV2 present and correctly positioned
+3. No LEFT PANEL / RIGHT PANEL structure
+4. Uses full-width card layout for wizard steps
+5. Content starts at y=130 (back button) instead of y=105
+6. Wizard stepper at y=200
+
+DESIGN NOTES:
+- This is a wizard/stepper page with different layout needs
+- Full-width card at x=24, width=1392px
+- Stepper shows steps 1-4 with step 3 active
+- Country selection dropdown expanded
+- Wizard layout may justify alternative structure
+
+VERDICT: PARTIAL (Wizard layout - some deviations acceptable)
+================================================================================

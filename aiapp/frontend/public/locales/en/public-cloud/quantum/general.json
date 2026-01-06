@@ -1,0 +1,16 @@
+{
+  "title": "Quantum Computing",
+  "description": "Quantum computing overview.",
+  "loading": "Loading...",
+  "features": {
+    "title": "Features",
+    "simulators": "Quantum simulators",
+    "qpu": "QPU access",
+    "sdk": "Qiskit SDK"
+  },
+  "quickStart": {
+    "title": "Quick start",
+    "documentation": "Documentation",
+    "examples": "Examples"
+  }
+}

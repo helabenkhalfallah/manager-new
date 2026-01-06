@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.tab-dc-users-list.svg
+Type: Page (1100x700)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Page autonome
+[OK] Dimensions: 1100x700
+[OK] Header: #000E9C (60px)
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Utilisateurs vSphere"
+- Toggle gestion IAM (desactive)
+- Bouton "+ Ajouter utilisateur"
+- Datagrid utilisateurs:
+  - Colonnes: Nom, Email, Etat, Validateur token, NSX, Actions
+  - 3 utilisateurs: admin, developer01, readonly_user
+  - Toggle switches pour validateur token et NSX
+  - Badges statut: Actif, Desactive
+- Menu action ouvert:
+  - Modifier
+  - Changer mot de passe
+  - Modifier les droits
+  - Desactiver
+  - Supprimer (rouge)
+- Pagination: "3 utilisateurs"
+
+================================================================================

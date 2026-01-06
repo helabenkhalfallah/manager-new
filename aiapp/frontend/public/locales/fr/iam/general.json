@@ -1,0 +1,44 @@
+{
+  "title": "IAM - Gestion des accès",
+  "description": "Gérez les identités, politiques et accès.",
+  "loading": "Chargement...",
+  "tabs": {
+    "identities": "Identités",
+    "policies": "Politiques",
+    "keys": "Clés API",
+    "secrets": "Secrets",
+    "observability": "Observabilité",
+    "settings": "Paramètres"
+  },
+  "dashboard": {
+    "title": "Tableau de bord IAM",
+    "users": "Utilisateurs",
+    "groups": "Groupes",
+    "policies": "Politiques",
+    "serviceAccounts": "Comptes de service"
+  },
+  "actions": {
+    "create": "Créer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "manage": "Gérer"
+  },
+  "kpi": {
+    "users": "Utilisateurs",
+    "users_detail": "Total des utilisateurs de votre organisation",
+    "groups": "Groupes",
+    "groups_detail": "Groupes d'utilisateurs créés",
+    "policies": "Politiques",
+    "policies_detail": "Politiques actives",
+    "api_keys": "Clés API",
+    "api_keys_detail": "Clés API actives"
+  },
+  "logins": {
+    "title": "Connexions récentes",
+    "empty": "Aucune connexion récente"
+  },
+  "alerts": {
+    "title": "Alertes de sécurité",
+    "empty": "Aucune alerte"
+  }
+}

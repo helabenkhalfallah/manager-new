@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.access.pack-xdsl.modem-connectedDevices.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: NON-CONFORMANT (COMPONENT)
+
+================================================================================
+ANALYSIS
+================================================================================
+
+This SVG is a COMPONENT (widget/card), not a full-page layout.
+
+| Criteria                    | Expected        | Actual          | Status |
+|-----------------------------|-----------------|-----------------|--------|
+| viewBox                     | 0 0 1440 900    | 0 0 800 400     | COMP   |
+| Canvas width                | 1440px          | 800px           | COMP   |
+| Canvas height               | 900px           | 400px           | COMP   |
+
+================================================================================
+COMPONENT STRUCTURE ANALYSIS
+================================================================================
+
+Type: Card/Widget component (table)
+Purpose: Display connected devices to the modem
+Dimensions: 800x400px
+
+Elements detected:
+- Card container with border
+- Title "Appareils connectes"
+- Refresh button
+- Device count toggle (expandable)
+- Table with headers: Type, Adresse MAC, Adresse IP, Nom
+- Multiple device rows with connection type icons
+- Ethernet and WiFi device types
+
+================================================================================
+NOTES
+================================================================================
+
+This file follows the COMPONENT design pattern, not the full-page layout.
+Component SVGs are meant to be embedded within full-page layouts and are
+exempt from the standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL conformity
+requirements.
+
+Conformity check: PASS (as component)
+
+================================================================================

@@ -1,0 +1,60 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-export.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (export options dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS zone export modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 220)
+[OK] Modal dimensions: 600x460px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Exporter la zone DNS" (line 35)
+- Info banner explaining export purpose (bg-info)
+- Zone DNS display with record count
+- Export format options:
+  * BIND format (selected - E8F0FE background)
+  * Text format (unselected)
+- Preview section with dark terminal-style display
+- Footer: Cancel + Telecharger buttons
+
+FORMAT SELECTION:
+--------------------------------------------------------------------------------
+[OK] Selected format: highlighted (E8F0FE) with primary border
+[OK] Unselected format: white background with gray border
+[OK] Radio button indicators
+
+PREVIEW SECTION:
+--------------------------------------------------------------------------------
+[OK] Dark background (#1F2937) for terminal-style display
+[OK] Green text (#10B981) for code content
+[OK] Proper monospace font styling
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro (main), monospace (preview)
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Selection highlight: #E8F0FE with #0050D7 border
+[OK] Text colors: text-dark, text-muted, text-info
+
+VERDICT: CONFORME (Modal/Export type)
+================================================================================

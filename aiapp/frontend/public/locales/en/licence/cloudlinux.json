@@ -1,0 +1,99 @@
+{
+  "title": "CloudLinux License",
+  "description": "Manage your CloudLinux license.",
+  "loading": "Loading...",
+  "fields": {
+    "version": "Version",
+    "type": "Type"
+  },
+  "tabs": {
+    "general": "Information",
+    "kernelcare": "KernelCare"
+  },
+  "types": {
+    "shared": "Shared",
+    "cloudlinuxOs": "CloudLinux OS"
+  },
+  "kernelcare": {
+    "title": "KernelCare",
+    "description": "Rebootless kernel security updates for your server.",
+    "status": {
+      "title": "KernelCare Status",
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "fields": {
+      "version": "Version",
+      "lastUpdate": "Last update",
+      "patchLevel": "Patch level"
+    },
+    "actions": {
+      "viewKey": "View license key",
+      "disable": "Disable KernelCare",
+      "enable": "Enable KernelCare"
+    },
+    "features": {
+      "title": "Features",
+      "livePatching": "Live patching",
+      "noReboot": "No reboot required",
+      "security": "Security patches",
+      "automatic": "Automatic updates"
+    },
+    "modals": {
+      "key": {
+        "title": "License Key",
+        "description": "Use this key to activate KernelCare on your server.",
+        "instructions": {
+          "title": "Installation instructions"
+        }
+      },
+      "enable": {
+        "title": "Enable KernelCare",
+        "description": "KernelCare provides live kernel patches without rebooting.",
+        "benefits": "Benefits of enabling KernelCare"
+      },
+      "disable": {
+        "title": "Disable KernelCare",
+        "warning": "Warning: Your server will no longer receive live patches.",
+        "description": "Are you sure you want to disable KernelCare?"
+      }
+    }
+  },
+  "order": {
+    "title": "Order CloudLinux License",
+    "description": "Get a CloudLinux license for your server.",
+    "durations": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address"
+    },
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "duration": "Duration"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "info": {
+      "title": "About CloudLinux",
+      "item1": "Improved stability and security",
+      "item2": "Lightweight virtualized environment",
+      "item3": "Compatible with cPanel and Plesk"
+    },
+    "confirm": {
+      "title": "Confirm order",
+      "terms": "I accept the terms and conditions"
+    },
+    "success": {
+      "title": "Order successful",
+      "description": "Your CloudLinux license has been ordered."
+    },
+    "actions": {
+      "confirm": "Confirm order"
+    }
+  }
+}

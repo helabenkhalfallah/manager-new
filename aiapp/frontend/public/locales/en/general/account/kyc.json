@@ -1,0 +1,43 @@
+{
+  "title": "Identity verification",
+  "description": "Verify your identity to secure your account",
+  "loading": "Loading...",
+  "error": "Error loading",
+  "status": "Status",
+  "verified": "Verified",
+  "pending": {
+    "title": "Pending",
+    "processingTime": "Processing may take up to 48 hours"
+  },
+  "notVerified": "Not verified",
+  "none": {
+    "futureNotice": "Identity verification may be required later"
+  },
+  "upload": {
+    "startButton": "Start verification",
+    "selectTitle": "Select a document",
+    "dropZone": "Drag and drop your file here or click to select",
+    "formats": "Accepted formats: PDF, JPG, PNG (max 10 MB)",
+    "submitButton": "Submit document",
+    "uploading": "Uploading...",
+    "successTitle": "Document sent",
+    "successMessage": "Your document has been sent successfully",
+    "errors": {
+      "noLink": "Upload link not available",
+      "generic": "Error uploading document"
+    }
+  },
+  "info": {
+    "title": "Why verify my identity?",
+    "description": "Identity verification helps secure your account and prevent fraud.",
+    "privacyLink": "Learn more about privacy"
+  },
+  "documentType": "Document type",
+  "idCard": "ID card",
+  "passport": "Passport",
+  "driverLicense": "Driver's license",
+  "proofOfAddress": "Proof of address",
+  "supportedFormats": "Supported formats: PDF, JPG, PNG",
+  "maxSize": "Maximum size: 10 MB",
+  "submit": "Submit"
+}

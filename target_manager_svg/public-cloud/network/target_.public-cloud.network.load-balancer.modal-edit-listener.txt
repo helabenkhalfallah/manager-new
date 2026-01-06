@@ -1,0 +1,72 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-edit-listener.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/listener/{listenerId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| listener-http-01         | GET /cloud/.../listener/{id} → name           |
+| HTTP                     | → protocol (read-only)                        |
+| 80                       | → port (read-only)                            |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 360px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Editer le listener"
+
+# FORM FIELDS
+
+## Name Field
+- Label: "Nom"
+- Input: text field
+- Value: current listener name
+
+## Protocol Field (Read-only)
+- Label: "Protocole"
+- Input: disabled field (gray background #F3F4F6)
+- Value: HTTP/HTTPS/TCP/UDP
+- Note: Protocol cannot be changed after creation
+
+## Port Field (Read-only)
+- Label: "Port"
+- Input: disabled field (gray background #F3F4F6)
+- Value: current port
+- Note: Port cannot be changed after creation
+
+## Default Pool Field
+- Label: "Pool par défaut"
+- Input: dropdown
+- Options: Available pools compatible with protocol
+
+# READ-ONLY FIELDS NOTE
+Protocol and port are read-only because:
+- Changing protocol would affect L7 policies
+- Changing port would disrupt traffic
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Editer | Primary   | Right    |
+
+# INTERACTIONS
+- Edit name → Update listener name
+- Select pool → Change default pool
+- Click "Cancel" → Close without saving
+- Click "Editer" → Save changes
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}
+PUT /cloud/project/{serviceName}/loadbalancer/{lbId}/listener/{listenerId}
+
+================================================================================

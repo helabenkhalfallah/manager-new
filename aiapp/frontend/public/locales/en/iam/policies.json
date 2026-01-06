@@ -1,0 +1,85 @@
+{
+  "title": "Policies",
+  "description": "Manage access policies.",
+  "loading": "Loading policies...",
+  "empty": "No policies",
+  "create": "Create a policy",
+  "columns": {
+    "name": "Name",
+    "description": "Description",
+    "type": "Type",
+    "identities": "Identities",
+    "resources": "Resources",
+    "actions": "Actions"
+  },
+  "type": {
+    "custom": "Custom",
+    "managed": "OVH managed"
+  },
+  "actions": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "attach": "Attach"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a policy",
+      "name": "Policy name",
+      "description": "Description",
+      "permissions": "Permissions",
+      "resources": "Resources",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete policy",
+      "confirm": "Do you really want to delete this policy?",
+      "warning": "Attached identities will lose these permissions."
+    },
+    "attach": {
+      "title": "Attach policy",
+      "selectIdentities": "Select identities",
+      "submit": "Attach"
+    }
+  },
+  "errors": {
+    "loadFailed": "Error loading policies",
+    "createFailed": "Error creating policy"
+  },
+  "myPolicies": {
+    "title": "My policies",
+    "create": "Create a policy",
+    "noPolicies": "No custom policies"
+  },
+  "ovhPolicies": {
+    "title": "OVH policies",
+    "description": "Pre-defined policies by OVH",
+    "noPolicies": "No OVH policies available"
+  },
+  "policies": {
+    "name": "Name",
+    "description": "Description",
+    "identities": "Identities",
+    "permissions": "Permissions",
+    "duplicate": "Duplicate"
+  },
+  "resourceGroups": {
+    "title": "Resource groups",
+    "create": "Create a resource group",
+    "noGroups": "No resource groups",
+    "name": "Name",
+    "owner": "Owner",
+    "resources": "Resources",
+    "createdAt": "Created at"
+  },
+  "common": {
+    "search": "Search",
+    "loading": "Loading...",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "readOnly": "Read only"
+  }
+}

@@ -1,0 +1,267 @@
+/* ============================================================
+   COMMITMENT PAGE STYLES - Préfixe .commitment-
+   ============================================================ */
+
+.commitment-page {
+  padding: 0;
+}
+
+/* --- Loading & Error States --- */
+.commitment-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-neutral-500);
+}
+
+.commitment-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--color-neutral-200);
+  border-top-color: var(--color-primary-500);
+  border-radius: 50%;
+  animation: commitment-spin 0.8s linear infinite;
+}
+
+@keyframes commitment-spin {
+  to { transform: rotate(360deg); }
+}
+
+.commitment-error {
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Header --- */
+.commitment-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.commitment-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-neutral-700);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.commitment-back-btn:hover {
+  background: var(--color-neutral-100);
+}
+
+.commitment-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+/* --- Cards --- */
+.commitment-current-card,
+.commitment-available-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.commitment-current-card h3,
+.commitment-available-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+}
+
+.commitment-available-subtitle {
+  margin: -8px 0 20px;
+  font-size: 13px;
+  color: var(--color-neutral-500);
+}
+
+/* --- Grid --- */
+.commitment-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commitment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-neutral-100);
+}
+
+.commitment-row:last-child {
+  border-bottom: none;
+}
+
+.commitment-label {
+  font-size: 13px;
+  color: var(--color-neutral-600);
+}
+
+.commitment-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-900);
+}
+
+/* --- No commitment state --- */
+.commitment-no-commitment {
+  text-align: center;
+  padding: 3rem;
+  background: var(--color-neutral-050);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.commitment-no-commitment svg {
+  color: var(--color-neutral-400);
+  margin-bottom: 1rem;
+}
+
+.commitment-no-commitment h3 {
+  margin: 0 0 0.5rem;
+  font-size: 16px;
+  color: var(--color-neutral-700);
+}
+
+.commitment-no-commitment p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-neutral-500);
+}
+
+/* --- Options --- */
+.commitment-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.commitment-option {
+  padding: 20px;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.commitment-option:hover {
+  border-color: var(--color-primary-300);
+}
+
+.commitment-option.selected {
+  border-color: var(--color-primary-500);
+  background: var(--color-primary-050);
+}
+
+.commitment-option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.commitment-option-period {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.commitment-option-savings-badge {
+  background: #D1FAE5;
+  color: #10B981;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.commitment-option-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary-600);
+  margin-bottom: 4px;
+}
+
+.commitment-option-savings {
+  font-size: 12px;
+  color: #10B981;
+}
+
+/* --- Confirm --- */
+.commitment-confirm {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-neutral-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.commitment-confirm p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-neutral-600);
+}
+
+/* --- Buttons --- */
+.commitment-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.commitment-btn-primary {
+  background: var(--color-primary-500);
+  color: #FFFFFF;
+}
+
+.commitment-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-600);
+}
+
+.commitment-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.commitment-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.commitment-btn-secondary:hover {
+  background: var(--color-neutral-100);
+}

@@ -1,0 +1,57 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.modal-alert-delete.svg
+Route:   /web-cloud/access/line/{id}/alerts (modal confirmation)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| Coupure de service       | GET /access/{id}/alerts/{alertId} → type         |
+| 0033912345678            | → lineNumber                                     |
+
+================================================================================
+
+# STRUCTURE MODAL
+
+Modal de confirmation de deletion d'alerte.
+Dimensions: 450x280px
+
+1. HEADER:
+   - Titre "Delete l'alerte"
+   - Bouton close (×)
+
+2. CONTENU:
+   - Icône warning (cercle rouge)
+   - Message de confirmation
+   - Detail de l'alerte à delete (fond rouge clair)
+
+3. ACTIONS:
+   - Cancel → Ferme modal
+   - Delete → DELETE + ferme
+
+# ÉLÉMENTS VISUELS
+
+- Icône warning: cercle rouge clair (#FEF2F2) avec ⚠ rouge
+- Detail alerte: fond #FEE2E2, texte #DC2626
+- Bouton delete: rouge danger (#DC2626)
+
+# INTERACTIONS
+
+- Cancel → Ferme sans action
+- Delete → DELETE /alerts/{alertId}
+- × (close) → Ferme sans action
+
+# API ENDPOINTS
+
+DELETE /access/{id}/alerts/{alertId}   - Supprime l'alerte
+
+# CONFIRMATION
+
+Cette modal est déclenchée depuis:
+- Bouton delete dans la liste des alertes
+- Menu actions sur une alerte
+
+================================================================================

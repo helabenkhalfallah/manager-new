@@ -1,0 +1,52 @@
+/* ============================================================
+   NETWORK / ANTI-DDOS-GAME / GENERAL - Tab styles
+   ============================================================ */
+
+.game-general-tab { padding: 0; }
+
+.info-text { color: #666; }
+
+.game-general-tab h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+}
+
+.config-section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.config-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.config-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.config-row label {
+  color: #666;
+}
+
+.config-row code {
+  background: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.status-active {
+  color: #2e7d32;
+  font-weight: 500;
+}

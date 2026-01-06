@@ -1,0 +1,83 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.ai-ml.notebooks.tab-logs.svg
+Route:   /public-cloud/ai-ml/ai-notebooks/{notebookId}/logs
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                   | Source API                                    |
+|-------------------------------|-----------------------------------------------|
+| my-notebook                   | GET /cloud/project/{serviceName}/ai/notebook/{id} → name |
+| my-project                    | GET /cloud/project/{serviceName} → description |
+| 2024-01-15 10:23:45           | GET /cloud/project/{serviceName}/ai/notebook/{id}/log → [].timestamp |
+| [INFO] Starting Jupyter...    | GET /cloud/project/{serviceName}/ai/notebook/{id}/log → [].message |
+| [WARN] GPU memory usage...    | GET /cloud/project/{serviceName}/ai/notebook/{id}/log → [].message |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Header OVH (Public Cloud actif)
+2. Sidebar - AI Notebooks selected
+3. Main Content
+   - Breadcrumb with notebook name
+   - Tabs: Dashboard / Containers / Git Public / Backups / Logs (active)
+   - Page title
+   - Description
+   - Auto-refresh toggle
+   - Terminal log viewer
+
+# TABS
+| Tab        | Active |
+|------------|--------|
+| Dashboard  | No     |
+| Containers | No     |
+| Git Public | No     |
+| Backups    | No     |
+| Logs       | Yes    |
+
+# LOG VIEWER
+- Background: dark terminal (#1F2937)
+- Fixed height: 400px
+- Monospace font (Consolas)
+
+# LOG LINE FORMAT
+- Timestamp: gray (#9CA3AF)
+- [INFO]: green (#10B981)
+- [WARN]: yellow (#F59E0B)
+- [ERROR]: red (if present)
+- Message: light gray (#D1D5DB)
+
+# AUTO-REFRESH TOGGLE
+- Label: "Auto-Refresh"
+- Toggle: blue when ON (#0050D7)
+- Default: ON for running notebooks
+
+# SAMPLE LOG ENTRIES (Notebook specific)
+| Timestamp           | Level | Message                              |
+|---------------------|-------|--------------------------------------|
+| 2024-01-15 10:23:45 | INFO  | Starting Jupyter notebook server...  |
+| 2024-01-15 10:23:46 | INFO  | Loading Python environment...        |
+| 2024-01-15 10:23:48 | INFO  | Initializing PyTorch with CUDA       |
+| 2024-01-15 10:23:50 | WARN  | GPU memory usage: 2.1GB / 16GB       |
+| 2024-01-15 10:23:52 | INFO  | Notebook server running at :8888     |
+| 2024-01-15 10:24:15 | INFO  | Kernel started: python3              |
+| 2024-01-15 10:25:00 | INFO  | Training epoch 1/100 - loss: 0.4523  |
+
+# DESCRIPTION TEXT
+"Vous trouverez ici l'ensemble des logs de votre notebook afin de vous aider
+à suivre et monitorer son évolution."
+
+# INTERACTIONS
+- Toggle auto-refresh → Start/stop log streaming
+- Scroll logs → View historical entries
+- Click tab → Navigate to tab
+- Click breadcrumb → Navigate back
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}/log
+GET /cloud/project/{serviceName}/ai/notebook/{notebookId}/log?stream=true
+
+================================================================================

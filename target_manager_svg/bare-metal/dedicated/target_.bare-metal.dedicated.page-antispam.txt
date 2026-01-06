@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.page-antispam.svg
+Route: /bare-metal/ip/{ip}/antispam
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                    | API Source                                    |
+|--------------------------------|-----------------------------------------------|
+| 192.168.1.100                  | Route param → ip                              |
+| Blocked                        | GET /ip/{ip}/spam/{ipSpamming} → state        |
+| 2026-01-02 10:15               | → date                                        |
+| 2026-01-02 22:15               | → unblockDate (estimated)                     |
+| 85.2 (Average Score)           | GET /ip/{ip}/spam/{ipSpamming}/stats → avgScore |
+| 1250 (Total)                   | → total                                       |
+| 156 (Spam Count)               | → spamCount                                   |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - IP (active)
+3. Content Area (full width, no left panel):
+   - Back link
+   - Title: Unblock {ip}
+   - Main card:
+     - IP Info section: Address, Status badge, Block date, Est. unblock time
+     - Event History table: Date, Average Score, Total, Spam Count, Details
+     - Pagination
+   - Action button: Unblock
+
+# INTERACTIONS
+- Click Back → Return to IP list
+- Click Unblock → POST unblock request
+- Click Details icon → Expand spam details
+- Click pagination → Navigate history
+
+# STATUS BADGES
+| Status   | Color  |
+|----------|--------|
+| Blocked  | Red    |
+
+# API ENDPOINTS
+GET /ip/{ip}/spam/{ipSpamming}
+  - Get spam status for IP
+
+GET /ip/{ip}/spam/{ipSpamming}/stats
+  - Get spam statistics
+
+POST /ip/{ip}/spam/{ipSpamming}/unblock
+  - Request IP unblock
+
+================================================================================

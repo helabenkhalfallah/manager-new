@@ -1,0 +1,48 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.wizard-order-rules.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITY CHECK
+
+| Criteria                  | Expected        | Actual          | Status |
+|---------------------------|-----------------|-----------------|--------|
+| viewBox                   | 0 0 1440 900    | 0 0 800 550     | FAIL   |
+| Canvas width              | 1440            | 800             | FAIL   |
+| Canvas height             | 900             | 550             | FAIL   |
+| NAV1 height               | 50px            | 56px            | FAIL   |
+| NAV1 y position           | 0               | 0               | OK     |
+| NAV1 background           | #000E9C         | #000E9C         | OK     |
+| NAV2 y position           | 50              | N/A             | FAIL   |
+| NAV2 height               | 40px            | N/A             | FAIL   |
+| Content y position        | 105             | 80              | FAIL   |
+| LEFT PANEL x              | 24              | N/A             | FAIL   |
+| LEFT PANEL width          | 280px           | N/A             | FAIL   |
+| RIGHT PANEL x             | 320             | N/A             | FAIL   |
+| RIGHT PANEL width         | 1096px          | N/A             | FAIL   |
+
+## ISSUES FOUND
+
+1. CRITICAL: Canvas is 800x550 instead of 1440x900
+2. CRITICAL: This is a wizard/modal view - should be overlay on full page
+3. CRITICAL: Missing full page structure with NAV1/NAV2
+4. CRITICAL: Missing LEFT/RIGHT panel layout
+
+## STRUCTURE ANALYSIS
+
+Current structure:
+- Small header (56px)
+- Wizard container with 4-step stepper
+- Radio options for rule selection
+
+Expected structure (for modal/wizard):
+- Full 1440x900 canvas with dimmed background
+- NAV1/NAV2 visible but dimmed
+- Modal overlay centered on page
+- Wizard content inside modal
+
+## RECOMMENDATION
+
+REDESIGN REQUIRED - Modal should overlay the full page structure.

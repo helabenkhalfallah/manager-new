@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.services.svg
+Route:   /web-cloud/voip/{billingAccount}/services
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| {nicHandle}           | Session user                           |
+| voip-ab12345          | Route param {billingAccount}                  |
+| 0033912345678         | GET /telephony/{ba}/line → item               |
+| Poste Direction       | GET /telephony/{ba}/line/{sn} → description   |
+| Line/Number/Fax      | Type déterminé par endpoint source            |
+| Line SIP/File/SVI    | GET /telephony/{ba}/*/serviceType             |
+| Active                 | GET /telephony/{ba}/*/serviceInfos → status   |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste groupes avec sélection
+4. RIGHT PANEL
+   - Header: Nom groupe + breadcrumb /Services
+   - NAV3: Dashboard | [Services] | Répertoire | Facturation | Administration
+   - Filtres: Tous | Lines (3) | Numbers (2) | Fax (1)
+   - Recherche + Bouton Add
+   - Table services:
+     * Service (number)
+     * Description
+     * Type (badge Line/Number/Fax)
+     * Configuration (Line SIP, File d'attente, SVI, etc.)
+     * Statut (badge Active/Inactive)
+     * Actions (lien Detail)
+   - Pagination
+
+# BADGES TYPES
+| Type    | Background | Text Color |
+|---------|------------|------------|
+| Line   | #DBEAFE    | #1E40AF    |
+| Number  | #E0E7FF    | #4338CA    |
+| Fax     | #FEF3C7    | #92400E    |
+
+# INTERACTIONS
+- Clic filtre → Filtrage table par type
+- Clic "Detail" → Navigation vers page service
+- Clic "Add" → Modal ajout service
+- Recherche → Filtrage live
+
+# API ENDPOINTS
+GET /telephony/{ba}/line           → Liste lines
+GET /telephony/{ba}/number         → Liste numbers
+GET /telephony/{ba}/fax            → Liste fax
+GET /telephony/{ba}/line/{sn}      → Details line
+GET /telephony/{ba}/number/{sn}    → Details number
+GET /telephony/{ba}/fax/{sn}       → Details fax
+
+================================================================================

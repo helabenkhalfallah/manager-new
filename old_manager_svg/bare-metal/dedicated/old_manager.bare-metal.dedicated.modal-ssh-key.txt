@@ -1,0 +1,49 @@
+# Cahier des Charges : bare-metal/dedicated - Modal Clé SSH
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Ajouter une clé SSH
+- **Type** : Modal formulaire
+- **Objectif** : Ajouter une nouvelle clé SSH publique
+
+## 2. STRUCTURE MODAL
+- Modal blanche (700x540px)
+- Header avec titre + bouton fermer
+- Formulaire (nom + clé publique)
+- Encart aide génération
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsInput** : Nom de la clé
+- **OdsTextarea** : Clé publique
+- **OdsMessage** : Aide (fond gris)
+- **OdsButton** : Annuler (outline), Ajouter (primary)
+
+## 4. HEADER
+- **Titre** : "Ajouter une clé SSH"
+- **Bouton fermer** : ×
+
+## 5. FORMULAIRE
+| Champ | Type | Placeholder |
+|-------|------|-------------|
+| Nom de la clé * | Input | Ex: MacBook Pro Personnel |
+| Clé publique SSH * | Textarea (150px) | ssh-rsa AAAAB3... user@hostname |
+
+- **Description nom** : "Un nom pour identifier cette clé"
+- **Description clé** : "Collez votre clé publique SSH (format OpenSSH)"
+
+## 6. ENCART AIDE
+Fond gris :
+- **Titre** : "💡 Pour générer une clé SSH :"
+- **Order** : `ssh-keygen -t ed25519 -C "your_email@example.com"`
+
+## 7. BOUTONS
+- **Annuler** : Outline, ferme la modal
+- **Ajouter la clé** : Primary, ajoute la clé SSH
+
+## 8. APIS & ENDPOINTS
+- GET /me/sshKey
+  - Liste des clés SSH existantes
+- POST /me/sshKey
+  - Body: { keyName, key }
+  - Ajoute une nouvelle clé SSH

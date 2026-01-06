@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.listing-empty.svg
+Route: /license (state: empty results)
+Version: v1 (2026-01-04)
+================================================================================
+
+# License listing page showing empty state (no results).
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title and action buttons
+   - Search field
+   - Table header (columns displayed)
+   - Empty state message centered in table body
+   - Pagination showing "0 results"
+
+# EMPTY STATE ELEMENTS
+- Icon (clipboard emoji)
+- "No licenses found" title
+- "No results match your search criteria" description
+- "Modify search criteria" link
+
+# USE CASE
+Displayed when:
+- Search returns no results
+- Filter combination has no matches
+- New account with no licenses
+
+# API ENDPOINTS
+GET /license (returns empty array)
+
+================================================================================

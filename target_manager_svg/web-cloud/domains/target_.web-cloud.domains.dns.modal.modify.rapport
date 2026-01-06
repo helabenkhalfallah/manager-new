@@ -1,0 +1,42 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.modify.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CONFORME
+[PASS] width/height: 1440x900 - CONFORME
+[PASS] NAV1: height=50px at y=0, background=#000E9C - CONFORME
+[PASS] NAV2: y=50, height=40px, background=#FFFFFF - CONFORME
+[PASS] LEFT PANEL: visible behind overlay at x=24, width=280px - CONFORME
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Type: Form modal (DNS record modify)
+- Position: translate (x=420, y=150) with full page visible behind
+- Size: 600x550px
+- Header: "Edit l'entree DNS" text style
+- Content: Form fields (subdomain, type, TTL, target), info banner
+- Footer: Cancel + Save buttons
+
+SPECIAL FEATURES
+================================================================================
+- This modal shows the full page layout behind the overlay
+- LEFT PANEL is visible behind the semi-transparent overlay
+- Overlay starts at x=304 to cover only right side
+
+MODAL CONFORMITY
+================================================================================
+[PASS] Overlay: rgba(0,0,0,0.5) - CONFORME
+[PASS] Modal shadow: drop-shadow effect - CONFORME
+[PASS] Border radius: rx=12 - CONFORME
+[PASS] Input fields: proper input styling - CONFORME
+[PASS] Info banner: #DBEAFE with #1E40AF text - CONFORME
+[PASS] Button styles: btn-secondary, btn-primary - CONFORME
+
+VERDICT: CONFORME (Modal with page context)
+================================================================================

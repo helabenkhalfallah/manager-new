@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-muted { fill: #F9FAFB; }
+      .bg-table-header { fill: #F3F4F6; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-body { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; }
+      .text-heading { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; font-size: 20px; font-weight: 600; }
+      .text-link { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="850" class="bg-muted"/>
+  <rect width="1200" height="60" class="bg-header"/>
+  <text x="80" y="38" class="text-white" font-size="20" font-weight="bold">OVHcloud</text>
+  <text x="200" y="38" class="text-white" font-size="14">Bare Metal Cloud</text>
+  <rect x="0" y="60" width="1200" height="60" class="bg-white"/>
+  <text x="60" y="100" class="text-heading">Sécurité</text>
+  <!-- Policy Info -->
+  <rect x="40" y="140" width="880" height="120" rx="8" class="bg-white"/>
+  <rect x="40" y="140" width="880" height="120" rx="8" class="border"/>
+  <text x="70" y="175" class="text-muted">Délai d'expiration d'une session</text>
+  <text x="340" y="175" class="text-body">30 minutes</text>
+  <text x="70" y="200" class="text-muted">Nombre de connexions simultanées</text>
+  <text x="340" y="200" class="text-body">3</text>
+  <text x="70" y="225" class="text-muted">Politique d'accès au vCenter</text>
+  <text x="340" y="225" class="text-body">Restreinte</text>
+  <text x="70" y="250" class="text-muted">Politique de déconnexion</text>
+  <text x="340" y="250" class="text-body">Déconnexion du premier User connecté</text>
+  <!-- Action buttons sidebar -->
+  <rect x="940" y="140" width="220" height="240" rx="8" class="bg-white"/>
+  <rect x="940" y="140" width="220" height="240" rx="8" class="border"/>
+  <rect x="960" y="160" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="970" y="184" class="text-body" font-size="11">Modifier le délai d'expiration</text>
+  <rect x="960" y="206" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="968" y="230" class="text-body" font-size="10">Modifier connexions simultanées</text>
+  <rect x="960" y="252" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="972" y="276" class="text-body" font-size="11">Modifier politique déconnexion</text>
+  <rect x="960" y="298" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="980" y="322" class="text-body" font-size="11">Ajouter une plage d'IP</text>
+  <rect x="960" y="344" width="180" height="36" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="972" y="368" class="text-body" font-size="11">Supprimer des plages d'IP</text>
+  <!-- IP Policies datagrid -->
+  <text x="70" y="295" class="text-body">IP et blocs autorisés à se connecter au Private Cloud :</text>
+  <rect x="40" y="310" width="880" height="200" rx="8" class="bg-white"/>
+  <rect x="40" y="310" width="880" height="200" rx="8" class="border"/>
+  <rect x="60" y="325" width="840" height="35" rx="4" class="bg-table-header"/>
+  <rect x="65" y="335" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="100" y="348" class="text-body" font-size="12" font-weight="600">Nom IP</text>
+  <text x="350" y="348" class="text-body" font-size="12" font-weight="600">Droit</text>
+  <text x="550" y="348" class="text-body" font-size="12" font-weight="600">Description</text>
+  <text x="830" y="348" class="text-body" font-size="12" font-weight="600">Actions</text>
+  <line x1="60" y1="360" x2="900" y2="360" stroke="#E5E7EB" stroke-width="1"/>
+  <rect x="65" y="375" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="100" y="388" class="text-body" font-size="12">192.168.1.0/24</text>
+  <rect x="350" y="374" width="80" height="22" rx="4" fill="#DCFCE7"/>
+  <text x="362" y="390" fill="#16A34A" font-size="11">Autorisé</text>
+  <text x="550" y="388" class="text-muted" font-size="12">Bureau principal</text>
+  <g transform="translate(840, 372)">
+    <rect x="0" y="0" width="24" height="24" rx="4" fill="#F3F4F6"/>
+    <text x="9" y="16" class="text-muted" font-size="14">⋮</text>
+    <rect x="-140" y="28" width="165" height="70" rx="4" class="bg-white"/>
+    <rect x="-140" y="28" width="165" height="70" rx="4" class="border"/>
+    <text x="-125" y="55" class="text-body" font-size="12">Modifier la plage d'IP</text>
+    <line x1="-140" y1="65" x2="25" y2="65" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="-125" y="88" class="text-body" font-size="12">Supprimer la plage d'IP</text>
+  </g>
+  <line x1="60" y1="405" x2="900" y2="405" stroke="#E5E7EB" stroke-width="1"/>
+  <rect x="60" y="405" width="840" height="45" class="bg-muted"/>
+  <rect x="65" y="420" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="100" y="433" class="text-body" font-size="12">10.0.0.0/8</text>
+  <rect x="350" y="419" width="80" height="22" rx="4" fill="#DCFCE7"/>
+  <text x="362" y="435" fill="#16A34A" font-size="11">Autorisé</text>
+  <text x="550" y="433" class="text-muted" font-size="12">Network interne</text>
+  <line x1="60" y1="450" x2="900" y2="450" stroke="#E5E7EB" stroke-width="1"/>
+  <rect x="65" y="465" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="100" y="478" class="text-body" font-size="12">172.16.0.0/12</text>
+  <rect x="350" y="464" width="100" height="22" rx="4" fill="#FEF3C7"/>
+  <text x="362" y="480" fill="#92400E" font-size="11">Mise à jour</text>
+  <text x="550" y="478" class="text-muted" font-size="12">VPN</text>
+  <!-- KMS datagrid -->
+  <text x="70" y="545" class="text-heading" font-size="16">Virtual Machine Encryption Key Management Servers</text>
+  <rect x="40" y="560" width="1120" height="50" rx="8" class="bg-white"/>
+  <rect x="40" y="560" width="1120" height="50" rx="8" class="border"/>
+  <rect x="60" y="568" width="180" height="36" rx="4" fill="#0050D7"/>
+  <text x="100" y="592" fill="#FFFFFF" font-size="14">Ajouter un KMS</text>
+  <rect x="40" y="620" width="1120" height="200" rx="8" class="bg-white"/>
+  <rect x="40" y="620" width="1120" height="200" rx="8" class="border"/>
+  <rect x="60" y="635" width="1080" height="35" rx="4" class="bg-table-header"/>
+  <text x="80" y="658" class="text-body" font-size="12" font-weight="600">ID</text>
+  <text x="180" y="658" class="text-body" font-size="12" font-weight="600">Description</text>
+  <text x="400" y="658" class="text-body" font-size="12" font-weight="600">IP</text>
+  <text x="550" y="658" class="text-body" font-size="12" font-weight="600">Port</text>
+  <text x="650" y="658" class="text-body" font-size="12" font-weight="600">SSL Thumbprint</text>
+  <text x="950" y="658" class="text-body" font-size="12" font-weight="600">Statut</text>
+  <text x="1070" y="658" class="text-body" font-size="12" font-weight="600">Actions</text>
+  <line x1="60" y1="670" x2="1140" y2="670" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="80" y="698" class="text-body" font-size="12">kms-01</text>
+  <text x="180" y="698" class="text-muted" font-size="12">Production KMS</text>
+  <text x="400" y="698" class="text-body" font-size="12">10.0.1.100</text>
+  <text x="550" y="698" class="text-body" font-size="12">5696</text>
+  <text x="650" y="698" class="text-muted" font-size="11">A1:B2:C3:D4:E5:F6:...</text>
+  <rect x="950" y="684" width="60" height="22" rx="4" fill="#DCFCE7"/>
+  <text x="962" y="700" fill="#16A34A" font-size="11">Livré</text>
+  <g transform="translate(1080, 682)">
+    <rect x="0" y="0" width="24" height="24" rx="4" fill="#F3F4F6"/>
+    <text x="9" y="16" class="text-muted" font-size="14">⋮</text>
+    <rect x="-100" y="28" width="125" height="70" rx="4" class="bg-white"/>
+    <rect x="-100" y="28" width="125" height="70" rx="4" class="border"/>
+    <text x="-85" y="55" class="text-body" font-size="12">Éditer ce KMS</text>
+    <line x1="-100" y1="65" x2="25" y2="65" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="-85" y="88" class="text-body" font-size="12">Supprimer ce KMS</text>
+  </g>
+  <line x1="60" y1="715" x2="1140" y2="715" stroke="#E5E7EB" stroke-width="1"/>
+  <rect x="60" y="715" width="1080" height="45" class="bg-muted"/>
+  <text x="80" y="743" class="text-body" font-size="12">kms-02</text>
+  <text x="180" y="743" class="text-muted" font-size="12">Backup KMS</text>
+  <text x="400" y="743" class="text-body" font-size="12">10.0.1.101</text>
+  <text x="550" y="743" class="text-body" font-size="12">5696</text>
+  <text x="650" y="743" class="text-muted" font-size="11">F1:E2:D3:C4:B5:A6:...</text>
+  <rect x="950" y="729" width="80" height="22" rx="4" fill="#FEF3C7"/>
+  <text x="960" y="745" fill="#92400E" font-size="11">En création</text>
+  <line x1="60" y1="760" x2="1140" y2="760" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="60" y="800" class="text-muted" font-size="13">2 serveurs KMS</text>
+</svg>

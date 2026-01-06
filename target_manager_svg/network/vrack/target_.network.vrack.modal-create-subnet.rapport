@@ -1,0 +1,8 @@
+DEVIATION:
+- Canvas: viewBox="0 0 1440 1000" (expected 1440x900)
+- NAV1: height=60px (expected 50px), fill=#000E9C OK
+- NAV2: MISSING
+- Content: starts at y=60 (expected y=105)
+- LEFT PANEL: x=0, width=240px (expected x=24, width=280px)
+- RIGHT PANEL: starts at x=240 (expected x=320)
+- Note: This appears to be a full page form, not a modal

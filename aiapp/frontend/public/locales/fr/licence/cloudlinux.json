@@ -1,0 +1,99 @@
+{
+  "title": "Licence CloudLinux",
+  "description": "Gérez votre licence CloudLinux.",
+  "loading": "Chargement...",
+  "fields": {
+    "version": "Version",
+    "type": "Type"
+  },
+  "tabs": {
+    "general": "Informations",
+    "kernelcare": "KernelCare"
+  },
+  "types": {
+    "shared": "Shared",
+    "cloudlinuxOs": "CloudLinux OS"
+  },
+  "kernelcare": {
+    "title": "KernelCare",
+    "description": "Mises à jour de sécurité du noyau sans redémarrage pour votre serveur.",
+    "status": {
+      "title": "Statut KernelCare",
+      "enabled": "Activé",
+      "disabled": "Désactivé"
+    },
+    "fields": {
+      "version": "Version",
+      "lastUpdate": "Dernière mise à jour",
+      "patchLevel": "Niveau de patch"
+    },
+    "actions": {
+      "viewKey": "Voir la clé de licence",
+      "disable": "Désactiver KernelCare",
+      "enable": "Activer KernelCare"
+    },
+    "features": {
+      "title": "Fonctionnalités",
+      "livePatching": "Patching en direct",
+      "noReboot": "Sans redémarrage",
+      "security": "Correctifs de sécurité",
+      "automatic": "Mises à jour automatiques"
+    },
+    "modals": {
+      "key": {
+        "title": "Clé de licence",
+        "description": "Utilisez cette clé pour activer KernelCare sur votre serveur.",
+        "instructions": {
+          "title": "Instructions d'installation"
+        }
+      },
+      "enable": {
+        "title": "Activer KernelCare",
+        "description": "KernelCare fournit des patches du noyau en direct sans redémarrage.",
+        "benefits": "Avantages de l'activation de KernelCare"
+      },
+      "disable": {
+        "title": "Désactiver KernelCare",
+        "warning": "Attention : Votre serveur ne recevra plus de patches en direct.",
+        "description": "Êtes-vous sûr de vouloir désactiver KernelCare ?"
+      }
+    }
+  },
+  "order": {
+    "title": "Commander une licence CloudLinux",
+    "description": "Obtenez une licence CloudLinux pour votre serveur.",
+    "durations": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel"
+    },
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide"
+    },
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "duration": "Durée"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "info": {
+      "title": "À propos de CloudLinux",
+      "item1": "Stabilité et sécurité améliorées",
+      "item2": "Environnement virtualisé léger",
+      "item3": "Compatible avec cPanel et Plesk"
+    },
+    "confirm": {
+      "title": "Confirmer la commande",
+      "terms": "J'accepte les conditions générales"
+    },
+    "success": {
+      "title": "Commande réussie",
+      "description": "Votre licence CloudLinux a été commandée."
+    },
+    "actions": {
+      "confirm": "Confirmer la commande"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+RAPPORT: target_.network.vrack.modal-delete-endpoint.svg
+================================================================================
+DEVIATIONS DETECTEES:
+
+1. CANVAS: viewBox="0 0 1440 900" - OK
+
+2. NAV1: height=60px - INCORRECT
+   - Attendu: y=0, height=50px, fill=#000E9C
+   - Deviation: hauteur 60px au lieu de 50px
+   - Couleur: OK (#000E9C)
+
+3. NAV2: ABSENT
+   - Attendu: y=50, height=40px
+   - Pas de sous-header (modal overlay)
+
+4. LEFT PANEL: x=0, width=240px - INCORRECT (sous overlay)
+   - Attendu: x=24, width=280px
+
+5. RIGHT PANEL: NON APPLICABLE
+   - SVG est un modal avec overlay
+
+6. STRUCTURE: MODAL avec fond page visible
+   - Modal centre a translate(420, 300)
+   - Dimensions modal: 600x250
+
+STATUT: MODAL (structure differente - page complete sous overlay)
+================================================================================

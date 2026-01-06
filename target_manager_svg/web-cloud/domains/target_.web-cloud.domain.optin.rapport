@@ -1,0 +1,58 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.optin.svg
+Date: 2026-01-05
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [WARN] viewBox="0 0 1440 850" - PARTIEL (hauteur 850 au lieu de 900)
+   [WARN] width="1440" height="850" - PARTIEL (hauteur 850 au lieu de 900)
+
+2. STRUCTURE NAV1 (Header OVH)
+   [WARN] NAV1 present mais non-standard (height=60px au lieu de 50px)
+   [WARN] Couleur header: #000E9C - Conforme mais structure simplifiee
+
+3. STRUCTURE NAV2 (Sous-header)
+   [WARN] NAV2 absent - pas de sous-header blanc a y=50
+
+4. STRUCTURE CONTENT
+   [WARN] LEFT PANEL: 240px au lieu de 280px
+   [WARN] RIGHT PANEL: demarre a x=280 au lieu de x=320
+   [WARN] Content ne demarre pas a y=105
+
+5. STRUCTURE PAGE
+   [INFO] Page type: Configuration opt-in/opt-out WHOIS
+   [OK] Breadcrumb navigation
+   [OK] Titre page "Configuration opt-in / opt-out"
+   [OK] Box info RGPD
+   [OK] Cards informations proprietaire avec toggles
+   [OK] Cards informations techniques avec toggles
+   [OK] Legende toggles
+   [OK] Banniere warning 24h
+   [OK] Boutons Annuler / Enregistrer
+
+6. ELEMENTS VISUELS
+   [OK] Toggle switches on/off
+   [OK] Cards avec bordures
+   [OK] Info box bleue
+   [OK] Warning box jaune
+   [OK] Bouton primaire bleu
+
+7. COULEURS
+   [OK] bg-muted: #F9FAFB
+   [OK] bg-white: #FFF
+   [OK] btn-primary: #0050D7
+   [OK] toggle-on: #10B981
+   [OK] toggle-off: #D1D5DB
+   [OK] warning: #FEF3C7
+   [OK] info: #E8F0FE
+
+================================================================================
+VERDICT: CONFORME PARTIEL
+- Dimensions: 1440x850 au lieu de 1440x900
+- NAV1: 60px au lieu de 50px
+- NAV2: ABSENT
+- LEFT PANEL: 240px au lieu de 280px
+- Contenu: CONFORME
+================================================================================

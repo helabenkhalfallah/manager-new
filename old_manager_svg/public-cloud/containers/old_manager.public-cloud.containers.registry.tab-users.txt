@@ -1,0 +1,68 @@
+# Cahier des Charges : public-cloud/registry - Onglet Users
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Private Registry - Users
+- **Type** : Page liste avec datagrid
+- **Objectif** : Gérer les Users du registry
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar
+- Breadcrumb
+- Titre registry + métriques
+- Onglets (General, Images, Users actif)
+- Bouton créer
+- Tableau Users
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsTabs** : General | Images | Users (actif)
+- **OdsChip** : Compteur Users (3)
+- **OdsButton** : "Créer un User" (primary)
+- **OdsDatagrid** : Liste Users
+- **OdsBadge** : Rôles (admin/push/pull)
+- **OdsButton** : "Mot de passe" (secondary)
+
+## 4. HEADER
+- **Titre** : "Users" + badge compteur (3)
+- **Action** : Créer un User (primary)
+
+## 5. ONGLETS
+| Onglet | État |
+|--------|------|
+| General | Inactif |
+| Images | Inactif |
+| Users | Actif |
+
+## 6. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom d'User | Login |
+| Email | Adresse email |
+| Rôle | Badge couleur |
+| Créé le | Date création |
+| Actions | Bouton mot de passe |
+
+### Données exemple
+| Username | Email | Rôle | Créé le | Actions |
+|----------|-------|------|---------|---------|
+| ci-pipeline | ci@example.com | 🟢 admin | 10/12/2024 | Mot de passe |
+| developer-1 | dev1@example.com | 🔵 push | 15/12/2024 | Mot de passe |
+| read-only-user | readonly@example.com | ⬜ pull | 20/12/2024 | Mot de passe |
+
+### Rôles
+| Rôle | Couleur | Description |
+|------|---------|-------------|
+| admin | Vert | Tous les droits |
+| push | Bleu | Push et pull |
+| pull | Gris | Lecture seule |
+
+## 7. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/containerRegistry/{registryId}/user
+  - Liste des Users
+- POST /cloud/project/{projectId}/containerRegistry/{registryId}/user
+  - Crée un User
+- POST /cloud/project/{projectId}/containerRegistry/{registryId}/user/{userId}/password
+  - Régénère le mot de passe

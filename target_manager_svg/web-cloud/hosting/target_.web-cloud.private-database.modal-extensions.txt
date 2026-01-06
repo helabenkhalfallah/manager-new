@@ -1,0 +1,69 @@
+# Cahier des Charges : web-cloud/private-database - Modal Extensions PostgreSQL
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Gestion des extensions PostgreSQL
+- **Type** : Modal liste avec toggles
+- **Objectif** : Activer/désactiver les extensions PostgreSQL
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (✕)
+- Info base de données + version
+- Champ recherche
+- Bandeau info
+- Liste extensions avec toggles
+- Footer avec compteur + bouton Fermer
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur (700x780)
+- **OdsCard** : Info base (fond gris)
+- **OdsInput** : Recherche avec icône 🔍
+- **OdsMessage** : Info bleu
+- **OdsList** : Extensions
+- **OdsBadge** : Activé/Désactivé
+- **OdsToggle** : Switch ON/OFF
+- **OdsButton** : Fermer
+
+## 4. TITRE
+"Gérer les extensions PostgreSQL"
+
+## 5. INFO BASE
+Fond gris (#F9FAFB) :
+- Base de données: production_db
+- Version: PostgreSQL 15
+
+## 6. RECHERCHE
+Placeholder: "🔍 Rechercher une extension..."
+
+## 7. BANDEAU INFO
+Fond bleu (#E8F0FE) :
+"ℹ️ Activez ou désactivez les extensions selon vos besoins."
+
+## 8. EXTENSIONS DISPONIBLES
+| Extension | Description | État |
+|-----------|-------------|------|
+| PostGIS | Support des données géographiques et spatiales | ✓ Activé |
+| pg_trgm | Recherche par trigrammes pour la similarité de texte | ✓ Activé |
+| uuid-ossp | Génération d'identifiants universels uniques (UUID) | Désactivé |
+| hstore | Storage de paires clé-valeur dans une seule colonne | Désactivé |
+| pgcrypto | Fonctions cryptographiques pour le chiffrement des données | Désactivé |
+| unaccent | Suppression des accents pour la recherche insensible | ✓ Activé |
+
+## 9. BADGES ÉTAT
+| État | Couleur |
+|------|---------|
+| Activé | Vert (#DEF7EC / #03543F) |
+| Désactivé | Gris (#F3F4F6 / #6B7280) |
+
+## 10. TOGGLE SWITCH
+- ON: Bleu (#0050D7) avec cercle à droite
+- OFF: Gris (#D1D5DB) avec cercle à gauche
+
+## 11. FOOTER
+- Texte: "3 extensions activées"
+- Bouton: "Fermer" (primaire bleu)
+
+## 12. APIS & ENDPOINTS
+- GET /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension : Lister extensions
+- POST /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{name} : Activer
+- DELETE /hosting/privateDatabase/{serviceName}/database/{databaseName}/extension/{name} : Désactiver
+

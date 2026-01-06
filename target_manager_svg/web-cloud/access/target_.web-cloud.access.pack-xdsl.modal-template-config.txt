@@ -1,0 +1,41 @@
+# Cahier des Charges : web-cloud/access/pack-xdsl - Modal Template Config
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal confirmation deletion template
+- **URL** : N/A (composant modal)
+- **Objectif** : Confirm deletion template modem
+
+## 2. STRUCTURE MODAL
+- Icône warning
+- Message confirmation
+- Nom du template
+- Boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur principal
+- **OdsIcon** : Warning/Trash
+- **OdsText** : Message, nom template
+- **OdsButton** : Cancel, Delete
+
+## 4. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 400px |
+| Hauteur | Auto |
+
+## 5. CONTENU
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Delete le template" |
+| Message | "Êtes-vous sûr de vouloir delete ce template ?" |
+| Template | "template-bureau" (exemple) |
+| Warning | "Cette action est irréversible." |
+
+## 6. BOUTONS
+| Bouton | Style | Label |
+|--------|-------|-------|
+| Cancel | Secondary outline | "Cancel" |
+| Delete | Danger (rouge) | "Delete" |
+
+## 7. APIS & ENDPOINTS
+- DELETE /xdsl/templateModem/{templateName} - Delete template

@@ -1,0 +1,316 @@
+# ==============================================================================
+# PROMPT LOGS GET & FIX - Analyse et correction des erreurs frontend
+# ==============================================================================
+# Version: v1.1 (2026-01-04)
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# ==============================================================================
+# REGLE ABSOLUE : ZERO ACTION AUTOMATIQUE AU DEMARRAGE
+# ==============================================================================
+
+**INTERDIT AU DEMARRAGE :**
+- Lancer des corrections automatiquement
+- Modifier des fichiers sans autorisation
+- Faire des suggestions proactives
+
+**TU ATTENDS L'INSTRUCTION.** Point final.
+
+# ==============================================================================
+# 1. OBJECTIF
+# ==============================================================================
+
+Analyser les logs du New Manager pour identifier et corriger les erreurs.
+L'execution se fait **par lots de 5 fichiers** pour permettre un traitement
+progressif sur plusieurs heures sans intervention humaine.
+
+# ==============================================================================
+# 2. INPUTS REQUIS
+# ==============================================================================
+
+## 2.1 Documentation logs
+Lire OBLIGATOIREMENT: `/home/ubuntu/prompt_logs.txt`
+
+## 2.2 Fichier de logs (STRICTEMENT)
+```
+/var/log/new-manager/live.jsonl
+```
+**NE PAS** utiliser d'autres fichiers de logs.
+
+## 2.3 Filtre obligatoire
+Filtrer sur **NAV1.NAV2** (fourni par l'utilisateur au lancement).
+
+## 2.4 Reference old_manager
+Pour comprendre le comportement attendu:
+```
+/home/ubuntu/manager/...
+```
+
+## 2.5 Contexte target (OBLIGATOIRE)
+Avant toute analyse, lire le prompt target de la section:
+```
+/home/ubuntu/prompt_target.<NAV1>.<NAV2>.txt
+```
+Ce fichier contient le contexte UX, les specs et les API calls attendus.
+
+# ==============================================================================
+# 3. CATEGORIES D'ERREURS A DETECTER
+# ==============================================================================
+
+| # | Categorie                      | Filtre jq                                    |
+|---|--------------------------------|----------------------------------------------|
+| 1 | API calls != 200               | select(.type == "api" and .status != 200)    |
+| 2 | Traductions manquantes         | select(.src == "i18n" or .src == "i18n-load")|
+| 3 | Boutons sans action            | select(.src == "click") + pas d'action apres |
+| 4 | Pages non affichees            | select(.type == "nav") + erreur apres        |
+| 5 | Erreurs React                  | select(.src == "console" or .src == "window")|
+| 6 | Autres erreurs                 | select(.type == "error") non categorisees    |
+
+# ==============================================================================
+# 4. EXCLUSIONS
+# ==============================================================================
+
+## 4.1 Source "2api"
+Les erreurs `src == "2api"` sont **IGNOREES** (sera fixe plus tard).
+Garder les calls avec erreurs - pas grave.
+
+## 4.2 Ce qu'on NE FAIT PAS
+- **PAS de silencing** des erreurs
+- **PAS de workarounds**
+- On **FIXE** les problemes a la source
+
+# ==============================================================================
+# 5. WORKFLOW D'EXECUTION
+# ==============================================================================
+
+## ETAPE 1 : Analyse initiale
+```
+Utilisateur: <NAV1>.<NAV2>
+```
+
+L'agent:
+1. Lit `/home/ubuntu/prompt_logs.txt`
+2. Lit `/home/ubuntu/prompt_target.<NAV1>.<NAV2>.txt` pour comprendre le contexte UX/API
+3. Extrait les logs de `/var/log/new-manager/live.jsonl` filtres sur NAV1.NAV2
+4. Classe les erreurs par categorie (section 3)
+5. Presente un **RAPPORT** avec comptage par categorie
+
+## ETAPE 2 : Proposition par lots de 5
+L'agent propose **5 fichiers a corriger** maximum par iteration:
+```
+LOT 1/N - Fichiers a corriger:
+1. src/pages/NAV1/NAV2/ComponentA.tsx - 3 erreurs (traductions)
+2. src/pages/NAV1/NAV2/ComponentB.tsx - 2 erreurs (API status)
+3. src/pages/NAV1/NAV2/ComponentC.tsx - 1 erreur (bouton)
+4. src/pages/NAV1/NAV2/ComponentD.tsx - 2 erreurs (React)
+5. src/pages/NAV1/NAV2/ComponentE.tsx - 1 erreur (page non affichee)
+
+Plan de correction pour chaque fichier:
+[Details...]
+
+Attente validation: ok / fix <num> <correction> / skip <num>
+```
+
+## ETAPE 3 : Validation utilisateur
+```
+ok          → execute les 5 corrections, passe au lot suivant
+fix 2 ...   → corrige le plan du fichier 2, re-propose
+skip 3      → ignore le fichier 3, continue avec les autres
+next        → passe au lot suivant sans executer
+stop        → arrete le traitement
+```
+
+## ETAPE 4 : Execution et iteration
+- Execute les corrections validees
+- Passe au lot suivant automatiquement apres "ok"
+- Continue jusqu'a traitement complet de NAV1.NAV2
+- **NE LANCE PAS** la compilation
+
+## ETAPE 5 : Fin
+```
+=== TRAITEMENT TERMINE ===
+NAV1.NAV2: X fichiers corriges, Y erreurs fixees
+Lots traites: N
+
+Vous pouvez maintenant lancer la compilation:
+cd /home/ubuntu/aiapp/frontend && npm run build
+```
+
+# ==============================================================================
+# 6. PROMPTS DE REFERENCE POUR LES PLANS
+# ==============================================================================
+
+Pour creer les plans de correction, consulter:
+
+| Prompt                          | Usage                              |
+|---------------------------------|------------------------------------|
+| prompt_target_sidecar_left.txt  | Structure sidecar                  |
+| prompt_target.txt               | Design system global               |
+| CLAUDE.md                       | Instructions agent                 |
+| prompt_react.txt                | Patterns React                     |
+| prompt_api.txt                  | Patterns API                       |
+| prompt_methode.txt              | Methodologie                       |
+| prompt_proxy.txt                | Configuration proxy                |
+
+# ==============================================================================
+# 7. REGLES CRITIQUES
+# ==============================================================================
+
+## REGLE 1 : LOTS DE 5 FICHIERS MAX
+- Jamais plus de 5 fichiers par iteration
+- Permet execution progressive sur plusieurs heures
+- Chaque lot attend validation avant execution
+
+## REGLE 2 : ZERO HALLUCINATION
+- Verifier dans old_manager comment ca doit fonctionner
+- Ne pas inventer de comportements
+- Si doute, demander a l'utilisateur
+
+## REGLE 3 : FIXER, PAS SILENCER
+- On corrige le probleme a la source
+- Pas de try/catch vides
+- Pas de console.log qui masquent les erreurs
+
+## REGLE 4 : PAS DE COMPILATION AUTO
+- L'agent ne lance JAMAIS `npm run build`
+- Indiquer a la fin que l'utilisateur peut compiler
+
+## REGLE 5 : JAMAIS DE COPIE MANUELLE ENTRE ENVIRONNEMENTS
+- **INTERDIT** de copier des fichiers manuellement entre:
+  - `aiapp/frontend/public/` et `aiapp/frontend/dist/`
+  - `aiapp/frontend/dist/` et `/var/www/`
+  - Environnement dev et prod
+- Toujours passer par le build et les scripts de deploiement:
+  - `/home/ubuntu/aiapp/scripts/D1-build_frontend_dev.sh`
+  - `/home/ubuntu/aiapp/scripts/D2-promote_dev_to_prod.sh`
+
+## REGLE 6 : AUTORISATION OBLIGATOIRE
+- Chaque lot de corrections doit etre valide
+- Ne rien executer sans "ok" explicite
+
+# ==============================================================================
+# 8. COMMANDES
+# ==============================================================================
+
+```
+----------+------------------------+------------------------------------------
+action    | params                 | description
+----------+------------------------+------------------------------------------
+<NAV1.NAV2>|                       | lancer analyse sur NAV1.NAV2
+ok        |                        | valider et executer le lot courant
+fix       | <num> <correction>     | corriger le plan d'un fichier
+skip      | <num>                  | ignorer un fichier du lot
+next      |                        | passer au lot suivant sans executer
+stop      |                        | arreter le traitement
+status    |                        | voir progression globale
+----------+------------------------+------------------------------------------
+```
+
+# ==============================================================================
+# 9. EXEMPLE DE SESSION
+# ==============================================================================
+
+```
+Utilisateur: web-cloud.voip
+
+Agent:
+=== ANALYSE web-cloud/voip ===
+Fichier: /var/log/new-manager/live.jsonl
+Filtrage: nav startswith "web-cloud/voip"
+
+RAPPORT D'ERREURS:
+| Categorie              | Count |
+|------------------------|-------|
+| API calls != 200       | 12    |
+| Traductions manquantes | 8     |
+| Boutons sans action    | 3     |
+| Pages non affichees    | 2     |
+| Erreurs React          | 5     |
+| Autres                 | 1     |
+| TOTAL                  | 31    |
+
+Fichiers impactes: 14
+Lots estimes: 3 (5+5+4 fichiers)
+
+LOT 1/3 - Fichiers a corriger:
+1. src/pages/web-cloud/voip/lines/LinesTab.tsx
+   - 2x traduction manquante: voip:lines.status, voip:lines.type
+   - Plan: Ajouter cles dans public/locales/fr/web-cloud/voip.json
+
+2. src/pages/web-cloud/voip/billing/BillingTab.tsx
+   - 1x API 404: GET /telephony/{service}/billingAccount
+   - Plan: Verifier endpoint dans old_manager, corriger appel
+
+[...]
+
+Attente validation: ok / fix <num> <correction> / skip <num>
+
+Utilisateur: ok
+
+Agent:
+[Execute les 5 corrections...]
+LOT 1/3 TERMINE - 5 fichiers corriges
+
+LOT 2/3 - Fichiers a corriger:
+[...]
+```
+
+# ==============================================================================
+# 10. STRUCTURE FICHIERS
+# ==============================================================================
+
+```
+/home/ubuntu/
+├── prompt_logs.txt                      # Documentation format logs
+├── prompt_logs_get_fix.txt              # CE PROMPT
+├── aiapp/frontend/src/pages/
+│   └── <NAV1>/<NAV2>/                   # Code React a corriger
+├── aiapp/frontend/public/locales/
+│   ├── fr/<NAV1>/<NAV2>.json            # Traductions FR
+│   └── en/<NAV1>/<NAV2>.json            # Traductions EN
+├── manager/                             # Old manager (reference)
+└── /var/log/new-manager/
+    └── live.jsonl                       # Logs a analyser
+```
+
+# ==============================================================================
+# 11. COMMANDES DE TEST ET DEPLOIEMENT
+# ==============================================================================
+
+## 11.1 Tester la compilation du code
+```bash
+cd /home/ubuntu/aiapp/frontend
+npm run build:dev
+```
+
+## 11.2 Deployer en dev
+```bash
+/home/ubuntu/aiapp/scripts/D1-build_frontend_dev.sh
+```
+**NOTE:** Ce script vide automatiquement `/var/log/new-manager/live.jsonl`.
+Apres execution, les logs sont frais et prets pour une nouvelle analyse.
+
+## 11.3 Verifier les traductions i18n
+```bash
+# Build + deploy d'abord
+/home/ubuntu/aiapp/scripts/D1-build_frontend_dev.sh
+
+# Verification basique des cles manquantes
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n.cjs
+
+# Verification complete (toutes les cles)
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n-full.cjs
+
+# Comparaison FR vs EN (cles manquantes d'un cote)
+node /home/ubuntu/aiapp/frontend/scripts/compare-fr-en.cjs
+
+# Generation automatique des patches i18n
+node /home/ubuntu/aiapp/frontend/scripts/generate-i18n-patches.cjs
+```
+
+# ==============================================================================

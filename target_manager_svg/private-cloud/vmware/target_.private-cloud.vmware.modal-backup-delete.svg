@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300">
+  <defs>
+    <style>
+      .bg-white { fill: #FFFFFF; }
+      .bg-warning { fill: #FEF3C7; }
+      .bg-error { fill: #DC2626; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #92400E; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Overlay -->
+  <rect width="560" height="300" fill="#000000" opacity="0.5"/>
+
+  <!-- Modal -->
+  <rect x="50" y="30" width="460" height="240" rx="8" class="bg-white"/>
+  <rect x="50" y="30" width="460" height="240" rx="8" class="border"/>
+
+  <!-- Header (Warning) -->
+  <rect x="50" y="30" width="460" height="56" rx="8" class="bg-warning"/>
+  <rect x="50" y="78" width="460" height="8" class="bg-warning"/>
+  <text x="75" y="66" class="text-warning" font-size="15" font-weight="600">Désactiver le backup</text>
+  <text x="480" y="66" class="text-warning" font-size="18">×</text>
+  <line x1="50" y1="86" x2="510" y2="86" stroke="#FDE68A"/>
+
+  <!-- Content -->
+  <g transform="translate(75, 105)">
+    <text x="0" y="15" class="text-dark" font-size="13">Êtes-vous sûr de vouloir désactiver le backup pour le datacenter</text>
+    <text x="0" y="35" class="text-dark" font-size="13"><tspan font-weight="600">dc-rbx-001</tspan> ?</text>
+
+    <!-- Warning message -->
+    <rect x="0" y="55" width="410" height="45" rx="4" class="bg-warning" stroke="#FDE68A"/>
+    <text x="15" y="75" class="text-warning" font-size="12">⚠️ Cette action est irréversible.</text>
+    <text x="15" y="92" class="text-warning" font-size="12">Toutes les sauvegardes seront supprimées définitivement.</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="50" y1="220" x2="510" y2="220" stroke="#E5E7EB"/>
+
+  <g transform="translate(250, 235)">
+    <rect x="0" y="0" width="100" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+    <text x="28" y="23" class="text-dark" font-size="13">Annuler</text>
+
+    <rect x="115" y="0" width="120" height="36" rx="4" class="bg-error"/>
+    <text x="137" y="23" class="text-white" font-size="13">Désactiver</text>
+  </g>
+</svg>

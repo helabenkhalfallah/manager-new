@@ -1,0 +1,143 @@
+{
+  "title": "IAM Settings",
+  "description": "Configure security settings.",
+  "loading": "Loading...",
+  "sections": {
+    "security": "Security",
+    "authentication": "Authentication",
+    "sessions": "Sessions",
+    "notifications": "Notifications"
+  },
+  "security": {
+    "title": "Security settings",
+    "passwordPolicy": "Password policy",
+    "minLength": "Minimum length",
+    "requireUppercase": "Uppercase required",
+    "requireNumbers": "Numbers required",
+    "requireSpecial": "Special characters required",
+    "expirationDays": "Expiration (days)"
+  },
+  "authentication": {
+    "title": "Authentication",
+    "mfaRequired": "MFA required",
+    "ssoEnabled": "SSO enabled",
+    "allowedProviders": "Allowed providers"
+  },
+  "sessions": {
+    "title": "Sessions",
+    "sessionTimeout": "Session timeout",
+    "maxConcurrent": "Max concurrent sessions",
+    "rememberMe": "Remember me"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "loginAlerts": "Login alerts",
+    "securityAlerts": "Security alerts"
+  },
+  "actions": {
+    "save": "Save",
+    "reset": "Reset"
+  },
+  "errors": {
+    "loadFailed": "Loading error",
+    "saveFailed": "Save error"
+  },
+  "apiKeys": {
+    "title": "API Keys",
+    "create": "Create API key",
+    "noKeys": "No API keys",
+    "name": "Name",
+    "applicationId": "Application ID",
+    "status": "Status",
+    "expiration": "Expiration",
+    "selectKey": "Select an API key",
+    "permissions": "Permissions",
+    "noPermissions": "No permissions",
+    "statistics": "Statistics",
+    "totalCalls": "Total calls",
+    "lastUse": "Last use",
+    "successRate": "Success rate",
+    "avgResponseTime": "Avg response time",
+    "noStats": "No statistics available"
+  },
+  "sso": {
+    "title": "SSO Providers",
+    "addProvider": "Add a provider",
+    "noProviders": "No SSO providers configured",
+    "selectProvider": "Select a provider",
+    "logs": "Logs",
+    "noLogs": "No logs",
+    "oidcConfig": "OIDC Configuration",
+    "clientId": "Client ID",
+    "issuerUrl": "Issuer URL",
+    "redirectUri": "Redirect URI",
+    "scopes": "Scopes",
+    "noOidcConfig": "No OIDC configuration",
+    "samlConfig": "SAML Configuration",
+    "entityId": "Entity ID",
+    "ssoUrl": "SSO URL",
+    "certificate": "Certificate",
+    "noSamlConfig": "No SAML configuration",
+    "users": "SSO Users",
+    "noUsers": "No SSO users",
+    "externalId": "External ID",
+    "localUser": "Local user",
+    "lastLogin": "Last login"
+  },
+  "serviceAccounts": {
+    "title": "Service accounts",
+    "create": "Create service account",
+    "noAccounts": "No service accounts",
+    "name": "Name",
+    "description": "Description",
+    "status": "Status",
+    "selectAccount": "Select an account",
+    "credentials": "Credentials",
+    "createCredential": "Create credential",
+    "noCredentials": "No credentials",
+    "created": "Created",
+    "expires": "Expires",
+    "policies": "Policies",
+    "attachPolicy": "Attach policy",
+    "noPolicies": "No policies attached",
+    "activity": "Activity",
+    "noActivity": "No activity"
+  },
+  "tags": {
+    "title": "Tags",
+    "create": "Create a tag",
+    "noTags": "No tags",
+    "selectTag": "Select a tag",
+    "resources": "Resources",
+    "noResources": "No resources",
+    "resourceType": "Resource type",
+    "resourceId": "Resource ID",
+    "tagValue": "Tag value",
+    "policiesUsingTag": "Policies using this tag",
+    "noPolicies": "No policies"
+  },
+  "conditions": {
+    "title": "Conditions",
+    "description": "Define conditions for policies",
+    "create": "Create a condition",
+    "noConditions": "No conditions defined",
+    "emptyDescription": "Create conditions to add fine-grained control to your policies",
+    "usedIn": "Used in"
+  },
+  "common": {
+    "loading": "Loading...",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "configure": "Configure",
+    "edit": "Edit",
+    "revoke": "Revoke",
+    "delete": "Delete",
+    "never": "Never",
+    "manage": "Manage",
+    "actions": "Actions",
+    "refresh": "Refresh",
+    "unlink": "Unlink",
+    "detach": "Detach",
+    "view": "View"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Object Storage",
+  "description": "S3-compatible object storage.",
+  "loading": "Loading...",
+  "empty": "No containers",
+  "create": "Create a container",
+  "columns": {
+    "name": "Name",
+    "region": "Region",
+    "objects": "Objects",
+    "size": "Size",
+    "class": "Class",
+    "actions": "Actions"
+  },
+  "classes": {
+    "standard": "Standard",
+    "highPerf": "High Performance"
+  },
+  "actions": {
+    "browse": "Browse",
+    "credentials": "S3 Credentials",
+    "delete": "Delete"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a container",
+      "name": "Container name",
+      "region": "Region",
+      "class": "Storage class",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete container",
+      "confirm": "Do you really want to delete this container?",
+      "warning": "All objects will be deleted."
+    }
+  }
+}

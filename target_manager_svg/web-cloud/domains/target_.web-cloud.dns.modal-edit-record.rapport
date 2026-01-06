@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns.modal-edit-record.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 550 450" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 550x450 (expected: 1440x900)
+[FAIL] NAV1 Header: NOT PRESENT (expected: height=50px at y=0, fill=#000E9C)
+[FAIL] NAV2 Sub-header: NOT PRESENT (expected: height=40px at y=50)
+[FAIL] Content area: NOT AT y=105 (modal-only view)
+[FAIL] LEFT PANEL: NOT PRESENT (expected: x=24, width=280px)
+[FAIL] RIGHT PANEL: NOT PRESENT (expected: x=320, width=1096px)
+
+ANALYSIS
+================================================================================
+Type: MODAL-ONLY SVG
+Description: This is a standalone modal component for editing DNS records.
+The SVG shows:
+- Modal overlay background
+- Modal header "Modifier l'enregistrement DNS"
+- Read-only Type field (A)
+- Editable Sous-Domain field
+- Editable Cible (IPv4) field with focus indicator
+- TTL options (60, 300, 3600 - selected)
+- Action buttons (Annuler, Supprimer, Modifier)
+
+RECOMMENDATION
+================================================================================
+This file is a MODAL component and intentionally does not follow the full page
+layout specifications. Modal components have their own design standards.
+
+STATUS: MODAL - N/A for page layout conformity
+================================================================================

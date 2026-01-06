@@ -1,0 +1,55 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.wizard-order-ipv4-step1.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: FULL PAGE (Order wizard)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 1440 900    | OK      |
+| NAV1 height               | 50px            | 50px            | OK      |
+| NAV1 y position           | 0               | 0               | OK      |
+| NAV1 background           | #000E9C         | #000E9C         | OK      |
+| NAV2 y position           | 50              | 50              | OK      |
+| NAV2 height               | 40px            | 40px            | OK      |
+| LEFT PANEL                | N/A (wizard)    | N/A             | N/A     |
+
+LAYOUT ANALYSIS:
+- Canvas: 1440x900px - CORRECT
+- NAV1: 50px height, y=0, OVH blue - CORRECT
+- NAV2: 40px height, y=50, white with items - CORRECT
+- Content: Wizard card at y=280, full width minus margins
+
+WIZARD CONTENT ANALYSIS:
+- Back link: "Gerer les IPs" (primary color)
+- Page title: "Order des Additional IP"
+- Stepper: 4 steps (Service, Offre, Localisation, Organisation)
+- Current step: Step 1 - Service selection
+- Service dropdown: "Selectionnez..."
+- Service type pickers: 4 cards
+  - Serveurs dedies (selected)
+  - Serveurs prives virtuels
+  - Hosted Private Cloud
+  - Parking des IP
+- Region info: Europe (EU)
+- Navigation: Cancel / Suivant buttons
+
+DESIGN NOTES:
+- Uses custom CSS classes with ip-ord- prefix
+- Source Sans Pro font used - CORRECT
+- Proper card selection styling with border
+- Good stepper progress indicator
+
+VERDICT: CONFORME
+- This wizard page follows the target layout specifications
+- Correct NAV1 and NAV2 dimensions and positions
+- Wizard flow appropriately uses full-width card
+- Good visual hierarchy and user guidance
+
+================================================================================

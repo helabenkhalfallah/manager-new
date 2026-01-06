@@ -1,0 +1,51 @@
+# Cahier des Charges : web-cloud/access/overthebox - Order
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Page de commande OverTheBox
+- **Objectif** : Permettre la souscription à une offre OTB
+- **Contexte** : Accessible depuis onboarding ou liste
+
+## 2. LAYOUT & STRUCTURE
+- Titre "Commander OverTheBox"
+- Bouton "Souscrire à une offre"
+- 2 colonnes : Formulaire | Récapitulatif prix
+- Alerte warning si appareil non trouvé
+
+## 3. COMPOSANTS UI
+- **OdsButton** : "Souscrire à une offre" (primaire + icône 🛒)
+- **OdsCard** : Formulaire options
+- **OdsCard** : Récapitulatif prix
+- **OdsSelect** : Type d'offre, Durée
+- **OdsCheckbox** : Commander boîtier
+- **OdsInput** : Description (optionnel)
+- **OdsMessage** : Warning appareil non trouvé
+
+## 4. FORMULAIRE OPTIONS
+| Champ | Type | Valeurs |
+|-------|------|---------|
+| Type d'offre | select | OverTheBox IT v1, Plus, Pro |
+| Durée d'engagement | select | 1 mois, 12 mois... |
+| Matériel | checkbox | Commander un boîtier |
+| Description | input | Texte libre optionnel |
+
+## 5. RÉCAPITULATIF PRIX
+| Line | Prix |
+|-------|------|
+| Offre OverTheBox IT v1 | 9,99 €/mois |
+| Boîtier OverTheBox | 99,00 € (une fois) |
+| **Total HT** | 108,99 € |
+| **Total TTC** | 130,79 € |
+| Puis mensuel | 9,99 €/mois (HT) |
+
+## 6. ALERTE WARNING
+- Titre : "Appareil non trouvé"
+- Message : Aucun appareil détecté sur le réseau
+- Info : Possibilité de commander boîtier ou configurer existant
+
+## 7. ACTIONS & INTERACTIONS
+- Bouton "Valider la commande" → Processus paiement
+- Select offre → Mise à jour prix
+
+## 8. APIS & ENDPOINTS
+- GET /overthebox/offers : Liste offres
+- POST /overthebox/order : Create commande

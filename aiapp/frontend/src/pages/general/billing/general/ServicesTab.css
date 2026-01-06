@@ -1,0 +1,49 @@
+/* ============================================================
+   SERVICES TAB - Liste des services avec renouvellement
+   Préfixe OBLIGATOIRE : .renew-services-
+   ============================================================ */
+
+.renew-services-content { padding: 0; }
+
+.renew-services-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+.renew-services-header h2 { font-size: 1.25rem; font-weight: 600; color: var(--ods-color-text, #333); margin: 0 0 0.25rem 0; }
+.renew-services-header p { color: var(--ods-color-text-secondary, #666); margin: 0; font-size: 0.875rem; }
+
+/* Filters */
+.renew-services-filters { display: flex; gap: 0.5rem; }
+.renew-services-filter { padding: 0.5rem 1rem; background: var(--ods-color-surface, #fff); border: 1px solid var(--ods-color-border, #e5e5e5); border-radius: 6px; font-size: 0.875rem; cursor: pointer; transition: all 0.15s ease; }
+.renew-services-filter:hover { border-color: var(--ods-color-primary, #0050d7); }
+.renew-services-filter.active { background: var(--ods-color-primary, #0050d7); border-color: var(--ods-color-primary, #0050d7); color: white; }
+
+/* Loading */
+.renew-services-loading { display: flex; flex-direction: column; align-items: center; padding: 3rem; color: var(--ods-color-text-secondary, #666); }
+.renew-services-spinner { width: 32px; height: 32px; border: 3px solid var(--ods-color-border, #e5e5e5); border-top-color: var(--ods-color-primary, #0050d7); border-radius: 50%; animation: renew-spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes renew-spin { to { transform: rotate(360deg); } }
+
+/* Error */
+.renew-services-error { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.875rem; margin-bottom: 1rem; }
+.renew-services-error button { background: none; border: none; color: #dc2626; font-size: 1.25rem; cursor: pointer; }
+
+/* Empty */
+.renew-services-empty { text-align: center; padding: 3rem; background: var(--ods-color-surface-alt, #f9f9f9); border-radius: 8px; }
+.renew-services-empty p { margin: 0; color: var(--ods-color-text, #333); }
+
+/* Table */
+.renew-services-list { background: var(--ods-color-surface, #fff); border: 1px solid var(--ods-color-border, #e5e5e5); border-radius: 8px; overflow: hidden; }
+.renew-services-table { width: 100%; border-collapse: collapse; }
+.renew-services-table th, .renew-services-table td { padding: 0.875rem 1rem; text-align: left; border-bottom: 1px solid var(--ods-color-border, #e5e5e5); }
+.renew-services-table th { background: var(--ods-color-surface-alt, #f9f9f9); font-size: 0.75rem; font-weight: 600; color: var(--ods-color-text-secondary, #666); text-transform: uppercase; }
+.renew-services-table td { font-size: 0.875rem; color: var(--ods-color-text, #333); }
+.renew-services-table tbody tr:last-child td { border-bottom: none; }
+.renew-services-table tbody tr:hover { background: var(--ods-color-surface-alt, #f9f9f9); }
+
+.renew-services-name { font-weight: 500; }
+.renew-services-id { font-size: 0.75rem; color: var(--ods-color-text-secondary, #666); }
+
+/* Badges */
+.renew-services-type, .renew-services-status { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+.renew-services-type-automaticV2016, .renew-services-type-automaticV2014 { background: #dcfce7; color: #166534; }
+.renew-services-type-manual { background: #fef3c7; color: #92400e; }
+.renew-services-status-active { background: #dcfce7; color: #166534; }
+.renew-services-status-expired { background: #fee2e2; color: #991b1b; }
+.renew-services-status-pending { background: #fef3c7; color: #92400e; }

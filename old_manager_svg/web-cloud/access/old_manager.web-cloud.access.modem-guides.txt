@@ -1,0 +1,176 @@
+# Cahier des Charges : web-cloud/access - Modem Guides
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page documentation/guides
+**Fonction:** Accès aux guides de configuration modem
+**Contexte:** Onglet Modem > Guides
+
+## 2. DIMENSIONS
+
+- Page: 1440x900px
+- Zone contenu: 1096x765px
+- Card guide: 500x130px (grille 2 colonnes)
+- Card liens rapides: 1030x120px
+
+## 3. NAVIGATION
+
+### NAV3 Tabs
+| Onglet | État |
+|--------|------|
+| Général | Inactif |
+| Ligne | Inactif |
+| Modem | Actif |
+| Services | Inactif |
+
+### NAV4 Sous-tabs
+| Sous-onglet | État |
+|-------------|------|
+| Dashboard | Inactif |
+| WiFi | Inactif |
+| DHCP | Inactif |
+| NAT/Ports | Inactif |
+| Routeur | Inactif |
+| Paramètres | Inactif |
+| Guides | Actif |
+
+## 4. LAYOUT PRINCIPAL
+
+### Header section
+- Titre: "GUIDES ET DOCUMENTATION"
+- Font-size: 15px, font-weight 700
+
+## 5. GRILLE DE GUIDES (2 colonnes)
+
+### Guide 1: Configuration initiale
+- Icône: 📖
+- Titre: "Configuration initiale du modem"
+- Description ligne 1: "Découvrez comment configurer votre modem OVH"
+- Description ligne 2: "lors de la première installation."
+- Bouton: "Consulter" (btn-outline)
+
+### Guide 2: WiFi avancée
+- Icône: 📶
+- Titre: "Configuration WiFi avancée"
+- Description ligne 1: "Optimisez votre Network WiFi, configurez le"
+- Description ligne 2: "canal, la sécurité et le Network invité."
+- Bouton: "Consulter" (btn-outline)
+
+### Guide 3: Redirection de ports
+- Icône: 🔀
+- Titre: "Redirection de ports (NAT)"
+- Description ligne 1: "Configurez des redirections de ports pour"
+- Description ligne 2: "accéder à vos services depuis Internet."
+- Bouton: "Consulter" (btn-outline)
+
+### Guide 4: Modem personnel
+- Icône: 🔧
+- Titre: "Utiliser son propre modem/routeur"
+- Description ligne 1: "Guide complet pour remplacer le modem OVH"
+- Description ligne 2: "par votre propre équipement."
+- Bouton: "Consulter" (btn-outline)
+
+### Guide 5: Mode Bridge
+- Icône: 🌉
+- Titre: "Configurer le mode Bridge"
+- Description ligne 1: "Passez votre modem en mode bridge pour"
+- Description ligne 2: "utiliser votre propre routeur/firewall."
+- Bouton: "Consulter" (btn-outline)
+
+### Guide 6: Dépannage
+- Icône: 🔍
+- Titre: "Dépannage et diagnostic"
+- Description ligne 1: "Résolvez les problèmes courants de connexion"
+- Description ligne 2: "et effectuez des diagnostics avancés."
+- Bouton: "Consulter" (btn-outline)
+
+## 6. CARD LIENS RAPIDES
+
+### Style
+- Background: #DBEAFE
+- Border-radius: 6px
+- Dimensions: 1030x120px
+
+### Contenu
+| Label | Lien |
+|-------|------|
+| Documentation complète OVH Accès Internet | docs.ovh.com/access |
+| Forum communautaire OVH | community.ovh.com |
+| Contacter le support technique | Ouvrir un ticket |
+
+## 7. COMPOSANTS UI
+
+### Guide card
+- Dimensions: 500x130px
+- Border: #E5E7EB
+- Border-radius: 6px
+- Background: #FFFFFF
+- Padding: 20px
+
+### Icône guide
+- Font-size: 24px
+- Position: gauche du titre
+
+### Bouton consulter
+- Style: btn-outline
+- Dimensions: 120x28px
+- Border-radius: 4px
+
+### Card liens rapides
+- Background: #DBEAFE
+- Text couleur: #1E40AF (info)
+- Liens: #0050D7 (primary)
+
+## 8. APIS & ENDPOINTS
+
+```
+# Liens externes vers la documentation OVH
+https://docs.ovh.com/fr/xdsl/
+→ Documentation accès Internet
+
+https://docs.ovh.com/fr/xdsl/configuration-modem/
+→ Guide configuration modem
+
+https://docs.ovh.com/fr/xdsl/wifi-configuration/
+→ Guide WiFi
+
+https://docs.ovh.com/fr/xdsl/nat-port-forwarding/
+→ Guide NAT
+
+https://docs.ovh.com/fr/xdsl/mode-bridge/
+→ Guide mode bridge
+
+https://community.ovh.com/c/telecom/acces-internet
+→ Forum communautaire
+
+GET /support/tickets
+→ Liste des tickets support (pour lien)
+
+POST /support/tickets
+→ Créer un ticket support
+```
+
+## 9. TRADUCTIONS (i18n)
+
+| Clé | FR |
+|-----|-----|
+| nav_guides | Guides |
+| section_title | Guides et documentation |
+| guide_initial_title | Configuration initiale du modem |
+| guide_initial_desc | Découvrez comment configurer votre modem OVH lors de la première installation. |
+| guide_wifi_title | Configuration WiFi avancée |
+| guide_wifi_desc | Optimisez votre Network WiFi, configurez le canal, la sécurité et le Network invité. |
+| guide_nat_title | Redirection de ports (NAT) |
+| guide_nat_desc | Configurez des redirections de ports pour accéder à vos services depuis Internet. |
+| guide_personal_title | Utiliser son propre modem/routeur |
+| guide_personal_desc | Guide complet pour remplacer le modem OVH par votre propre équipement. |
+| guide_bridge_title | Configurer le mode Bridge |
+| guide_bridge_desc | Passez votre modem en mode bridge pour utiliser votre propre routeur/firewall. |
+| guide_troubleshoot_title | Dépannage et diagnostic |
+| guide_troubleshoot_desc | Résolvez les problèmes courants de connexion et effectuez des diagnostics avancés. |
+| btn_consult | Consulter |
+| section_links | Liens rapides |
+| link_docs | Documentation complète OVH Accès Internet |
+| link_forum | Forum communautaire OVH |
+| link_support | Contacter le support technique |
+| link_ticket | Ouvrir un ticket |

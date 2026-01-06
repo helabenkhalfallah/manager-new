@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-backup-codes.svg
+Route:   /general/account/profile/security/2fa/backup-codes (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| ABCD-1234-EFGH        | POST /me/accessRestriction/backupCode → codes[] |
+| (10 codes total)      | Generated backup codes          |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x500)
+   - Header: Warning style (yellow) - Backup codes
+   - Description: Security reminder
+   - Codes grid (2 columns x 5 rows)
+   - Action buttons: Copy / Download / Close
+
+INTERACTIONS
+- Close → Dismiss modal
+- Copy → Copy codes to clipboard
+- Download → Download codes as text file
+
+API ENDPOINTS
+- POST /me/accessRestriction/backupCode - Generate backup codes
+
+================================================================================

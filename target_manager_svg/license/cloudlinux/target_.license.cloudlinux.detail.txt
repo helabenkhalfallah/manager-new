@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.cloudlinux.detail.svg
+Route: /license/cloudlinux/{serviceName}/detail
+Version: v1 (2026-01-04)
+================================================================================
+
+⚠️ DYNAMIC DATA
+| SVG Example                   | API Source                              |
+|-------------------------------|-----------------------------------------|
+| CloudLinux                    | license.type                            |
+| CloudLinux OS                 | license.version                         |
+| 192.168.1.106                 | license.ip                              |
+| CLOUDLINUX-333444             | license.id                              |
+| ns6543210.ip-192-168-1.eu     | license.serviceName                     |
+| September 1, 2025             | license.expiration                      |
+| Active                        | license.status                          |
+| Automatic                     | license.renewalMode                     |
+| CloudLinux 8                  | license.osVersion                       |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Licenses active)
+2. NAV2 - License section (CloudLinux active)
+3. Full-width content (no left panel in detail view)
+   - Header: Title + back link + action buttons
+   - License Information block
+   - Automatic Renewal block (info style)
+   - CloudLinux Configuration block
+   - Quick Actions block
+
+# INTERACTIONS
+| Action | Result |
+|--------|--------|
+| Click back link | Return to license list |
+| Click "Move" | Open move modal |
+| Click ⋮ menu | Show more actions |
+| Click "Renew" | Open renew modal |
+| Click "Change IP" | Open change IP modal |
+| Click "Upgrade" | Open upgrade modal |
+| Click "Terminate" | Open terminate modal |
+| Click 📋 on IP | Copy IP to clipboard |
+| Click "Modify Renewal" | Navigate to renewal settings |
+
+# API ENDPOINTS
+GET /license/cloudLinux/{serviceName}
+GET /license/cloudLinux/{serviceName}/serviceInfos
+
+================================================================================

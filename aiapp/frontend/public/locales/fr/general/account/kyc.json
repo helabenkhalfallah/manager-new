@@ -1,0 +1,43 @@
+{
+  "title": "Vérification d'identité",
+  "description": "Vérifiez votre identité pour sécuriser votre compte",
+  "loading": "Chargement...",
+  "error": "Erreur lors du chargement",
+  "status": "Statut",
+  "verified": "Vérifié",
+  "pending": {
+    "title": "En attente",
+    "processingTime": "Le traitement peut prendre jusqu'à 48h"
+  },
+  "notVerified": "Non vérifié",
+  "none": {
+    "futureNotice": "La vérification d'identité pourra être requise ultérieurement"
+  },
+  "upload": {
+    "startButton": "Commencer la vérification",
+    "selectTitle": "Sélectionnez un document",
+    "dropZone": "Glissez-déposez votre fichier ici ou cliquez pour sélectionner",
+    "formats": "Formats acceptés : PDF, JPG, PNG (max 10 Mo)",
+    "submitButton": "Envoyer le document",
+    "uploading": "Envoi en cours...",
+    "successTitle": "Document envoyé",
+    "successMessage": "Votre document a été envoyé avec succès",
+    "errors": {
+      "noLink": "Lien d'upload non disponible",
+      "generic": "Erreur lors de l'envoi du document"
+    }
+  },
+  "info": {
+    "title": "Pourquoi vérifier mon identité ?",
+    "description": "La vérification d'identité permet de sécuriser votre compte et de prévenir la fraude.",
+    "privacyLink": "En savoir plus sur la confidentialité"
+  },
+  "documentType": "Type de document",
+  "idCard": "Carte d'identité",
+  "passport": "Passeport",
+  "driverLicense": "Permis de conduire",
+  "proofOfAddress": "Justificatif de domicile",
+  "supportedFormats": "Formats acceptés : PDF, JPG, PNG",
+  "maxSize": "Taille maximale : 10 Mo",
+  "submit": "Soumettre"
+}

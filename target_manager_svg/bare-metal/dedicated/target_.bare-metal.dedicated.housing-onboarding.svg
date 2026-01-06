@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="110" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">Dedicated</text>
+  <rect x="105" y="85" width="65" height="3" class="bg-primary"/>
+
+  <!-- Onboarding Content -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(320, 100)">
+      <!-- Welcome Card -->
+      <rect x="0" y="0" width="800" height="500" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="800" height="500" rx="8" class="border"/>
+
+      <!-- Header -->
+      <text x="40" y="50" class="text-dark" font-size="24" font-weight="600">Bienvenue sur Housing</text>
+      <text x="40" y="80" class="text-muted" font-size="14">Gérez vos services de colocation OVHcloud</text>
+
+      <!-- Steps -->
+      <g transform="translate(40, 120)">
+        <!-- Step 1 -->
+        <rect x="0" y="0" width="720" height="80" rx="8" class="bg-info"/>
+        <circle cx="30" cy="40" r="20" class="bg-primary"/>
+        <text x="24" y="46" class="text-white" font-size="14" font-weight="600">1</text>
+        <text x="70" y="30" class="text-dark" font-size="14" font-weight="500">Consultez votre baie</text>
+        <text x="70" y="52" class="text-muted" font-size="12">Vérifiez l'emplacement et le code sécurité de votre baie.</text>
+
+        <!-- Step 2 -->
+        <g transform="translate(0, 100)">
+          <rect x="0" y="0" width="720" height="80" rx="8" fill="white" stroke="#E5E7EB"/>
+          <circle cx="30" cy="40" r="20" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+          <text x="24" y="46" class="text-muted" font-size="14">2</text>
+          <text x="70" y="30" class="text-dark" font-size="14" font-weight="500">Configurez le réseau</text>
+          <text x="70" y="52" class="text-muted" font-size="12">Consultez vos IPs et configurez le routage.</text>
+        </g>
+
+        <!-- Step 3 -->
+        <g transform="translate(0, 200)">
+          <rect x="0" y="0" width="720" height="80" rx="8" fill="white" stroke="#E5E7EB"/>
+          <circle cx="30" cy="40" r="20" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+          <text x="24" y="46" class="text-muted" font-size="14">3</text>
+          <text x="70" y="30" class="text-dark" font-size="14" font-weight="500">Activez le backup FTP</text>
+          <text x="70" y="52" class="text-muted" font-size="12">Sauvegardez vos données sur un espace dédié.</text>
+        </g>
+      </g>
+
+      <!-- CTA Button -->
+      <rect x="40" y="440" width="180" height="40" rx="4" class="bg-primary"/>
+      <text x="70" y="466" class="text-white" font-size="13">Accéder au tableau de bord</text>
+    </g>
+  </g>
+</svg>

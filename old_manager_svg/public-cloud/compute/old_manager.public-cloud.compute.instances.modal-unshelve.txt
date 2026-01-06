@@ -1,0 +1,57 @@
+# Cahier des Charges : public-cloud/instances - Modal Unshelve
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal réactivation instance suspendue
+- **Contexte** : Public Cloud Instances
+- **Objectif** : Réactiver une instance suspendue (shelved)
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 700px |
+| Modal hauteur | 360px |
+| Overlay | rgba(0,0,0,0.5) |
+| Border radius | 8px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur modal
+- **OdsText** : Titres et infos
+- **OdsMessage** : Info facturation
+- **OdsButton** : Annuler, Confirmer
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Icône | ↻ sur cercle bleu #E8F0FE |
+| Titre | "Réactivation de votre instance" |
+| Bouton fermer | × |
+
+## 5. CONTENU
+| Propriété | Valeur |
+|-----------|--------|
+| Intro | "Vous allez réactiver votre instance {nom}." |
+
+### Informations
+| Point | Description |
+|-------|-------------|
+| 1 | Les ressources dédiées seront rétablies (IP incluse) |
+| 2 | Les données du Disk local seront restaurées |
+| 3 | La durée dépend de la taille du Disk |
+
+### Note facturation
+| Propriété | Valeur |
+|-----------|--------|
+| Fond | #F3F4F6 |
+| Icône | 💡 |
+| Texte | "La facturation reprendra dès la réactivation de l'instance." |
+
+## 6. BOUTONS FOOTER
+| Bouton | Style | Largeur |
+|--------|-------|---------|
+| Annuler | Outline #D1D5DB | 100px |
+| Confirmer | Primary #0050D7 | 100px |
+
+## 7. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/instance/{instanceId}/unshelve - Réactiver
+
+

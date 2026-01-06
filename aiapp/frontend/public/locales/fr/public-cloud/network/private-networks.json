@@ -1,0 +1,31 @@
+{
+  "title": "Réseaux privés",
+  "description": "Gérez vos réseaux privés.",
+  "loading": "Chargement...",
+  "empty": "Aucun réseau privé",
+  "create": "Créer un réseau privé",
+  "columns": {
+    "name": "Nom",
+    "vlanId": "VLAN ID",
+    "regions": "Régions",
+    "subnets": "Sous-réseaux",
+    "actions": "Actions"
+  },
+  "actions": {
+    "addSubnet": "Ajouter un sous-réseau",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un réseau privé",
+      "name": "Nom du réseau",
+      "vlanId": "VLAN ID",
+      "regions": "Régions",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le réseau",
+      "confirm": "Voulez-vous vraiment supprimer ce réseau ?"
+    }
+  }
+}

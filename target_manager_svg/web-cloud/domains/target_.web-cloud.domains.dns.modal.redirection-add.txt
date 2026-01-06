@@ -1,0 +1,39 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-add-redirection.svg
+Route:   /web-cloud/domain/{domainName}/redirections/add
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain/zone → item                     |
+| www                   | Input user (sous-domain)        |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Add une redirection" + bouton close (×)
+2. WIZARD STEPS - 4 étapes (Sous-domain, Type, Cible, Résumé)
+3. CONTENT (Étape 1)
+   - Description de l'étape
+   - Input sous-domain + suffixe .example.com
+   - Checkbox "Create aussi www.www.example.com"
+   - Info banner (champ vide = domain principal)
+4. HELP PANEL - Types de redirection expliqués
+5. FOOTER - Boutons Cancel / Suivant
+
+# TYPES DE REDIRECTION
+| Type | Code | Description |
+|------|------|-------------|
+| Visible | 302 | URL change dans la barre d'adresse |
+| Invisible | iframe | URL reste identique, contenu cible affiché |
+| Permanente | 301 | Indique migration définitive aux moteurs |
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/redirection - Create redirection
+GET /domain/zone/{zone}/redirection - Liste redirections
+
+================================================================================

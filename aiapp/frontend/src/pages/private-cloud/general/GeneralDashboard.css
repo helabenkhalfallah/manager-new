@@ -1,0 +1,69 @@
+/* ============================================================
+   PRIVATE-CLOUD / GENERAL - Dashboard HUB Styles
+   Préfixe obligatoire : .hpc-dashboard-
+   ============================================================ */
+
+.hpc-dashboard {
+  padding: var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hpc-dashboard-header {
+  margin-bottom: var(--space-6);
+}
+
+.hpc-dashboard-header h1 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.hpc-dashboard-header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.hpc-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.hpc-service-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s ease;
+}
+
+.hpc-service-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hpc-service-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.hpc-service-info h3 {
+  margin: 0 0 var(--space-1) 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hpc-service-count {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.hpc-dashboard-loading,
+.hpc-dashboard-error {
+  padding: var(--space-8);
+  text-align: center;
+}

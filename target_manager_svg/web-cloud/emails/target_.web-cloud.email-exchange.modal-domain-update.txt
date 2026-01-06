@@ -1,0 +1,45 @@
+# Cahier des Charges : web-cloud/email-exchange - Modal Modifier un Domain
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Modification des paramètres d'un Domain
+- **Type** : Formulaire de modification
+- **Objectif** : Modifier le type et les options d'un Domain
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Domain (lecture seule)
+- Type de Domain (radio)
+- Option Domain principal
+- Boutons Annuler / Modifier
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur (500x390)
+- **OdsInput** : Domain (disabled)
+- **OdsRadio** : Type de Domain
+- **OdsCheckbox** : Domain principal
+- **OdsButton** : Annuler, Modifier
+
+## 4. TITRE
+"Modifier le Domain"
+
+## 5. DOMAIN (lecture seule)
+Affiché en champ grisé : "example.com"
+
+## 6. TYPE DE DOMAIN
+| Option | Sélectionné | Description |
+|--------|-------------|-------------|
+| Autoritatif | ● (par défaut) | Tous les e-mails sont gérés par Exchange |
+| Non-autoritatif | ○ | Les e-mails non trouvés sont relayés vers un autre serveur |
+
+## 7. OPTION DOMAIN PRINCIPAL
+☑ "Définir comme Domain principal"
+
+## 8. BOUTONS
+| Bouton | Type | Action |
+|--------|------|--------|
+| Annuler | Secondaire | Ferme sans sauvegarder |
+| Modifier | Primaire bleu | Enregistre les modifications |
+
+## 9. APIS & ENDPOINTS
+- PUT /email/exchange/{org}/service/{service}/domain/{domain} : Modifier Domain
+

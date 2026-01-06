@@ -1,0 +1,44 @@
+# Cahier des Charges : public-cloud/users - Modal Télécharger OpenRC
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Télécharger un fichier de configuration OpenStack
+- **Type** : Modal formulaire
+- **Objectif** : Générer le fichier RC OpenStack
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal blanche (500x340px)
+- Header avec titre
+- Description + lien
+- Sélection région
+- Info message
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsSelect** : Région
+- **OdsMessage** : Info
+- **OdsButton** : Annuler, Télécharger
+
+## 4. HEADER
+"Télécharger un fichier de configuration OpenStack"
+
+## 5. DESCRIPTION
+"Vous allez télécharger un fichier de configuration permettant de vous connecter à OpenStack. **En sRefund plus ↗**"
+
+## 6. SÉLECTION RÉGION
+- **Titre** : "Sélectionnez la région"
+- **Note** : "Certains services comme l'Object Storage sont localisés sur des régions dites 'globales' (GRA), d'autres sur des régions spécifiques (GRA5)."
+- **Dropdown** : "🇫🇷 GRA - Gravelines"
+
+## 7. INFO MESSAGE
+Fond bleu (#DBEAFE) :
+"ℹ Le fichier sera configuré pour la version OpenStack Identity v3 compatible avec toutes les régions."
+
+## 8. BOUTONS
+- Annuler (outline)
+- Télécharger (primary)
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/user/{userId}/openrc?region={region}
+  - Télécharge le fichier RC

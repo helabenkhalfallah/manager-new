@@ -1,0 +1,48 @@
+{
+  "title": "Partitions",
+  "description": "Gérez vos partitions NAS.",
+  "loading": "Chargement des partitions...",
+  "empty": "Aucune partition",
+  "create": "Créer une partition",
+  "columns": {
+    "name": "Nom",
+    "description": "Description",
+    "size": "Taille",
+    "protocol": "Protocole",
+    "usedSpace": "Utilisé",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "protocol": {
+    "nfs": "NFS",
+    "cifs": "CIFS",
+    "nfsCifs": "NFS + CIFS"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "resize": "Redimensionner",
+    "access": "Gérer les accès",
+    "create": "Créer une partition"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer une partition",
+      "name": "Nom de la partition",
+      "size": "Taille (Go)",
+      "protocol": "Protocole",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer la partition",
+      "confirm": "Voulez-vous vraiment supprimer cette partition ?",
+      "warning": "Toutes les données seront perdues."
+    },
+    "resize": {
+      "title": "Redimensionner la partition",
+      "currentSize": "Taille actuelle",
+      "newSize": "Nouvelle taille (Go)",
+      "submit": "Redimensionner"
+    }
+  }
+}

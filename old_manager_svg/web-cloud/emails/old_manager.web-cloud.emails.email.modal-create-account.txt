@@ -1,0 +1,97 @@
+# Cahier des Charges : web - Modal Création Compte Email
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Créer un compte email
+- **Type** : Formulaire création
+- **Objectif** : Ajouter un nouveau compte Email Pro
+
+## 2. STRUCTURE MODAL
+- Dimensions : 600x620px
+- Header avec titre
+- Formulaire 6 champs
+- Checkboxes options
+- Footer boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Adresse email, Nom d'affichage
+- **OdsPassword** : Mot de passe x2
+- **OdsSelect** : Quota
+- **OdsCheckbox** : Options
+- **OdsButton** : Annuler, Créer
+
+## 4. HEADER
+| Élément | Valeur |
+|---------|--------|
+| Titre | "Créer un compte email" |
+| Fond | Gris clair |
+| Bouton fermer | ✕ |
+
+## 5. CHAMPS FORMULAIRE
+### Adresse email
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Adresse email *" |
+| Input | Champ texte (350px) |
+| Suffixe | "@monsite.fr" (fixe) |
+| Placeholder | "nouveau.compte" |
+| Obligatoire | Oui |
+
+### Nom d'affichage
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Nom d'affichage" |
+| Placeholder | "Prénom Nom" |
+| Obligatoire | Non |
+
+### Mot de passe
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Mot de passe *" |
+| Type | Password avec toggle 👁 |
+| Placeholder | "••••••••••••" |
+| Note | "8 caractères min., 1 majuscule, 1 chiffre, 1 caractère spécial" |
+| Obligatoire | Oui |
+
+### Confirmer mot de passe
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Confirmer le mot de passe *" |
+| Type | Password |
+| Placeholder | "••••••••••••" |
+| Obligatoire | Oui |
+
+### Quota de Storage (Select)
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Quota de Storage" |
+| Valeur défaut | "10 Go" |
+| Options | 5 Go, 10 Go, 25 Go, 50 Go |
+
+## 6. OPTIONS (Checkboxes)
+| Option | Coché | Description |
+|--------|-------|-------------|
+| Envoyer les informations de connexion par email | ✓ | Email de bienvenue |
+| Activer le répondeur automatique | ☐ | Message absence |
+
+## 7. FOOTER
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline | Gauche |
+| Créer | Primary | Droite |
+
+## 8. VALIDATION
+- Adresse email obligatoire (format valide, unique)
+- Mot de passe obligatoire (8 car., majuscule, chiffre, spécial)
+- Mots de passe identiques
+
+## 9. APIS & ENDPOINTS
+- POST /email/pro/{service}/account - Créer compte
+- Body: {
+    accountName,
+    displayName,
+    password,
+    quota,
+    initialEmail (si checkbox)
+  }
+

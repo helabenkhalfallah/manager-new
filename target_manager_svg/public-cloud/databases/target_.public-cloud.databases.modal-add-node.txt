@@ -1,0 +1,59 @@
+# Cahier des Charges : public-cloud/databases - Modal Add nœud
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Add un nœud
+- **Type** : Modal confirmation avec estimation
+- **Objectif** : Add un nœud au cluster avec estimation de coût
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 500x340px
+- Header avec titre et bouton close
+- Toggle affichage prix (Heure/Mois)
+- Message confirmation avec estimation
+- Info box
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsToggle** : Affichage prix (Heure/Mois)
+- **OdsText** : Message et estimation
+- **OdsMessage** : Info box grise
+- **OdsButton** : Cancel, Valider
+
+## 4. TITRE
+"Add un nœud"
+
+## 5. TOGGLE AFFICHAGE PRIX
+| Option | État |
+|--------|------|
+| Heure | Inactive |
+| Mois | Active (bleu) |
+
+## 6. MESSAGE PRINCIPAL
+"Vous disposez actuellement de **{count} nœud(s)**.
+Voulez-vous vraiment en add un ?
+
+Votre facture sera augmentée de **{price} € HT** par mois."
+
+### Variables
+- `{count}` : Nombre actuel de nœuds (ex: 3)
+- `{price}` : Prix mensuel additionnel (ex: 45,00)
+
+## 7. INFO BOX
+- Fond: Gris (#F3F4F6)
+- Texte:
+  - "La modification sera effective dans quelques minutes."
+  - "Vous serez notifié une fois l'opération terminée."
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Valider | Primary bleu | Droite | POST add node |
+
+## 9. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/database/service/{serviceId}/node
+  - Add un nœud
+- GET /cloud/project/{projectId}/database/capabilities/flavor/{flavorId}
+  - Prix du flavor pour estimation

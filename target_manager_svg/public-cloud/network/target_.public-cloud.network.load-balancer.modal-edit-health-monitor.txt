@@ -1,0 +1,79 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-edit-health-monitor.svg
+Route:   /public-cloud/network/load-balancer/{lbId}/pool/{poolId}/health-monitor (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| health-monitor-http      | GET /cloud/.../healthMonitor → name           |
+| HTTP                     | → type (read-only)                            |
+| /health                  | → urlPath                                     |
+| 200                      | → expectedCodes                               |
+| 5                        | → delay                                       |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 600px, Height: 540px
+- Border radius: 8px
+
+# MODAL HEADER
+- Title: "Editer le health monitor"
+
+# FORM FIELDS
+
+## Name Field
+- Label: "Nom"
+- Input: text field (full width)
+- Value: current name
+
+## Type Field (Read-only)
+- Label: "Type"
+- Input: disabled field (gray background #F3F4F6)
+- Value: HTTP/HTTPS/TCP/PING
+- Note: Type cannot be changed after creation
+
+## URL Path Field (HTTP/HTTPS only)
+- Label: "URL Path"
+- Input: text field
+- Value: current URL path
+
+## Expected Code Field (HTTP/HTTPS only)
+- Label: "Code attendu"
+- Input: text field (half width)
+- Value: current expected code
+
+## Periodicity Field
+- Label: "Periodicite"
+- Input: number field (half width)
+- Value: current periodicity in seconds
+
+# FORM LAYOUT
+- Two-column layout for smaller fields
+- Full width for name, type, URL path
+
+# BUTTONS
+| Button | Type      | Position |
+|--------|-----------|----------|
+| Cancel | Secondary | Left     |
+| Editer | Primary   | Right    |
+
+# INTERACTIONS
+- Edit name → Update name
+- Edit URL path → Update path
+- Edit expected code → Update code
+- Edit periodicity → Update interval
+- Click "Cancel" → Close without saving
+- Click "Editer" → Save changes
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/loadbalancer/{lbId}/pool/{poolId}/healthMonitor
+PUT /cloud/project/{serviceName}/loadbalancer/{lbId}/pool/{poolId}/healthMonitor
+
+================================================================================

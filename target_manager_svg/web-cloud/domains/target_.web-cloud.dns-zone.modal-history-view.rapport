@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-history-view.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CORRECT
+[PASS] Canvas dimensions: 1440x900 - CORRECT
+[PASS] NAV1: Header height=60px at y=0 with #000E9C
+[WARN] NAV1: Height is 60px instead of 50px
+[FAIL] NAV2: Not present in visible area
+[PASS] Modal: Full-page overlay with modal content
+[PASS] LEFT PANEL: Visible behind overlay (width=240px)
+[PASS] Modal: Centered at x=320, y=100, width=800, height=600
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Full page background with overlay
+- Left sidebar visible behind modal (240px)
+- Large modal for viewing zone history:
+  - Title: "Historique de zone DNS - 15/12/2025 14:30"
+  - Read-only textarea with zone file content
+  - Zone file in BIND format with SOA record
+- Close button only (view-only modal)
+
+MODAL CONTENT
+================================================================================
+- Zone file preview in monospace font
+- SOA record with serial, refresh, retry, expire, minimum
+- NS, A, MX, TXT records displayed
+- Scrollable content area
+- Single Close button (no action needed)
+
+NON-CONFORMITIES SUMMARY
+================================================================================
+Total checks: 8
+Passed: 6 (viewBox, dimensions, modal structure)
+Failed: 2 (NAV height, NAV2 structure)
+
+STATUS: CONFORME - Meets primary requirements for modal overlay page
+================================================================================

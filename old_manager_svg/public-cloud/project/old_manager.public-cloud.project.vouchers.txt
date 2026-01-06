@@ -1,0 +1,68 @@
+# Cahier des Charges : public-cloud/vouchers - Liste
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Crédits et vouchers
+- **Type** : Page liste avec encart crédit
+- **Objectif** : Gérer les vouchers et le crédit cloud du Project
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Credit & Vouchers actif sous Project Management)
+- Breadcrumb
+- Titre "Crédits et vouchers"
+- Encart crédit restant
+- Boutons d'action
+- Tableau des vouchers
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsCard** : Encart crédit (bleu)
+- **OdsButton** : + Activer un voucher (outline), Acheter du crédit (outline)
+- **OdsDatagrid** : Liste des vouchers
+- **OdsBadge** : Statuts (Actif/Épuisé)
+
+## 4. ENCART CRÉDIT
+Fond bleu avec bordure bleue :
+| Champ | Valeur |
+|-------|--------|
+| Crédit cloud restant | **125,50 €** |
+| Validité | Valable jusqu'au 31/03/2025 |
+
+## 5. BOUTONS
+- "+ Activer un voucher" (outline primary)
+- "Acheter du crédit" (outline primary)
+
+## 6. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Voucher | Code du voucher |
+| Description | Description libre |
+| Valeur initiale | Montant initial |
+| Crédit restant | Montant restant |
+| Date activation | Format DD/MM/YYYY |
+| Validité | Date d'expiration |
+| Statut | Badge couleur |
+
+### Données exemple
+| Voucher | Description | Initial | Restant | Activation | Validité | Statut |
+|---------|-------------|---------|---------|------------|----------|--------|
+| CLOUD-2024-ABC | Crédit offre découverte | 100,00 € | 75,50 € | 15/01/2024 | 31/03/2025 | 🟢 Actif |
+| PROMO-50-XYZ | Promotion partenaire | 50,00 € | 50,00 € | 20/12/2024 | 30/06/2025 | 🟢 Actif |
+| TRIAL-DEF-789 | Essai gratuit | 25,00 € | 0,00 € | 01/11/2024 | 31/01/2025 | 🟡 Épuisé |
+
+### Statuts
+| Statut | Couleur |
+|--------|---------|
+| Actif | Vert |
+| Épuisé | Jaune |
+
+## 7. PAGINATION
+"3 vouchers" | "Page 1 sur 1"
+
+## 8. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/credit
+  - Crédit restant et vouchers
+- POST /cloud/project/{projectId}/credit
+  - Active un voucher

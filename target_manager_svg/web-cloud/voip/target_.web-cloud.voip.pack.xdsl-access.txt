@@ -1,0 +1,70 @@
+#!/bin/bash
+# old_manager.telecom.pack.xdsl-access.txt
+# Accès xDSL du pack
+# Source: OVH Manager Telecom - Pack
+
+OUTPUT_SVG="old_manager.telecom.pack.xdsl-access.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > Accès xDSL
+
+DESCRIPTION:
+Détails et gestion de l'accès xDSL/Fibre du pack.
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack > {packName} > Accès xDSL            │
+├─────────────────────────────────────────────────────────────────┤
+│ [Dashboard] [Accès xDSL*] [Modem] [Tasks] [Résiliation]        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📡 Accès Internet - {accessName}                               │
+│                                                                 │
+│  ┌─────────────────────────┐ ┌─────────────────────────┐        │
+│  │ Informations ligne      │ │ État synchronisation    │        │
+│  │                         │ │                         │        │
+│  │ Type: VDSL2             │ │ Status: 🟢 Synchronisé  │        │
+│  │ NRA: PAR75-1            │ │ Depuis: 15j 4h 32m     │        │
+│  │ Distance: 450m          │ │                         │        │
+│  │ Affaiblissement: 12dB   │ │ Débit descendant:       │        │
+│  │                         │ │ 78.5 Mbps / 100 Mbps   │        │
+│  │ N° ligne: 0033 1 XX XX  │ │                         │        │
+│  │                         │ │ Débit montant:          │        │
+│  │                         │ │ 19.2 Mbps / 20 Mbps    │        │
+│  └─────────────────────────┘ └─────────────────────────┘        │
+│                                                                 │
+│  Profil de synchronisation:                                     │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ Profil actuel: [Standard ▼]                                 ││
+│  │                                                             ││
+│  │ • Standard: Équilibre débit/stabilité (recommandé)          ││
+│  │ • Safe: Privilégie la stabilité                             ││
+│  │ • Performance: Privilégie le débit                          ││
+│  │                                                             ││
+│  │ ⚠️ Le changement de profil peut entraîner une coupure       ││
+│  │    temporaire (quelques minutes).                           ││
+│  │                                        [Appliquer]          ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Actions:                                                       │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ [📊 Statistiques]  [🔧 Diagnostic]  [📋 Historique]         ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /xdsl/{serviceName}
+GET /xdsl/{serviceName}/lines/{number}
+GET /xdsl/{serviceName}/lines/{number}/dslamPort
+PUT /xdsl/{serviceName}/lines/{number}
+
+COMPONENTS:
+- oui-tile (informations, état)
+- oui-select (profil)
+- oui-message (avertissement)
+- oui-button (actions)
+- oui-progress-bar (débits)
+
+STATE: pack-xdsl-access
+EOF

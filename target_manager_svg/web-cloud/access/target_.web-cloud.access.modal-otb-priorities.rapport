@@ -1,0 +1,39 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.modal-otb-priorities.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions reduites attendues)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 550 450" width="550" height="450"
+- Attendu pour modal: Variable selon contenu
+- Statut: CONFORME (modal)
+
+STRUCTURE MODAL:
+- Overlay present: OUI (rect bg-overlay)
+- Modal container: OUI (rect x=25 y=25 width=500 height=400)
+- Header: OUI (rect x=25 y=25 height=50)
+- Titre: "Priorites des connexions"
+- Bouton fermeture (x): OUI
+- Boutons action: OUI (Cancel + Appliquer)
+
+DESIGN SYSTEM:
+- Couleurs conformes: OUI
+- Police Source Sans Pro: OUI
+- Radius boutons (rx=4): OUI
+- Radius modal (rx=8): OUI
+
+CONTENU SPECIFIQUE:
+- Liste drag & drop: OUI (3 connexions)
+- Indicateurs de priorite: OUI (1, 2, 3)
+- Handles drag: OUI
+- Banniere info: OUI
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Type modal - ne s'applique pas aux criteres full-page
+================================================================================

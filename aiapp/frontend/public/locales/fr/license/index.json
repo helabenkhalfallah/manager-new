@@ -1,0 +1,19 @@
+{
+  "dashboard": {
+    "title": "Licences",
+    "description": "Gérez vos licences logicielles OVHcloud"
+  },
+  "tabs": {
+    "general": "Général",
+    "tasks": "Tâches"
+  },
+  "types": {
+    "windows": "Windows",
+    "cpanel": "cPanel",
+    "plesk": "Plesk",
+    "sqlserver": "SQL Server",
+    "virtuozzo": "Virtuozzo",
+    "directadmin": "DirectAdmin",
+    "cloudlinux": "CloudLinux"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "SQL Server License",
+  "description": "Manage your SQL Server license.",
+  "loading": "Loading...",
+  "fields": {
+    "version": "SQL Server version",
+    "edition": "Edition",
+    "cores": "Cores"
+  },
+  "tabs": {
+    "general": "Information"
+  },
+  "editions": {
+    "standard": "Standard",
+    "enterprise": "Enterprise",
+    "web": "Web"
+  },
+  "orderModal": {
+    "title": "Order SQL Server License",
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version",
+      "edition": "Edition"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "submit": "Order"
+  },
+  "historique": {
+    "title": "License History",
+    "empty": "No history",
+    "columns": {
+      "id": "ID",
+      "action": "Action",
+      "status": "Status",
+      "date": "Date",
+      "details": "Details"
+    }
+  },
+  "order": {
+    "title": "Order SQL Server License",
+    "description": "Get a SQL Server license for your server.",
+    "durations": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "ipRequired": "IP address is required",
+      "invalidIp": "Invalid IP address",
+      "ipInvalid": "Invalid IP address"
+    },
+    "fields": {
+      "ip": "IP Address",
+      "version": "Version"
+    },
+    "hints": {
+      "ip": "Enter the server IP address"
+    },
+    "confirm": {
+      "title": "Confirm order",
+      "price": "Price",
+      "legal": "By confirming, you agree to our terms of service."
+    },
+    "actions": {
+      "getPrice": "Get price",
+      "confirm": "Confirm order"
+    }
+  }
+}

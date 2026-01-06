@@ -1,0 +1,42 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.identities.modal-create-sso.svg
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE DES SPECS
+================================================================================
+
+1. VIEWBOX
+   Attendu: viewBox="0 0 1440 900"
+   Trouve:  viewBox="0 0 1440 900"
+   Status:  OK
+
+2. NAV1 - HEADER
+   Attendu: height=50px, y=0, fill=#000E9C
+   Trouve:  height=50px (ligne 24: <rect width="1440" height="50" class="bg-header"/>)
+   Status:  OK
+
+3. NAV2 - SOUS-HEADER
+   Attendu: y=50, height=40px
+   Trouve:  y=50, height=40px (lignes 29-30)
+   Status:  OK
+
+4. STRUCTURE
+   Type: Modal de configuration SSO sur page complete
+   Modal overlay: Present
+   Modal dimensions: 700x560
+
+================================================================================
+STRUCTURE CONFORME
+================================================================================
+- NAV1: 50px header bleu OVH
+- NAV2: 40px sous-header blanc y=50
+- Modal overlay sur structure page conforme
+- Formulaire de configuration SSO bien structure
+
+================================================================================

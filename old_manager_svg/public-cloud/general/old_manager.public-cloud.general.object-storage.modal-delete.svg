@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <g transform="translate(420, 250)" class="modal-shadow">
+    <rect x="0" y="0" width="600" height="380" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="380" rx="8" class="border"/>
+
+    <rect x="0" y="0" width="600" height="60" rx="8" fill="#FEF3C7"/>
+    <rect x="0" y="52" width="600" height="8" fill="#FEF3C7"/>
+    <circle cx="35" cy="30" r="16" fill="#D97706"/>
+    <text x="35" y="36" class="text-white" font-size="16" text-anchor="middle" font-weight="600">!</text>
+    <text x="65" y="37" class="text-warning" font-size="16" font-weight="600">Supprimer le conteneur</text>
+
+    <g transform="translate(555, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">x</text>
+    </g>
+
+    <g transform="translate(25, 85)">
+      <text x="0" y="0" class="text-dark" font-size="14">Etes-vous sur de vouloir supprimer le conteneur</text>
+      <text x="0" y="25" class="text-dark" font-size="14" font-weight="600">my-bucket-prod</text>
+      <text x="110" y="25" class="text-dark" font-size="14">?</text>
+
+      <text x="0" y="65" class="text-muted" font-size="13">Cette action est irreversible. Tous les objets stockes dans ce conteneur</text>
+      <text x="0" y="85" class="text-muted" font-size="13">seront definitivement supprimes.</text>
+
+      <rect x="0" y="115" width="550" height="70" rx="6" fill="#FEE2E2"/>
+      <text x="20" y="140" fill="#DC2626" font-size="12" font-family="Source Sans Pro">Attention :</text>
+      <text x="20" y="160" fill="#DC2626" font-size="12" font-family="Source Sans Pro">• 1,254 objets seront supprimes</text>
+      <text x="20" y="178" fill="#DC2626" font-size="12" font-family="Source Sans Pro">• 45.2 GiB de donnees seront perdus</text>
+    </g>
+
+    <g transform="translate(25, 315)">
+      <rect x="0" y="0" width="120" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="27" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+      <rect x="430" y="0" width="120" height="42" rx="4" fill="#DC2626"/>
+      <text x="490" y="27" class="text-white" font-size="13" text-anchor="middle">Supprimer</text>
+    </g>
+  </g>
+</svg>

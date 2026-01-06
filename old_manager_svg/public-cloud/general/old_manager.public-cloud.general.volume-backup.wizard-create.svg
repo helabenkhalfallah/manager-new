@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 - Sous-header -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-primary" font-size="14" font-weight="600">Storage</text>
+  <rect x="115" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <!-- LEFT PANEL -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+      <rect x="12" y="12" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="34" class="text-muted" font-size="12">🔍 Rechercher...</text>
+      <text x="12" y="70" class="text-muted" font-size="11" font-weight="600">STORAGE</text>
+      <rect x="0" y="85" width="280" height="36" fill="#E8F0FE"/>
+      <text x="12" y="108" class="text-primary" font-size="13">Volume Backup</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <!-- RIGHT PANEL -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 20)">
+        <!-- Header -->
+        <text x="0" y="0" class="text-dark" font-size="18" font-weight="600">Créer un backup de volume</text>
+
+        <!-- Guides button -->
+        <rect x="950" y="-12" width="100" height="32" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+        <text x="1000" y="8" class="text-primary" font-size="12" text-anchor="middle">Guides ▾</text>
+
+        <!-- Description -->
+        <text x="0" y="40" class="text-muted" font-size="13">Créez une sauvegarde de vos volumes Block Storage.</text>
+
+        <!-- Step 1: Select volume -->
+        <g transform="translate(0, 70)">
+          <text x="0" y="0" class="text-dark" font-size="15" font-weight="600">1. Sélectionner un volume à sauvegarder</text>
+
+          <text x="0" y="35" class="text-dark" font-size="13">Volume</text>
+          <rect x="0" y="45" width="400" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="15" y="70" class="text-dark" font-size="13">vol-database (GRA11)</text>
+          <text x="370" y="70" class="text-muted" font-size="12">▾</text>
+        </g>
+
+        <!-- Step 2: Select backup type -->
+        <g transform="translate(0, 175)">
+          <text x="0" y="0" class="text-dark" font-size="15" font-weight="600">2. Sélectionner le type de backup</text>
+
+          <text x="0" y="30" class="text-primary" font-size="12">En savoir plus sur les tarifs →</text>
+
+          <!-- Option cards -->
+          <g transform="translate(0, 50)">
+            <!-- Standard option (selected) -->
+            <rect x="0" y="0" width="280" height="120" rx="6" fill="#FFFFFF" stroke="#0050D7" stroke-width="2"/>
+            <text x="140" y="30" class="text-dark" font-size="14" font-weight="600" text-anchor="middle">Standard</text>
+            <text x="140" y="55" class="text-muted" font-size="11" text-anchor="middle">Sauvegarde standard</text>
+            <text x="140" y="75" class="text-muted" font-size="11" text-anchor="middle">pour restauration rapide</text>
+            <line x1="20" y1="90" x2="260" y2="90" class="divider"/>
+            <text x="140" y="110" class="text-dark" font-size="12" text-anchor="middle">0.01 €/Go/mois</text>
+
+            <!-- Archive option -->
+            <rect x="300" y="0" width="280" height="120" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+            <text x="440" y="30" class="text-dark" font-size="14" font-weight="600" text-anchor="middle">Archive</text>
+            <text x="440" y="55" class="text-muted" font-size="11" text-anchor="middle">Sauvegarde longue durée</text>
+            <text x="440" y="75" class="text-muted" font-size="11" text-anchor="middle">à coût réduit</text>
+            <line x1="320" y1="90" x2="560" y2="90" class="divider"/>
+            <text x="440" y="110" class="text-dark" font-size="12" text-anchor="middle">0.002 €/Go/mois</text>
+          </g>
+        </g>
+
+        <!-- Step 3: Name -->
+        <g transform="translate(0, 380)">
+          <text x="0" y="0" class="text-dark" font-size="15" font-weight="600">3. Nommer le backup</text>
+
+          <text x="0" y="35" class="text-dark" font-size="13">Nom du backup</text>
+          <rect x="0" y="45" width="400" height="40" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="15" y="70" class="text-dark" font-size="13">backup-vol-database-20260105</text>
+        </g>
+
+        <!-- Create button -->
+        <g transform="translate(0, 480)">
+          <rect x="0" y="0" width="180" height="44" rx="4" class="bg-primary"/>
+          <text x="90" y="28" class="text-white" font-size="14" text-anchor="middle">Créer le backup</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

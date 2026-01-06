@@ -1,0 +1,35 @@
+{
+  "title": "My Identity",
+  "description": "Manage your personal information and account preferences.",
+  "sections": {
+    "identity": "Identity",
+    "address": "Address",
+    "preferences": "Preferences"
+  },
+  "fields": {
+    "nichandle": "Customer ID",
+    "email": "Email",
+    "firstname": "First name",
+    "name": "Last name",
+    "phone": "Phone",
+    "address": "Address",
+    "city": "City",
+    "zip": "Postal code",
+    "country": "Country",
+    "language": "Language"
+  },
+  "hints": {
+    "nichandleDisabled": "Customer ID cannot be changed.",
+    "emailDisabled": "To change your email, use the email change procedure.",
+    "countryDisabled": "Country cannot be changed after account creation.",
+    "languageDisabled": "Language will be applied after logout."
+  },
+  "buttons": {
+    "save": "Save",
+    "saving": "Saving...",
+    "reset": "Reset"
+  },
+  "errors": {
+    "updateFailed": "Update failed"
+  }
+}

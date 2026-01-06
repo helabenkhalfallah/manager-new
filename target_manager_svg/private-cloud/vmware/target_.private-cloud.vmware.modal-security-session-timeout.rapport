@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-security-session-timeout.svg
+Type: Full Page with Modal (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Modal overlay: rgba(0,0,0,0.5)
+[OK] Modal: 600x320, centree
+[OK] Stepper 2 etapes
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page avec modal superpose
+- Modal "Modifier le delai d'expiration d'une session"
+- Etape 1/2
+- Checkbox: La session n'expire jamais
+- Input numerique: 30 minutes
+- Info valeur actuelle
+- Boutons Annuler / Suivant
+
+================================================================================

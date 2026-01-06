@@ -1,0 +1,32 @@
+{
+  "title": "SSH Keys",
+  "description": "Manage your SSH keys.",
+  "loading": "Loading...",
+  "empty": "No SSH keys",
+  "add": "Add an SSH key",
+  "columns": {
+    "name": "Name",
+    "fingerprint": "Fingerprint",
+    "regions": "Regions",
+    "actions": "Actions"
+  },
+  "actions": {
+    "delete": "Delete",
+    "copy": "Copy"
+  },
+  "modal": {
+    "add": {
+      "title": "Add an SSH key",
+      "name": "Key name",
+      "publicKey": "Public key",
+      "publicKeyHint": "Paste your SSH public key (ssh-rsa ...)",
+      "regions": "Regions",
+      "allRegions": "All regions",
+      "submit": "Add"
+    },
+    "delete": {
+      "title": "Delete SSH key",
+      "confirm": "Do you really want to delete this SSH key?"
+    }
+  }
+}

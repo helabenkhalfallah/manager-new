@@ -1,0 +1,121 @@
+{
+  "title": "Clés API",
+  "description": "Gérez vos clés API et tokens.",
+  "loading": "Chargement des clés...",
+  "empty": "Aucune clé API",
+  "create": "Créer une clé API",
+  "columns": {
+    "name": "Nom",
+    "applicationId": "Application ID",
+    "createdAt": "Date de création",
+    "expiration": "Expiration",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "expired": "Expirée",
+    "revoked": "Révoquée"
+  },
+  "actions": {
+    "view": "Voir",
+    "revoke": "Révoquer",
+    "delete": "Supprimer",
+    "regenerate": "Régénérer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer une clé API",
+      "name": "Nom de la clé",
+      "description": "Description",
+      "expiration": "Durée de validité",
+      "permissions": "Permissions",
+      "submit": "Créer"
+    },
+    "revoke": {
+      "title": "Révoquer la clé",
+      "confirm": "Voulez-vous vraiment révoquer cette clé ?",
+      "warning": "Cette action est irréversible."
+    },
+    "delete": {
+      "title": "Supprimer la clé",
+      "confirm": "Voulez-vous vraiment supprimer cette clé ?"
+    }
+  },
+  "errors": {
+    "loadFailed": "Erreur lors du chargement des clés",
+    "createFailed": "Erreur lors de la création de la clé"
+  },
+  "nav3": {
+    "kms": "Gestion des clés",
+    "hsm": "HSM"
+  },
+  "kms": {
+    "title": "Key Management Service",
+    "description": "Gérer les clés de chiffrement",
+    "selectService": "Sélectionnez un service",
+    "createKey": "Créer une clé",
+    "noKeys": "Aucune clé de chiffrement",
+    "keyName": "Nom de la clé",
+    "keyType": "Type de clé",
+    "keySize": "Taille de clé",
+    "keyState": "État",
+    "keyCreated": "Créée le",
+    "keyActions": "Actions",
+    "rotate": "Rotation de clé",
+    "selectKeyFirst": "Sélectionnez d'abord une clé",
+    "permissions": "Permissions",
+    "addPermission": "Ajouter une permission",
+    "noPermissions": "Aucune permission configurée",
+    "permissionsHint": "Configurez les permissions d'accès pour cette clé",
+    "grantedAt": "Accordée le",
+    "versions": "Versions de clé",
+    "rotateKey": "Rotation de clé",
+    "noVersions": "Aucune version",
+    "current": "Actuelle",
+    "createdAt": "Créée le",
+    "activate": "Activer",
+    "deactivate": "Désactiver"
+  },
+  "hsm": {
+    "title": "Hardware Security Module",
+    "description": "Gérer les appareils HSM",
+    "selectHsmFirst": "Sélectionnez d'abord un HSM",
+    "partitions": "Partitions",
+    "createPartition": "Créer une partition",
+    "noPartitions": "Aucune partition",
+    "serial": "Numéro de série",
+    "slotsUsage": "Utilisation des slots",
+    "users": "Utilisateurs",
+    "addUser": "Ajouter un utilisateur",
+    "noUsers": "Aucun utilisateur",
+    "userName": "Nom d'utilisateur",
+    "userRole": "Rôle",
+    "userPartitions": "Partitions",
+    "lastLogin": "Dernière connexion",
+    "activity": "Activité",
+    "loginEvents": "Événements de connexion",
+    "keyOperations": "Opérations de clé",
+    "partitionEvents": "Événements de partition",
+    "configEvents": "Événements de configuration",
+    "noActivity": "Aucune activité récente"
+  },
+  "tabs": {
+    "general": "Vue d'ensemble",
+    "versions": "Versions",
+    "permissions": "Permissions",
+    "partitions": "Partitions",
+    "users": "Utilisateurs",
+    "activity": "Activité"
+  },
+  "common": {
+    "all": "Tous",
+    "refresh": "Actualiser",
+    "loading": "Chargement...",
+    "view": "Voir",
+    "manage": "Gérer",
+    "actions": "Actions",
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  }
+}

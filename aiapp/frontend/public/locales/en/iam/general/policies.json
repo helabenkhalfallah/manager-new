@@ -1,0 +1,49 @@
+{
+  "title": "Policies",
+  "description": "Manage IAM access policies",
+  "loading": "Loading...",
+  "errors": {
+    "notAuthenticated": "Authentication required",
+    "loadError": "Error loading"
+  },
+  "count": "{{count}} policy(ies)",
+  "createButton": "Create policy",
+  "empty": {
+    "title": "No policies",
+    "description": "Create your first access policy"
+  },
+  "columns": {
+    "name": "Name",
+    "description": "Description",
+    "identities": "Identities",
+    "resources": "Resources",
+    "createdAt": "Creation date",
+    "actions": "Actions"
+  },
+  "common": {
+    "readOnly": "Read only"
+  },
+  "field": {
+    "name": "Name",
+    "description": "Description",
+    "permissions": "Permissions",
+    "resources": "Resources",
+    "identities": "Identities",
+    "createdAt": "Creation date",
+    "updatedAt": "Last modified"
+  },
+  "permission": {
+    "allow": "Allow",
+    "deny": "Deny"
+  },
+  "action": {
+    "add": "Create policy",
+    "edit": "Edit",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "viewJson": "View JSON"
+  },
+  "confirm": {
+    "delete": "Do you really want to delete this policy?"
+  }
+}

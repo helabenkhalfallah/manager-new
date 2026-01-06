@@ -1,0 +1,61 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-record-DMARC.svg
+Route:   /web-cloud/domain/{domainName}/zone/add/DMARC
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG               | Source API                  |
+|---------------------------|-----------------------------|
+| exemple.com               | /domain/zone → zoneName     |
+| _dmarc                    | Préfixe fixe                |
+| quarantine                | Sélection user       |
+| dmarc-reports@...         | Input user           |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Add une entrée DNS - DMARC" + badge DMARC (fond OVH bleu)
+2. CONTENT
+   - Sous-domain (_dmarc) + suffixe
+   - TTL
+   - Version (DMARC1 fixe)
+   - Politique (p): none/quarantine/reject
+   - Pourcentage (pct): 0-100
+   - URI de rapport agrégé (rua)
+   - Politique sous-domains (sp)
+   - Alinement SPF (aspf): relaxed/strict
+3. FOOTER - Boutons Cancel / Add l'entrée
+
+# MODAL TYPE
+- Type: Formulaire DMARC
+- Dimensions: 700x580px
+- Header: Fond OVH bleu (#000E9C)
+- Badge: Orange pour type DMARC
+
+# CHAMPS DMARC
+| Champ | Tag | Type | Description |
+|-------|-----|------|-------------|
+| Sous-domain | - | text | Toujours _dmarc |
+| TTL | - | number | Durée de cache |
+| Version | v | fixed | DMARC1 |
+| Politique | p | select | none/quarantine/reject |
+| Pourcentage | pct | number | 0-100 (%) |
+| Rapport URI | rua | text | mailto:... |
+| Sous-dom policy | sp | select | Optionnel |
+| Alinement SPF | aspf | radio | r (relaxed) / s (strict) |
+
+# POLITIQUES DMARC
+| Valeur | Description |
+|--------|-------------|
+| none | Surveillance uniquement |
+| quarantine | Marquer comme spam |
+| reject | Rejeter le message |
+
+# API ENDPOINTS
+POST /domain/zone/{zone}/record - Create enregistrement TXT (DMARC)
+POST /domain/zone/{zone}/refresh - Rafraîchir zone
+
+================================================================================

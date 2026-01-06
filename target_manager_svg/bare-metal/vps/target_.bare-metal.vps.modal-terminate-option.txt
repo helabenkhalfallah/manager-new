@@ -1,0 +1,55 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-terminate-option.svg
+Route:   /bare-metal/vps/{serviceName}/options (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| February 15, 2026        | Calculated: end of current billing period     |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+Terminate automated snapshot option subscription.
+
+1. Header with red accent bar: "Terminate Automated Snapshot Option"
+2. Close button (×)
+3. Body:
+   - Termination date
+   - Warning about irreversibility
+   - Info about data deletion
+4. Footer: Cancel + Confirm (danger) buttons
+
+# MODAL TYPE
+
+Danger confirmation with red accent and warning.
+
+# TERMINATION BEHAVIOR
+
+- Option terminated at end of billing period
+- Existing snapshots deleted on termination date
+- No refund for remaining period
+- Action cannot be undone
+
+# WARNING MESSAGE
+
+"Warning: This action is irreversible.
+Existing snapshots will be permanently deleted on the termination date."
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Click Confirm → Schedule option termination
+
+# API ENDPOINTS
+
+DELETE /vps/{serviceName}/option/automatedBackup
+  → Terminate automated backup option
+  Note: Takes effect at end of billing period
+
+================================================================================

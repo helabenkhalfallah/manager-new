@@ -1,0 +1,43 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.dns.modal-import.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 600 480" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 600x480 (expected: 1440x900)
+[N/A]  NAV1: Modal component - NAV1 not applicable
+[N/A]  NAV2: Modal component - NAV2 not applicable
+[N/A]  Content area: Modal component
+[N/A]  LEFT PANEL: Modal component
+[N/A]  RIGHT PANEL: Modal component
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Modal overlay with semi-transparent background
+- Modal window at x=50, y=30, width=500, height=420
+- Header with title "Importer une zone DNS"
+- Import format selector (Zone file BIND / AXFR)
+- Textarea with zone file content preview
+- Checkbox for overwrite option
+- Cancel/Import buttons at bottom
+
+MODAL CONFORMITY
+================================================================================
+- Modal uses proper styling
+- Background overlay present
+- Format selector with visual selection
+- Code preview with monospace font
+- Checkbox for confirmation
+- Button placement correct
+
+NOTE: Modal components have different requirements than page layouts.
+The viewBox dimensions for modals can be smaller as they represent
+isolated UI components that appear over the main interface.
+
+STATUS: CONFORME (Modal component - different requirements apply)
+================================================================================

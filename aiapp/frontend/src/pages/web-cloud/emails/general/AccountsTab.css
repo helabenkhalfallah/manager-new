@@ -1,0 +1,7 @@
+/* ============================================================
+   WEB-CLOUD EMAILS GENERAL ACCOUNTSTAB - Tab styles
+   ============================================================ */
+
+.accounts-tab { padding: 0; }
+.accounts-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.accounts-tab .info-text { color: #666; }

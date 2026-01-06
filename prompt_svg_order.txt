@@ -1,0 +1,207 @@
+# PROMPT: Reorganisation des fichiers SVG dans old_manager_svg
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+
+## OBJECTIF
+Reorganiser tous les fichiers SVG et TXT dans `old_manager_svg/` selon la structure NAV1/NAV2 du new_manager.
+
+---
+
+## MODE D'EXECUTION
+
+**AUTONOME ET PROGRESSIF** : Ce processus s'execute par lots de 5 fichiers sans intervention humaine.
+- Traiter un lot, puis passer automatiquement au suivant
+- Ne jamais attendre de confirmation entre les lots
+- Continuer jusqu'a epuisement de tous les lots
+- Duree estimee : plusieurs heures
+
+---
+
+## PHASE 0 : PREPARATION - Structure cible
+
+Generer la liste des NAV1/NAV2 valides depuis le new_manager :
+
+```bash
+find /home/ubuntu/aiapp/frontend/src/pages/ -type d | sed "s/.*pages\///" | grep -v "^$"
+```
+
+**Action** : Ecrire le resultat dans `action-svg/todo/order-target.txt`
+
+Cette liste definit les repertoires cibles valides : `old_manager_svg/NAV1/NAV2/`
+
+---
+
+## PHASE 1 : INVENTAIRE - Liste des fichiers a traiter
+
+### 1.1 Inventaire complet (tous types de fichiers)
+
+```bash
+# Lister les bases uniques (sans extension) pour tous les types de fichiers
+find /home/ubuntu/old_manager_svg -type f \( -name "*.svg" -o -name "*.txt" -o -name "*.json" -o -name "*.ss" \) | \
+  sed 's/\.[^.]*$//' | sort -u > /home/ubuntu/action-svg/todo/order-bases.txt
+```
+
+**Action** : Ecrire dans `action-svg/todo/order-bases.txt`
+
+### 1.2 Detection des fichiers orphelins
+
+Pour chaque base, verifier si le .svg existe :
+
+```bash
+while read base; do
+  if [ ! -f "${base}.svg" ]; then
+    echo "$base" >> /home/ubuntu/action-svg/todo/order-orphans.txt
+  else
+    echo "$base" >> /home/ubuntu/action-svg/todo/order-todo.txt
+  fi
+done < /home/ubuntu/action-svg/todo/order-bases.txt
+```
+
+**Fichiers generes :**
+- `order-todo.txt` : bases avec .svg (traitement normal)
+- `order-orphans.txt` : bases SANS .svg (fichiers orphelins a deplacer vers other/)
+
+### 1.3 Traitement des orphelins
+
+Pour chaque base dans order-orphans.txt, deplacer TOUS les fichiers associes vers other/ :
+
+```bash
+while read base; do
+  nav1=$(echo "$base" | sed 's|.*/old_manager_svg/||' | cut -d'/' -f1)
+  mkdir -p /home/ubuntu/old_manager_svg/${nav1}/other/
+  for ext in txt json ss; do
+    [ -f "${base}.${ext}" ] && mv "${base}.${ext}" /home/ubuntu/old_manager_svg/${nav1}/other/
+  done
+done < /home/ubuntu/action-svg/todo/order-orphans.txt
+```
+
+### 1.4 Decouper en lots de 5 bases
+
+   - `action-svg/todo/order-lot-001.txt`
+   - `action-svg/todo/order-lot-002.txt`
+   - `action-svg/todo/order-lot-003.txt`
+   - ... etc
+
+Chaque fichier lot contient exactement 5 bases (ou moins pour le dernier lot).
+Les fichiers associes (.svg, .txt, .json, .ss) sont deplaces ensemble automatiquement.
+
+---
+
+## PHASE 2 : TRAITEMENT - Execution par lots
+
+### Boucle principale (AUTOMATIQUE, SANS INTERVENTION)
+
+Pour chaque fichier `action-svg/todo/order-lot-XXX.txt` existant :
+
+#### Etape A : Analyse et decision (par le LLM, PAS de script)
+
+Pour chaque fichier du lot, analyser :
+- Le nom du fichier (ex: `dashboard-hosting.svg`)
+- Le repertoire actuel (ex: `old_manager_svg/web/`)
+- Determiner le NAV1/NAV2 correct selon `order-target.txt`
+
+**Decision** : Le fichier doit-il etre deplace vers `old_manager_svg/NAV1/NAV2/` ?
+
+#### Etape B : Fichiers non determines ou speciaux
+
+Deplacer vers `old_manager_svg/NAV1/other/` ou `old_manager_svg/other/` :
+- Fichiers dont le NAV2 ne peut etre determine
+- Fichiers se terminant par `~1~` ou `~2~` (doublons)
+
+#### Etape C : Corrections de nommage
+
+Corriger les incoherences detectees dans les noms de fichiers :
+- Fautes de frappe evidentes
+- Conventions de nommage non respectees
+
+#### Etape D : Deplacements
+
+**IMPORTANT** : Toujours deplacer TOUS les fichiers associes ensemble :
+- `fichier.svg`
+- `fichier.txt` (s'il existe)
+- `fichier.json` (s'il existe)
+- `fichier.ss` (s'il existe)
+
+```bash
+# Exemple de deplacement
+mv old_manager_svg/ancien/fichier.svg old_manager_svg/NAV1/NAV2/fichier.svg
+mv old_manager_svg/ancien/fichier.txt old_manager_svg/NAV1/NAV2/fichier.txt 2>/dev/null || true
+mv old_manager_svg/ancien/fichier.json old_manager_svg/NAV1/NAV2/fichier.json 2>/dev/null || true
+mv old_manager_svg/ancien/fichier.ss old_manager_svg/NAV1/NAV2/fichier.ss 2>/dev/null || true
+```
+
+#### Etape E : Fin du lot
+
+1. Supprimer le fichier lot traite :
+```bash
+rm action-svg/todo/order-lot-XXX.txt
+```
+
+2. **PASSER AUTOMATIQUEMENT AU LOT SUIVANT** (pas d'attente)
+
+---
+
+## PHASE 3 : FINALISATION - Verification et nettoyage
+
+1. Generer la liste finale :
+```bash
+find /home/ubuntu/old_manager_svg -name "*.svg" -type f
+```
+**Action** : Ecrire dans `action-svg/todo/order-done.txt`
+
+2. Analyser les fichiers restants mal places (s'il y en a)
+
+3. Supprimer les repertoires VIDES uniquement :
+```bash
+find /home/ubuntu/old_manager_svg -type d -empty -delete
+```
+
+**ATTENTION** : Ne JAMAIS supprimer de fichiers, uniquement les repertoires vides.
+
+4. Annoncer la fin du processus avec un resume :
+   - Nombre de fichiers traites
+   - Nombre de fichiers deplaces
+   - Nombre de fichiers non determines
+   - Liste des repertoires supprimes (vides)
+
+---
+
+## REGLES CRITIQUES
+
+| Regle | Description |
+|-------|-------------|
+| **AUTONOMIE** | Executer tous les lots sans attendre de confirmation |
+| **PROGRESSIF** | Traiter 5 fichiers par lot, puis enchainer |
+| **GROUPE FICHIERS** | Toujours deplacer .svg + .txt + .json + .ss ensemble |
+| **LLM DECIDE** | Pas de script bash/python pour la decision de destination |
+| **ZERO SUPPRESSION** | Ne jamais supprimer de fichiers, seulement les dossiers vides |
+| **DOUBLONS** | Fichiers ~1~ ~2~ vont dans /other/ |
+
+---
+
+## ARBORESCENCE TODO
+
+```
+action-svg/
+└── todo/
+    ├── order-target.txt      # Liste NAV1/NAV2 valides (Phase 0)
+    ├── order-bases.txt       # Toutes les bases uniques (svg+txt+json+ss)
+    ├── order-todo.txt        # Bases avec .svg (traitement normal)
+    ├── order-orphans.txt     # Bases SANS .svg (fichiers orphelins)
+    ├── order-lot-001.txt     # Lot 1 (5 bases) - supprime apres traitement
+    ├── order-lot-002.txt     # Lot 2 (5 bases) - supprime apres traitement
+    ├── ...
+    └── order-done.txt        # Liste finale (Phase 3)
+```
+
+---
+
+## DEMARRAGE
+
+Commencer par la Phase 0, puis enchainer automatiquement toutes les phases jusqu'a la fin.

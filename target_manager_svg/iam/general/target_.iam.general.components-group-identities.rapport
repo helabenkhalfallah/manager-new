@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.iam.components.group-identities.svg
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+CRITERES VERIFIES
+================================================================================
+
+| Critere                  | Attendu           | Trouve            | Status |
+|--------------------------|-------------------|-------------------|--------|
+| viewBox                  | 0 0 1440 900      | 0 0 1440 900      | OK     |
+| NAV1 height              | 50px              | 50px              | OK     |
+| NAV1 background          | #000E9C           | #000E9C           | OK     |
+| NAV2 y position          | 50                | 50                | OK     |
+| NAV2 height              | 40px              | 40px              | OK     |
+| LEFT PANEL x             | 24                | 24                | OK     |
+| LEFT PANEL width         | 280               | 280               | OK     |
+| RIGHT PANEL x            | 320               | 320               | OK     |
+| RIGHT PANEL width        | 1096              | 1096              | OK     |
+| Content y                | 105               | 105               | OK     |
+
+================================================================================
+NOTES
+================================================================================
+
+Structure entierement conforme au format target:
+- NAV1 header 50px avec bg #000E9C
+- NAV2 a y=50, height 40px
+- LEFT PANEL a x=24, width=280
+- RIGHT PANEL a x=320, width=1096
+- Content debute a y=105
+
+Type: Page complete conforme avec LEFT/RIGHT panels
+
+================================================================================

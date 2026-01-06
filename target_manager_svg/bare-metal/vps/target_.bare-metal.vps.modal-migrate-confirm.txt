@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-migrate-confirm.svg
+Route:   /bare-metal/vps/{serviceName}/migrate (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+# MODAL STRUCTURE
+
+Migration confirmation with safety prompt.
+
+1. Info header (blue background)
+2. Title: "VPS Migration"
+3. Warning banner (downtime notice)
+4. Confirmation input (type "MIGRATE")
+5. Footer: Cancel + Confirm buttons
+
+# MODAL TYPE
+
+High-impact confirmation:
+- Info-style header indicates important action
+- Warning about service unavailability
+- Text confirmation required for safety
+
+# FORM FIELDS
+
+| Field       | Type  | Required | Validation          |
+|-------------|-------|----------|---------------------|
+| Confirm text| Input | Yes      | Must equal "MIGRATE"|
+
+# WARNING MESSAGE
+
+"This operation will take 30 minutes to several hours depending
+on your VPS volume. The service will be unavailable during this time."
+
+# INTERACTIONS
+
+- Click × or Cancel → Close without action
+- Type confirmation text → Enable Confirm button
+- Click Confirm → Start migration process
+
+# API ENDPOINTS
+
+POST /vps/{serviceName}/migrate
+  → Initiate VPS migration to new range
+  Response: Task ID for tracking
+
+================================================================================

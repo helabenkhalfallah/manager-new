@@ -1,0 +1,70 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.network-security.modal-attack-detail.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+1. VIEWBOX
+   Expected: viewBox="0 0 1440 900" (full page) or modal dimensions
+   Actual:   viewBox="0 0 700 500"
+   Status:   [N/A] Modal component - uses custom dimensions
+
+2. MODAL TYPE
+   This is a MODAL component (attack detail dialog).
+   Modal dimensions: 700x500px
+   Status:   [MODAL] Layout checks not applicable
+
+3. MODAL STRUCTURE
+   - Overlay: Present (black with 0.5 opacity)
+   - Modal container: Present (600x440 at x=50, y=30)
+   - Header: Present (warning style #FEF3C7)
+   - Status badge: Present ("En cours" in warning style)
+   - Close button: Present (x mark)
+   - Content area: Present with attack details
+   - Action button: Present (Fermer)
+   Status:   [PASS] Modal structure is correct
+
+4. DESIGN TOKENS
+   - Warning header: #FEF3C7 [PASS]
+   - Warning text: #92400E [PASS]
+   - Warning border: #F59E0B [PASS]
+   - Primary button: #0050D7 [PASS]
+   - Danger text: #DC2626 [PASS]
+   - Success background: #DCFCE7 [PASS]
+   - Success text: #166534 [PASS]
+   - Body text: #1F2937 [PASS]
+   - Muted text: #6B7280 [PASS]
+   Status:   [PASS] Design tokens are correct
+
+5. CONTENT ELEMENTS
+   - Attack target IP
+   - Attack type (UDP Flood)
+   - Start time
+   - Duration (ongoing indicator)
+   - Maximum volume (highlighted in danger color)
+   - Packets per second
+   - Mitigation section with status
+   - Traffic blocked percentage
+   - Scrubbing center location
+   Status:   [PASS] Content properly structured
+
+================================================================================
+SUMMARY
+================================================================================
+Component Type: Modal Dialog (Information)
+Purpose: DDoS Attack Detail View
+
+CONFORMITY: COMPLIANT (Modal Component)
+
+NOTES:
+- This is a modal overlay component for attack details
+- Standard page layout checks (NAV1, NAV2, panels) do not apply
+- Modal follows OVH design system for information dialogs
+- Uses warning color scheme for ongoing attack
+- Comprehensive attack information display
+- Mitigation status clearly shown
+================================================================================

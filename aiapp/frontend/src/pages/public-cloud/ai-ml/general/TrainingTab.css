@@ -1,0 +1,20 @@
+/* PUBLIC-CLOUD / AI-ML / TRAINING - Styles */
+.training-tab { padding: 0; }
+.training-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.training-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.btn-create-job { background: #0050d7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+.jobs-list { display: flex; flex-direction: column; gap: 12px; }
+.job-item { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; }
+.job-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.job-name { font-weight: 600; font-size: 15px; }
+.job-status { padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.job-status.RUNNING { background: #cce5ff; color: #004085; }
+.job-status.QUEUED { background: #fff3cd; color: #856404; }
+.job-status.SUCCEEDED { background: #d4edda; color: #155724; }
+.job-status.FAILED { background: #f8d7da; color: #721c24; }
+.job-status.CANCELLED { background: #e0e0e0; color: #666; }
+.job-info { display: flex; gap: 16px; font-size: 13px; color: #666; margin-bottom: 8px; }
+.job-duration { font-size: 12px; color: #333; }
+.job-actions { display: flex; gap: 8px; }
+.btn-job-action { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.btn-job-delete { background: #f8d7da; color: #721c24; }

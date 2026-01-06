@@ -1,0 +1,54 @@
+# Cahier des Charges : public-cloud/rancher - Modal Générer Accès
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Générer mes accès Rancher
+- **Type** : Modal affichage credentials
+- **Objectif** : Afficher les identifiants générés pour accéder à Rancher
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Modal blanche (700x500px)
+- Titre avec close
+- Message de succès
+- Credentials (username/password)
+- URL d'accès
+- Footer avec bouton
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur
+- **OdsMessage** : Succès (vert)
+- **OdsInput** : Champs readonly avec fond gris
+- **OdsClipboard** : Copie username/password/URL
+- **OdsButton** : Afficher/masquer mot de passe, Fermer (primary)
+
+## 4. HEADER
+"Générer mes accès Rancher" + bouton ×
+
+## 5. MESSAGE SUCCÈS
+Fond vert : "✓ Vos identifiants ont été générés avec succès. Conservez-les précieusement."
+
+## 6. CREDENTIALS
+
+### Nom d'User
+- **Label** : "Nom d'User"
+- **Valeur** : "admin"
+- **Action** : 📋 Copier
+
+### Mot de passe
+- **Label** : "Mot de passe"
+- **Valeur** : ••••••••••••••••••••••••••
+- **Actions** : 👁️ Afficher/masquer, 📋 Copier
+- **Warning** : "⚠️ Ce mot de passe ne sera plus affiché. Assurez-vous de le copier maintenant."
+
+### URL d'accès
+- **Label** : "URL d'accès"
+- **Valeur** : https://rancher-prod-01.rancher.ovh.net
+- **Type** : Lien cliquable
+
+## 7. BOUTONS
+- Fermer (primary)
+
+## 8. APIS & ENDPOINTS
+- POST /cloud/project/{projectId}/rancher/{rancherId}/credentials
+  - Génère les identifiants d'accès
+  - Retourne: { username, password, url }

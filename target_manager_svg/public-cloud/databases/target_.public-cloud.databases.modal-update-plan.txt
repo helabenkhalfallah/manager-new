@@ -1,0 +1,94 @@
+# Cahier des Charges : public-cloud/databases - Modal Edit le plan
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Edit le plan
+- **Type** : Modal sélection cards
+- **Objectif** : Changer le plan de service (Essential, Business, Enterprise)
+
+## 2. STRUCTURE MODAL
+- Overlay sombre avec fond page visible
+- Container blanc 900x770px
+- Header avec titre et bouton close
+- Description
+- 3 cartes de plans côte à côte
+- Info box bleue
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container large
+- **OdsCard** : 3 cartes de plans
+- **OdsBadge** : "Actuel", "Populaire"
+- **OdsMessage** : Info changement
+- **OdsButton** : Cancel, Changer de plan
+
+## 4. TITRE
+"Edit le plan"
+
+## 5. DESCRIPTION
+"Choisissez le plan qui correspond à vos besoins. Chaque plan offre différentes fonctionnalités et niveaux de service."
+
+## 6. CARTES DE PLANS
+
+### Essential (plan actuel)
+- Badge: "Actuel" (vert)
+- Titre: Essential
+- Sous-titre: Pour démarrer
+- Fonctionnalités:
+  - ✓ 1 nœud
+  - ✓ Backups manuelles
+  - ✓ De 4 à 60 Go RAM
+  - ✓ De 50 à 640 Go storage
+  - ✗ Network privé
+  - ✗ Haute disponibilité
+- Prix: À partir de **30,00 € HT/mois**
+
+### Business (sélectionné)
+- Badge: "Populaire" (bleu)
+- Titre: Business
+- Sous-titre: ✓ Sélectionné
+- Bordure: Bleue, fond bleu clair
+- Fonctionnalités:
+  - ✓ 2 nœuds (réplication)
+  - ✓ Backups auto + manuelles
+  - ✓ De 4 à 60 Go RAM
+  - ✓ De 50 à 640 Go storage
+  - ✓ Network privé (vRack)
+  - ✗ Haute disponibilité
+- Prix: À partir de **90,00 € HT/mois**
+
+### Enterprise
+- Titre: Enterprise
+- Sous-titre: Production critique
+- Fonctionnalités:
+  - ✓ 3 nœuds (HA)
+  - ✓ Backups auto + manuelles
+  - ✓ De 4 à 120 Go RAM
+  - ✓ De 50 à 1280 Go storage
+  - ✓ Network privé (vRack)
+  - ✓ Haute disponibilité
+- Prix: À partir de **180,00 € HT/mois**
+
+## 7. INFO BOX
+- Fond: Bleu clair (#E8F0FE)
+- Titre: "ℹ️ Changement de plan"
+- Points:
+  - "Le passage à un plan supérieur sera effectué sans interruption de service."
+  - "Vos données et configurations seront conservées."
+  - "Différence de prix estimée: +45,00 € HT/mois (prorata appliqué)"
+
+## 8. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Changer de plan | Primary bleu | Droite | PUT update plan |
+
+## 9. RÈGLES DE CHANGEMENT
+- Upgrade: Sans interruption
+- Downgrade: Possible sous conditions (nombre de nœuds, fonctionnalités utilisées)
+
+## 10. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/capabilities/plan
+  - Liste des plans disponibles
+- PUT /cloud/project/{projectId}/database/service/{serviceId}
+  - Body: { plan }
+  - Changer le plan

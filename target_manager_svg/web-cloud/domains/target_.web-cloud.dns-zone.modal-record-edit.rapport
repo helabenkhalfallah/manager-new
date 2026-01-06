@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-record-edit.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 600 450" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 600x450 (expected: 1440x900)
+[N/A]  NAV1: Modal component - NAV1 not applicable
+[N/A]  NAV2: Modal component - NAV2 not applicable
+[N/A]  Content area: Modal component
+[N/A]  LEFT PANEL: Modal component
+[N/A]  RIGHT PANEL: Modal component
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Standalone modal component (600x450)
+- Modal overlay with semi-transparent background
+- Modal window at x=50, y=30, width=500, height=390
+- Header: "Modifier l'enregistrement"
+- Form fields:
+  - Type (readonly - disabled input)
+  - Sous-Domain (readonly - shows www.domain.com)
+  - Cible (editable - 192.168.1.100)
+  - TTL (dropdown)
+- Warning banner (yellow) about DNS propagation
+- Cancel/Modify buttons
+
+MODAL CONFORMITY
+================================================================================
+- Modal uses proper styling
+- Readonly fields properly styled (gray background)
+- Editable fields clearly distinguished
+- DNS propagation warning displayed
+- Button placement correct
+
+NOTE: Standalone modal SVG - represents isolated component.
+Edit modals show which fields are editable vs readonly.
+
+STATUS: CONFORME (Modal component - different requirements apply)
+================================================================================

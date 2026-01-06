@@ -1,0 +1,55 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.record-DKIM.svg
+Type: Modal Dialog (overlay)
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY STATUS: PASS (Modal)
+
+CANVAS VERIFICATION:
+[OK] viewBox="0 0 1440 900" - Correct
+[OK] width="1440" height="900" - Correct
+
+MODAL STRUCTURE:
+[OK] Background overlay with rgba(0,0,0,0.4)
+[OK] Modal container with white background and shadow
+[OK] Modal header with OVH blue (#000E9C)
+[OK] Modal content area with form fields
+[OK] Modal footer with Cancel and primary action buttons
+
+MODAL SPECIFICATIONS:
+- Position: transform="translate(370, 75)"
+- Dimensions: 700px x 750px
+- Border radius: 8px
+- Header height: 50px
+
+DESIGN SYSTEM COMPLIANCE:
+[OK] Colors follow design tokens
+[OK] Typography uses Source Sans Pro
+[OK] Checkbox styling (checked and unchecked states)
+[OK] Radio button styling
+[OK] Input fields use correct styling
+[OK] Badge type indicator present (DKIM - indigo)
+
+CONTENT ELEMENTS:
+[OK] Subdomain input (selector._domainkey format)
+[OK] TTL field
+[OK] Version checkbox (DKIM1)
+[OK] Granularity field
+[OK] Hash algorithm checkboxes (SHA-1, SHA-256)
+[OK] Key algorithm checkbox (RSA)
+[OK] Notes field (optional)
+[OK] Public key textarea (base64 encoded)
+[OK] Revoke key option
+[OK] Service types radio buttons
+[OK] Testing mode radio buttons
+[OK] Strict mode radio buttons
+
+NOTE: This is a modal overlay, not a full page layout.
+NAV1/NAV2/LEFT PANEL/RIGHT PANEL checks are not applicable.
+
+================================================================================
+RESULT: PASS
+================================================================================

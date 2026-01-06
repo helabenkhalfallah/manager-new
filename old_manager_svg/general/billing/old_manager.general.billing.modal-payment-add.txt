@@ -1,0 +1,199 @@
+# Cahier des Charges : home/billing/modal-payment-add
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.home.billing.modal-payment-add.svg |
+| **NAV1** | home (Accueil) |
+| **NAV2** | billing |
+| **Type** | Modal formulaire multi-étapes |
+| **Description** | Modal pour ajouter un nouveau moyen de Payment |
+
+---
+
+## 2. MODAL
+
+### 2.1 Dimensions
+
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 700px |
+| Hauteur | 520px |
+| Position | Centrée (x: 370, y: 150) |
+| Border radius | 8px |
+| Background | #FFFFFF |
+
+### 2.2 Overlay
+
+| Propriété | Valeur |
+|-----------|--------|
+| Background | rgba(0, 0, 0, 0.5) |
+
+---
+
+## 3. HEADER
+
+| Propriété | Valeur |
+|-----------|--------|
+| Hauteur | 50px |
+| Background | #F9FAFB |
+| Border radius | 8px 8px 0 0 |
+| Titre | Ajouter un moyen de Payment |
+| Couleur titre | #1F2937 |
+| Font-size | 16px |
+| Font-weight | 600 |
+| Bouton fermeture | × |
+
+---
+
+## 4. SÉLECTION TYPE
+
+### 4.1 Label
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Type de moyen de Payment |
+| Font-size | 12px |
+
+### 4.2 Options
+
+| Option | Icône | Description | Largeur |
+|--------|-------|-------------|---------|
+| Carte bancaire | 💳 | Visa, Mastercard, CB | 200px |
+| Prélèvement SEPA | 🏦 | Compte bancaire | 200px |
+| PayPal | 💰 | Compte PayPal | 200px |
+
+### 4.3 Style option
+
+| État | Background | Border |
+|------|------------|--------|
+| Sélectionné | #E8F0FE | #0050D7 |
+| Non sélectionné | #FFFFFF | #E5E7EB |
+
+---
+
+## 5. FORMULAIRE CARTE BANCAIRE
+
+### 5.1 Champ Numéro de carte
+
+| Propriété | Valeur |
+|-----------|--------|
+| Label | Numéro de carte |
+| Type | Text input (masked) |
+| Dimensions | 660×40px |
+| Placeholder | 1234 5678 9012 3456 |
+
+### 5.2 Champ Date d'expiration
+
+| Propriété | Valeur |
+|-----------|--------|
+| Label | Date d'expiration |
+| Type | Text input |
+| Dimensions | 200×40px |
+| Placeholder | MM/AA |
+
+### 5.3 Champ CVV
+
+| Propriété | Valeur |
+|-----------|--------|
+| Label | CVV |
+| Type | Text input |
+| Dimensions | 120×40px |
+| Placeholder | 123 |
+
+### 5.4 Champ Nom
+
+| Propriété | Valeur |
+|-----------|--------|
+| Label | Nom sur la carte |
+| Type | Text input |
+| Dimensions | 660×40px |
+
+---
+
+## 6. OPTION PAR DÉFAUT
+
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Checkbox |
+| Dimensions | 16×16px |
+| État initial | Coché |
+| Label | Définir comme moyen de Payment par défaut |
+
+---
+
+## 7. FOOTER
+
+### 7.1 Boutons
+
+| Bouton | Style | Dimensions | Position |
+|--------|-------|------------|----------|
+| Annuler | Secondary | 100×40px | Gauche |
+| Ajouter | Primary | 100×40px | Droite |
+
+---
+
+## 8. COMPORTEMENT
+
+| Action | Résultat |
+|--------|----------|
+| Clic × | Fermer modal |
+| Clic Annuler | Fermer modal |
+| Sélection type | Afficher le formulaire correspondant |
+| Clic Ajouter | Valider et enregistrer le moyen |
+
+---
+
+## 9. VALIDATIONS
+
+| Champ | Règles |
+|-------|--------|
+| Numéro de carte | 16 chiffres, Luhn valide |
+| Date d'expiration | Format MM/AA, non expiré |
+| CVV | 3 chiffres (4 pour AMEX) |
+| Nom | Obligatoire |
+
+---
+
+## 10. APIS & ENDPOINTS
+
+### 10.1 Ajouter un moyen de Payment
+
+```
+POST /me/paymentMethod
+```
+
+Body:
+```json
+{
+  "type": "card",
+  "cardNumber": "4242424242424242",
+  "expirationDate": "12/27",
+  "cvv": "123",
+  "holderName": "Jean Dupont",
+  "setAsDefault": true
+}
+```
+
+---
+
+## 11. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `billing_pm_add_title` | Ajouter un moyen de Payment |
+| `billing_pm_add_type` | Type de moyen de Payment |
+| `billing_pm_add_card` | Carte bancaire |
+| `billing_pm_add_card_desc` | Visa, Mastercard, CB |
+| `billing_pm_add_sepa` | Prélèvement SEPA |
+| `billing_pm_add_sepa_desc` | Compte bancaire |
+| `billing_pm_add_paypal` | PayPal |
+| `billing_pm_add_paypal_desc` | Compte PayPal |
+| `billing_pm_add_number` | Numéro de carte |
+| `billing_pm_add_expiry` | Date d'expiration |
+| `billing_pm_add_cvv` | CVV |
+| `billing_pm_add_name` | Nom sur la carte |
+| `billing_pm_add_default` | Définir comme moyen de Payment par défaut |
+| `billing_pm_add_cancel` | Annuler |
+| `billing_pm_add_submit` | Ajouter |

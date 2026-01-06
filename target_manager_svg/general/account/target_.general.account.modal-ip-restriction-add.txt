@@ -1,0 +1,39 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-ip-restriction-add.svg
+Route:   /general/account/profile/security/ip-restrictions/add (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| 192.168.1.0/24        | User input                      |
+| Allow/Block           | User selection                  |
+| (description)         | User input                      |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x400)
+   - Header: Add IP restriction
+   - Form fields:
+     - IP address or CIDR range
+     - Restriction type (Allow/Block toggle)
+     - Description (optional)
+   - Buttons: Cancel / Add
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Allow/Block toggle → Switch restriction type
+- Add → POST /me/accessRestriction/ip
+
+API ENDPOINTS
+- POST /me/accessRestriction/ip - Add IP restriction
+
+================================================================================

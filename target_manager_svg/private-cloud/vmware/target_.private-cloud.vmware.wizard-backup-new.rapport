@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-backup-new.svg
+Type: Wizard (900x550)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Wizard standalone
+[OK] Dimensions: 900x550
+[OK] Design system colors: Correct
+[OK] Stepper vertical 2 etapes
+[OK] Radio cards avec selection visuelle
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Activer le backup"
+- Lien tarifs
+- Banniere info offre deja activee
+- Stepper etape 1: Choisir l'offre (active)
+- 3 cartes d'offres:
+  - Standard: 0.05EUR/Go/mois
+  - Advanced (selectionne): 0.08EUR/Go/mois
+  - Premium: Sur devis
+- Stepper etape 2: Valider les conditions (pending)
+- Boutons Cancel / Suivant
+
+================================================================================

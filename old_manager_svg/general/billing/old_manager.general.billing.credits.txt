@@ -1,0 +1,262 @@
+# Cahier des Charges : home/billing/credits
+
+## 1. VUE D'ENSEMBLE
+
+| Champ | Valeur |
+|-------|--------|
+| **Fichier SVG** | old_manager.home.billing.credits.svg |
+| **NAV1** | home (Accueil) |
+| **NAV2** | billing |
+| **NAV4** | credits |
+| **Type** | Page avec cartes KPI et liste |
+| **Description** | Gestion des crédits prepaids, points fidelity et bons de réduction |
+
+---
+
+## 2. LAYOUT
+
+### 2.1 Structure
+
+| Zone | Dimensions | Position |
+|------|------------|----------|
+| Header OVH | 1440×50px | y: 0 |
+| Sous-header | 1440×40px | y: 50 |
+| Header page | 1360×40px | x: 40, y: 115 |
+| Cartes KPI | 3×440px | y: 180 |
+| Carte bons | 1360×300px | y: 400 |
+
+---
+
+## 3. HEADER PAGE
+
+### 3.1 Breadcrumb
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Facturation |
+| Couleur | #0050D7 |
+| Font-size | 14px |
+| Font-weight | 600 |
+
+### 3.2 Titre
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Crédits et bons |
+| Font-size | 24px |
+| Font-weight | 600 |
+
+---
+
+## 4. CARTE COMPTE prepaid
+
+### 4.1 Conteneur
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 440×180px |
+| Position | x: 40, y: 180 |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+
+### 4.2 Contenu
+
+| Élément | Valeur |
+|---------|--------|
+| Titre | Compte prepaid OVH |
+| Montant | 125,50 € |
+| Font-size montant | 36px |
+| Font-weight montant | 600 |
+| Sous-texte | Crédit disponible |
+
+### 4.3 Actions
+
+| Bouton | Style | Dimensions |
+|--------|-------|------------|
+| Créditer | Primary | 120×36px |
+| Historique | Outline | 120×36px |
+
+---
+
+## 5. CARTE POINTS fidelity
+
+### 5.1 Conteneur
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 440×180px |
+| Position | x: 500, y: 180 |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+
+### 5.2 Contenu
+
+| Élément | Valeur |
+|---------|--------|
+| Titre | Points fidelity |
+| Valeur | 1 250 pts |
+| Font-size valeur | 36px |
+| Font-weight valeur | 600 |
+| Sous-texte | Valeur : 12,50 € |
+
+### 5.3 Action
+
+| Bouton | Style | Dimensions |
+|--------|-------|------------|
+| Convertir | Primary | 120×36px |
+
+---
+
+## 6. CARTE BONS DE RÉDUCTION
+
+### 6.1 Conteneur résumé
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 440×180px |
+| Position | x: 960, y: 180 |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+
+### 6.2 Contenu résumé
+
+| Élément | Valeur |
+|---------|--------|
+| Titre | Bons de réduction |
+| Valeur | 2 |
+| Font-size valeur | 36px |
+| Sous-texte | Bons actifs |
+
+### 6.3 Action
+
+| Bouton | Style | Dimensions |
+|--------|-------|------------|
+| Ajouter un bon | Primary | 180×36px |
+
+---
+
+## 7. LISTE BONS DE RÉDUCTION
+
+### 7.1 Conteneur
+
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 1360×300px |
+| Position | x: 40, y: 400 |
+| Background | #FFFFFF |
+| Border | 1px #E5E7EB |
+| Border radius | 8px |
+
+### 7.2 Titre
+
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | Mes bons de réduction |
+| Font-size | 15px |
+| Font-weight | 700 |
+
+### 7.3 Données exemple
+
+| Code | Description | Expiration |
+|------|-------------|------------|
+| 🎫 WELCOME2026 | -10% sur domains | Expire le 31/03/2026 |
+| 🎫 LOYALTY50 | 5€ de réduction | Expire le 28/02/2026 |
+
+### 7.4 Style ligne
+
+| Propriété | Valeur |
+|-----------|--------|
+| Hauteur | 40px |
+| Séparateur | 1px #E5E7EB |
+| Icône | 🎫 |
+| Couleur code | #1F2937 |
+| Couleur description | #6B7280 |
+| Couleur expiration | #6B7280 |
+
+---
+
+## 8. COMPORTEMENT
+
+| Action | Résultat |
+|--------|----------|
+| Clic Créditer | Ouvrir modal rechargement |
+| Clic Historique | Naviguer vers history |
+| Clic Convertir | Ouvrir modal conversion points |
+| Clic Ajouter un bon | Ouvrir modal-voucher-add |
+
+---
+
+## 9. APIS & ENDPOINTS
+
+### 9.1 Solde du compte
+
+```
+GET /me/ovhAccount
+```
+
+Response:
+```json
+{
+  "balance": 125.50,
+  "currency": "EUR"
+}
+```
+
+### 9.2 Points fidelity
+
+```
+GET /me/fidelityAccount
+```
+
+Response:
+```json
+{
+  "points": 1250,
+  "euroValue": 12.50
+}
+```
+
+### 9.3 Bons de réduction
+
+```
+GET /me/voucher
+```
+
+Response:
+```json
+[
+  {
+    "code": "WELCOME2026",
+    "description": "-10% sur domains",
+    "expirationDate": "2026-03-31"
+  },
+  {
+    "code": "LOYALTY50",
+    "description": "5€ de réduction",
+    "expirationDate": "2026-02-28"
+  }
+]
+```
+
+---
+
+## 10. TRADUCTIONS (i18n)
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `billing_credits_title` | Crédits et bons |
+| `billing_credits_prepaid` | Compte prepaid OVH |
+| `billing_credits_available` | Crédit disponible |
+| `billing_credits_add` | Créditer |
+| `billing_credits_history` | Historique |
+| `billing_credits_fidelity` | Points fidelity |
+| `billing_credits_fidelity_value` | Valeur : {amount} € |
+| `billing_credits_convert` | Convertir |
+| `billing_credits_vouchers` | Bons de réduction |
+| `billing_credits_vouchers_active` | Bons actifs |
+| `billing_credits_voucher_add` | Ajouter un bon |
+| `billing_credits_my_vouchers` | Mes bons de réduction |
+| `billing_credits_expires` | Expire le {date} |

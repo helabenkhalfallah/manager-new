@@ -1,0 +1,30 @@
+{
+  "title": "IP Addresses",
+  "description": "Manage allowed IP addresses.",
+  "loading": "Loading IPs...",
+  "empty": "No IP configured",
+  "add": "Add an IP",
+  "columns": {
+    "ip": "IP Address",
+    "type": "Type",
+    "actions": "Actions"
+  },
+  "type": {
+    "ipv4": "IPv4",
+    "ipv6": "IPv6"
+  },
+  "actions": {
+    "delete": "Delete"
+  },
+  "modal": {
+    "add": {
+      "title": "Add an IP",
+      "ip": "IP address or CIDR",
+      "submit": "Add"
+    },
+    "delete": {
+      "title": "Delete IP",
+      "confirm": "Do you really want to delete this IP?"
+    }
+  }
+}

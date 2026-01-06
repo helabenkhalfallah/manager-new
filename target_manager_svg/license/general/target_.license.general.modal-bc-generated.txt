@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-bc-generated.svg
+Route: /license (modal: purchase order generated)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Success modal displayed after a purchase order (BC) is generated.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Success modal with:
+   - Green header with success icon
+   - Checkmark icon
+   - Success message
+   - Order reference
+   - Instructions
+   - Action buttons (Later, Pay Now)
+
+# MODAL COMPONENTS
+- Header: bg-success (#DEF7EC), text-success (#059669)
+- Close button (×)
+- Checkmark circle icon
+- Reference display
+- Two-button footer
+
+# USER FLOW
+1. User completes order form
+2. Backend generates purchase order
+3. This modal appears with BC reference
+4. User can pay now or defer payment
+
+# API ENDPOINTS
+POST /order/cart/{cartId}/checkout - Generate order
+GET /me/order/{orderId} - Get order details
+
+================================================================================

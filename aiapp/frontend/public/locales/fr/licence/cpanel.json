@@ -1,0 +1,100 @@
+{
+  "title": "Licence cPanel",
+  "description": "Gérez votre licence cPanel.",
+  "loading": "Chargement...",
+  "fields": {
+    "version": "Version cPanel",
+    "accounts": "Comptes",
+    "maxAccounts": "Comptes max"
+  },
+  "tabs": {
+    "general": "Informations",
+    "history": "Historique"
+  },
+  "tiers": {
+    "admin": "Admin",
+    "pro": "Pro",
+    "premier": "Premier"
+  },
+  "actions": {
+    "upgrade": "Changer de formule",
+    "changeIp": "Changer l'IP"
+  },
+  "historique": {
+    "title": "Historique de la licence",
+    "filterAll": "Tout",
+    "filterDone": "Terminé",
+    "filterDoing": "En cours",
+    "filterError": "Erreur",
+    "filterCancelled": "Annulé",
+    "empty": "Aucun historique",
+    "startedAt": "Démarré",
+    "completedAt": "Terminé",
+    "total": "Total",
+    "displayed": "Affiché"
+  },
+  "order": {
+    "title": "Commander une licence cPanel",
+    "description": "Obtenez une licence cPanel pour votre serveur.",
+    "versions": {
+      "latest": "Dernière version"
+    },
+    "durations": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "1month": "1 mois",
+      "3months": "3 mois",
+      "6months": "6 mois",
+      "1year": "1 an"
+    },
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide",
+      "quoteError": "Impossible d'obtenir le devis",
+      "orderError": "Impossible de traiter la commande"
+    },
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "tier": "Formule",
+      "duration": "Durée"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "summary": {
+      "title": "Récapitulatif",
+      "price": "Prix"
+    },
+    "confirm": {
+      "title": "Confirmer la commande",
+      "terms": "J'accepte les conditions générales"
+    },
+    "success": {
+      "title": "Commande réussie",
+      "description": "Votre licence cPanel a été commandée.",
+      "message": "Votre commande a été passée avec succès."
+    },
+    "actions": {
+      "confirm": "Confirmer la commande",
+      "getQuote": "Obtenir un devis"
+    }
+  },
+  "changeIp": {
+    "title": "Changer l'adresse IP",
+    "description": "Transférez votre licence vers une nouvelle adresse IP.",
+    "currentIp": "IP actuelle",
+    "newIp": "Nouvelle adresse IP",
+    "warning": "La licence sera désactivée sur l'IP actuelle.",
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide"
+    }
+  },
+  "upgrade": {
+    "title": "Changer de formule",
+    "currentPlan": "Formule actuelle",
+    "newPlan": "Nouvelle formule",
+    "description": "Augmentez ou diminuez votre licence cPanel."
+  }
+}

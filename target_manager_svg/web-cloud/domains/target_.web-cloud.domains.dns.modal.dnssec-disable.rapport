@@ -1,0 +1,36 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.dnssec-disable.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[PASS] viewBox: "0 0 1440 900" - CONFORME
+[PASS] width/height: 1440x900 - CONFORME
+[N/A] NAV1: Modal overlay - no NAV1 visible (expected for modal)
+[N/A] NAV2: Modal overlay - no NAV2 visible (expected for modal)
+[N/A] LEFT/RIGHT PANEL: Modal centered - not applicable
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Type: Danger confirmation modal (DNSSEC disable)
+- Position: translate(445, 220) - centered
+- Size: 550x400px
+- Header: Error style (#FEE2E2) with "Desactiver DNSSEC"
+- Content: Warning banner, consequences list
+- Footer: Cancel + Desactiver (danger button)
+
+MODAL CONFORMITY
+================================================================================
+[PASS] Overlay: rgba(0,0,0,0.4) - CONFORME
+[PASS] Modal shadow: drop-shadow effect - CONFORME
+[PASS] Border radius: rx=8 - CONFORME
+[PASS] Error header: #FEE2E2 with #DC2626 text - CONFORME
+[PASS] Warning banner: #FEF3C7 with #92400E text - CONFORME
+[PASS] Danger button: #DC2626 - CONFORME
+
+VERDICT: CONFORME (Modal type)
+================================================================================

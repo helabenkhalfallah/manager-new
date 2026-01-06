@@ -1,0 +1,27 @@
+{
+  "title": "Détails de l'offre",
+  "description": "Informations sur votre formule d'hébergement.",
+  "loading": "Chargement...",
+  "offer": {
+    "name": "Nom de l'offre",
+    "state": "État"
+  },
+  "fields": {
+    "offer": "Offre",
+    "diskSpace": "Espace disque",
+    "diskUsage": "Utilisation",
+    "domains": "Domaines",
+    "databases": "Bases de données",
+    "ftpAccounts": "Comptes FTP",
+    "emails": "Adresses email"
+  },
+  "usage": {
+    "used": "Utilisé",
+    "available": "Disponible",
+    "total": "Total"
+  },
+  "actions": {
+    "upgrade": "Passer à une offre supérieure",
+    "viewDetails": "Voir les détails"
+  }
+}

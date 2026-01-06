@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-header { fill: #000E9C; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-info { fill: #DBEAFE; }
+      .bg-error { fill: #FEE2E2; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" font-weight="600">General</text>
+  <rect x="35" y="46" width="55" height="3" fill="#FFFFFF"/>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="230" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="390" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="490" y="32" class="text-white" font-size="14" opacity="0.7">Web Cloud</text>
+  <text x="580" y="32" class="text-white" font-size="14" opacity="0.7">Network</text>
+  <text x="660" y="32" class="text-white" font-size="14" opacity="0.7">IAM / Security</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1350" y="29" class="text-white" font-size="12" text-anchor="middle">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">General</text>
+  <text x="110" y="75" class="text-muted" font-size="14">Mon account</text>
+  <text x="210" y="75" class="text-primary" font-size="14" font-weight="600">Invoicing</text>
+  <rect x="205" y="86" width="70" height="3" fill="#0050D7"/>
+  <text x="300" y="75" class="text-muted" font-size="14">Support</text>
+
+  <!-- Modal Overlay -->
+  <rect y="90" width="1440" height="810" fill="rgba(0,0,0,0.4)"/>
+
+  <!-- Modal -->
+  <rect x="420" y="200" width="600" height="400" rx="8" class="bg-white"/>
+
+  <!-- Modal Header -->
+  <rect x="420" y="200" width="600" height="55" rx="8" class="bg-success"/>
+  <text x="444" y="235" class="text-success" font-size="15" font-weight="600">Cancel termination</text>
+  <text x="980" y="235" class="text-muted" font-size="16">×</text>
+
+  <!-- Success Icon -->
+  <circle cx="720" cy="310" r="40" class="bg-success"/>
+  <text x="720" y="320" font-size="30" text-anchor="middle" fill="#059669">✓</text>
+
+  <!-- Message -->
+  <text x="720" y="380" class="text-dark" font-size="14" text-anchor="middle">Do you want to cancel the termination of your service?</text>
+
+  <!-- Service Info -->
+  <rect x="444" y="410" width="552" height="80" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="464" y="435" class="text-muted" font-size="11">Service</text>
+  <text x="464" y="455" class="text-dark" font-size="13" font-weight="600">ns12345.ovh.net</text>
+  <text x="464" y="475" class="text-muted" font-size="11">Dedicated Server - Advance-1 Gen2</text>
+  <text x="770" y="435" class="text-muted" font-size="11">Scheduled termination date</text>
+  <text x="770" y="455" class="text-dark" font-size="13" font-weight="600">15/02/2026</text>
+  <rect x="770" y="465" width="100" height="18" rx="9" class="bg-error"/>
+  <text x="820" y="478" class="text-error" font-size="9" text-anchor="middle">Termination pending</text>
+
+  <!-- Info Message -->
+  <rect x="444" y="505" width="552" height="40" rx="4" class="bg-info"/>
+  <text x="460" y="530" class="text-info" font-size="11">By cancelling the termination, your service will be automatically renewed at the next due date.</text>
+
+  <!-- Actions -->
+  <rect x="444" y="560" width="120" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="504" y="583" class="text-dark" font-size="12" text-anchor="middle">Close</text>
+  <rect x="876" y="560" width="120" height="36" rx="4" class="bg-primary"/>
+  <text x="936" y="583" class="text-white" font-size="12" text-anchor="middle">Confirm</text>
+</svg>

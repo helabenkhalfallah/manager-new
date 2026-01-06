@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal-zone-export.svg
+Date: 2026-01-05
+Lot: web-cloud.lot-014
+================================================================================
+
+ANALYSE VIEWBOX ET DIMENSIONS
+-----------------------------
+viewBox attendu: 0 0 1440 900
+viewBox trouve:  0 0 1440 900
+Largeur: 1440 - CONFORME
+Hauteur: 900 - CONFORME
+
+TYPE DE PAGE
+------------
+Type: Modal avec overlay
+Note: Les modales avec overlay sur fond 1440x900 sont conformes
+
+STRUCTURE NAV (Non applicable pour modal)
+-----------------------------------------
+NAV1: N/A (overlay complet)
+NAV2: N/A (overlay complet)
+LEFT PANEL: N/A (overlay complet)
+RIGHT PANEL: N/A (overlay complet)
+
+ELEMENTS MODAL
+--------------
+Overlay: rect width="1440" height="900" class="bg-overlay" - CONFORME
+Modal box: rect x="420" y="220" width="600" height="460" rx="8" - CONFORME
+Modal header: Present avec titre "Exporter la zone DNS"
+Modal footer: Present avec boutons Annuler/Telecharger
+
+CONTENU
+-------
+- Info banner sur export
+- Zone DNS avec compteur enregistrements
+- Radio format export: BIND (selectionne), Texte brut
+- Apercu fichier (code vert sur fond noir)
+
+VERDICT
+-------
+CONFORME - Modal overlay sur canvas 1440x900
+
+================================================================================

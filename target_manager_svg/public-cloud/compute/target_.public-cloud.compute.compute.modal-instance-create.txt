@@ -1,0 +1,92 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.modal-instance-create.svg
+Route:   /public-cloud/compute/instances (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| GRA / SBG / DE1 / UK1    | GET /cloud/project/{serviceName}/region → [].name |
+| Gravelines / Strasbourg  | GET /cloud/project/{serviceName}/region → [].displayName |
+| Ubuntu 22.04 LTS         | GET /cloud/project/{serviceName}/image → [].name |
+| d2-4 / b2-15 / b2-30     | GET /cloud/project/{serviceName}/flavor → [].name |
+| 2 vCPU • 4 GB RAM        | GET /cloud/project/{serviceName}/flavor → [].specs |
+| €12/mois                 | GET /cloud/project/{serviceName}/flavor → [].monthlyPrice |
+| my-ssh-key               | GET /cloud/project/{serviceName}/sshkey → [].name |
+| €25.00/mois              | Calculated from flavor selection |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 600px, Height: 610px
+- Border radius: 8px
+
+# MODAL HEADER
+- Background: light gray (#F9FAFB)
+- Title: "Créer une instance"
+- Close button (×) top right
+
+# FORM SECTIONS
+| Section           | Input Type        |
+|-------------------|-------------------|
+| Région            | Tile selector     |
+| Image             | Dropdown          |
+| Flavor            | Tile selector     |
+| Nom de l'instance | Text input        |
+| Clé SSH           | Dropdown          |
+
+# REGION TILES (5 options shown)
+| Code | Label       | Flag | Selected |
+|------|-------------|------|----------|
+| GRA  | Gravelines  | FR   | Yes      |
+| SBG  | Strasbourg  | FR   | No       |
+| DE1  | Frankfurt   | DE   | No       |
+| UK1  | London      | GB   | No       |
+| BHS  | Beauharnois | CA   | No       |
+
+# FLAVOR TILES (3 options shown)
+| Name  | Specs               | Price    | Selected |
+|-------|---------------------|----------|----------|
+| d2-4  | 2 vCPU • 4 GB RAM   | €12/mois | No       |
+| b2-15 | 4 vCPU • 15 GB RAM  | €25/mois | Yes      |
+| b2-30 | 8 vCPU • 30 GB RAM  | €45/mois | No       |
+
+# COST SUMMARY
+- Background: light gray (#F9FAFB)
+- Label: "Coût estimé"
+- Price: bold (e.g., "€25.00/mois")
+- Hourly rate: "(~€0.035/heure)"
+
+# BUTTONS
+| Button  | Type    | Position |
+|---------|---------|----------|
+| Annuler | Outline | Left     |
+| Créer   | Primary | Right    |
+
+# SELECTED TILE STYLING
+- Border: #0050D7 (2px)
+- Background: white
+
+# INTERACTIONS
+- Select region tile → Update selection
+- Select image dropdown → Update selection
+- Select flavor tile → Update cost estimate
+- Type instance name → Validate format
+- Select SSH key → Update selection
+- Click "Créer" → Create instance
+- Click "Annuler" → Close modal
+- Click × → Close modal
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/region
+GET /cloud/project/{serviceName}/image
+GET /cloud/project/{serviceName}/flavor
+GET /cloud/project/{serviceName}/sshkey
+POST /cloud/project/{serviceName}/instance
+
+================================================================================

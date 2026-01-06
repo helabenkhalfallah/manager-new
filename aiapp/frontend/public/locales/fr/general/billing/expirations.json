@@ -1,0 +1,35 @@
+{
+  "title": "Expirations",
+  "description": "Services arrivant à expiration",
+  "empty": "Aucun service en expiration",
+  "emptyHint": "Tous vos services sont à jour",
+  "loading": "Chargement...",
+  "columns": {
+    "service": "Service",
+    "expirationDate": "Date d'expiration",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "fields": {
+    "type": "Type de renouvellement",
+    "expiration": "Date d'expiration",
+    "renewal": "Prochain renouvellement"
+  },
+  "type": {
+    "auto": "Automatique",
+    "manual": "Manuel"
+  },
+  "actions": {
+    "renew": "Renouveler",
+    "configure": "Configurer"
+  },
+  "status": {
+    "expiring": "Expire bientôt",
+    "expired": "Expiré",
+    "today": "Expire aujourd'hui",
+    "daysLeft": "{{count}} jour(s) restant(s)"
+  },
+  "errors": {
+    "loadFailed": "Erreur de chargement"
+  }
+}

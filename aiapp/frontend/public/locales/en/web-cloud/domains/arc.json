@@ -1,0 +1,45 @@
+{
+  "title": "ARC",
+  "description": "Authenticated Received Chain preserves email authentication during forwarding.",
+  "info": {
+    "title": "About ARC",
+    "description": "ARC (Authenticated Received Chain) is a protocol that preserves email authentication results (SPF, DKIM, DMARC) when an email passes through intermediate servers.",
+    "automatic": "Automatic configuration",
+    "automaticDesc": "ARC is automatically managed by OVH mail servers. No manual configuration is required."
+  },
+  "benefits": {
+    "title": "Benefits",
+    "forwarding": "Email forwarding",
+    "forwardingDesc": "Preserves authentication during redirections.",
+    "mailingLists": "Mailing lists",
+    "mailingListsDesc": "Maintains trust for relayed emails.",
+    "chain": "Chain of trust",
+    "chainDesc": "Creates a verifiable chain of traversed servers."
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "step1": "1. Email arrives at an intermediate server",
+    "step2": "2. Server verifies SPF/DKIM/DMARC",
+    "step3": "3. Results are sealed with ARC",
+    "step4": "4. Recipient can verify the ARC chain"
+  },
+  "status": {
+    "title": "Status",
+    "enabled": "ARC is enabled on your OVH servers",
+    "description": "Your emails automatically benefit from ARC."
+  },
+  "section": {
+    "whatIsArc": "What is ARC?",
+    "arcExplanation": "ARC (Authenticated Received Chain) is an email authentication protocol that preserves authentication results when an email passes through intermediate servers (mailing lists, forwarding).",
+    "ovhSupport": "OVH Support"
+  },
+  "support": {
+    "mxplan": "MX Plan - ARC enabled",
+    "emailPro": "Email Pro - ARC enabled",
+    "exchange": "Exchange - ARC enabled"
+  },
+  "note": {
+    "title": "Note",
+    "content": "ARC is automatically managed by OVH mail servers. No manual configuration is required on your part."
+  }
+}

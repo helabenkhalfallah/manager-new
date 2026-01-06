@@ -1,0 +1,85 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.fax.settings.svg
+Route:   /web-cloud/voip/fax/{serviceNumber}/settings
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG               | Source API                              |
+|---------------------------|-----------------------------------------|
+| +33 9 72 XX XX XX         | GET /telephony/{ba}/fax → item          |
+| Fax principal             | GET /telephony/{ba}/fax/{sn} → description |
+| fax@entreprise.fr         | GET /telephony/{ba}/fax/{sn} → email     |
+| PDF                       | GET /telephony/{ba}/fax/{sn} → emailFormat |
+| Standard                  | GET /telephony/{ba}/fax/{sn} → quality    |
+| 3                         | GET /telephony/{ba}/fax/{sn} → maxRetries |
+| ON                        | GET /telephony/{ba}/fax/{sn} → sendNotification |
+| Entreprise SAS            | GET /telephony/{ba}/fax/{sn} → headerText |
+| logo.png                  | GET /telephony/{ba}/fax/{sn} → logoUrl   |
+
+================================================================================
+
+STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL
+   - NAV3: [SIP][SMS][FAX][Trunk] - FAX actif
+   - Recherche
+   - Liste des services fax
+4. RIGHT PANEL
+   - Header: Number + description + badge status
+   - NAV4: [General][Envoyés][Reçus][Paramètres]
+   - Titre: Paramètres du fax
+   - Section Réception:
+     * Email de réception (modifiable)
+     * Format de réception (dropdown)
+   - Section Envoi:
+     * Qualité d'envoi (dropdown)
+     * Tentatives en cas d'échec (dropdown)
+     * Notification d'envoi (toggle)
+   - Section Personnalisation:
+     * Logo et en-tête (preview + edit/delete)
+     * Informations d'en-tête (société, adresse, tel)
+
+================================================================================
+
+INTERACTIONS
+
+- Clic NAV3 → Change le type de service (SIP/SMS/FAX/Trunk)
+- Clic fax → Charge les details du fax
+- Clic NAV4 → Navigation vers l'onglet
+- Clic Edit email → Modal édition email
+- Clic dropdown → Sélection option
+- Clic toggle ON/OFF → Basculer paramètre
+- Clic Edit logo → Modal upload logo
+- Clic Delete logo → Modal confirmation
+- Clic Edit en-tête → Modal édition texte
+
+================================================================================
+
+API ENDPOINTS
+
+GET /telephony/{ba}/fax → Liste services fax
+GET /telephony/{ba}/fax/{sn} → Details fax
+PUT /telephony/{ba}/fax/{sn} → Edit paramètres
+POST /telephony/{ba}/fax/{sn}/logo/upload → Upload logo
+DELETE /telephony/{ba}/fax/{sn}/logo → Delete logo
+PUT /telephony/{ba}/fax/{sn}/header → Edit en-tête
+
+================================================================================
+
+DIMENSIONS CONFORMITE
+
+| Element       | Valeur   | Conforme |
+|---------------|----------|----------|
+| NAV1 height   | 50px     | OK       |
+| NAV2 height   | 40px     | OK       |
+| Gap NAV2→     | 15px     | OK       |
+| LEFT PANEL    | 280px    | OK       |
+| Gap panels    | 16px     | OK       |
+| RIGHT PANEL   | 1096px   | OK       |
+
+================================================================================

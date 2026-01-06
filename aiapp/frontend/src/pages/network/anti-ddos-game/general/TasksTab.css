@@ -1,0 +1,63 @@
+/* ============================================================
+   NETWORK / ANTI-DDOS-GAME / TACHES - Tab styles
+   ============================================================ */
+
+.tasks-tab { padding: 0; }
+.info-text { color: #666; }
+
+.tasks-tab h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tasks-table th,
+.tasks-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tasks-table th {
+  background: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+  font-size: 13px;
+}
+
+.tasks-table td {
+  font-size: 14px;
+  color: #333;
+}
+
+.tasks-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.todo { background: #e0e0e0; color: #666; }
+.status-badge.doing { background: #fff3cd; color: #856404; }
+.status-badge.done { background: #d4edda; color: #155724; }
+.status-badge.error { background: #f8d7da; color: #721c24; }
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+}

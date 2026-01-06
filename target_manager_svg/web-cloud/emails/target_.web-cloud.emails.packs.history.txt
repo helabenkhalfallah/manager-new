@@ -1,0 +1,97 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.licenses-history.svg
+Route:   /web-cloud/emails/{domain}/licenses-history
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| 28/12/2025 14:32              | GET /email/licenses/{d}/history → date |
+| #12345678                     | → orderId                              |
+| Commande                      | → type (order/renewal/cancel/option)   |
+| 1x Exchange 2019              | → description                          |
+| 9,99 € HT                     | → amount                               |
+| Livrée                        | → status                               |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Licences ACTIF)
+   - NAV4: Vue globale | À la carte | History (actif)
+   - Filtres: Période, Type
+   - Table history
+   - Pagination
+
+# NAV4 - SOUS-TABS LICENCES
+
+| # | Tab         | Route              | Contenu                     |
+|---|-------------|--------------------|-----------------------------|
+| 1 | Vue globale | /licenses          | Résumé + liste complète     |
+| 2 | À la carte  | /licenses-alacarte | Commander nouvelles options |
+| 3 | History  | /licenses-history  | History commandes        |
+
+# FILTRES
+
+| Filtre   | Options                                    |
+|----------|--------------------------------------------|
+| Période  | 30 jours, 3 mois, 6 mois, 12 mois, Custom  |
+| Type     | Tous, Commande, Renouvellement, Résiliation, Option, Upgrade |
+
+# TYPES D'OPÉRATIONS
+
+| Type          | Badge     | Description                      |
+|---------------|-----------|----------------------------------|
+| Commande      | 🟢 Vert   | Nouvelle licence commandée       |
+| Renouvellement| 🔵 Bleu   | Renouvellement automatique       |
+| Résiliation   | 🔴 Rouge  | Licence résiliée                 |
+| Option        | 🟡 Jaune  | Option activée/désactivée        |
+| Upgrade       | 🟣 Violet | Upgrade quota ou offre           |
+
+# STATUTS
+
+| Statut     | Badge      | Description                  |
+|------------|------------|------------------------------|
+| Livrée     | 🟢 Vert    | Commande livrée et active    |
+| Payée      | 🟢 Vert    | Facture payée                |
+| En cours   | 🔵 Bleu    | En traitement                |
+| Terminée   | ⚪ Gris    | Résiliation effective        |
+| Active     | 🟢 Vert    | Option/Upgrade actif         |
+| Annulée    | 🔴 Rouge   | Opération annulée            |
+
+# COLONNES TABLE
+
+| Colonne      | Largeur | Contenu                        |
+|--------------|---------|--------------------------------|
+| Date         | 110px   | Date + heure sur 2 lines      |
+| N° Commande  | 150px   | Identifiant cliquable          |
+| Type         | 140px   | Badge type opération           |
+| Description  | 260px   | Detail de l'opération          |
+| Montant      | 120px   | Prix HT ou "-"                 |
+| Statut       | 140px   | Badge statut                   |
+| Facture      | 80px    | 📄 lien ou "-"                 |
+
+# INTERACTIONS
+
+- Sélecteur période → Filtre les opérations
+- Sélecteur type → Filtre par type
+- Clic "↓ Exporter" → Téléloading CSV
+- Clic 📄 → Téléloading facture PDF
+- Clic N° Commande → Details commande
+
+# API ENDPOINTS
+
+GET  /email/licenses/{domain}/history        → History opérations
+GET  /email/licenses/{domain}/history/{id}   → Details opération
+GET  /billing/invoices/{invoiceId}           → Télécharger facture
+GET  /orders/{orderId}                       → Details commande
+
+================================================================================

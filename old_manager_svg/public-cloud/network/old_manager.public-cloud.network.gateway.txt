@@ -1,0 +1,75 @@
+# Cahier des Charges : public-cloud/gateway - Liste
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gateway
+- **Type** : Page liste avec datagrid
+- **Objectif** : Gérer les Gateways du Project
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Gateway actif sous Network)
+- Breadcrumb
+- Titre "Gateway"
+- Bouton créer
+- Barre de recherche
+- Tableau des gateways
+- Bandeau info
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsButton** : "+ Créer une Gateway" (primary)
+- **OdsInput** : Barre de recherche
+- **OdsDatagrid** : Liste des gateways
+- **OdsBadge** : Tailles (Small/Medium), Statut (ACTIVE)
+- **OdsLink** : Lien vers détail
+- **OdsCard** : Bandeau info explicatif
+
+## 4. SIDEBAR
+- Project : Mon Project Cloud
+- Section NETWORK :
+  - Private Network
+  - Floating IPs
+  - **Gateway** (actif)
+  - Load Balancer
+
+## 5. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Nom + ID tronqué |
+| Région | Code région |
+| Taille | Badge Small/Medium/Large |
+| IP externe | IP publique (monospace) |
+| Networkx privés | Nombre de Networkx |
+| Floating IPs | Nombre d'IPs |
+| Statut | Badge ACTIVE |
+
+### Données exemple
+| Nom | Région | Taille | IP externe | Networkx | IPs | Statut |
+|-----|--------|--------|------------|---------|-----|--------|
+| gw-prod | GRA | Small | 51.210.45.1 | 2 Networkx | 3 IPs | 🟢 ACTIVE |
+| gw-db | WAW | Medium | 51.83.12.45 | 1 Network | 1 IP | 🟢 ACTIVE |
+| gw-dev | SBG | Small | 51.77.89.23 | 1 Network | 0 IP | 🟢 ACTIVE |
+
+### Tailles disponibles
+| Taille | Badge |
+|--------|-------|
+| Small | Bleu clair |
+| Medium | Bleu clair |
+| Large | Bleu clair |
+
+## 6. BANDEAU INFO
+Fond bleu clair avec icône 🌐 :
+
+**Titre** : "Qu'est-ce qu'une Gateway ?"
+
+**Description** : "Une Gateway permet de connecter vos Networkx privés (vRack) à Internet via une adresse IP publique. Elle gère le NAT et permet d'atTaskr des Floating IPs à vos instances."
+
+## 7. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/gateway
+  - Liste des gateways
+- POST /cloud/project/{projectId}/gateway
+  - Crée une gateway
+- DELETE /cloud/project/{projectId}/gateway/{gatewayId}
+  - Supprime une gateway

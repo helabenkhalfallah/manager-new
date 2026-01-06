@@ -1,0 +1,25 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-move-nsxt-edge.svg
+Type: Component (modal)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Modal component (dimensions variables OK)
+- Couleurs: #0050D7 (primary), #E5E7EB (border) (OK)
+- Select inputs conformes
+- Typographie conforme
+
+STRUCTURE:
+- Modal header avec titre
+- NSX-T edge move form
+- Target selection
+- Footer avec boutons
+
+REMARQUES:
+- Component modal conforme au design system
+================================================================================

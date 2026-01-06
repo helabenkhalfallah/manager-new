@@ -1,0 +1,24 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-session-timeout.svg
+Type: Component (modal)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Modal component (dimensions variables OK)
+- Couleurs conformes au design system OVH
+- Number input conforme
+- Typographie conforme
+
+STRUCTURE:
+- Modal header avec titre
+- Timeout configuration input
+- Footer avec Annuler/Confirmer
+
+REMARQUES:
+- Component modal conforme au design system
+================================================================================

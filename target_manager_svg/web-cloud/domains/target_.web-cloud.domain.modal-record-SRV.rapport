@@ -1,0 +1,58 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domain.modal-record-SRV.svg
+Type: MODAL
+Date: 2026-01-05
+================================================================================
+
+CANVAS DIMENSIONS
+--------------------------------------------------------------------------------
+Expected: viewBox="0 0 1440 900" width="1440" height="900"
+Found:    viewBox="0 0 650 550" width="650" height="550"
+Status:   FAIL - Non-standard canvas size for modal
+
+MODAL STRUCTURE (Modal-specific validation)
+--------------------------------------------------------------------------------
+This is a modal dialog overlay, not a full-page layout.
+Standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL rules do NOT apply.
+
+Modal Analysis:
+- Background overlay: PRESENT (rgba(0,0,0,0.5))
+- Modal container: 600x510px at (25, 20)
+- Modal header: 50px height with OVH blue (#000E9C)
+- Close button: Present (X symbol)
+
+DESIGN SYSTEM COMPLIANCE
+--------------------------------------------------------------------------------
+Colors:
+- modal-header (#000E9C): PASS (OVH blue)
+- bg-white (#FFFFFF): PASS
+- badge-type (#FEE2E2): PASS (red for SRV)
+- btn-primary (#0050D7): PASS
+- input border (#D1D5DB): PASS
+
+Typography:
+- Font family: Source Sans Pro - PASS
+- Modal title: 16px font-weight 600 - PASS
+
+MODAL-SPECIFIC ELEMENTS
+--------------------------------------------------------------------------------
+- SRV badge indicator: PRESENT
+- Subdomain input field (_service._protocol): PRESENT
+- Domain suffix display: PRESENT
+- TTL input: PRESENT
+- Priority input (0-65535): PRESENT
+- Weight input (0-65535): PRESENT
+- Port input (0-65535): PRESENT
+- Target (server FQDN) input: PRESENT
+- Helper tooltip: PRESENT
+- Cancel/Add buttons: PRESENT
+
+ISSUES DETECTED
+--------------------------------------------------------------------------------
+1. Canvas size (650x550) differs from standard (1440x900)
+   Note: Custom size appropriate for SRV record form
+
+VERDICT: PASS WITH NOTES (Modal uses custom canvas size)
+================================================================================

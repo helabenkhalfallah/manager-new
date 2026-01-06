@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-potential-problems.svg
+Route: /license (modal: potential problems warning)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Warning modal about potential issues before proceeding with an action.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Warning modal with:
+   - Yellow/orange header
+   - List of potential issues
+   - Acknowledgement checkbox
+   - Action buttons (Cancel, Continue)
+
+# ISSUES DISPLAYED
+- Data migration required
+- Expected downtime
+- Backup recommended
+
+# MODAL BEHAVIOR
+- Continue button disabled until checkbox is checked
+- Each issue has icon and description
+- Clear visual hierarchy of warnings
+
+# USE CASES
+- License version upgrade with breaking changes
+- Major configuration changes
+- Actions with potential side effects
+
+================================================================================

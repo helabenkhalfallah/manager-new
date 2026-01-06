@@ -1,0 +1,20 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.general.procedures.modal-session-warning.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME (MODAL)
+
+ANALYSE:
+- Type: Modal dialog standalone
+- Dimensions: viewBox="0 0 500 280" width="500" height="280"
+- Pas de NAV1/NAV2 requis pour une modal
+
+NOTES:
+- Modal d'avertissement session expiration
+- Format modal acceptable
+- Overlay + contenu modal correct
+
+================================================================================

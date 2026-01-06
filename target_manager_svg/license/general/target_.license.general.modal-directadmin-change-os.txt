@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-directadmin-change-os.svg
+Route: /license (modal: DirectAdmin change OS)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Modal to change the operating system for a DirectAdmin license.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Info modal with:
+   - Blue header
+   - Current OS display
+   - OS selection dropdown
+   - Info banner
+   - Action buttons (Cancel, Confirm)
+
+# FORM FIELDS
+- Current system: Read-only (Linux, FreeBSD, CloudLinux)
+- New system: Dropdown selection
+
+# OS OPTIONS
+- Linux
+- FreeBSD
+- CloudLinux
+
+# API ENDPOINTS
+PUT /license/directadmin/{serviceName}/changeOs
+  Body: { os: "freebsd" }
+
+================================================================================

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" class="text-white" font-size="14" font-weight="600">Public Cloud</text>
+  <rect x="105" y="46" width="85" height="3" fill="#FFFFFF"/>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" class="text-white" font-size="12">ab12345-ovh</text>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Compute</text>
+  <text x="120" y="75" class="text-primary" font-size="14" font-weight="600">Storage</text>
+  <rect x="115" y="85" width="55" height="3" fill="#0050D7"/>
+
+  <!-- CONTENT -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+      <rect x="12" y="12" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="34" class="text-muted" font-size="12">Rechercher...</text>
+      <rect x="0" y="85" width="280" height="36" fill="#E8F0FE"/>
+      <text x="12" y="108" class="text-primary" font-size="13">Block Storage</text>
+    </g>
+
+    <g transform="translate(320, 0)">
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(200, 120)">
+        <rect x="200" y="0" width="300" height="180" rx="8" fill="#DBEAFE"/>
+        <text x="350" y="100" class="text-primary" font-size="48" text-anchor="middle">💾</text>
+
+        <text x="350" y="230" class="text-dark" font-size="24" font-weight="600" text-anchor="middle">Block Storage</text>
+
+        <text x="350" y="280" class="text-muted" font-size="14" text-anchor="middle">Ajoutez du stockage persistant haute performance a vos instances.</text>
+        <text x="350" y="305" class="text-muted" font-size="14" text-anchor="middle">Les volumes Block Storage sont independants du cycle de vie</text>
+        <text x="350" y="330" class="text-muted" font-size="14" text-anchor="middle">de vos instances et peuvent etre rattaches a la demande.</text>
+
+        <text x="350" y="380" class="text-muted" font-size="13" font-weight="500" text-anchor="middle">Types de volumes disponibles :</text>
+        <text x="350" y="405" class="text-muted" font-size="12" text-anchor="middle">• Classic : Stockage standard economique</text>
+        <text x="350" y="425" class="text-muted" font-size="12" text-anchor="middle">• High Speed : SSD haute performance</text>
+        <text x="350" y="445" class="text-muted" font-size="12" text-anchor="middle">• High Speed Gen2 : NVMe ultra-rapide</text>
+
+        <rect x="230" y="480" width="240" height="44" rx="4" class="bg-primary"/>
+        <text x="350" y="508" class="text-white" font-size="14" text-anchor="middle">Creer un volume</text>
+
+        <text x="350" y="565" class="text-muted" font-size="13" text-anchor="middle">Guides</text>
+        <line x1="250" y1="580" x2="450" y2="580" class="divider"/>
+        <text x="350" y="610" class="text-primary" font-size="13" text-anchor="middle">Premiers pas avec Block Storage</text>
+        <text x="350" y="640" class="text-primary" font-size="13" text-anchor="middle">Attacher un volume a une instance</text>
+      </g>
+    </g>
+  </g>
+</svg>

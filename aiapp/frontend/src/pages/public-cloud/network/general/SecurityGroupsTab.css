@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD NETWORK GENERAL SECURITYGROUPSTAB - Tab styles
+   ============================================================ */
+
+.security-groups-tab { padding: 0; }
+.security-groups-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.security-groups-tab .info-text { color: #666; }

@@ -1,0 +1,32 @@
+{
+  "title": "Migration",
+  "description": "Migrate your hosting to a new infrastructure.",
+  "loading": "Loading...",
+  "destination": "Destination",
+  "destinationPlaceholder": "Select a destination",
+  "migrate": "Migrate",
+  "status": {
+    "available": "Migration available",
+    "inProgress": "Migration in progress",
+    "completed": "Migration completed",
+    "notAvailable": "Migration not available"
+  },
+  "steps": {
+    "prepare": "Preparation",
+    "migrate": "Migration",
+    "verify": "Verification"
+  },
+  "benefits": {
+    "title": "Migration benefits",
+    "performance": "Better performance",
+    "php": "Latest PHP versions",
+    "security": "Enhanced security"
+  },
+  "actions": {
+    "start": "Start migration",
+    "cancel": "Cancel"
+  },
+  "warnings": {
+    "downtime": "A short service interruption is possible during migration."
+  }
+}

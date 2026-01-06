@@ -1,0 +1,63 @@
+/* ============================================================
+   PRIVATE-CLOUD / STORAGE / GENERAL - Tab styles
+   ============================================================ */
+
+.general-tab {
+  padding: 0;
+}
+
+.general-loading,
+.general-error {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.info-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info-card dl {
+  margin: 0;
+}
+
+.info-card dt {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.info-card dd {
+  font-size: 14px;
+  color: #333;
+  margin: 0 0 12px 0;
+}
+
+.partition-count {
+  font-size: 48px;
+  font-weight: 700;
+  color: #0050d3;
+}
+
+.info-card p {
+  color: #666;
+  margin: 8px 0 0 0;
+}

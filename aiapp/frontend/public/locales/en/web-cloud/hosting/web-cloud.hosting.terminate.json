@@ -1,0 +1,32 @@
+{
+  "title": "Terminate hosting",
+  "description": "Termination of your web hosting.",
+  "loading": "Loading...",
+  "warning": "Warning: this action is irreversible",
+  "terminationRequested": "Termination requested",
+  "terminate": "Terminate",
+  "warning": {
+    "title": "Warning",
+    "description": "Terminating your hosting will delete all your data."
+  },
+  "consequences": {
+    "title": "Termination consequences",
+    "data": "All data will be deleted",
+    "emails": "Email addresses will be deleted",
+    "databases": "Databases will be deleted",
+    "domains": "Domains will remain active but unconfigured"
+  },
+  "confirmation": {
+    "title": "Confirm termination",
+    "checkbox": "I understand this action is irreversible",
+    "reason": "Termination reason (optional)"
+  },
+  "actions": {
+    "terminate": "Terminate hosting",
+    "cancel": "Cancel"
+  },
+  "success": {
+    "title": "Termination registered",
+    "description": "Your hosting will be terminated at the end of the billing period."
+  }
+}

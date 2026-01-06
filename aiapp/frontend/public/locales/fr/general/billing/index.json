@@ -1,0 +1,33 @@
+{
+  "title": "Facturation",
+  "subtitle": "Gérez vos services, factures, paiements et moyens de paiement.",
+  "subtitleNoAuth": "Connectez-vous pour accéder à vos factures et moyens de paiement.",
+  "guides": "Guides",
+  "authRequired": {
+    "title": "Authentification requise",
+    "description": "Veuillez vous connecter avec vos identifiants OVH pour accéder à cette section."
+  },
+  "nav3": {
+    "general": "Général",
+    "invoicing": "Facturation",
+    "renewal": "Renouvellement"
+  },
+  "tabs": {
+    "general": "Mes services",
+    "invoices": "Factures",
+    "refunds": "Avoirs",
+    "payments": "Paiement",
+    "orders": "Commandes",
+    "references": "Mes références internes",
+    "methods": "Moyens de paiement",
+    "paymentMethods": "Moyens de paiement",
+    "prepaid": "Compte prépayé",
+    "vouchers": "Bons d'achat",
+    "fidelity": "Points de fidélité",
+    "contracts": "Contrats",
+    "debts": "Dettes",
+    "services": "Mes services",
+    "expirations": "Expirations",
+    "resiliations": "Résiliations"
+  }
+}

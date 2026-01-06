@@ -1,0 +1,37 @@
+{
+  "title": "Paramètres avancés",
+  "description": "Configuration avancée de votre compte",
+  "loading": "Chargement...",
+  "errors": {
+    "loadError": "Erreur lors du chargement des préférences",
+    "saveFailed": "Erreur lors de la sauvegarde"
+  },
+  "success": {
+    "preferencesSaved": "Préférences enregistrées",
+    "devModeEnabled": "Mode développeur activé",
+    "devModeDisabled": "Mode développeur désactivé",
+    "savedLocally": "Enregistré localement"
+  },
+  "beta": {
+    "title": "Fonctionnalités Beta",
+    "enableLabel": "Activer les fonctionnalités beta"
+  },
+  "developer": {
+    "title": "Mode développeur",
+    "modeLabel": "Activer le mode développeur",
+    "saving": "Enregistrement...",
+    "joinUs": "Rejoignez-nous",
+    "features": {
+      "openSource": "Accès aux projets open source",
+      "components": "Composants de développement",
+      "apiConsole": "Console API"
+    }
+  },
+  "deleteAccount": "Supprimer le compte",
+  "deleteWarning": "Cette action est irréversible",
+  "confirmDelete": "Confirmer la suppression",
+  "exportData": "Exporter mes données",
+  "exportDescription": "Télécharger une copie de vos données personnelles",
+  "apiAccess": "Accès API",
+  "apiDescription": "Gérer vos clés d'API"
+}

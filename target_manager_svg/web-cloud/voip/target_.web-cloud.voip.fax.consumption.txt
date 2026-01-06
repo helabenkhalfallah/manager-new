@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.fax.consumption.svg
+Route:   /web-cloud/voip/{billingAccount}/fax/{serviceName}/consumption
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033972999888         | Route param {serviceName}                     |
+| 68                    | GET /telephony/{ba}/fax/{sn}/consumption → total |
+| 245                   | consumption → pagesCount                      |
+| 12,25€                | consumption → totalCost                       |
+| 30/12/2025 14:32      | consumption → items[].datetime                |
+| +33 1 23 45 67 89     | items[].destinationNumber                     |
+| 3                     | items[].pages                                 |
+| 0:45                  | items[].duration (seconds → mm:ss)            |
+| 0,15€                 | items[].price                                 |
+| Abouti/Échoué         | items[].status                                |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des fax
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Consommation
+   - NAV3: General | Paramètres | Campagnes | [Consommation] | Filtrage | Logo | Notifications
+   - NAV4: [Envoyés] | Reçus
+   - Sélecteur période
+   - Cards stats: Total fax | Pages | Coût
+   - Table detail consommation
+   - Pagination
+   - Bouton Export CSV
+
+# STATUTS FAX
+| Statut  | Badge Color | Description         |
+|---------|-------------|---------------------|
+| Abouti  | #DEF7EC     | Transmission réussie|
+| Échoué  | #FEE2E2     | Échec transmission  |
+
+# INTERACTIONS
+- Clic NAV4 sous-tab → Basculer envoyés/reçus
+- Sélecteur période → Changer mois
+- Clic "📄" → Detail/télécharger fax
+- Pagination → Navigation pages
+- Clic "Exporter CSV" → Téléloading
+
+# API ENDPOINTS
+GET /telephony/{ba}/fax/{sn}/consumption                    → Stats globales
+GET /telephony/{ba}/fax/{sn}/consumption?wayType=outgoing   → Fax envoyés
+GET /telephony/{ba}/fax/{sn}/consumption?wayType=incoming   → Fax reçus
+GET /telephony/{ba}/fax/{sn}/consumption/{id}/download      → Télécharger
+
+================================================================================

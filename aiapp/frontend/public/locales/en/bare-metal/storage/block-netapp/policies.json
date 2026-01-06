@@ -1,0 +1,38 @@
+{
+  "title": "Policies",
+  "description": "Manage automatic snapshot policies.",
+  "loading": "Loading policies...",
+  "empty": "No policy configured",
+  "create": "Create a policy",
+  "columns": {
+    "name": "Name",
+    "schedule": "Schedule",
+    "retention": "Retention",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "schedule": {
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "enable": "Enable",
+    "disable": "Disable"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a policy",
+      "name": "Policy name",
+      "schedule": "Schedule",
+      "retention": "Number of snapshots to keep",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete policy",
+      "confirm": "Do you really want to delete this policy?"
+    }
+  }
+}

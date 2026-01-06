@@ -1,0 +1,9 @@
+ANALYSE SVG - target_.private-cloud.nutanix.wizard-redeploy.svg
+================================================================================
+Type: Page/Wizard (1000x750)
+Dimensions: Non standard
+NAV1: Simplifie (header present)
+Design System: Couleurs conformes, warning banner
+Structure: Wizard redeploy cluster
+--------------------------------------------------------------------------------
+VERDICT: PARTIELLEMENT CONFORME (dimensions non standard)

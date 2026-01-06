@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-migrate.svg
+Route: /license (modal: move license)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Modal to migrate/move a license to a new IP address.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Info modal with:
+   - Blue header
+   - Current license info
+   - Current IP display
+   - New IP input field
+   - Info banner
+   - Action buttons (Cancel, Move)
+
+# FORM FIELDS
+- Current license: Read-only display
+- Current IP: Read-only display
+- New destination IP: Text input
+
+# VALIDATION RULES
+- New IP must be valid IPv4/IPv6
+- New IP must belong to user's services
+- Cannot be same as current IP
+
+# API ENDPOINTS
+PUT /license/{licenseType}/{serviceName}/changeIp
+  Body: { destinationIp: "new.ip.address" }
+
+================================================================================

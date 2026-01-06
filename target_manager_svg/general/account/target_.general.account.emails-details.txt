@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.emails-details.svg
+Route:   /general/account/profile/communications/emails/{id}
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| Order confirmation... | GET /me/document/{id} → subject |
+| 2024-12-15 14:32      | GET /me/document/{id} → creationDate |
+| (email body)          | GET /me/document/{id} → content |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: [Communications*]
+4. RIGHT PANEL
+   - Header: Email details
+   - Back link
+   - Email subject + date
+   - Toggle: HTML/Text version
+   - Email preview box
+
+INTERACTIONS
+- Back to emails → Return to emails list
+- HTML version toggle → Switch display mode
+
+API ENDPOINTS
+- GET /me/document/{id} - Get email details
+
+================================================================================

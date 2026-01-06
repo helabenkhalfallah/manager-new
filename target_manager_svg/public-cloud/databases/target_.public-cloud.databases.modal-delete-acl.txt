@@ -1,0 +1,37 @@
+# Cahier des Charges : public-cloud/databases - Modal Delete ACL (Kafka)
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Delete une ACL
+- **Type** : Modal confirmation
+- **Objectif** : Confirm la deletion d'une Access Control List
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 420x160px
+- Header avec titre
+- Message de confirmation
+- Footer avec boutons
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message de confirmation
+- **OdsButton** : Cancel, Delete
+
+## 4. TITRE
+"Delete une ACL"
+
+## 5. MESSAGE
+"Voulez-vous vraiment delete l'ACL {acl_name} ?"
+
+### Variables
+- `{acl_name}` : Nom de l'ACL (ex: admin)
+
+## 6. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Cancel | Outline | Gauche | Close modal |
+| Delete | Primary | Droite | DELETE ACL |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cloud/project/{projectId}/database/kafka/{serviceId}/acl/{aclId}
+  - Delete une ACL

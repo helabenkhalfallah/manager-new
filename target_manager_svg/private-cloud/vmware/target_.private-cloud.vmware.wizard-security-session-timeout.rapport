@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-security-session-timeout.svg
+Type: Wizard (1440x600)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Wizard standalone
+[OK] Dimensions: 1440x600
+[OK] Header OVH: height=60, background=#000E9C
+[OK] Breadcrumb: height=50
+[OK] Design system colors: Correct
+[OK] Stepper 2 etapes
+[OK] Form elements avec styles corrects
+
+================================================================================
+DETAILS
+================================================================================
+
+- Wizard "Modifier le delai d'expiration d'une session"
+- Breadcrumb: Hosted Private Cloud VMware > pcc-192-0-2-1 > Securite > Delai d'expiration
+- Etape 1: Configuration
+- Checkbox "La session n'expire jamais"
+- Input numerique: 30 minutes
+- Texte d'aide
+- Boutons Annuler / Suivant
+
+================================================================================

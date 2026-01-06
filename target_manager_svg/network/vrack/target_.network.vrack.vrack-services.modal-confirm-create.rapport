@@ -1,0 +1,12 @@
+RAPPORT: target_.network.vrack-services.modal-confirm-create.svg
+
+DEVIATIONS:
+- Canvas: viewBox="0 0 550 380" (expected "0 0 1440 900") - DEVIATION
+- NAV1: MISSING (no header at y=0)
+- NAV2: MISSING
+- Content area: N/A (standalone modal)
+- LEFT PANEL: MISSING
+- RIGHT PANEL: MISSING
+- This is a standalone modal dialog, not a full page layout
+
+STATUS: NOK

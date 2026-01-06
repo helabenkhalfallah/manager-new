@@ -1,0 +1,23 @@
+{
+  "title": "Logs VPN",
+  "description": "Consultez les logs de connexion.",
+  "loading": "Chargement...",
+  "empty": "Aucun log",
+  "columns": {
+    "timestamp": "Date/Heure",
+    "tunnel": "Tunnel",
+    "event": "Événement",
+    "details": "Détails"
+  },
+  "events": {
+    "connected": "Connexion établie",
+    "disconnected": "Déconnexion",
+    "error": "Erreur",
+    "rekeying": "Renouvellement clé"
+  },
+  "filters": {
+    "tunnel": "Tunnel",
+    "period": "Période",
+    "all": "Tous"
+  }
+}

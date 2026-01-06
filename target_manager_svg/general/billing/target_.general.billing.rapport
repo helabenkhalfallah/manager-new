@@ -1,0 +1,23 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.general.billing.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+SPECIFICATIONS CHECK:
+[OK] Dimensions: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Content area: y=105 (after 15px gap)
+[OK] LEFT PANEL: x=24, width=280px
+[OK] RIGHT PANEL: x=320, width=1096px
+
+NOTES:
+- Full page with proper NAV1/NAV2/LEFT/RIGHT panel structure
+- Main billing/invoicing page
+- Correct canvas dimensions and layout
+
+================================================================================

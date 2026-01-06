@@ -1,0 +1,44 @@
+# Cahier des Charges : network/ip - Modal Description
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal édition description
+- **Contexte** : Gestion IP
+- **Objectif** : Modifier la description d'une adresse IP
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal | 600x380px |
+| Background | Blanc |
+| Overlay | Noir 50% opacité |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Titre et labels
+- **OdsTextarea** : Champ description
+- **OdsButton** : Actions
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Modifier la description" |
+| Style | 20px #1F2937 bold |
+| Bouton fermer | × en #6B7280 |
+
+## 5. CHAMP DESCRIPTION
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Description:" |
+| Type | Textarea |
+| Dimensions | 540x120px |
+| Max caractères | 250 |
+| Compteur | "X/250" aligné à droite |
+
+## 6. BOUTONS FOOTER
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline #D1D5DB, texte #1F2937 | Droite |
+| Valider | Fond #0050D7, texte blanc | Droite |
+
+## 7. APIS & ENDPOINTS
+- PUT /ip/{ip}/description - Modifier description IP

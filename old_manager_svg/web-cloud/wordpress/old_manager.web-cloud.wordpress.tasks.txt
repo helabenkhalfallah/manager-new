@@ -1,0 +1,49 @@
+# Cahier des Charges : web-cloud/managed-wordpress - Tasks
+
+## 1. VUE D'ENSEMBLE
+- **Page** : WordPress managé - Onglet Tasks
+- **Type** : Page liste des Tasks
+- **Objectif** : Suivre les opérations en cours
+
+## 2. STRUCTURE PAGE
+- Lien retour (← Retour)
+- Titre du service
+- Onglets (Mes sites, Tasks actif)
+- Bouton rafraîchir
+- Datagrid des Tasks
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Mes sites, Tasks
+- **OdsButton** : Rafraîchir (🔄)
+- **OdsDatagrid** : Liste des Tasks
+- **OdsBadge** : Status
+- **OdsProgress** : Barre progression
+
+## 4. COLONNES DATAGRID
+| Colonne | Type | Description |
+|---------|------|-------------|
+| FQDN | Text | Nom de Domain du site |
+| TYPE | Text | Import, Création, Backup |
+| STATUT | Badge | En cours, Terminé |
+| PROGRESSION | Progress | 65%, 100%, 30% |
+| COMMENTAIRES | Text | Détails opération |
+| DATE | Text | Date/heure |
+
+## 5. BADGES STATUT
+| Badge | Couleur | Description |
+|-------|---------|-------------|
+| En cours | Bleu (info) | Opération en cours |
+| Terminé | Vert (success) | Opération réussie |
+| Erreur | Rouge (error) | Opération échouée |
+
+## 6. TYPES TASKS
+| Type | Description |
+|------|-------------|
+| Import | Importation de site |
+| Création | Création de site |
+| Backup | Sauvegarde |
+| Restore | Restauration |
+
+## 7. APIS & ENDPOINTS
+- GET /hosting/wordpress/{service}/task - Liste des Tasks
+

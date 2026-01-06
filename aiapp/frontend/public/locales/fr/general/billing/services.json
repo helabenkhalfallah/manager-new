@@ -1,0 +1,155 @@
+{
+  "title": "Mes services",
+  "description": "Gérez le renouvellement de vos services OVHcloud.",
+  "loading": "Chargement des services...",
+  "empty": "Aucun service trouvé",
+  "filters": {
+    "all": "Tous",
+    "auto": "Automatique",
+    "manual": "Manuel"
+  },
+  "table": {
+    "service": "Service",
+    "type": "Type",
+    "expiration": "Expiration",
+    "renewal": "Renouvellement",
+    "status": "Statut"
+  },
+  "type": {
+    "auto": "Automatique",
+    "manual": "Manuel"
+  },
+  "actions": {
+    "activate": "Activer",
+    "activating": "Activation...",
+    "cancelTermination": "Annuler la résiliation",
+    "cancelling": "Annulation...",
+    "disable": "Désactiver",
+    "enable": "Activer",
+    "processing": "Traitement...",
+    "renew": "Renouveler",
+    "renewing": "Renouvellement...",
+    "requestTermination": "Demander la résiliation",
+    "terminate": "Résilier",
+    "terminating": "Résiliation...",
+    "updating": "Mise à jour..."
+  },
+  "detail": {
+    "autoRenew": "Renouvellement automatique",
+    "back": "Retour à la liste",
+    "billing": "Facturation",
+    "deleteAtExpiration": "Supprimer à expiration",
+    "description": "Description",
+    "disabled": "Désactivé",
+    "enabled": "Activé",
+    "expiration": "Date d'expiration",
+    "information": "Informations",
+    "loading": "Chargement...",
+    "manage": "Gérer",
+    "name": "Nom",
+    "nextBilling": "Prochaine facturation",
+    "notFound": "Service non trouvé",
+    "plan": "Offre",
+    "renewal": "Renouvellement",
+    "serviceId": "ID Service",
+    "terminate": "Résilier",
+    "yes": "Oui"
+  },
+  "commitment": {
+    "available": "Engagements disponibles",
+    "availableDescription": "Économisez en vous engageant sur une durée plus longue",
+    "back": "Retour",
+    "committing": "Engagement en cours...",
+    "confirm": "Confirmer",
+    "confirmText": "Confirmez-vous cet engagement ?",
+    "current": "Engagement actuel",
+    "endDate": "Date de fin",
+    "loading": "Chargement des engagements...",
+    "months": "{{count}} mois",
+    "noCommitment": {
+      "description": "Aucun engagement disponible pour ce service",
+      "title": "Pas d'engagement"
+    },
+    "save": "Enregistrer",
+    "startDate": "Date de début",
+    "title": "Engagement"
+  },
+  "errors": {
+    "commitError": "Erreur lors de l'engagement",
+    "loadError": "Erreur de chargement",
+    "loadFailed": "Échec du chargement des services",
+    "updateError": "Erreur lors de la mise à jour"
+  },
+  "modal": {
+    "activation": {
+      "error": "Erreur lors de l'activation",
+      "info": "Le service sera activé immédiatement",
+      "message": "Voulez-vous activer ce service ?",
+      "service": "Service",
+      "title": "Activer le service",
+      "type": "Type"
+    },
+    "autorenew": {
+      "blocked": "Modification bloquée",
+      "currentStatus": "Statut actuel",
+      "disableTitle": "Désactiver le renouvellement automatique",
+      "disableWarning": "Votre service ne sera pas renouvelé automatiquement",
+      "disabled": "Désactivé",
+      "enableInfo": "Votre service sera renouvelé automatiquement",
+      "enableTitle": "Activer le renouvellement automatique",
+      "enabled": "Activé",
+      "error": "Erreur lors de la modification",
+      "service": "Service"
+    },
+    "cancelResiliation": {
+      "error": "Erreur lors de l'annulation",
+      "info": "La demande de résiliation sera annulée",
+      "message": "Voulez-vous annuler la résiliation ?",
+      "service": "Service",
+      "terminationDate": "Date de résiliation prévue",
+      "title": "Annuler la résiliation"
+    },
+    "renew": {
+      "currentExpiration": "Expiration actuelle",
+      "error": "Erreur lors du renouvellement",
+      "info": "Le renouvellement sera effectué immédiatement",
+      "months": "{{count}} mois",
+      "period": "Période de renouvellement",
+      "service": "Service",
+      "title": "Renouveler le service",
+      "total": "Total"
+    },
+    "resiliation": {
+      "acknowledge": "Je comprends que cette action est irréversible",
+      "atExpiration": "À la date d'expiration",
+      "atExpirationDate": "Le service sera résilié le {{date}}",
+      "error": "Erreur lors de la résiliation",
+      "expiration": "Date d'expiration",
+      "immediate": "Immédiatement",
+      "immediateWarning": "Le service sera résilié immédiatement",
+      "noRefund": "Aucun remboursement ne sera effectué",
+      "service": "Service",
+      "title": "Résilier le service",
+      "type": "Type de résiliation"
+    },
+    "terminate": {
+      "confirmLabel": "Je confirme la résiliation",
+      "error": "Erreur lors de la résiliation",
+      "reason": "Raison",
+      "reasons": {
+        "missingFeatures": "Fonctionnalités manquantes",
+        "notNeeded": "Plus nécessaire",
+        "other": "Autre",
+        "switchingProvider": "Changement de fournisseur",
+        "technicalIssues": "Problèmes techniques",
+        "tooExpensive": "Trop cher"
+      },
+      "selectReason": "Sélectionnez une raison",
+      "service": "Service",
+      "terminationDate": "Date de résiliation",
+      "title": "Résilier le service",
+      "type": "Type",
+      "warning": "Cette action est irréversible"
+    }
+  }
+}

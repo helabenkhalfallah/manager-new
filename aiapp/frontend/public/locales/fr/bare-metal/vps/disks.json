@@ -1,0 +1,32 @@
+{
+  "title": "Disques",
+  "description": "Gérez les disques de votre VPS",
+  "loading": "Chargement...",
+  "error": "Erreur lors du chargement",
+  "empty": "Aucun disque trouvé",
+  "bandwidthLimit": "Limite de bande passante",
+  "id": "ID",
+  "field": {
+    "name": "Nom",
+    "size": "Taille",
+    "type": "Type",
+    "state": "État",
+    "primary": "Principal",
+    "additional": "Additionnel"
+  },
+  "type": {
+    "ssd": "SSD",
+    "hdd": "HDD",
+    "nvme": "NVMe"
+  },
+  "state": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "error": "Erreur"
+  },
+  "action": {
+    "add": "Ajouter un disque",
+    "remove": "Supprimer",
+    "resize": "Redimensionner"
+  }
+}

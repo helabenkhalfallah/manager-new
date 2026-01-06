@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="550" height="380" viewBox="0 0 550 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Licence - Terminate Virtuozzo Licence Modal</title>
+  <rect width="550" height="380" fill="black" fill-opacity="0.5"/>
+  <rect x="25" y="20" width="500" height="340" rx="8" fill="white"/>
+  <g transform="translate(25, 20)"><rect x="0" y="0" width="500" height="55" rx="8" fill="#FEE2E2"/><text x="25" y="35" fill="#DC2626" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Resilier la licence Virtuozzo</text><text x="470" y="35" fill="#6B7280" font-family="system-ui, sans-serif" font-size="18" cursor="pointer">&#x00D7;</text></g>
+  <g transform="translate(50, 95)">
+    <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Licence concernee</text>
+    <text x="0" y="22" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Virtuozzo Containers 4 Linux - 30 containers</text>
+    <text x="0" y="42" fill="#6B7280" font-family="monospace" font-size="12">vz-54321 &#x2022; 51.210.xxx.xxx</text>
+  </g>
+  <g transform="translate(50, 160)">
+    <rect x="0" y="0" width="450" height="90" rx="4" fill="#FEE2E2"/>
+    <text x="20" y="25" fill="#DC2626" font-family="system-ui, sans-serif" font-size="12" font-weight="500">&#x26A0; Attention : Cette action est irreversible</text>
+    <text x="20" y="50" fill="#991B1B" font-family="system-ui, sans-serif" font-size="11">La resiliation prendra effet a la date d'expiration de votre licence.</text>
+    <text x="20" y="68" fill="#991B1B" font-family="system-ui, sans-serif" font-size="11">Vos conteneurs ne pourront plus etre geres via Virtuozzo apres</text>
+    <text x="20" y="83" fill="#991B1B" font-family="system-ui, sans-serif" font-size="11">cette date.</text>
+  </g>
+  <g transform="translate(50, 270)">
+    <text x="0" y="0" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Date de resiliation</text>
+    <text x="0" y="22" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="500">15 janvier 2025</text>
+  </g>
+  <g transform="translate(50, 320)"><rect x="0" y="0" width="100" height="36" rx="4" fill="white" stroke="#E5E7EB"/><text x="25" y="24" fill="#6B7280" font-family="system-ui, sans-serif" font-size="13">Annuler</text><rect x="350" y="0" width="100" height="36" rx="4" fill="#DC2626"/><text x="372" y="24" fill="white" font-family="system-ui, sans-serif" font-size="13">Resilier</text></g>
+</svg>

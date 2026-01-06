@@ -1,0 +1,49 @@
+# Cahier des Charges : network/vrack - Modal add sous-network IPv6
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de creation
+- **Contexte** : Page IPv6 vRack
+- **Objectif** : Add un sous-network IPv6 routé
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 450px |
+| Modal hauteur | 290px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Description
+- **OdsInput** : Sous-network, Address passerelle
+- **OdsButton** : Cancel, Confirm
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Add un sous-network" |
+| Fond | Bleu (#0050D7) |
+| Couleur texte | Blanc |
+| Bouton close | × |
+
+## 5. DESCRIPTION
+| Texte |
+|-------|
+| "Configurez un nouveau sous-network IPv6 routé." |
+
+## 6. FORMULAIRE
+
+### Champs
+| Champ | Type | Placeholder | Requis |
+|-------|------|-------------|--------|
+| Sous-network * | Input | 2001:db8:0:1::/64 | Oui |
+| Address passerelle * | Input | 2001:db8::1 | Oui |
+
+## 7. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Farm modal |
+| Confirm | Primary | Crée le sous-network |
+
+## 8. APIS & ENDPOINTS
+- POST /vrack/{serviceName}/ipv6/{ipv6}/routedSubrange - Add sous-network routé
+

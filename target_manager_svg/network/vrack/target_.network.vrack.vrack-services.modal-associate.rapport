@@ -1,0 +1,11 @@
+RAPPORT: target_.network.vrack-services.modal-associate.svg
+
+DEVIATIONS:
+- Canvas: viewBox="0 0 1440 900" OK
+- NAV1: height=60px (expected 50px) - DEVIATION
+- NAV1: fill=#000E9C OK
+- NAV2: MISSING (no NAV2 sub-header at y=50)
+- Modal overlay page - specifications partially applicable
+- LEFT PANEL: x=0, width=240px (expected x=24, width=280px) - DEVIATION
+
+STATUS: NOK

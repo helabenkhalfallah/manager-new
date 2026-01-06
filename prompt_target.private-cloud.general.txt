@@ -1,0 +1,451 @@
+================================================================================
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# CONVENTION REPERTOIRE NAV4
+# Le répertoire NAV4 DOIT être nommé {Nav4}Tab/ (PascalCase + suffixe "Tab")
+# Exemples: GeneralTab/, TasksTab/, NetworkTab/, BackupsTab/
+# INTERDIT: general/, tasks/, network/ (minuscule sans suffixe)
+# -----------------------------------------------------------------------------
+
+
+PROMPT TARGET - Private Cloud > General (Dashboard Global)
+================================================================================
+
+| Element                            | Valeur                                                      |
+|------------------------------------|-------------------------------------------------------------|
+| **Prompt**                         | prompt_target.private-cloud.general.txt                     |
+| **Destination finale utilisateur** | ~/target_manager_svg/private-cloud/general/                 |
+| **Destination Claude (outputs)**   | /mnt/user-data/outputs/target_manager_svg/private-cloud/general/|
+
+Version: v1.0 (2026-01-03)
+Parent:  prompt_target.txt (design system, shell template, composants)
+
+================================================================================
+
+##############################################################################
+# 0. RAPPEL RÈGLES CRITIQUES (voir prompt_target.txt)
+##############################################################################
+
+INTERDIT : Afficher le SVG dans la conversation
+OBLIGATOIRE : tee vers /mnt/user-data/outputs/ + present_files
+FICHIERS PAR PAIRE : target_.{route}.svg + target_.{route}.txt
+
+##############################################################################
+# 1. VUE D'ENSEMBLE
+##############################################################################
+
+### 1.1 Positionnement
+- **NAV1** : Hosted Private Cloud (Header bleu #000E9C, 50px)
+- **NAV2** : Général (Sous-header blanc, 40px) - Actif parmi [Général, VMware, Nutanix, Managed Bare Metal, SAP, Veeam, Storage]
+- **NAV3** : Non applicable (dashboard global sans sidecar)
+- **NAV4** : Non applicable (vue unique)
+
+### 1.2 Objectif
+Dashboard global montrant une vue d'ensemble de tous les produits Private Cloud :
+VMware, Nutanix, Managed Bare Metal, SAP HANA et Veeam.
+
+### 1.3 URL Pattern
+```
+/private-cloud                        → Dashboard global (full-width)
+```
+
+### 1.4 Particularité Layout
+**IMPORTANT**: Cette page n'a PAS de sidecar/LEFT PANEL. Le contenu occupe toute 
+la largeur (full-width) car c'est un dashboard agrégé montrant tous les produits.
+
+##############################################################################
+# 2. STRUCTURE NAV COMPLÈTE
+##############################################################################
+
+```
+NAV1: Hosted Private Cloud (x=510)
+│
+└── NAV2: Général (indicateur sous "Général")
+    │
+    └── RIGHT PANEL FULL WIDTH (1376px)
+        │
+        ├── Header: Titre + sous-titre
+        │
+        ├── KPIs agrégés (4 cards)
+        │
+        ├── Section VMware
+        │
+        ├── Section Nutanix
+        │
+        ├── Section Managed Bare Metal
+        │
+        ├── Section SAP HANA
+        │
+        └── Section Veeam
+```
+
+##############################################################################
+# 3. HEADER PAGE
+##############################################################################
+
+```
+┌────────────────────────────────────────────────────────────────────────────┐
+│                                                                            │
+│ Hosted Private Cloud                                         [Guides ▼]   │
+│ Vue d'ensemble de vos services cloud privés                               │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Élément | Style |
+|---------|-------|
+| Title | 28px, #1F2937, font-weight: 700 |
+| Subtitle | 14px, #6B7280 |
+| Guides button | Outline, dropdown |
+
+##############################################################################
+# 4. KPIs AGRÉGÉS
+##############################################################################
+
+### 4.1 Layout KPIs
+
+```
+┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐
+│    SERVICES      │ │      HOSTS       │ │   DATASTORES     │ │   STORAGE       │
+│       12         │ │       48         │ │       36         │ │     240 TB       │
+│   10 actifs      │ │   46 actifs      │ │   98% healthy    │ │   65% utilisé    │
+└──────────────────┘ └──────────────────┘ └──────────────────┘ └──────────────────┘
+```
+
+| KPI | Description | Source |
+|-----|-------------|--------|
+| Services | Total services tous produits | Sum all services |
+| Hosts | Total hosts VMware + MBM + SAP | Sum hosts |
+| Datastores | Total datastores | Sum datastores |
+| Storage | Capacité totale | Sum storage |
+
+### 4.2 Style KPI Card
+
+```
+┌──────────────────────────────────────┐
+│         SERVICES                     │  Label: 12px, #6B7280, uppercase
+│            12                        │  Value: 32px, #1F2937, font-weight: 700
+│        10 actifs                     │  Sub: 12px, #059669 (green if good)
+└──────────────────────────────────────┘
+```
+
+Dimensions: 320×100px
+Border: 1px #E5E7EB
+Border-radius: 8px
+Background: #FFFFFF
+
+##############################################################################
+# 5. SECTIONS PRODUITS
+##############################################################################
+
+### 5.1 Layout général section
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ┌──────────────────────────────────────────────────────────────────────────┐│
+│ │ 🖥️ VMware                                                  [Voir tout →]││
+│ └──────────────────────────────────────────────────────────────────────────┘│
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐        │
+│ │ pcc-xxx-001  │ │ pcc-xxx-002  │ │ pcc-xxx-003  │ │ pcc-xxx-004  │        │
+│ │ Roubaix      │ │ Gravelines   │ │ Francfort    │ │ Roubaix      │        │
+│ │ 🟢 Actif     │ │ 🟢 Actif     │ │ 🟢 Actif     │ │ 🟡 Maintenance│       │
+│ │ 8 hosts      │ │ 4 hosts      │ │ 12 hosts     │ │ 6 hosts      │        │
+│ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘        │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 5.2 Section header
+
+| Élément | Style |
+|---------|-------|
+| Icon | Product icon, 20×20px |
+| Title | 18px, #1F2937, font-weight: 600 |
+| Link | 14px, #0050D7, "Voir tout →" |
+
+### 5.3 Service card mini
+
+```
+┌──────────────────────────────┐
+│ pcc-xxx-001                  │  Name: 14px, #1F2937, font-weight: 600
+│ Roubaix                      │  Location: 12px, #6B7280
+│ 🟢 Actif                     │  Status badge: 10px, pill
+│ 8 hosts                      │  Metric: 12px, #6B7280
+└──────────────────────────────┘
+```
+
+Dimensions: 280×120px
+Border: 1px #E5E7EB
+Border-radius: 8px
+Hover: Border #0050D7, cursor pointer
+Click: Navigate to product detail
+
+##############################################################################
+# 6. SECTION: VMWARE
+##############################################################################
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🖥️ VMware                                                    [Voir tout →] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐        │
+│ │ pcc-rbx-001  │ │ pcc-gra-002  │ │ pcc-fra-001  │ │ + Commander  │        │
+│ │ Roubaix      │ │ Gravelines   │ │ Francfort    │ │              │        │
+│ │ 🟢 Actif     │ │ 🟢 Actif     │ │ 🟢 Actif     │ │              │        │
+│ │ 8 hosts      │ │ 4 hosts      │ │ 12 hosts     │ │              │        │
+│ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘        │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+Metric affiché: Nombre de hosts
+Action "Voir tout →": Navigue vers /private-cloud/vmware
+Card "+ Commander": Ouvre tunnel commande VMware
+
+##############################################################################
+# 7. SECTION: NUTANIX
+##############################################################################
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🔷 Nutanix                                                   [Voir tout →] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                         │
+│ │ nutanix-001  │ │ nutanix-002  │ │ + Commander  │                         │
+│ │ Roubaix      │ │ Gravelines   │ │              │                         │
+│ │ 🟢 Actif     │ │ 🟢 Actif     │ │              │                         │
+│ │ 3 nodes      │ │ 5 nodes      │ │              │                         │
+│ └──────────────┘ └──────────────┘ └──────────────┘                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+Metric affiché: Nombre de nodes
+Action "Voir tout →": Navigue vers /private-cloud/nutanix
+
+##############################################################################
+# 8. SECTION: MANAGED BARE METAL
+##############################################################################
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🔧 Managed Bare Metal                                        [Voir tout →] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                         │
+│ │ mbm-rbx-001  │ │ mbm-gra-001  │ │ + Commander  │                         │
+│ │ Roubaix      │ │ Gravelines   │ │              │                         │
+│ │ 🟢 Actif     │ │ 🟢 Actif     │ │              │                         │
+│ │ 4 hosts      │ │ 2 hosts      │ │              │                         │
+│ └──────────────┘ └──────────────┘ └──────────────┘                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+Metric affiché: Nombre de hosts
+Action "Voir tout →": Navigue vers /private-cloud/managed-baremetal
+
+##############################################################################
+# 9. SECTION: SAP HANA
+##############################################################################
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 💎 SAP HANA                                                  [Voir tout →] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                         │
+│ │ sap-hana-001 │ │ sap-hana-002 │ │ + Commander  │                         │
+│ │ Roubaix      │ │ Gravelines   │ │              │                         │
+│ │ 🟢 Actif     │ │ 🟢 Actif     │ │              │                         │
+│ │ 2 TB RAM     │ │ 4 TB RAM     │ │              │                         │
+│ └──────────────┘ └──────────────┘ └──────────────┘                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+Metric affiché: Mémoire totale
+Action "Voir tout →": Navigue vers /private-cloud/sap
+
+##############################################################################
+# 10. SECTION: VEEAM
+##############################################################################
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🔐 Veeam Enterprise                                          [Voir tout →] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                         │
+│ │ veeam-ent-01 │ │ veeam-ent-02 │ │ + Commander  │                         │
+│ │              │ │              │ │              │                         │
+│ │ 🟢 Active    │ │ 🟢 Active    │ │              │                         │
+│ │ 50/100 VMs   │ │ 70/100 VMs   │ │              │                         │
+│ └──────────────┘ └──────────────┘ └──────────────┘                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+Metric affiché: VMs protégées / Capacité
+Action "Voir tout →": Navigue vers /private-cloud/veeam
+
+##############################################################################
+# 11. CARD "+ COMMANDER"
+##############################################################################
+
+### 11.1 Style card commander
+
+```
+┌──────────────────────────────┐
+│                              │
+│         ┌─────┐              │
+│         │  +  │              │  Icon: 40×40px, border dashed #0050D7
+│         └─────┘              │  
+│                              │
+│      Commander               │  Text: 14px, #0050D7
+│                              │
+└──────────────────────────────┘
+```
+
+Dimensions: 280×120px
+Border: 2px dashed #D1D5DB
+Border-radius: 8px
+Hover: Border #0050D7, background #F8FAFC
+
+### 11.2 Action
+Click → Ouvre tunnel de commande produit correspondant
+
+##############################################################################
+# 12. EMPTY STATE (aucun service)
+##############################################################################
+
+Si aucun service dans une catégorie :
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🖥️ VMware                                                    [Voir tout →] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│                    Aucun service VMware                                     │
+│                                                                             │
+│              Commandez votre premier Dedicated Cloud                        │
+│                                                                             │
+│                       [+ Commander]                                         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+##############################################################################
+# 13. APIS & ENDPOINTS
+##############################################################################
+
+### 13.1 Dashboard agrégé
+
+```
+GET /private-cloud/dashboard
+```
+
+Response:
+```json
+{
+  "totals": {
+    "services": 12,
+    "servicesActive": 10,
+    "hosts": 48,
+    "hostsActive": 46,
+    "datastores": 36,
+    "datastoresHealthy": 35,
+    "storageTotal": "240TB",
+    "storageUsed": "156TB",
+    "storagePercent": 65
+  },
+  "vmware": {
+    "count": 4,
+    "services": [...]
+  },
+  "nutanix": {
+    "count": 2,
+    "services": [...]
+  },
+  "managedBaremetal": {
+    "count": 2,
+    "services": [...]
+  },
+  "sap": {
+    "count": 2,
+    "services": [...]
+  },
+  "veeam": {
+    "count": 2,
+    "services": [...]
+  }
+}
+```
+
+##############################################################################
+# 14. TRADUCTIONS (i18n)
+##############################################################################
+
+| Clé | Valeur FR |
+|-----|-----------|
+| `general_title` | Hosted Private Cloud |
+| `general_subtitle` | Vue d'ensemble de vos services cloud privés |
+| `general_kpi_services` | Services |
+| `general_kpi_hosts` | Hosts |
+| `general_kpi_datastores` | Datastores |
+| `general_kpi_storage` | Storage |
+| `general_kpi_active` | actifs |
+| `general_kpi_healthy` | healthy |
+| `general_kpi_used` | utilisé |
+| `general_section_vmware` | VMware |
+| `general_section_nutanix` | Nutanix |
+| `general_section_mbm` | Managed Bare Metal |
+| `general_section_sap` | SAP HANA |
+| `general_section_veeam` | Veeam Enterprise |
+| `general_view_all` | Voir tout |
+| `general_order` | Commander |
+| `general_empty_title` | Aucun service |
+| `general_empty_cta` | Commandez votre premier |
+| `general_metric_hosts` | hosts |
+| `general_metric_nodes` | nodes |
+| `general_metric_vms` | VMs |
+
+##############################################################################
+# 15. FICHIERS .ss ASSOCIES
+##############################################################################
+
+| Fichier | Description |
+|---------|-------------|
+| target_.private-cloud.general.ss | General principal |
+| target_.private-cloud.general.empty.ss | Empty state / onboarding |
+
+Localisation: `/home/ubuntu/target_manager_svg/private-cloud/general/`
+
+##############################################################################
+# 16. RAPPEL STRUCTURE SIDECAR (pour autres NAV2)
+##############################################################################
+
+Pour les autres NAV2 (vmware, nutanix, managed-baremetal, sap, veeam, storage):
+
+**Type A: Sidecar simple**
+```
++-------------------------+
+| LEFT PANEL (280px)      |
++-------------------------+
+| NAV3: [General]         |
++-------------------------+
+| Region: [EU-West (RBX)] |  <- Optionnel
++-------------------------+
+| [Rechercher...]         |
++-------------------------+
+| * Tous les services     |  <- ALL toujours en 1er
+| o pcc-rbx-001           |
+| o pcc-gra-002           |
++-------------------------+
+```
+
+**Header .ss Type A:**
+```
+# NAV1: private-cloud | NAV2: vmware | NAV3: General / Liste services (ALL 1er) | NAV4: General
+```
+
+================================================================================
+FIN DU DOCUMENT
+================================================================================

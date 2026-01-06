@@ -1,0 +1,302 @@
+# PROMPT: CODE REACT GENERATOR (from SVG/TXT/SS)
+# Version: v2.0 - Multi-instance safe
+
+---
+
+## MULTI-INSTANCE (8 instances paralleles max)
+
+**Ce script supporte l'execution parallele** a condition que chaque instance ait un NAV1 different.
+
+### Mecanisme de protection
+
+- Fichier lock: `/home/ubuntu/action-code/code-A.{NAV1}.lock`
+- Verifie au demarrage, supprime a la fin
+- Si lock existe → ERREUR et EXIT
+
+### Exemple d'execution parallele
+
+```bash
+# Terminal 1               # Terminal 2                  # Terminal 3
+NAV1=web-cloud             NAV1=public-cloud             NAV1=bare-metal
+# → code-A.web-cloud.lock  # → code-A.public-cloud.lock  # → code-A.bare-metal.lock
+```
+
+---
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+# Version: 1.1
+# Mode: BATCH PROCESSING (5 fichiers par lot, execution autonome)
+
+---
+
+## REGLE STRUCTURE (CRITIQUE)
+
+### Structure physique vs logique
+
+La structure NAV3/NAV4 dans prompt_target.*.txt definit la **NAVIGATION** (routing, tabs).
+Elle ne definit **PAS** la structure des **REPERTOIRES** sur le filesystem.
+
+### Source de verite
+
+Toujours suivre: `action-static/doing/arbo.NAV1.NAV2.txt`
+
+### Ce que ce prompt fait
+
+- Lire SVG/TXT targets
+- Generer/mettre a jour le CODE (tsx, service, css)
+- Respecter la structure de fichiers existante
+
+### Ce que ce prompt NE fait PAS
+
+- Restructurer les repertoires
+- Deplacer des fichiers
+- Renommer des fichiers existants
+- Changer l'architecture du projet
+
+---
+
+## PHASE 0: VERIFICATION ET LOCK
+
+### 0.1 Verifier qu'aucun process ne traite ce NAV1
+
+```bash
+LOCK_FILE="/home/ubuntu/action-code/code-A.${NAV1}.lock"
+
+if [ -f "$LOCK_FILE" ]; then
+    echo "[ERREUR] Lock existe: $LOCK_FILE"
+    echo "[ERREUR] Un autre process traite deja NAV1=${NAV1}"
+    echo "[ERREUR] Si c'est un reste d'execution precedente, supprimer manuellement:"
+    echo "         rm $LOCK_FILE"
+    exit 1
+fi
+```
+
+### 0.2 Creer le fichier lock
+
+```bash
+mkdir -p /home/ubuntu/action-code
+echo "PID=$$ NAV1=${NAV1} NAV2=${NAV2} START=$(date -Iseconds)" > "$LOCK_FILE"
+echo "[LOCK] Cree: $LOCK_FILE"
+```
+
+### 0.3 Trap pour nettoyage
+
+```bash
+trap "rm -f $LOCK_FILE; echo '[LOCK] Supprime: $LOCK_FILE'" EXIT
+```
+
+---
+
+## PHASE A: PREPARATION
+
+### A1. Generation des archives
+```bash
+python3 /home/ubuntu/gen_tar_new_code.py
+python3 /home/ubuntu/gen_tar_target_svg.py
+```
+
+### A2. Detection de l'arborescence
+Source de verite pour la structure:
+```bash
+cat /home/ubuntu/action-static/doing/arbo.NAV1.NAV2.txt
+```
+
+Specs cible (navigation, API, layout):
+- `prompt_target.NAV1.NAV2.txt`
+
+### A3. Analyse structure actuelle
+```bash
+tar tvf /home/ubuntu/new_manager.NAV1.NAV2.tar
+```
+
+### A4. Identification des calls API
+- Lire `old_manager.NAV1.NAV2.txt` pour les appels API legacy
+
+### A5. Analyse comparative
+Charger et analyser:
+- `action-code/todo/arbo.NAV1.NAV2.txt` (pages React + calls API)
+- `action-code/todo/api.NAV1.NAV2.txt` (calls API par page)
+
+**PAUSE**: Attendre confirmation "go" avant de continuer.
+
+### A6. Inventaire des pages a creer
+Sources dans `target_manager_svg/NAV1/NAV2/`:
+- `*.svg` : maquettes visuelles
+- `*.txt` : specifications + calls API
+- `*.json` : liens entre SVG
+
+### A7. Plan de travail
+Generer: `action-code/todo/todo_NAV1_NAV2.txt`
+
+---
+
+## PHASE B: EXECUTION PAR LOTS
+
+### MODE BATCH AUTOMATIQUE
+
+**REGLE ABSOLUE**: Traiter les fichiers par lots de 5, de maniere dispersee.
+
+```
+BATCH PROCESSING:
+- Lot size: 5 fichiers maximum par iteration
+- Selection: DISPERSEE (pas sequentiel, prendre 1 fichier de chaque NAV3 si possible)
+- Pause: Aucune intervention humaine requise entre les lots
+- Duree estimee: Plusieurs heures pour un NAV2 complet
+```
+
+### B1. Lecture du plan
+```bash
+cat action-code/todo/todo_NAV1_NAV2.txt
+```
+
+### B2. Selection du lot courant
+Selectionner 5 fichiers SVG selon cette strategie:
+1. Prendre des fichiers de NAV3 DIFFERENTS si possible
+2. Alterner entre types simples et complexes
+3. Marquer les fichiers traites dans le plan
+
+### B3. Pour chaque fichier du lot (x5)
+
+```
+POUR svg_file DANS lot_courant:
+    1. Lire target_manager_svg/NAV1/NAV2/{svg_file}.svg
+    2. Lire target_manager_svg/NAV1/NAV2/{svg_file}.txt
+    3. Lire target_manager_svg/NAV1/NAV2/{svg_file}.json (si existe)
+    4. Generer le code React:
+       - {TabName}.tsx (composant principal)
+       - {TabName}.service.ts (appels API)
+       - {TabName}.css (styles isoles)
+    5. Ecrire selon `action-static/doing/arbo.NAV1.NAV2.txt`
+    6. Mettre a jour todo_NAV1_NAV2.txt: marquer [DONE]
+```
+
+### B4. Validation du lot
+```bash
+cd /home/ubuntu/aiapp/frontend && npm run build:dev 2>&1 | head -50
+```
+
+### B5. Iteration automatique
+```
+SI fichiers restants dans todo_NAV1_NAV2.txt:
+    GOTO B2 (lot suivant)
+SINON:
+    GOTO C (finalisation)
+```
+
+---
+
+## PHASE C: FINALISATION
+
+### C1. Verification complete
+```bash
+cd /home/ubuntu/aiapp/frontend && npm run build:dev
+node /home/ubuntu/aiapp/frontend/scripts/check-i18n.cjs
+```
+
+### C2. Rapport final
+Mettre a jour `action-code/todo/todo_NAV1_NAV2.txt` avec:
+- [DONE] pour chaque fichier traite
+- [ERROR] pour les fichiers en echec (avec raison)
+- Stats: X/Y fichiers traites
+
+---
+
+## REGLES D'EXECUTION AUTONOME
+
+1. **ZERO INTERVENTION**: Une fois lance, le processus tourne seul
+2. **LOTS DE 5**: Jamais plus de 5 fichiers par iteration
+3. **DISPERSION**: Melanger les NAV3 dans chaque lot pour eviter les dependances
+4. **MARQUAGE**: Toujours mettre a jour le fichier todo apres chaque lot
+5. **BUILD CHECK**: Valider le build apres chaque lot (continuer meme si warnings)
+6. **ERREUR = SKIP**: Si un fichier echoue, le marquer [ERROR] et continuer
+
+---
+
+## STRUCTURE INTERDITE
+
+**NE JAMAIS UTILISER ces patterns de repertoires:**
+
+```
+INTERDIT:
+├── tabs/           # PAS de sous-repertoire tabs/
+│   └── ...
+├── Modal/          # PAS de sous-repertoire Modal/
+│   └── ...
+├── modals/         # PAS de sous-repertoire modals/
+│   └── ...
+```
+
+**STRUCTURE CORRECTE:**
+
+```
+aiapp/frontend/src/pages/{NAV1}/{NAV2}/
+├── index.tsx
+├── {NAV2}.types.ts
+├── {NAV2}Page.css
+└── {nav3}/
+    └── {Nav4}Tab/           # Répertoire NAV4 avec suffixe "Tab" (PascalCase)
+        ├── {Nav4}Tab.tsx
+        ├── {Nav4}Tab.service.ts
+        └── {Nav4}Tab.css
+```
+
+**Convention nommage répertoire NAV4:**
+- Le répertoire NAV4 DOIT être nommé `{Nav4}Tab/` (PascalCase + suffixe "Tab")
+- Exemples: `GeneralTab/`, `TasksTab/`, `EndpointsTab/`, `BackupsTab/`
+- INTERDIT: `general/`, `tasks/`, `endpoints/` (minuscule sans suffixe)
+
+Les modals sont DANS le fichier {Nav4}Tab.tsx, pas dans un repertoire separe.
+
+---
+
+## EXEMPLE DE TODO FILE
+
+```
+# todo_web-cloud_hosting.txt
+# Generated: 2026-01-04
+# Total: 25 fichiers
+
+## NAV3: general
+[DONE] GeneralTab.svg
+[    ] InfoTab.svg
+
+## NAV3: sites
+[DONE] FtpTab.svg
+[DONE] SslTab.svg
+[    ] MultisiteTab.svg
+
+## NAV3: expert
+[    ] CronTab.svg
+[ERROR] CdnTab.svg - Missing API spec
+[    ] BoostTab.svg
+
+## STATS
+Processed: 4/25
+Errors: 1
+Remaining: 20
+```
+
+---
+
+## COMMANDE DE LANCEMENT
+
+```
+go NAV1/NAV2
+```
+
+Exemple: `go web-cloud/hosting`
+
+---
+
+## FIN : SUPPRESSION DU LOCK
+
+```bash
+rm -f "/home/ubuntu/action-code/code-A.${NAV1}.lock"
+echo "[LOCK] Supprime - NAV1=${NAV1} Phase A terminee"
+```

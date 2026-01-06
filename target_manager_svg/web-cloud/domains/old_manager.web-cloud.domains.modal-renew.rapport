@@ -1,0 +1,74 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: old_manager.web-cloud.domains.modal-renew.svg
+Type: Modal (Full-page overlay)
+Analysis Date: 2026-01-05
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+-----------------------
+Expected: viewBox="0 0 1440 900" width="1440" height="900"
+Found:    viewBox="0 0 1440 900" width="1440" height="900"
+Status:   CONFORME
+
+2. NAV1 - HEADER OVH
+--------------------
+Expected: height=50px at y=0, background=#000E9C
+Found:    N/A (full-page modal overlay)
+Status:   N/A (modal overlay covers full page)
+
+3. NAV2 - SOUS-HEADER
+---------------------
+Expected: y=50, height=40px, background=#FFFFFF
+Found:    N/A (full-page modal overlay)
+Status:   N/A (modal overlay covers full page)
+
+4. CONTENT AREA
+---------------
+Expected: y=105 (after 15px gap from NAV2)
+Found:    N/A (modal overlay)
+Status:   N/A (modal overlay)
+
+5. LEFT PANEL
+-------------
+Expected: x=24, width=280px
+Found:    N/A (modal overlay)
+Status:   N/A (modal overlay)
+
+6. RIGHT PANEL
+--------------
+Expected: x=320, width=1096px
+Found:    N/A (modal overlay)
+Status:   N/A (modal overlay)
+
+7. MODAL STRUCTURE
+------------------
+- Overlay:       PRESENT (rect class="bg-overlay" rgba(0,0,0,0.5))
+- Modal card:    PRESENT (rect x=320 y=100 width=800 height=650 rx=8)
+- Header:        PRESENT (title "Renouveler vos Domains", close button)
+- Warning zone:  PRESENT (FEF3C7 background - warning style)
+- Table:         PRESENT (3 domains with expiration dates)
+- Price summary: PRESENT (duration, total HT)
+- Buttons:       PRESENT (Cancel + Renouveler in primary blue)
+Status:   CONFORME (modal structure correct)
+
+8. DESIGN TOKENS
+----------------
+- Colors used:   rgba(0,0,0,0.5), #FFFFFF, #F9FAFB, #1F2937, #6B7280,
+                 #FEF3C7, #92400E, #0050D7, #E5E7EB, #F3F4F6
+- Font:          Source Sans Pro (CORRECT)
+- Uses CSS classes with defs/style
+Status:   CONFORME (proper design system)
+
+================================================================================
+SUMMARY
+================================================================================
+Type: Renew Domains Modal (full-page overlay with table)
+Conformity: CONFORME
+Notes:
+- Proper 1440x900 viewBox for full-page modal
+- Correct use of Source Sans Pro font
+- Proper CSS classes defined in <style>
+- This is an old_manager file, needs conversion to target_ format
+================================================================================

@@ -1,0 +1,78 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-generate-access.svg
+Route:   /public-cloud/containers/rancher/{rancherId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                          | Source API                                    |
+|--------------------------------------|-----------------------------------------------|
+| admin                                | Generated username                            |
+| (password)                           | Generated password (one-time display)         |
+| https://rancher-prod-01.rancher.ovh.net | GET /cloud/project/{serviceName}/rancher/{id} → url |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 700px, Height: 500px
+- Border radius: 12px
+- Drop shadow
+
+# MODAL HEADER
+- Title: "Générer mes accès Rancher"
+- Close button (×) top right
+- Separator line below
+
+# SUCCESS MESSAGE
+- Background: success green (#DEF7EC)
+- Icon: ✓
+- Text: "Vos identifiants ont été générés avec success. Conservez-les précieusement."
+
+# CREDENTIALS DISPLAY
+
+## Username Field
+- Label: "Nom d'user"
+- Background: code gray (#F3F4F6)
+- Value: "admin"
+- Copy button (📋)
+
+## Password Field
+- Label: "Mot de passe"
+- Background: code gray (#F3F4F6)
+- Value: masked (••••••••••••••••)
+- Show/hide button (👁️)
+- Copy button (📋)
+
+## Warning
+- Text: "⚠️ Ce mot de passe ne sera plus affiché. Assurez-vous de le copier maintenant."
+- Font size: small
+
+## Access URL
+- Label: "URL d'accès"
+- Background: code gray (#F3F4F6)
+- Value: clickable link to Rancher URL
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button | Type    | Position |
+|--------|---------|----------|
+| Close  | Primary | Right    |
+
+# INTERACTIONS
+- Click × → Close modal
+- Click 👁️ → Show/hide password
+- Click 📋 on username → Copy username
+- Click 📋 on password → Copy password
+- Click URL → Open Rancher in new tab
+- Click "Close" → Close modal
+
+# API ENDPOINTS
+POST /cloud/project/{serviceName}/rancher/{rancherId}/generateAccess
+
+================================================================================

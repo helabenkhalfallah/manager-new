@@ -1,0 +1,45 @@
+{
+  "title": "General Information",
+  "description": "Overview of your Fax service",
+  "fields": {
+    "serviceName": "Service name",
+    "faxNumber": "Fax number",
+    "status": "Status",
+    "email": "Receiving email",
+    "maxPages": "Max pages per send",
+    "quality": "Quality",
+    "number": "Number",
+    "fromName": "Sender name",
+    "fromEmail": "Sender email",
+    "redirectionEmail": "Redirection email"
+  },
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended"
+  },
+  "quality": {
+    "normal": "Normal",
+    "high": "High quality",
+    "best": "Best quality"
+  },
+  "actions": {
+    "send": "Send a fax",
+    "configure": "Configure"
+  },
+  "stats": {
+    "title": "Statistics",
+    "sent": "Faxes sent",
+    "received": "Faxes received",
+    "failed": "Failed"
+  },
+  "loading": "Loading...",
+  "error": "Loading error",
+  "empty": "No fax configured",
+  "noName": "No name",
+  "settings": {
+    "title": "Settings",
+    "quality": "Quality",
+    "maxCall": "Max calls",
+    "tagLine": "Header line"
+  }
+}

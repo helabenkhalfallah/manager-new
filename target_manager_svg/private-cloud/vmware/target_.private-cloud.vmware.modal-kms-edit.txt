@@ -1,0 +1,40 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-kms-edit.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de modification d'un serveur KMS existant.
+Permet de modifier la description et le SSL Thumbprint.
+
+# STRUCTURE MODAL
+- Header gris: "Modifier le serveur KMS"
+- Stepper: Étape 1/2
+- Formulaire:
+  - Description (optionnel)
+  - SSL Thumbprint (requis)
+  - Aide format
+- Footer: Annuler / Suivant
+
+# CHAMPS FORMULAIRE
+| Champ | Type | Requis | Format |
+|-------|------|--------|--------|
+| Description | text | Non | Texte libre |
+| SSL Thumbprint | text | Oui | XX:XX:XX:XX:XX:XX:XX:XX... |
+
+# INTERACTIONS
+- Modification des champs
+- Clic "Suivant" → Validation + étape 2
+- Clic "Annuler" ou × → Fermeture modal
+
+# API ENDPOINTS
+- PUT /dedicatedCloud/{sn}/kms/{kmsId} → modifier KMS
+
+# NOTES
+- L'adresse IP n'est pas modifiable
+- Le changement de thumbprint nécessite validation
+
+================================================================================

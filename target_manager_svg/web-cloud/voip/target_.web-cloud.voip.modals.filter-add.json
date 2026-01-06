@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "svg_source": "target_.web-cloud.voip.modal.filter-add.svg",
+    "html_target": "/static/web-cloud/voip/modal/filter-add.html",
+    "section": "web-cloud",
+    "subsection": "voip",
+    "page": "modal-filter-add",
+    "title": "Add un filtre d'call",
+    "parent": "/static/web-cloud/voip/line/calls.html",
+    "last_updated": "2025-12-30T14:30:00"
+  },
+  "modal_buttons": [
+    {"label": "✕", "type": "close", "x": 510, "y": 38, "url": "/static/web-cloud/voip/line/calls.html"},
+    {"label": "Add", "type": "submit", "x": 60, "y": 428, "url": "/static/web-cloud/voip/line/calls.html"},
+    {"label": "Cancel", "type": "cancel", "x": 180, "y": 428, "url": "/static/web-cloud/voip/line/calls.html"}
+  ]
+}

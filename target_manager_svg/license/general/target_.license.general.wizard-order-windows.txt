@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-windows.svg
+Route: /license/order/windows
+Version: v1 (2026-01-04)
+================================================================================
+
+# Windows Server license order wizard page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 4-step order form
+   - Product image display
+
+# FORM STEPS
+1. Choose an IP address
+   - IP Block dropdown
+   - IP Address dropdown
+2. Choose your options
+   - Windows Server Version dropdown
+   - Number of cores dropdown
+3. Choose a duration
+   - Radio buttons: 1 month / 12 months
+4. Validation
+   - Generate purchase order button
+
+# WINDOWS SERVER VERSIONS
+- Windows Server 2016 Standard
+- Windows Server 2016 Datacenter
+- Windows Server 2019 Standard
+- Windows Server 2019 Datacenter
+- Windows Server 2022 Standard
+- Windows Server 2022 Datacenter
+
+# CORE OPTIONS
+- 8 cores (minimum)
+- 16 cores
+- 24 cores
+- 32 cores
+- 48 cores
+- 64 cores
+
+# API ENDPOINTS
+GET /ip - List IP blocks
+GET /ip/{ip}/license/windows/available - Check license availability
+GET /license/windows/orderableVersions - Get available versions
+GET /order/cart/{cartId}/windows/options - Get pricing
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/windows - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

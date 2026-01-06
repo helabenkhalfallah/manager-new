@@ -1,0 +1,47 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.redirection-add-alt.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (overlay dialog)
+--------------------------------------------------------------------------------
+This SVG represents a modal dialog overlaying the main interface.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(370, 100)
+[OK] Modal dimensions: 700x700px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Add une redirection" (line 38)
+- Info banner present (DBEAFE background)
+- Form fields: Source subdomain, Target URL, Redirection type
+- Radio buttons for 301/302/iframe options
+- Optional iframe settings (title, keywords, description)
+- Preview section
+- Footer: Cancel + Add buttons
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Input styles: input-border, input-addon classes
+[OK] Text colors: text-dark, text-muted, text-primary, text-error
+
+VERDICT: CONFORME (Modal type)
+================================================================================

@@ -1,0 +1,45 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.databases.modal-add-acl.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITE LAYOUT (MODAL)
+
+| Critere                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| viewBox                    | 0 0 1440 900     | 0 0 550 400      | ERREUR |
+| Type                       | Modal overlay    | Modal standalone | ERREUR |
+| Modal centree              | Via translate    | translate(50,30) | OK     |
+| Background overlay         | rgba noir        | rgba(0,0,0,0.5)  | OK     |
+
+## STRUCTURE MODAL
+
+- viewBox: 550x400 (modal seule, pas page complete)
+- Dimensions modal: 450x340px
+- Position: translate(50, 30)
+- Header: "Create une ACL"
+- Description: "Creez une ACL pour un user sur un topic specifique"
+- Form: Username, Topic, Permission (dropdown)
+- Footer: Cancel + Create une ACL buttons
+
+## ELEMENTS DETECTES
+
+- Input Username: "admin"
+- Input Topic: "my_topic"
+- Select Permission: "read"
+- Boutons: Cancel (outline) + Create une ACL (primary)
+
+## PROBLEMES IDENTIFIES
+
+1. viewBox 550x400 au lieu de 1440x900 (modal standalone)
+2. Pas de page complete en arriere-plan
+3. Modal isolee sans contexte
+
+## VERDICT
+
+PARTIELLEMENT CONFORME - Modal correcte mais viewBox non standard
+(Devrait etre integree dans une page complete 1440x900)
+
+================================================================================

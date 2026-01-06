@@ -1,0 +1,48 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.wordpress.modal.create.svg
+Route:   /web-cloud/wordpress/{serviceName} (modal)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                     | Source API                              |
+|---------------------------------|-----------------------------------------|
+| {nicHandle}                     | Session user                            |
+| mon-nouveau-site                | User input                              |
+| .cluster.ovh.net                | GET /hosting/wordpress/{id} → cluster   |
+| admin@example.com               | User input                              |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay semi-transparent
+- Modal centree 500x480
+- Header: Titre + bouton close
+- Banniere info (bleue): Description creation
+- Champs:
+  - Nom du site (input, required)
+  - Domain (dropdown, cluster par defaut)
+  - Email administrateur (input, required)
+  - Langue (dropdown)
+- Footer: Cancel + Creer
+
+# CHAMPS FORMULAIRE
+| Champ              | Type     | Validation       |
+|--------------------|----------|------------------|
+| Nom du site        | Input    | Required         |
+| Domain            | Dropdown | Default: cluster |
+| Email admin        | Input    | Required, Email  |
+| Langue             | Dropdown | Default: FR      |
+
+# INTERACTIONS
+- Clic Cancel → Ferme modal
+- Clic Creer → POST API creation site
+- Clic X → Ferme modal
+
+# API ENDPOINTS
+POST /hosting/wordpress/{serviceName}/website
+Payload: { name, domain, adminEmail, language }
+
+================================================================================

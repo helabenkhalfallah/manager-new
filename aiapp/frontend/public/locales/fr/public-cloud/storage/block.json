@@ -1,0 +1,44 @@
+{
+  "title": "Block Storage",
+  "description": "Volumes de stockage block.",
+  "loading": "Chargement...",
+  "empty": "Aucun volume",
+  "create": "Créer un volume",
+  "columns": {
+    "name": "Nom",
+    "size": "Taille",
+    "region": "Région",
+    "attachedTo": "Attaché à",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "available": "Disponible",
+    "inUse": "En cours d'utilisation",
+    "creating": "Création",
+    "deleting": "Suppression",
+    "error": "Erreur"
+  },
+  "actions": {
+    "attach": "Attacher",
+    "detach": "Détacher",
+    "resize": "Redimensionner",
+    "snapshot": "Créer un snapshot",
+    "delete": "Supprimer"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer un volume",
+      "name": "Nom du volume",
+      "size": "Taille (Go)",
+      "region": "Région",
+      "type": "Type",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer le volume",
+      "confirm": "Voulez-vous vraiment supprimer ce volume ?",
+      "warning": "Toutes les données seront perdues."
+    }
+  }
+}

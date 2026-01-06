@@ -1,0 +1,35 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-vsphere-user-rights-edit.svg
+Type: Component (Modal) - 550x480
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal autonome avec overlay
+[OK] Dimensions: 550x480
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal: Border-radius rx="8"
+[OK] Design system colors: Correct (#1F2937, #6B7280, #0050D7, #E5E7EB)
+[OK] Form elements styles corrects
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Edition des droits"
+- Datacentre: dc1-Paris
+- 3 dropdowns:
+  - Acces vSphere: Lecture/Ecriture
+  - Acces au vmNetwork: Lecture seule
+  - Acces au V(x)Lans: Aucun
+- Textes d'aide sous chaque champ
+- Boutons Annuler / Confirmer
+
+================================================================================

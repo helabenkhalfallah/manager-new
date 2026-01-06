@@ -1,0 +1,54 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.network.cdn.modal-purge.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITY CHECK
+
+| Criteria                  | Expected        | Actual          | Status |
+|---------------------------|-----------------|-----------------|--------|
+| viewBox                   | 0 0 1440 900    | 0 0 1440 900    | OK     |
+| Canvas width              | 1440            | 1440            | OK     |
+| Canvas height             | 900             | 900             | OK     |
+| NAV1 height               | 50px            | 60px (dimmed)   | FAIL   |
+| NAV1 y position           | 0               | 0               | OK     |
+| NAV1 background           | #000E9C         | #000E9C         | OK     |
+| NAV2 y position           | 50              | N/A             | FAIL   |
+| NAV2 height               | 40px            | N/A             | FAIL   |
+| Content y position        | 105             | 60 (dimmed)     | FAIL   |
+| LEFT PANEL x              | 24              | 0 (dimmed)      | FAIL   |
+| LEFT PANEL width          | 280px           | 240px           | FAIL   |
+| RIGHT PANEL x             | 320             | N/A             | FAIL   |
+| RIGHT PANEL width         | 1096px          | N/A             | FAIL   |
+| Modal overlay             | Yes             | Yes             | OK     |
+| Modal centered            | Yes             | Yes             | OK     |
+
+## ISSUES FOUND
+
+1. OK: Canvas size is correct 1440x900
+2. CRITICAL: Background uses old sidebar layout (240px at x=0)
+3. CRITICAL: Missing NAV2 layer
+4. OK: Modal overlay present with dark background
+5. OK: Modal centered with purge form
+
+## STRUCTURE ANALYSIS
+
+Current structure:
+- Header (60px) dimmed at 50% opacity
+- Sidebar (240px) dimmed at 50% opacity
+- Black overlay
+- Modal (500x400) with purge options
+
+Expected structure:
+- NAV1 (50px) visible but dimmed
+- NAV2 (40px) visible but dimmed
+- LEFT PANEL (280px) at x=24 dimmed
+- RIGHT PANEL (1096px) at x=320 dimmed
+- Modal overlay centered
+
+## RECOMMENDATION
+
+PARTIAL REDESIGN - Background structure needs NAV1-NAV4 layout.
+Modal itself is well-designed with warning, domain field, purge type options.

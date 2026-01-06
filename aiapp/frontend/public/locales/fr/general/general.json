@@ -1,0 +1,65 @@
+{
+  "title": "Tableau de bord",
+  "loading": "Chargement...",
+  "error": "Une erreur est survenue",
+  "retry": "Réessayer",
+  "welcome": "Bonjour, {{name}}",
+  "welcome_subtitle": "Bienvenue sur votre espace client OVHcloud",
+  "kpi": {
+    "products": "Produits actifs",
+    "invoice": "Invoice en cours",
+    "next_due": "Prochaine échéance: {{date}}",
+    "tickets": "Tickets support",
+    "waiting": "{{count}} en attente de réponse",
+    "orders": "Orders en cours",
+    "track": "Voir le suivi"
+  },
+  "products": {
+    "title": "Mes produits",
+    "empty": "Aucun produit",
+    "manage": "Gérer"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "Aucune notification",
+    "view_all": "Voir toutes les notifications",
+    "renewal": "Renewal à venir",
+    "maintenance": "Maintenance prévue",
+    "delivered": "Order livrée"
+  },
+  "errors": {
+    "servicesLoad": "Erreur lors du chargement des services",
+    "billingLoad": "Erreur lors du chargement de la facturation"
+  },
+  "debt": {
+    "message": "Vous avez un solde impayé de {{amount}}",
+    "payButton": "Régulariser"
+  },
+  "services": {
+    "title": "Mes services",
+    "titleWithCount": "Mes services ({{count}})",
+    "serviceCount": "{{count}} service(s)",
+    "empty": "Vous n'avez pas encore de service",
+    "orderButton": "Commander"
+  },
+  "quickActions": {
+    "title": "Accès rapides",
+    "invoices": "Mes factures",
+    "account": "Mon compte",
+    "support": "Support",
+    "order": "Commander"
+  },
+  "lastBill": {
+    "title": "Dernière facture",
+    "downloadPdf": "Télécharger PDF",
+    "viewAll": "Voir toutes les factures",
+    "empty": "Aucune facture"
+  },
+  "lastOrder": {
+    "title": "Dernière commande"
+  },
+  "openTickets": {
+    "title": "Tickets ouverts",
+    "viewAll": "Voir tous les tickets"
+  }
+}

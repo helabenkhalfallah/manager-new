@@ -1,0 +1,84 @@
+{
+  "title": "Licence Plesk",
+  "description": "Gérez votre licence Plesk.",
+  "loading": "Chargement...",
+  "fields": {
+    "version": "Version Plesk",
+    "domains": "Domaines",
+    "maxDomains": "Domaines max"
+  },
+  "tabs": {
+    "general": "Informations",
+    "options": "Options"
+  },
+  "tiers": {
+    "webAdmin": "Web Admin",
+    "webPro": "Web Pro",
+    "webHost": "Web Host"
+  },
+  "options": {
+    "title": "Options",
+    "antivirus": "Antivirus",
+    "backup": "Sauvegarde",
+    "firewall": "Pare-feu",
+    "empty": "Aucune option",
+    "add": "Ajouter une option"
+  },
+  "extensions": {
+    "title": "Extensions",
+    "empty": "Aucune extension disponible",
+    "fields": {
+      "version": "Version",
+      "releaseDate": "Date de sortie"
+    },
+    "actions": {
+      "enable": "Activer",
+      "disable": "Désactiver"
+    }
+  },
+  "orderModal": {
+    "title": "Commander une licence Plesk",
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "tier": "Formule"
+    },
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "submit": "Commander"
+  },
+  "order": {
+    "title": "Commander une licence Plesk",
+    "description": "Obtenez une licence Plesk pour votre serveur.",
+    "durations": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel"
+    },
+    "errors": {
+      "ipRequired": "L'adresse IP est requise",
+      "invalidIp": "Adresse IP invalide",
+      "ipInvalid": "Adresse IP invalide",
+      "generic": "Une erreur est survenue"
+    },
+    "fields": {
+      "ip": "Adresse IP",
+      "version": "Version",
+      "domainNumber": "Nombre de domaines"
+    },
+    "domainUnlimited": "Illimité",
+    "hints": {
+      "ip": "Entrez l'adresse IP du serveur"
+    },
+    "confirm": {
+      "title": "Confirmer la commande",
+      "terms": "J'accepte les conditions générales"
+    },
+    "confirmMessage": "Votre commande sera traitée.",
+    "successMessage": "Votre licence Plesk a été commandée avec succès.",
+    "actions": {
+      "confirm": "Confirmer la commande",
+      "continue": "Continuer"
+    }
+  }
+}

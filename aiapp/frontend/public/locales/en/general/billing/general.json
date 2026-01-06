@@ -1,0 +1,80 @@
+{
+  "errors": {
+    "loadError": "Loading error"
+  },
+  "columns": {
+    "service": "Service",
+    "status": "Status",
+    "renewal": "Renewal",
+    "date": "Date",
+    "actions": "Actions",
+    "type": "Type"
+  },
+  "actions": {
+    "manage": "Manage",
+    "renew": "Renew"
+  },
+  "status": {
+    "automatic": "Automatic",
+    "auto": "Auto",
+    "manual": "Manual",
+    "expiringSoon": "Expiring soon",
+    "expiring": "Expiring"
+  },
+  "dashboard": {
+    "loading": "Loading...",
+    "activeServices": "Active services",
+    "totalServices": "Total services",
+    "expiringSoon": "Expiring soon",
+    "expires": "Expires",
+    "pendingPayments": "Pending payments",
+    "nextBilling": "Next billing",
+    "nextWithdrawal": "Next withdrawal",
+    "defaultPayment": "Default payment method",
+    "default": "Default",
+    "quickActions": "Quick actions",
+    "searchPlaceholder": "Search...",
+    "searchService": "Search service",
+    "viewAllServices": "View all services",
+    "viewInvoices": "View my invoices",
+    "managePayments": "Manage payment methods",
+    "myOrders": "My orders",
+    "vatNumber": "VAT Number",
+    "vatNumberLabel": "VAT number",
+    "noVat": "Not defined",
+    "validated": "Validated",
+    "updateVat": "Update VAT number",
+    "addCard": "Add card"
+  },
+  "modal": {
+    "vat": {
+      "title": "Update VAT number",
+      "description": "Enter your company VAT identification number. This will be used for invoicing purposes.",
+      "label": "VAT number",
+      "hint": "Format: Country code followed by numbers (e.g., FR 12345678901)",
+      "invalidFormat": "Invalid VAT format. Expected: FR + 2 characters + 9 digits (e.g., FR12345678901)",
+      "updateError": "Failed to update VAT number",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving..."
+    }
+  },
+  "services": {
+    "count": "{{count}} service(s)",
+    "loading": "Loading services...",
+    "expiration": "Expiration",
+    "renewal": {
+      "auto": "Auto",
+      "manual": "Manual"
+    },
+    "filters": {
+      "all": "All services",
+      "expiringSoon": "Expiring soon",
+      "autoRenew": "Auto-renewal"
+    },
+    "empty": {
+      "title": "No services",
+      "description": "No services match the selected criteria."
+    }
+  }
+}

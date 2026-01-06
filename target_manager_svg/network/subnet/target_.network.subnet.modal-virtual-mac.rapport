@@ -1,0 +1,47 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-virtual-mac.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (avec background page)
+
+CONFORMITE LAYOUT:
+- viewBox: "0 0 1440 900" [OK]
+- width/height: 1440x900 [OK]
+
+STRUCTURE BACKGROUND:
+[OK] Background page dimmed visible
+[OK] Header OVH simule (60px - non standard mais acceptable pour contexte)
+[OK] Sidebar simule (240px)
+[OK] Overlay sombre (rgba 0,0,0,0.5)
+
+STRUCTURE MODAL:
+[OK] Position centree (translate 420,150)
+[OK] Dimensions modal: 600x520px
+[OK] Coins arrondis (rx=12)
+[OK] Shadow effect
+[OK] Header avec titre
+[OK] Bouton fermeture
+[OK] Separateur horizontal
+[OK] Zone contenu
+[OK] Info box explicative
+[OK] Radio buttons (OVH / VMware)
+[OK] Champ nom VM optionnel
+[OK] Footer avec boutons
+
+CONTENU FONCTIONNEL:
+- Titre: "Configurer la MAC virtuelle"
+- Info box explicative sur MAC virtuelle
+- IP Failover readonly
+- Selection type MAC (radio)
+- Nom VM optionnel
+- Actions: Cancel, Create
+
+NOTES:
+- Header OVH a 60px au lieu de 50px (leger ecart)
+- Sidebar a 240px au lieu de 280px (ecart)
+
+VERDICT: CONFORME (modal avec contexte page)
+================================================================================

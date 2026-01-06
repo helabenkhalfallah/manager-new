@@ -1,0 +1,13 @@
+=== RAPPORT CONFORMITE SVG ===
+Fichier: target_.hub-widget-order-tracking.svg
+Date: 2026-01-04
+
+VERDICT: CONFORME
+
+Dimensions: viewBox="0 0 1440 900" width="1440" height="900" - OK
+NAV1: height=50px, fill=#000E9C - OK
+NAV2: y=50, height=40px - OK
+Content Area: y=115 (translate(40,115)) - OK
+
+Note: Widget documentation page showing order tracking component.
+No standard LEFT/RIGHT panel structure required for widget docs.

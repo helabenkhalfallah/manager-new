@@ -1,0 +1,97 @@
+# Cahier des Charges : bare-metal/network-security - Dashboard
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Dashboard Network Security
+- **Type** : Page tableau de bord avec onglets
+- **Objectif** : Visualiser l'état de la protection Anti-DDoS
+
+## 2. STRUCTURE PAGE
+- Breadcrumb (Bare Metal Cloud > Network Security)
+- Titre "Network Security"
+- Onglets : Tableau de bord | Scrubbing Center | Trafic
+- Cartes statistiques (3 KPIs)
+- Tableau événements récents
+- Bandeau informatif
+
+## 3. COMPOSANTS UI
+- **OdsTabs** : Navigation onglets
+- **OdsCard** : Cartes statistiques
+- **OdsBadge** : État protection (Active vert)
+- **OdsDatagrid** : Tableau événements
+- **OdsMessage** : Bandeau info protection
+- **OdsLink** : Liens historique et détails
+
+## 4. CARTES STATISTIQUES
+
+### Protection Anti-DDoS
+| Élément | Valeur |
+|---------|--------|
+| Icône | 🛡️ |
+| Titre | Protection Anti-DDoS |
+| Badge | Active (vert) |
+| Description | Toutes vos IP sont protégées automatiquement contre les attaques DDoS |
+
+### Attaques en cours
+| Élément | Valeur |
+|---------|--------|
+| Icône | ⚡ |
+| Titre | Attaques en cours |
+| Valeur | 0 (grande) |
+| Description | Aucune attaque détectée actuellement |
+
+### Mitigations (30 jours)
+| Élément | Valeur |
+|---------|--------|
+| Icône | 📊 |
+| Titre | Mitigations (30 jours) |
+| Valeur | 12 (grande) |
+| Description | attaques bloquées ce mois |
+| Lien | Voir l'historique → |
+
+## 5. TABLEAU ÉVÉNEMENTS RÉCENTS
+| Colonne | Type | Description |
+|---------|------|-------------|
+| Date | DateTime | Format DD/MM/YYYY HH:mm |
+| IP cible | Link | Adresse IP attaquée |
+| Type d'attaque | Text | UDP Flood, SYN Flood, DNS/NTP Amplification |
+| Durée | Text | Durée de l'attaque |
+| Trafic pic | Text | Bande passante max (Gbps) |
+| État | Badge | Mitigé (vert) |
+
+## 6. TYPES D'ATTAQUES
+| Type | Description |
+|------|-------------|
+| UDP Flood | Saturation par paquets UDP |
+| SYN Flood | Saturation par requêtes TCP SYN |
+| DNS Amplification | Amplification via serveurs DNS |
+| NTP Amplification | Amplification via serveurs NTP |
+
+## 7. BADGES ÉTAT
+| État | Couleur |
+|------|---------|
+| Mitigé | Vert |
+| En cours | Orange |
+| Non mitigé | Rouge |
+
+## 8. BANDEAU INFORMATIF
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Info (bleu) |
+| Icône | ℹ️ |
+| Titre | Protection automatique |
+| Texte | Tous vos services OVHcloud bénéficient de la protection Anti-DDoS VAC sans configuration requise |
+| Lien | En sRefund plus sur la protection Anti-DDoS → |
+
+## 9. LIENS NAVIGATION
+| Lien | Destination |
+|------|-------------|
+| Voir l'historique | Liste complète des mitigations |
+| Voir tous les événements | Tab Trafic ou page dédiée |
+| IP cible | Détails de l'IP concernée |
+
+## 10. APIS & ENDPOINTS
+- GET /ip/service - Liste des IP protégées
+- GET /ip/{ip}/antihack - État protection anti-hack
+- GET /ip/{ip}/mitigation - État mitigation
+- GET /ip/{ip}/mitigation/stats - Statistiques mitigation
+

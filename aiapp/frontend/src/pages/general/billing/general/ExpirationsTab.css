@@ -1,0 +1,52 @@
+/* ============================================================
+   EXPIRATIONS TAB - Services arrivant à expiration
+   Préfixe OBLIGATOIRE : .expirations-
+   ============================================================ */
+
+.expirations-content { padding: 0; }
+
+.expirations-header { margin-bottom: 1.5rem; }
+.expirations-header h2 { font-size: 1.25rem; font-weight: 600; color: var(--ods-color-text, #333); margin: 0 0 0.25rem 0; }
+.expirations-header p { color: var(--ods-color-text-secondary, #666); margin: 0; font-size: 0.875rem; }
+
+/* Loading */
+.expirations-loading { display: flex; flex-direction: column; align-items: center; padding: 3rem; color: var(--ods-color-text-secondary, #666); }
+.expirations-spinner { width: 32px; height: 32px; border: 3px solid var(--ods-color-border, #e5e5e5); border-top-color: var(--ods-color-primary, #0050d7); border-radius: 50%; animation: exp-spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes exp-spin { to { transform: rotate(360deg); } }
+
+/* Error */
+.expirations-error { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 6px; color: #dc2626; font-size: 0.875rem; margin-bottom: 1rem; }
+.expirations-error button { background: none; border: none; color: #dc2626; font-size: 1.25rem; cursor: pointer; }
+
+/* Empty */
+.expirations-empty { text-align: center; padding: 3rem; background: var(--ods-color-surface-alt, #f9f9f9); border-radius: 8px; }
+.expirations-empty p { margin: 0; color: var(--ods-color-text, #333); }
+.expirations-empty-hint { color: var(--ods-color-text-secondary, #666) !important; font-size: 0.875rem; margin-top: 0.5rem !important; }
+
+/* Cards Grid */
+.expirations-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+
+/* Card */
+.expirations-card { background: var(--ods-color-surface, #fff); border: 1px solid var(--ods-color-border, #e5e5e5); border-radius: 8px; overflow: hidden; }
+.expirations-card-critical { border-left: 4px solid #dc2626; }
+.expirations-card-warning { border-left: 4px solid #f59e0b; }
+.expirations-card-expired { border-left: 4px solid #6b7280; }
+.expirations-card-ok { border-left: 4px solid #22c55e; }
+
+.expirations-card-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--ods-color-border, #e5e5e5); }
+.expirations-card-name { font-weight: 600; color: var(--ods-color-text, #333); }
+
+.expirations-badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+.expirations-badge-critical { background: #fee2e2; color: #991b1b; }
+.expirations-badge-warning { background: #fef3c7; color: #92400e; }
+.expirations-badge-expired { background: #f3f4f6; color: #6b7280; }
+.expirations-badge-ok { background: #dcfce7; color: #166534; }
+
+.expirations-card-body { padding: 1rem; }
+.expirations-card-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.875rem; }
+.expirations-card-info:last-child { margin-bottom: 0; }
+.expirations-card-label { color: var(--ods-color-text-secondary, #666); }
+
+.expirations-card-actions { padding: 1rem; border-top: 1px solid var(--ods-color-border, #e5e5e5); }
+.expirations-btn-renew { width: 100%; padding: 0.625rem 1rem; background: var(--ods-color-primary, #0050d7); border: none; border-radius: 6px; color: white; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+.expirations-btn-renew:hover { background: var(--ods-color-primary-hover, #003da5); }

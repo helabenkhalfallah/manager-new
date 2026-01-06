@@ -1,0 +1,32 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.component-backup-offer-card.svg
+Type: Component (Cards) - 700x350
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant cartes offres
+[OK] Dimensions: 700x350
+[OK] Design system colors: Correct
+[OK] Cards avec border-radius rx="8"
+[OK] Selection visuelle avec bordure bleue
+
+================================================================================
+DETAILS
+================================================================================
+
+- Titre "Offres Veeam Backup"
+- 3 cartes d'offres:
+  - Veeam Backup Standard: 0,09EUR/VM
+  - Veeam Backup Advanced (selectionne, offre actuelle): 0,14EUR/VM
+  - Veeam Backup Premium: 0,22EUR/VM
+- Features avec puces vertes (incluses) ou grises (non incluses)
+
+================================================================================

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .input-bg { fill: #F3F4F6; stroke: #E5E7EB; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (50px) -->
+  <rect width="1440" height="50" class="bg-header"/>
+
+  <!-- Modal Overlay -->
+  <rect x="0" y="50" width="1440" height="850" class="bg-overlay"/>
+
+  <!-- Modal -->
+  <g transform="translate(370, 180)">
+    <rect width="700" height="450" rx="8" class="bg-white" filter="url(#shadow)"/>
+
+    <!-- Modal Header -->
+    <rect x="0" y="0" width="700" height="50" rx="8" fill="#F9FAFB"/>
+    <text x="20" y="32" class="text-dark" font-size="16" font-weight="600">Edit contacts</text>
+    <text x="670" y="32" class="text-muted" font-size="18" cursor="pointer">×</text>
+
+    <!-- Service name -->
+    <text x="20" y="85" class="text-muted" font-size="12">Service: domain.example.com</text>
+
+    <!-- Form Fields -->
+    <g transform="translate(20, 110)">
+      <text x="0" y="15" class="text-dark" font-size="12">Admin contact</text>
+      <rect x="0" y="25" width="660" height="40" rx="4" class="input-bg"/>
+      <text x="10" y="50" class="text-dark" font-size="12">ab12345-ovh</text>
+    </g>
+
+    <g transform="translate(20, 180)">
+      <text x="0" y="15" class="text-dark" font-size="12">Technical contact</text>
+      <rect x="0" y="25" width="660" height="40" rx="4" class="input-bg"/>
+      <text x="10" y="50" class="text-dark" font-size="12">ab12345-ovh</text>
+    </g>
+
+    <g transform="translate(20, 250)">
+      <text x="0" y="15" class="text-dark" font-size="12">Billing contact</text>
+      <rect x="0" y="25" width="660" height="40" rx="4" class="input-bg"/>
+      <text x="10" y="50" class="text-dark" font-size="12">ab12345-ovh</text>
+    </g>
+
+    <!-- Info Banner -->
+    <rect x="20" y="340" width="660" height="55" rx="4" class="bg-info"/>
+    <text x="35" y="362" class="text-info" font-size="12">i  Contact change requires email validation.</text>
+    <text x="35" y="382" class="text-info" font-size="12">The new contact will receive a confirmation email.</text>
+
+    <!-- Footer Buttons -->
+    <g transform="translate(20, 405)">
+      <rect x="0" y="0" width="100" height="36" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="32" y="23" class="text-dark" font-size="12">Cancel</text>
+      <rect x="560" y="0" width="100" height="36" rx="4" class="bg-primary"/>
+      <text x="588" y="23" class="text-white" font-size="12">Validate</text>
+    </g>
+  </g>
+
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+</svg>

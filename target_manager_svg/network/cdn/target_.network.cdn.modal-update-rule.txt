@@ -1,0 +1,56 @@
+# Cahier des Charges : network/cdn - Modal edit TTL rule
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal wizard (2 étapes)
+- **Contexte** : Page rules de cache CDN
+- **Objectif** : Edit le TTL d'une rule de cache existante
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 450px |
+| Modal hauteur | 290px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsStepper** : 2 étapes
+- **OdsText** : Informations rule et TTL actuel
+- **OdsInput** : Nouveau TTL
+- **OdsButton** : Cancel, Suivant
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Edit le TTL" |
+| Fond | Gris (#F9FAFB) |
+| Bouton close | × |
+
+## 5. STEPPER (2 étapes)
+| Étape | Label | État |
+|-------|-------|------|
+| 1 | Configuration | Active |
+| 2 | Confirmation | Inactive |
+
+## 6. ÉTAPE 1 - MODIFICATION
+
+### Informations affichées
+| Élément | Description |
+|---------|-------------|
+| Rule concernée | Extensions ou pattern de la rule |
+| Explication | "Le TTL définit la durée de mise en cache des fichiers." |
+| TTL actuel | Valeur en secondes |
+
+### Champ
+| Champ | Type | Description |
+|-------|------|-------------|
+| Nouveau TTL (secondes) * | Input number | Nouvelle valeur TTL |
+
+## 7. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Farm modal |
+| Suivant | Primary | Passe à l'étape de confirmation |
+
+## 8. APIS & ENDPOINTS
+- PUT /cdn/{serviceName}/domains/{domain}/cacheRules/{ruleId} - Edit TTL
+

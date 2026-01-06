@@ -1,0 +1,65 @@
+# Cahier des Charges : bare-metal/dedicated-cloud - Guides
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Composant dropdown
+**Fonction:** Afficher les liens vers les guides VMware
+**Contexte:** Menu contextuel aide VMware Private Cloud
+
+## 2. DIMENSIONS
+
+- Bouton: 120x36px
+- Dropdown: 270x180px
+- Background: #F9FAFB (page)
+
+## 3. BOUTON TRIGGER
+
+| Élément | Style |
+|---------|-------|
+| Background | #FFFFFF |
+| Border | #E5E7EB |
+| Border-radius | 4px |
+| Icon | 📘 |
+| Label | "Guides" |
+| Chevron | ▼ (text-muted) |
+
+## 4. DROPDOWN MENU
+
+### Conteneur
+- Background: #FFFFFF
+- Border: #E5E7EB
+- Border-radius: 4px
+
+### Liens guides
+| Guide | Action |
+|-------|--------|
+| Démarrer avec VMware on OVHcloud ↗ | Lien externe |
+| Configurer vSphere ↗ | Lien externe |
+| Gérer les Users vSphere ↗ | Lien externe |
+| Configurer NSX ↗ | Lien externe |
+| Sauvegarder avec Veeam ↗ | Lien externe |
+
+### Style liens
+- Color: #0050D7 (text-link)
+- Font-size: 13px
+- Séparateur: ligne #E5E7EB
+- Icon: ↗ (external link indicator)
+
+## 5. APIS & ENDPOINTS
+
+```
+(Liens statiques vers documentation externe)
+```
+
+## 6. TRADUCTIONS (i18n)
+
+```json
+{
+  "guides": "Guides",
+  "getting_started_vmware": "Démarrer avec VMware on OVHcloud",
+  "configure_vsphere": "Configurer vSphere",
+  "manage_vsphere_users": "Gérer les Users vSphere",
+  "configure_nsx": "Configurer NSX",
+  "backup_with_veeam": "Sauvegarder avec Veeam"
+}
+```

@@ -1,0 +1,41 @@
+# Cahier des Charges : network/cdn - Modal delete certificat SSL
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation destructive
+- **Contexte** : Page SSL CDN
+- **Objectif** : Delete un certificat SSL
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 400px |
+| Modal hauteur | 160px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Message warning
+- **OdsButton** : Cancel, Delete
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Delete le certificat SSL" |
+| Fond | Rouge (#FEE2E2) |
+| Couleur texte | Rouge (#DC2626) |
+| Bouton close | × |
+
+## 5. CONTENU MODAL
+| Élément | Description |
+|---------|-------------|
+| Message | "Êtes-vous sûr de vouloir delete ce certificat ?" |
+| Warning | "HTTPS sera désactivé sur votre CDN." (rouge) |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Farm modal |
+| Delete | Danger (rouge) | Supprime le certificat |
+
+## 7. APIS & ENDPOINTS
+- DELETE /cdn/{serviceName}/ssl/{sslId} - Delete certificat SSL
+

@@ -1,0 +1,67 @@
+# Cahier des Charges : home/billing - Modal convertir points fidelity
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de conversion
+- **Contexte** : Page points fidelity
+- **Objectif** : Convertir des points fidelity en credit account prepaid
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 450px |
+| Modal hauteur | 340px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsStepper** : Indicateur d'étapes (1-2)
+- **OdsText** : Description, taux conversion
+- **OdsInput** : Amount à convertir
+- **OdsMessage** : Aperçu credit
+- **OdsButton** : Cancel, Convertir
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Convertir mes points fidelity" |
+| Bouton close | × |
+
+## 5. STEPPER
+| Étape | État |
+|-------|------|
+| 1 | Active (bleu) |
+| 2 | Inactive (gris) |
+
+## 6. CONTENU MODAL
+
+### Description
+| Texte |
+|-------|
+| "Convertissez vos points fidelity en credit sur votre account prepaid." |
+| "1 point = 0,01 €" |
+
+### Champ de saisie
+| Champ | Type | Valeur exemple |
+|-------|------|----------------|
+| Amount à convertir (points) | Input number | 1000 |
+
+### Validation
+| Règle | Message error |
+|-------|----------------|
+| Minimum | "Minimum : 100 points" |
+| Maximum | "Maximum : 50000 points" |
+
+### Aperçu conversion
+| Type | Contenu |
+|------|---------|
+| Success (vert) | "Credit qui sera ajouté : **10,00 €**" |
+
+## 7. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary | Ferme modal |
+| Convertir | Primary | Effectue la conversion |
+
+## 8. APIS & ENDPOINTS
+- GET /me/fidelityAccount - Balance points fidelity
+- POST /me/fidelityAccount/creditOrder - Convertir en credit
+

@@ -1,0 +1,42 @@
+# Cahier des Charges : network/vrack - Modal Add services
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Confirmation ajout services
+- **Déclencheur** : Bouton "Add" ou flèche →
+- **Objectif** : Confirm l'ajout de services au vRack
+
+## 2. DIMENSIONS
+- Largeur : 600px
+- Hauteur : 380px
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsText** : Message confirmation
+- **OdsList** : Services sélectionnés
+- **OdsButton** : Cancel / Confirm
+
+## 4. STRUCTURE MODAL
+| Section | Contenu |
+|---------|---------|
+| Header | "Add des services" |
+| Body | Liste des services sélectionnés |
+| Footer | Boutons Cancel / Confirm |
+
+## 5. CONTENU
+| Élément | Valeur |
+|---------|--------|
+| Question | "Êtes-vous sûr(e) de vouloir add ces services à votre vRack ?" |
+| Liste | Services sélectionnés (noms) |
+| Note | "Cette opération peut prendre quelques minutes" |
+
+## 6. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Secondary outline | Close modal |
+| Confirm | Primary | Exécuter ajout |
+
+## 7. APIS & ENDPOINTS
+- POST /vrack/{serviceName}/dedicatedServer - Add server
+- POST /vrack/{serviceName}/cloudProject - Add projet cloud
+- POST /vrack/{serviceName}/ipLoadbalancing - Add LB
+

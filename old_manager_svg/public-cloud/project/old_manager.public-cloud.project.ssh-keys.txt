@@ -1,0 +1,50 @@
+# Cahier des Charges : public-cloud/ssh-keys - Liste
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Clés SSH
+- **Type** : Page liste avec datagrid
+- **Objectif** : Gérer les clés SSH du Project
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar avec navigation (SSH Keys actif sous Project Management)
+- Breadcrumb
+- Titre "Clés SSH"
+- Bouton ajouter
+- Tableau des clés
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Mon Project Public Cloud / SSH Keys
+- **OdsButton** : "+ Ajouter une clé SSH" (outline primary)
+- **OdsDatagrid** : Liste des clés
+- **OdsClipboard** : Copie clé publique
+- **OdsActionMenu** : Actions (⋮)
+
+## 4. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Nom de la clé |
+| Clé publique | Clé tronquée avec copie 📋 |
+| Actions | Menu ⋮ |
+
+### Données exemple
+| Nom | Clé publique |
+|-----|--------------|
+| macbook-pro-dev | ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAB...kN7f user@macbook |
+| server-deploy-key | ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA...xYz deploy@server |
+| ci-cd-pipeline | ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQ...9pL ci@pipeline |
+
+## 5. ACTION MENU
+Options (menu ouvert sur 2ème ligne) :
+- Supprimer cette clé
+
+## 6. PAGINATION
+"3 clés SSH" | "Page 1 sur 1"
+
+## 7. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/sshkey
+  - Liste des clés SSH
+- DELETE /cloud/project/{projectId}/sshkey/{keyId}
+  - Supprime une clé

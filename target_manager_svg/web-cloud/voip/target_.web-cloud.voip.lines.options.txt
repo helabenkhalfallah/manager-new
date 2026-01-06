@@ -1,0 +1,62 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.line.options.svg
+Route:   /web-cloud/voip/{billingAccount}/line/{serviceName}/options
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033912345678         | Route param {serviceName}                     |
+| Toggle ON/OFF         | GET /telephony/{ba}/line/{sn}/options → [field] |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des lines
+4. RIGHT PANEL
+   - Header: Number + breadcrumb /Options
+   - NAV3: General | Phone | Calls | Transferts | Email | Consommation | [Options]
+   - Section "Fonctionnalités de la line"
+     * Présentation du number (toggle)
+     * Signal d'call (toggle)
+     * Interception d'calls (toggle)
+     * Ne pas déranger (toggle)
+   - Section "Sécurité"
+     * Restrictions d'calls (lien config)
+     * Click2Call (toggle)
+   - Bannière warning options payantes
+
+# OPTIONS DISPONIBLES
+| Option               | Type   | API Field            | Description                    |
+|---------------------|--------|----------------------|--------------------------------|
+| Présentation number | toggle | identificationRestriction | Masquer/afficher CLID      |
+| Signal d'call      | toggle | callWaiting          | Notification call en cours    |
+| Interception        | toggle | intercom             | Prendre call autre line      |
+| Ne pas déranger     | toggle | doNotDisturb         | Rejeter tous calls            |
+| Click2Call          | toggle | click2CallUser       | Autoriser calls depuis web    |
+
+# INTERACTIONS
+- Toggle ON/OFF → Active/désactive l'option (PUT immédiat)
+- Clic "Configurer les restrictions →" → Navigation page restrictions
+- Clic "Voir details" → Modal detail restrictions
+
+# API ENDPOINTS
+GET /telephony/{ba}/line/{sn}/options              → Toutes les options
+PUT /telephony/{ba}/line/{sn}/options              → Edit options
+GET /telephony/{ba}/line/{sn}/options/restrictions → Restrictions calls
+PUT /telephony/{ba}/line/{sn}/options/restrictions → Edit restrictions
+
+# RESTRICTIONS DISPONIBLES (Page dédiée)
+| Type                  | Description                        |
+|-----------------------|------------------------------------|
+| outgoingInternational | Calls internationaux              |
+| outgoingPremiumRate   | Numbers surtaxés                   |
+| outgoingMobile        | Calls vers mobiles                |
+| incomingAnonymous     | Calls entrants anonymes           |
+
+================================================================================

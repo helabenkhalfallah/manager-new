@@ -1,0 +1,32 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-export.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 550 320     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 550x320px
+- Modal container: 500x270px centered
+- Header: Blue #000E9C (OVH style)
+- Close button: Present (x)
+- Action buttons: Cancel + Exporter (primary)
+- Stepper: 2-step progress indicator
+
+VERDICT: CONFORME (Modal type - different layout rules apply)
+- This is a modal dialog, not a full-page layout
+- Modal design follows OVH modal patterns
+- Proper header styling with OVH blue
+- Proper button placement and styling
+
+================================================================================

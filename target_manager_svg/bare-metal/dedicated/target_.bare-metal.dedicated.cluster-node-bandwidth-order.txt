@@ -1,0 +1,47 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.dedicated.cluster-node-bandwidth-order.svg
+Route: /bare-metal/dedicated/cluster/{clusterId}/node/{nodeId}/bandwidth/order
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                   |
+|------------------------------|----------------------------------------------|
+| dedicated-cluster-01         | GET /dedicated/cluster/{clusterId} → name    |
+| node-01                      | GET /dedicated/cluster/{clusterId}/node/{nodeId} → name |
+| rbx - 4 nodes                | → datacenter + nodeCount                     |
+| 99.00 EUR ex VAT/month       | GET /order/catalog → pricing                 |
+| 299.00 EUR ex VAT/month      | GET /order/catalog → pricing                 |
+| 599.00 EUR ex VAT/month      | GET /order/catalog → pricing                 |
+
+================================================================================
+
+# PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Dedicated Servers (active)
+3. LEFT PANEL
+   - Search
+   - Cluster list (selected)
+4. RIGHT PANEL
+   - Breadcrumb: cluster / node / Private Bandwidth
+   - Title: Order Private Bandwidth
+   - Stepper: 1. Selection | 2. Confirmation
+   - Radio options: 3 Gbps / 10 Gbps / 25 Gbps
+   - Info banner: bandwidth benefits
+   - Warning banner: reboot warning
+   - Actions: Next / Cancel
+
+# INTERACTIONS
+- Click radio → Select bandwidth option
+- Click Next → Proceed to confirmation step
+- Click Cancel → Return to node page
+
+# API ENDPOINTS
+GET /dedicated/cluster/{clusterId}
+GET /dedicated/cluster/{clusterId}/node/{nodeId}
+GET /order/catalog/formatted/dedicated (bandwidth options)
+POST /order/cart/{cartId}/item (add bandwidth to cart)
+
+================================================================================

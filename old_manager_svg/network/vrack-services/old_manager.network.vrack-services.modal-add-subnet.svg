@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <g transform="translate(420, 140)" class="modal-shadow">
+    <rect x="0" y="0" width="600" height="600" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="600" rx="8" class="border"/>
+
+    <!-- Header -->
+    <rect x="0" y="0" width="600" height="55" rx="8" fill="#F9FAFB"/>
+    <rect x="0" y="47" width="600" height="8" fill="#F9FAFB"/>
+    <text x="25" y="35" class="text-dark" font-size="16" font-weight="600">Ajouter un sous-reseau</text>
+
+    <g transform="translate(555, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">x</text>
+    </g>
+
+    <g transform="translate(25, 75)">
+      <!-- Name -->
+      <text x="0" y="0" class="text-dark" font-size="13" font-weight="500">Nom du sous-reseau *</text>
+      <rect x="0" y="15" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#0050D7"/>
+      <text x="15" y="41" class="text-dark" font-size="13">subnet-api</text>
+
+      <!-- CIDR -->
+      <text x="0" y="85" class="text-dark" font-size="13" font-weight="500">CIDR *</text>
+      <rect x="0" y="100" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="126" class="text-dark" font-size="13">10.0.3.0/24</text>
+
+      <!-- VLAN -->
+      <text x="0" y="170" class="text-dark" font-size="13" font-weight="500">VLAN ID *</text>
+      <rect x="0" y="185" width="200" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="211" class="text-dark" font-size="13">103</text>
+      <text x="220" y="211" class="text-muted" font-size="11">Plage disponible: 100-199</text>
+
+      <!-- Gateway -->
+      <text x="0" y="255" class="text-dark" font-size="13" font-weight="500">Passerelle</text>
+      <rect x="0" y="270" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="296" class="text-muted" font-size="13">10.0.3.1 (automatique)</text>
+
+      <!-- Service range -->
+      <text x="0" y="340" class="text-dark" font-size="13" font-weight="500">Plage d'adresses pour les services</text>
+      <rect x="0" y="355" width="250" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="381" class="text-dark" font-size="13">10.0.3.10</text>
+      <text x="265" y="381" class="text-muted" font-size="13">a</text>
+      <rect x="300" y="355" width="250" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="315" y="381" class="text-dark" font-size="13">10.0.3.254</text>
+
+      <!-- Info -->
+      <rect x="0" y="420" width="550" height="55" rx="6" class="bg-info"/>
+      <text x="20" y="445" class="text-info" font-size="12">Les adresses .1 a .9 sont reservees pour l'infrastructure.</text>
+      <text x="20" y="465" class="text-info" font-size="12">La plage de service definit les IPs assignables aux endpoints.</text>
+    </g>
+
+    <!-- Action buttons -->
+    <g transform="translate(25, 530)">
+      <rect x="0" y="0" width="120" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="27" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+      <rect x="430" y="0" width="120" height="42" rx="4" class="bg-primary"/>
+      <text x="490" y="27" class="text-white" font-size="13" text-anchor="middle">Ajouter</text>
+    </g>
+  </g>
+</svg>

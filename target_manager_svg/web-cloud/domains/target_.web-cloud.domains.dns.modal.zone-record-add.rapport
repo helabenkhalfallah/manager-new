@@ -1,0 +1,63 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.zone-record-add.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (form dialog)
+--------------------------------------------------------------------------------
+This SVG represents a DNS record creation modal dialog.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(420, 170)
+[OK] Modal dimensions: 600x560px with rx="8" border radius
+[OK] Modal header: height 50px with F9FAFB background
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Add une entree DNS" (line 34)
+- Record type dropdown with common types grid:
+  * A (selected - E8F0FE background)
+  * AAAA, CNAME, MX, TXT, SRV, Others
+- Subdomain input with domain suffix
+- TTL dropdown
+- Target field (IP address for A record)
+- Record preview
+- Footer: Cancel + Add buttons
+
+RECORD TYPE SELECTOR:
+--------------------------------------------------------------------------------
+[OK] Dropdown for full type selection
+[OK] Quick selection grid for common types
+[OK] Selected type highlighted (E8F0FE)
+[OK] Other types in neutral gray
+
+FORM FIELDS:
+--------------------------------------------------------------------------------
+[OK] Required field indicators (text-error asterisk)
+[OK] Helper text for each field
+[OK] Preview section showing generated record
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Input styles: input-border, input-addon
+[OK] Selection highlight: E8F0FE for selected type
+[OK] Text colors: text-dark, text-muted, text-primary, text-error
+
+VERDICT: CONFORME (Modal/Form type)
+================================================================================

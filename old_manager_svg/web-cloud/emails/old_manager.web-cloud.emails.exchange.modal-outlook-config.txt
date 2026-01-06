@@ -1,0 +1,50 @@
+# Cahier des Charges : web-cloud/email-exchange - Modal Configuration Outlook
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Paramètres de configuration Outlook
+- **Type** : Modal informative
+- **Objectif** : Afficher les paramètres pour configurer Outlook
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Compte concerné (readonly)
+- Paramètres du serveur
+- Info configuration automatique
+- Bouton Fermer
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur (500x490)
+- **OdsInput** : Compte (readonly)
+- **OdsInput** : Serveur, Nom d'User, Port (readonly avec copie)
+- **OdsText** : Chiffrement
+- **OdsMessage** : Info bleu (configuration SRV)
+- **OdsButton** : Fermer
+
+## 4. TITRE
+"Configuration Outlook"
+
+## 5. COMPTE CONCERNÉ
+| Champ | État | Valeur exemple |
+|-------|------|----------------|
+| Compte | Readonly grisé | john.doe@example.com |
+
+## 6. PARAMÈTRES DU SERVEUR
+| Paramètre | Valeur | Action |
+|-----------|--------|--------|
+| Serveur | ex.mail.ovh.net | 📋 Copier |
+| Nom d'User | john.doe@example.com | 📋 Copier |
+| Port | 443 | - |
+| Chiffrement | SSL/TLS | - |
+
+## 7. INFO CONFIGURATION AUTOMATIQUE
+Fond bleu (#EFF6FF) :
+"La configuration automatique est disponible si les enregistrements SRV sont correctement configurés."
+
+## 8. BOUTON
+| Bouton | Type | Action |
+|--------|------|--------|
+| Fermer | Secondaire | Ferme la modal |
+
+## 9. APIS & ENDPOINTS
+- GET /email/exchange/{org}/service/{service}/account/{email} : Récupérer infos compte
+

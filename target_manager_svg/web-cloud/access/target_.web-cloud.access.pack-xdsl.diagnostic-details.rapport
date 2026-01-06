@@ -1,0 +1,40 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.access.pack-xdsl.diagnostic-details.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 550 420" - NON-CONFORMANT
+       Expected: "0 0 1440 900"
+       Found: "0 0 550 420"
+
+[FAIL] width: 550 - NON-CONFORMANT
+       Expected: 1440
+       Found: 550
+
+[FAIL] height: 420 - NON-CONFORMANT
+       Expected: 900
+       Found: 420
+
+[FAIL] NAV1: NOT PRESENT
+       Expected: rect height=50px at y=0 with bg-header
+
+[FAIL] NAV2: NOT PRESENT
+       Expected: rect height=40px at y=50
+
+[FAIL] Content structure: NON-CONFORMANT
+       Expected: LEFT PANEL x=24 width=280px, RIGHT PANEL x=320 width=1096px
+       Found: Modal/dialog view (550x420px)
+
+OVERALL STATUS: NON-CONFORMANT
+================================================================================
+Notes:
+- This is a modal/dialog component, not a full page
+- Modal overlays should still be embedded in full 1440x900 page
+- Shows diagnostic results in modal format
+- Consider adding as overlay on full page background
+================================================================================

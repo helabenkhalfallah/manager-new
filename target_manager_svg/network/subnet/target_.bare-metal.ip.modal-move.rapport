@@ -1,0 +1,89 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-move.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: CONFORME (MODAL)
+
+================================================================================
+STRUCTURAL ANALYSIS
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+   Expected: Modal - variable size acceptable
+   Found:    viewBox="0 0 1440 700" width="1440" height="700"
+   Status:   OK - Modal with background context
+
+2. BACKGROUND ELEMENTS
+   - Page background: #F9FAFB
+   - Overlay: rgba(0,0,0,0.5)
+   Status:   OK - Proper overlay implementation
+
+3. MODAL STRUCTURE
+   - Container: 700x540 at position (370, 80)
+   - Header: #F3F4F6 background with title
+   - Title: "Deplacer le bloc IP"
+   - Close button: Present (X symbol)
+   - Content area with form
+   - Footer: Annuler/Deplacer buttons
+   Status:   OK - Standard modal structure
+
+4. FORM CONTENT
+   - Current block info: Read-only (#F3F4F6 background)
+   - Shows IP block and current location
+   - Service destination: Select dropdown
+   - Dropdown open state showing options
+   - Warning box: Present
+   Status:   OK - Proper form layout
+
+5. DROPDOWN STATE
+   - Open dropdown visible
+   - Selected item highlighted (#E8F0FE)
+   - Multiple destination options shown
+   Status:   OK - Shows interactive state
+
+6. WARNING IMPLEMENTATION
+   - Yellow background (#FEF3C7)
+   - Orange border (#F59E0B)
+   - Warning about service interruption
+   Status:   OK - Proper warning UX
+
+7. TYPOGRAPHY
+   - Font family: Source Sans Pro
+   - Title: 20px, font-weight 600
+   - Body: 14px
+   - Labels: font-weight 600
+   Status:   OK - Follows design system
+
+8. COLORS
+   - Primary: #0050D7
+   - Warning: #FEF3C7 / text muted
+   - Neutral: #F3F4F6
+   - Text colors: Standard tokens
+   Status:   OK - Follows color tokens
+
+9. BUTTON STYLING
+   - Annuler: White background, #E5E7EB stroke
+   - Deplacer: #0050D7 background, white text
+   Status:   OK - Standard button styles
+
+================================================================================
+ISSUES SUMMARY
+================================================================================
+
+No critical issues found.
+
+Minor Notes:
+- Canvas height 700px (slightly shorter than standard 900px)
+- Modal appropriately sized for content
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+This modal SVG is CONFORME to design specifications.
+No changes required.
+
+================================================================================

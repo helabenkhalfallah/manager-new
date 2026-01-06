@@ -1,0 +1,44 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-iam-activation.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITE LAYOUT (MODAL)
+
+| Critere                    | Attendu          | Trouve           | Statut |
+|----------------------------|------------------|------------------|--------|
+| viewBox                    | 0 0 1440 900     | 0 0 700 580      | ERREUR |
+| Type                       | Modal overlay    | Modal standalone | ERREUR |
+| Modal centree              | Oui              | Via translate    | OK     |
+| Background overlay         | rgba noir        | rgba(0,0,0,0.5)  | OK     |
+
+## STRUCTURE MODAL
+
+- Dimensions: 550x500px (modal interne)
+- Position: translate(75, 40)
+- viewBox: 700x580 (modal seule, pas page complete)
+- Header: "Activer l'authentification via OVHcloud IAM"
+- Content: Description + bullet points + warning box
+- Footer: Cancel + Activer buttons
+
+## ELEMENTS DETECTES
+
+- Documentation link: "Documentation OVHcloud IAM"
+- Bullet points: Users locaux, connexion comptes Rancher
+- Warning box: Limitation regeneration mot de passe admin
+- Boutons: Cancel (ghost) + Activer (primary)
+
+## PROBLEMES IDENTIFIES
+
+1. viewBox 700x580 au lieu de 1440x900 (modal standalone)
+2. Pas de page complete en arriere-plan
+3. Modal isolee sans contexte de page
+
+## VERDICT
+
+PARTIELLEMENT CONFORME - Modal correcte mais viewBox non standard
+(Devrait etre integree dans une page complete 1440x900)
+
+================================================================================

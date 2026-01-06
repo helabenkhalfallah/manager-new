@@ -1,0 +1,37 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.web-cloud.access.modal-rename.svg
+Date: 2026-01-05
+================================================================================
+
+TYPE: MODAL (dimensions reduites attendues)
+
+VERIFICATION VIEWBOX:
+- Actuel: viewBox="0 0 450 280" width="450" height="280"
+- Attendu pour modal: Variable selon contenu
+- Statut: CONFORME (modal compact)
+
+STRUCTURE MODAL:
+- Overlay present: OUI (rect bg-overlay)
+- Modal container: OUI (rect x=25 y=30 width=400 height=220)
+- Header: OUI (rect x=25 y=30 height=50)
+- Titre: "Renommer"
+- Bouton fermeture (x): OUI
+- Boutons action: OUI (Cancel + Renommer)
+
+DESIGN SYSTEM:
+- Couleurs conformes: OUI
+- Police Source Sans Pro: OUI
+- Radius boutons (rx=4): OUI
+- Radius modal (rx=8): OUI
+
+CONTENU SPECIFIQUE:
+- Champ input nouveau nom: OUI
+- Description: OUI
+
+================================================================================
+RESULTAT: CONFORME
+================================================================================
+Type modal - ne s'applique pas aux criteres full-page
+================================================================================

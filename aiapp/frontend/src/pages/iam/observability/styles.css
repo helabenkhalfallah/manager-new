@@ -1,0 +1,17 @@
+/* IAM / OBSERVABILITY - Layout Styles */
+.observability-page { padding: 15px 24px 24px 24px; }
+.observability-page.split-layout { display: flex; gap: 16px; }
+.observability-page .left-panel { width: 280px; min-width: 280px; max-width: 280px; }
+.observability-page .right-panel { flex: 1; min-width: 0; }
+.observability-page .nav3-selector { display: flex; flex-direction: column; gap: 4px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px; }
+.observability-page .nav3-selector button { padding: 10px 16px; border: none; background: transparent; text-align: left; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; color: #333; transition: background 0.15s; }
+.observability-page .nav3-selector button:hover { background: #e9ecef; }
+.observability-page .nav3-selector button.active { background: #0050d7; color: white; }
+.observability-page .page-header { margin-bottom: 16px; }
+.observability-page .page-header h1 { font-size: 24px; font-weight: 600; margin: 0; }
+.observability-page .tabs-container { margin-bottom: 16px; border-bottom: 1px solid #e0e0e0; }
+.observability-page .tabs-list { display: flex; gap: 0; }
+.observability-page .tab-btn { padding: 12px 20px; border: none; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; color: #666; border-bottom: 2px solid transparent; transition: all 0.15s; }
+.observability-page .tab-btn:hover { color: #333; }
+.observability-page .tab-btn.active { color: #0050d7; border-bottom-color: #0050d7; }
+.observability-page .tab-content { min-height: 400px; }

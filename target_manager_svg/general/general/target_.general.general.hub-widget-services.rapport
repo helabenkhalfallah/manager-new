@@ -1,0 +1,22 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.hub-widget-services.svg
+Date: 2026-01-04
+================================================================================
+
+STATUT: CONFORME
+
+ANALYSE:
+- Dimensions: viewBox="0 0 1440 900" width="1440" height="900" - OK
+- NAV1 height: 50px - OK
+- NAV1 background: #000E9C - OK
+- NAV2: y=50, height=40px - OK
+- Content: translate(24, 105) - OK
+
+NOTES:
+- Page hub avec widget services
+- Structure conforme au nouveau format
+- Identique a target_.general.hub.widget-services.svg
+
+================================================================================

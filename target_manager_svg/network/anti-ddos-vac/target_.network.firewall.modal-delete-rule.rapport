@@ -1,0 +1,60 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.network.firewall.modal-delete-rule.svg
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME (MODAL OVERLAY)
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[1] VIEWBOX & DIMENSIONS
+    Attendu: viewBox="0 0 1440 900" (page complete avec overlay)
+    Trouve:  viewBox="0 0 1440 900"
+    Status:  CONFORME
+
+[2] NAV1 - HEADER OVH
+    Attendu: y=0, height=50px, fill=#000E9C
+    Trouve:  y=0, height=50px, fill=#000E9C
+    Status:  CONFORME
+
+[3] NAV2 - SOUS-HEADER
+    Attendu: y=50, height=40px (via rect y=50)
+    Trouve:  y=50, height=40px (rect x=0 y=50 width=1440 height=40)
+    Status:  CONFORME
+
+[4] MODAL OVERLAY
+    Trouve:  rect class="fw-del-overlay" width=1440 height=900
+    Status:  CONFORME - Overlay semi-transparent
+
+[5] MODAL CONTAINER
+    Trouve:  Modal a translate(470, 280), dimensions 500x280px
+    Status:  CONFORME - Modal centree
+
+[6] MODAL STRUCTURE
+    - Header rouge (FEE2E2) avec titre "Supprimer la regle firewall"
+    - Content avec warning box et details regle
+    - Footer avec boutons Annuler/Supprimer
+    Status:  CONFORME
+
+================================================================================
+NOTES
+================================================================================
+Ce fichier represente une modale de confirmation de suppression
+superposee sur une page complete avec overlay.
+
+Structure page background:
+- NAV1: height=50px OK
+- NAV2: y=50 height=40px OK (ligne border a y=89)
+
+Structure modale:
+- Position centree (470, 280)
+- Header rouge danger (FEE2E2)
+- Warning box jaune avec details de la regle
+- Boutons Annuler (secondary) et Supprimer (danger #DC2626)
+
+CONFORMITE: OK
+================================================================================

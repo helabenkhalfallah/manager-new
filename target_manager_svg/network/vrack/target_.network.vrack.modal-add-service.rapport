@@ -1,0 +1,26 @@
+RAPPORT: target_.network.vrack.modal-add-service.svg
+================================================================================
+DEVIATIONS DETECTEES:
+
+1. CANVAS: viewBox="0 0 1440 750" - INCORRECT
+   - Attendu: viewBox="0 0 1440 900"
+   - Deviation: hauteur 750 au lieu de 900
+
+2. NAV1: ABSENT
+   - Attendu: y=0, height=50px, fill=#000E9C
+   - Aucun header NAV1 present
+
+3. NAV2: ABSENT
+   - Attendu: y=50, height=40px
+   - Aucun sous-header NAV2 present
+
+4. LEFT PANEL: ABSENT
+   - Attendu: x=24, width=280px
+   - SVG est un modal sans structure de page
+
+5. RIGHT PANEL: ABSENT
+   - Attendu: x=320, width=1096px
+   - SVG est un modal sans structure de page
+
+STATUT: MODAL (structure differente - page complete non applicable)
+================================================================================

@@ -1,0 +1,85 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.ddi.svg
+Route:   /web-cloud/voip/{billingAccount}/number/{serviceName}/ddi
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| +33 800 123 456       | Route param {serviceName}                     |
+| easyHunting           | GET /telephony/{ba}/number/{sn} → featureType |
+| 8 / 10                | GET ddi → count / maxCount                    |
+| 100 - 199             | GET ddi/range → min / max                     |
+| 100                   | ddi[].extension                               |
+| +33 9 12 34 56 01     | ddi[].destination                             |
+| Line interne         | ddi[].type (interne/externe/file/svi)         |
+| Active                 | ddi[].status                                  |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers
+4. RIGHT PANEL
+   - Header: Number + badge type + breadcrumb /DDI
+   - NAV3: General | Configuration | Agents | [DDI] | Statistics | Horaires
+   - Bannière info: Explication DDI
+   - Toolbar: Refresh, Recherche, + Add règle
+   - Stats cards: Règles actives, Plage DDI, Mode
+   - Table DDI: Extension, Destination, Type, Statut, Description, Actions
+
+# QU'EST-CE QUE LE DDI ?
+DDI (Direct Dial-In) permet de create des extensions internes.
+L'callant compose le number principal + une extension pour joindre
+directement un agent, une file ou un menu SVI sans passer par l'accueil.
+
+Exemple: +33 800 123 456 + ext 101 → Service commercial
+
+# COLONNES TABLE
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Extension | 130px | Number court (ex: 100, 101) |
+| Destination | 250px | Number ou service de destination |
+| Type | 150px | Badge (Line interne/Externe/File/SVI) |
+| Statut | 150px | Badge Active/Inactive |
+| Description | 220px | Texte libre |
+| Actions | 80px | ✎ Edit ✕ Delete |
+
+# TYPES DE DESTINATION
+| Type | Couleur Badge | Description |
+|------|---------------|-------------|
+| Line interne | Vert #DEF7EC | Line SIP du groupe |
+| Externe | Bleu #DBEAFE | Number externe quelconque |
+| File | Violet #F3E8FF | File d'attente |
+| SVI | Orange #FEF3C7 | Menu vocal interactif |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic ↻ → Rafraîchir liste
+- Clic "+ Add une règle" → Modal ajout DDI
+- Clic ✎ → Modal édition règle
+- Clic ✕ → Delete règle (confirmation)
+
+# API ENDPOINTS
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/ddi → Liste DDI
+GET /telephony/{ba}/number/{sn}/easyHunting/hunting/ddi/range → Plage dispo
+POST /telephony/{ba}/number/{sn}/easyHunting/hunting/ddi → Add DDI
+PUT /telephony/{ba}/number/{sn}/easyHunting/hunting/ddi/{ext} → Edit
+DELETE /telephony/{ba}/number/{sn}/easyHunting/hunting/ddi/{ext} → Delete
+
+# PAYLOAD DDI
+```json
+{
+  "extension": "103",
+  "destination": "0033912345678",
+  "destinationType": "external",
+  "description": "Mobile urgence",
+  "enabled": true
+}
+```
+
+================================================================================

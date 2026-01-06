@@ -1,0 +1,80 @@
+# Cahier des Charges : web-cloud/email-exchange - Dossiers publics
+
+## 1. VUE D'ENSEMBLE
+- **Écran** : Liste des dossiers publics Exchange
+- **Type** : Page liste avec tableau
+- **Objectif** : Gérer les dossiers partagés (mail, calendrier, contacts)
+
+## 2. STRUCTURE DE LA PAGE
+- Header OVHcloud avec navigation
+- Sidebar Exchange (menu)
+- Titre "Dossiers publics"
+- Bouton création
+- Bandeau info
+- Tableau des dossiers
+- Compteur
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : Navigation principale
+- **OdsSidebar** : Menu Exchange
+- **OdsButton** : + Créer un dossier
+- **OdsMessage** : Info bleu
+- **OdsTable** : Liste des dossiers
+- **OdsActionMenu** : Actions par ligne (⋮)
+- **OdsText** : Compteur
+
+## 4. TITRE
+"Dossiers publics"
+
+## 5. BOUTON D'ACTION PRINCIPAL
+| Bouton | Position | Action |
+|--------|----------|--------|
+| + Créer un dossier | En haut à droite | Ouvre modal création |
+
+## 6. BANDEAU INFO
+Fond bleu (#EFF6FF) :
+"Les dossiers publics permettent de partager des contenus (mails, calendriers, contacts) entre Users."
+
+## 7. COLONNES DU TABLEAU
+| Colonne | Description | Exemple |
+|---------|-------------|---------|
+| Nom | Nom du dossier | Documents partagés |
+| Type | Type de contenu | Mail / Calendrier / Contacts |
+| Email | Adresse du dossier | documents@example.com |
+| Quota | Utilisation/Total | 2/10 Go |
+| Actions | Menu ⋮ | Modifier, Permissions, Supprimer |
+
+## 8. TYPES DE DOSSIERS
+| Type | Icône | Description |
+|------|-------|-------------|
+| Mail | 📧 | Dossier pour emails |
+| Calendrier | 📅 | Calendrier partagé |
+| Contacts | 👥 | Carnet d'adresses partagé |
+
+## 9. MENU ACTIONS (⋮)
+| Action | Description |
+|--------|-------------|
+| Modifier | Ouvre modal modification |
+| Permissions | Ouvre modal permissions |
+| Supprimer | Ouvre modal suppression |
+
+## 10. COMPTEUR
+"X dossiers publics"
+
+## 11. SIDEBAR MENU
+| Élément | État |
+|---------|------|
+| Informations générales | - |
+| Domains | - |
+| Comptes | - |
+| Groupes | - |
+| Boîtes partagées | - |
+| **Dossiers publics** | Actif (bleu) |
+| Ressources | - |
+
+## 12. APIS & ENDPOINTS
+- GET /email/exchange/{org}/service/{service}/publicFolder : Lister dossiers publics
+- POST /email/exchange/{org}/service/{service}/publicFolder : Créer dossier
+- PUT /email/exchange/{org}/service/{service}/publicFolder/{path} : Modifier dossier
+- DELETE /email/exchange/{org}/service/{service}/publicFolder/{path} : Supprimer dossier
+

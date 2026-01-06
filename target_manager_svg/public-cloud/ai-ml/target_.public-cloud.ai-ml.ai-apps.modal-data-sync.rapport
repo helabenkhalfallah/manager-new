@@ -1,0 +1,26 @@
+RAPPORT SVG VERIFICATION
+=========================
+File: target_.public-cloud.ai-apps.modal-data-sync.svg
+Date: 2026-01-05
+
+SPECIFICATIONS CHECK:
+---------------------
+[FAIL] Canvas viewBox: Found "0 0 1440 900" - OK (full page with overlay)
+[FAIL] NAV1 height: Found 60px (expected 50px)
+[FAIL] NAV1 fill: Found #000E9C with opacity 0.7 (expected solid #000E9C)
+[FAIL] NAV2: NOT FOUND (no y=50 header)
+[FAIL] LEFT PANEL: NOT APPLICABLE (modal overlay)
+[FAIL] RIGHT PANEL: NOT APPLICABLE (modal overlay)
+
+DEVIATIONS SUMMARY:
+-------------------
+- This is a MODAL with full page overlay
+- NAV1 height is 60px instead of 50px
+- NAV1 has opacity 0.7 (grayed out for modal)
+- NAV2 (y=50, height=40px) is missing
+- Modal is centered at x=420, y=220 with size 600x440
+
+NOTE: Modal overlay SVGs show full page context with modal on top.
+The page behind uses non-standard layout.
+
+STATUS: FAIL (underlying page structure non-compliant)

@@ -1,0 +1,36 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.user-rights.svg
+Type: Full Page (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Dimensions: 1440x900
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Content area: translate(0, 105)
+[OK] Main panel: width=1392px
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Page "Gestion des droits" pour admin-pcc
+- Datagrid avec colonnes:
+  - Datacenter, Acces vSphere, Ajouter des ressources, Network VM, Network NSX, Actions
+- 3 lignes:
+  - dc-rbx-1: Administrateur, Oui
+  - dc-gra-2: Lecture seule, Non
+  - dc-sbg-1: Operateur, Oui
+- Menu action ouvert: Modifier les droits
+- Pagination
+
+================================================================================

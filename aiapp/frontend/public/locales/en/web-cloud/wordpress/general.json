@@ -1,0 +1,43 @@
+{
+  "title": "General information",
+  "description": "Details of your WordPress installation.",
+  "loading": "Loading...",
+  "fields": {
+    "serviceName": "Service name",
+    "domain": "Domain",
+    "version": "WordPress version",
+    "phpVersion": "PHP version",
+    "status": "Status",
+    "adminUrl": "Admin URL",
+    "offer": "Offer"
+  },
+  "status": {
+    "active": "Active",
+    "updating": "Updating",
+    "error": "Error",
+    "suspended": "Suspended"
+  },
+  "quickActions": {
+    "title": "Quick actions",
+    "adminPanel": "Access administration",
+    "viewSite": "View site"
+  },
+  "sections": {
+    "info": "Information",
+    "resources": "Resources",
+    "security": "Security"
+  },
+  "resources": {
+    "diskUsage": "Disk usage",
+    "bandwidth": "Bandwidth"
+  },
+  "security": {
+    "ssl": "SSL Certificate",
+    "updates": "Automatic updates"
+  },
+  "actions": {
+    "update": "Update WordPress",
+    "backup": "Backup",
+    "restore": "Restore"
+  }
+}

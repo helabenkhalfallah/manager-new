@@ -1,0 +1,27 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.users.svg
+Type: Full page (1440x900)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Dimensions: 1440x900 (OK)
+- NAV1: height=50px, background=#000E9C (OK)
+- NAV2: y=50, height=40px (OK)
+- LEFT PANEL: width=280px, x=24 (OK)
+- RIGHT PANEL: x=320, width=1096px (OK)
+- Couleurs conformes au design system OVH
+
+STRUCTURE:
+- Header OVH present avec "Hosted Private Cloud" actif
+- Sous-header avec "VMware" actif
+- Left panel avec recherche et liste services
+- Right panel avec users listing table
+
+REMARQUES:
+- SVG conforme aux specifications du design system
+================================================================================

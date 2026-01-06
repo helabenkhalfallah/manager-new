@@ -1,0 +1,32 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.wizard-dc-add-datacenter.svg
+Type: Wizard selection
+Dimensions: 900x480
+Date analyse: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Couleurs OK: #F9FAFB (bg), #0050D7 (primary/selected), #E5E7EB (border)
+- Typographie: system-ui - acceptable
+- Cards: rx="8" - OK
+
+STRUCTURE COMPOSANT:
+- Header avec titre: OK
+- 4 cards datacenter types: OK
+- Card selectionnee (Premier): OK
+- Indicateur check: OK
+- Badge "Nouveau" sur NSX-T: OK
+- Prix par offre: OK
+- Boutons Cancel/Ajouter: OK
+
+POINTS CONFORMES:
+[OK] Design system colors
+[OK] Cards selection avec check
+[OK] Prix visibles
+[OK] Badge nouveaute
+
+================================================================================

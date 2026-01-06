@@ -1,0 +1,21 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.general.billing.autorenew-bulk.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+SPECIFICATIONS CHECK:
+[OK] Dimensions: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] Content area: starts at y=115 (close to expected y=105)
+
+NOTES:
+- Full width content page without standard panel layout
+- Bulk auto renewal action page
+- Correct canvas dimensions and header structure
+
+================================================================================

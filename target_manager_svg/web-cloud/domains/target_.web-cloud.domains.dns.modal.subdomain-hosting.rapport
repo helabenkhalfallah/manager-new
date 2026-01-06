@@ -1,0 +1,58 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domains.dns.modal.subdomain-hosting.svg
+Analysis Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECKS:
+--------------------------------------------------------------------------------
+
+[OK] viewBox: "0 0 1440 900" - CONFORME
+[OK] width: 1440 - CONFORME
+[OK] height: 900 - CONFORME
+
+TYPE: MODAL (selection dialog with list)
+--------------------------------------------------------------------------------
+This SVG represents a hosting association modal with selectable list.
+Modal-specific checks apply instead of standard NAV1/NAV2/Panel structure.
+
+[OK] Background overlay present (bg-overlay class)
+[OK] Modal container with shadow effect (modal-shadow class)
+[OK] Modal positioned centered: translate(370, 140)
+[OK] Modal dimensions: 700x620px with rx="8" border radius
+[OK] Modal header: OVH Blue (#000E9C) header
+[OK] Modal footer with action buttons present
+[OK] Close button (x) present in header
+
+MODAL CONTENT STRUCTURE:
+--------------------------------------------------------------------------------
+- Header: "Associer un hosting au sous-domain" with OVH Blue (line 37)
+- Info banner (bg-info)
+- Subdomain display (readonly)
+- Hosting selection list (3 items):
+  * cluster123 - Selected (E8F0FE background, #0050D7 border)
+  * cluster456 - Unselected
+  * cluster789 - Expired status
+- SSL option checkbox (Let's Encrypt)
+- Actions summary panel
+- Footer: Cancel + Associer buttons
+
+LIST ITEM STATES:
+--------------------------------------------------------------------------------
+[OK] Selected item: highlighted background (E8F0FE) + primary border
+[OK] Unselected items: white background + gray border
+[OK] Status badges: Active (DEF7EC), Expire (F3F4F6)
+[OK] Radio button indicators for selection
+
+DESIGN SYSTEM COMPLIANCE:
+--------------------------------------------------------------------------------
+[OK] Colors conform to design system
+[OK] Font family: Source Sans Pro
+[OK] Button styles: btn-primary (#0050D7), btn-outline
+[OK] Selection highlight: #E8F0FE with #0050D7 border
+[OK] Status badges with appropriate colors
+[OK] Text colors: text-dark, text-muted, text-white
+
+VERDICT: CONFORME (Modal/Selection list type)
+================================================================================

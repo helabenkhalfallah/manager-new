@@ -1,0 +1,10 @@
+{
+  "title": "Network",
+  "description": "Network overview.",
+  "loading": "Loading...",
+  "quickLinks": {
+    "privateNetwork": "Create a private network",
+    "floatingIp": "Allocate a floating IP",
+    "loadBalancer": "Create a load balancer"
+  }
+}

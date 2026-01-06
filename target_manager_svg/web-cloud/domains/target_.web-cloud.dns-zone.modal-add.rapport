@@ -1,0 +1,47 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.modal-add.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1440 800" (expected: "0 0 1440 900")
+[FAIL] Canvas dimensions: 1440x800 (expected: 1440x900 - height short by 100px)
+[PASS] NAV1: Header height=60px at y=0 with #000E9C
+[WARN] NAV1: Height is 60px instead of 50px
+[FAIL] NAV2: Not in expected format
+[PASS] Modal: Properly overlaid on page background
+[PASS] Modal: Centered with shadow effect
+[PASS] Modal: Has Cancel/Confirm buttons
+
+MODAL STRUCTURE ANALYSIS
+================================================================================
+- Page background with overlay (rgba 0,0,0,0.4)
+- Left sidebar visible behind modal
+- Modal window at x=420, y=120, width=600, height=520
+- Header with title "Ajouter une entree DNS"
+- Form fields:
+  - Sous-Domain with domain suffix
+  - Type d'enregistrement (dropdown)
+  - TTL (seconds)
+  - Cible (target)
+- Cancel/Confirm buttons
+
+MODAL CONFORMITY
+================================================================================
+- Modal properly overlays page content
+- Form layout is well structured
+- Helper text for TTL field
+- Domain suffix displayed next to subdomain input
+
+NON-CONFORMITIES SUMMARY
+================================================================================
+Total checks: 8
+Passed: 4 (Modal structure, overlay, buttons, header)
+Failed: 4 (Page dimensions, NAV layout)
+
+STATUS: PARTIELLEMENT CONFORME - Modal is correct, background page needs adjustment
+================================================================================

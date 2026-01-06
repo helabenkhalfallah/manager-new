@@ -1,0 +1,12 @@
+{
+  "title": "Instances",
+  "empty": "Aucune instance",
+  "region": "Région",
+  "publicIp": "IP publique",
+  "privateIp": "IP privée",
+  "created": "Création",
+  "billing": "Facturation",
+  "reboot": "Redémarrer",
+  "start": "Démarrer",
+  "stop": "Arrêter"
+}

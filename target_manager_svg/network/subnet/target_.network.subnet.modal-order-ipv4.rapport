@@ -1,0 +1,86 @@
+================================================================================
+RAPPORT CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-order-ipv4.svg
+Date: 2026-01-04
+================================================================================
+
+ANALYSE STRUCTURE
+================================================================================
+
+1. VIEWBOX ET DIMENSIONS
+   - Attendu: viewBox="0 0 1440 900" width="1440" height="900"
+   - Trouve: viewBox="0 0 1440 900" width="1440" height="900"
+   - Status: CONFORME
+
+2. NAV1 - HEADER OVH
+   - Attendu: y=0, height=50px, fill=#000E9C
+   - Trouve: ABSENT (modal plein ecran avec overlay)
+   - Status: NON APPLICABLE (wizard modal)
+
+3. NAV2 - SOUS-HEADER
+   - Attendu: y=50, height=40px
+   - Trouve: ABSENT
+   - Status: NON APPLICABLE (wizard modal)
+
+4. ZONE CONTENU
+   - Attendu: y=105 (apres NAV1+NAV2+gap)
+   - Trouve: Modal wizard centree
+   - Status: NON APPLICABLE
+
+5. LEFT PANEL
+   - Attendu: x=24, width=280px
+   - Trouve: ABSENT
+   - Status: NON APPLICABLE (wizard modal)
+
+6. RIGHT PANEL
+   - Attendu: x=320, width=1096px
+   - Trouve: ABSENT
+   - Status: NON APPLICABLE (wizard modal)
+
+================================================================================
+ANALYSE DETAILLEE
+================================================================================
+
+MODAL WIZARD:
+- Position: translate(320, 50)
+- Dimensions: 800x800
+- Header: "Commander des adresses IPv4"
+
+STEPPER (4 etapes):
+1. Service (actif) - cercle bleu
+2. Quantite - cercle outline
+3. Pays - cercle outline
+4. Resume - cercle outline
+
+CONTENU ETAPE 1:
+- Titre: "Selectionnez le service de destination"
+- Description
+- Select "Type de service" avec dropdown ouvert:
+  - Servers dedies (selectionne)
+  - VPS
+  - Hosted Private Cloud (VMware)
+  - Public Cloud
+  - Additional IP (parking)
+- Select "Service" (placeholder)
+- Info box sur IP failover
+
+FOOTER:
+- Boutons Cancel / Suivant
+
+================================================================================
+VERDICT
+================================================================================
+
+Type: Modal wizard multi-etapes
+Conformite layout page: NON APPLICABLE
+Conformite design wizard: OK
+- viewBox correct (1440x900)
+- Overlay correct
+- Modal grande (800x800) appropriee pour wizard
+- Stepper 4 etapes bien visible
+- Dropdowns fonctionnels
+- Info box
+- Navigation footer
+
+================================================================================

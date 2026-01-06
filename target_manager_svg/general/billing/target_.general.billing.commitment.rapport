@@ -1,0 +1,87 @@
+================================================================================
+RAPPORT D'ANALYSE DE CONFORMITE
+================================================================================
+Fichier analyse : target_.general.billing.commitment.svg
+Date d'analyse  : 2026-01-04 20:30
+Ref. specs      : prompt_target.general.billing.txt
+--------------------------------------------------------------------------------
+
+RESULTAT GLOBAL : CORRIGE (2026-01-04 20:30)
+
+--------------------------------------------------------------------------------
+VERIFICATIONS EFFECTUEES :
+--------------------------------------------------------------------------------
+
+[1] Dimensions Canvas
+    - Attendu  : width="1440" height="900" viewBox="0 0 1440 900"
+    - Avant    : DEJA CORRECT (1440x900)
+    - Apres    : width="1440" height="900"
+    - Statut   : CONFORME
+
+[2] Positionnement NAV1 (Header OVH)
+    - Attendu  : y=0, height=50px, bg=#000E9C, items complets
+    - Avant    : 50px mais "Espace client" au lieu items complets (INCOMPLET)
+    - Apres    : height=50px, items complets [General*|Bare Metal Cloud|...]
+    - Statut   : CONFORME
+
+[3] Positionnement NAV2 (Sous-header)
+    - Attendu  : y=50, height=40px, [Invoicing*] actif, items complets
+    - Avant    : Present mais juste "Facturation" (INCOMPLET)
+    - Apres    : Items complets avec [Invoicing*] actif
+    - Statut   : CONFORME
+
+[4] Structure Page Detail
+    - Type     : Page detail (full width, pas de LEFT PANEL)
+    - Trouve   : Layout avec breadcrumb
+    - Statut   : CONFORME
+
+[5] Breadcrumb Navigation
+    - Attendu  : Fil d'Ariane sous NAV2
+    - Trouve   : "Invoicing > Services > Engagement"
+    - Statut   : CONFORME
+
+[6] Contenu Page Engagement
+    - Back button : PRESENT
+    - Titre service (ns12345.ovh.net) : PRESENT
+    - Info banner engagement : PRESENT
+    - Section duree engagement :
+      - Options 12/24/36 mois avec reductions
+      - Selection visuelle (24 mois selectionne)
+    - Section mode paiement :
+      - Mensuel / Initial avec prix barres
+      - Radio button selection
+    - Resume engagement (info banner) : PRESENT
+    - Boutons Retour/Confirmer : PRESENT
+    - Statut   : CONFORME
+
+[7] Design System
+    - Font-family : 'Source Sans Pro', sans-serif
+    - Avant    : DEJA CORRECT
+    - Couleurs : CONFORMES
+    - rx cards : 4-8px
+    - Statut   : CONFORME
+
+--------------------------------------------------------------------------------
+CORRECTION EFFECTUEE :
+--------------------------------------------------------------------------------
+
+SVG REGENERE LE 2026-01-04 20:30
+
+Corrections appliquees:
+1. NAV1 items incomplets -> items complets [General*] actif
+2. NAV2 items incomplets -> items complets [Invoicing*] actif
+3. Suppression LEFT PANEL (page detail full-width)
+4. Breadcrumb clarifie
+5. Layout options engagement optimise
+
+--------------------------------------------------------------------------------
+FICHIERS ASSOCIES :
+--------------------------------------------------------------------------------
+- SVG     : target_.general.billing.commitment.svg
+- TXT     : (non verifie)
+- SS      : ABSENT (pas de screenshot reference)
+- RAPPORT : target_.general.billing.commitment.rapport (ce fichier)
+
+================================================================================
+FIN DU RAPPORT
+================================================================================

@@ -1,0 +1,34 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-host-add.svg
+Type: Component (Modal) - 550x450
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Modal autonome avec overlay
+[OK] Dimensions: 550x450
+[OK] Overlay: rgba(0,0,0,0.5)
+[OK] Modal: Border-radius rx="8"
+[OK] Header modal: #F9FAFB
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Modal "Ajouter un hote ESXi"
+- Selection type d'hote:
+  - HOST-32 (selectionne): 32 vCPU, 128 GB RAM, 450EUR HT/mois
+  - HOST-64: 64 vCPU, 256 GB RAM, 850EUR HT/mois
+- Dropdown Datacenter: dc-production
+- Dropdown Cluster: cluster-01 (DRS active)
+- Boutons Annuler / Ajouter
+
+================================================================================

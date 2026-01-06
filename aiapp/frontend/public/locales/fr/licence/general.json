@@ -1,0 +1,118 @@
+{
+  "title": "Informations générales",
+  "subtitle": "Gérez toutes vos licences logicielles",
+  "fields": {
+    "serviceName": "Nom du service",
+    "type": "Type de licence",
+    "ip": "Adresse IP",
+    "status": "Statut",
+    "version": "Version",
+    "creation": "Date de création",
+    "expiration": "Date d'expiration"
+  },
+  "status": {
+    "active": "Actif",
+    "expired": "Expiré",
+    "suspended": "Suspendu",
+    "pending": "En attente"
+  },
+  "actions": {
+    "renew": "Renouveler",
+    "terminate": "Résilier",
+    "changeIp": "Changer l'IP",
+    "upgrade": "Mettre à niveau",
+    "order": "Commander une licence"
+  },
+  "kpi": {
+    "total": "Total licences",
+    "total_detail": "Toutes vos licences",
+    "active": "Actives",
+    "active_detail": "Licences actuellement actives",
+    "expiring": "Expirent bientôt",
+    "expiring_detail": "Licences expirant dans 30 jours",
+    "cost": "Coût mensuel",
+    "cost_detail": "Coût mensuel total"
+  },
+  "types": {
+    "title": "Types de licences"
+  },
+  "cards": {
+    "cpanel": {
+      "title": "cPanel",
+      "description": "Panneau de contrôle d'hébergement web"
+    },
+    "plesk": {
+      "title": "Plesk",
+      "description": "Plateforme d'hébergement et de gestion web"
+    },
+    "windows": {
+      "title": "Windows",
+      "description": "Licences Windows Server"
+    },
+    "sqlserver": {
+      "title": "SQL Server",
+      "description": "Licences Microsoft SQL Server"
+    },
+    "directadmin": {
+      "title": "DirectAdmin",
+      "description": "Panneau de contrôle d'hébergement web"
+    },
+    "cloudlinux": {
+      "title": "CloudLinux",
+      "description": "Distribution Linux pour hébergement mutualisé"
+    },
+    "virtuozzo": {
+      "title": "Virtuozzo",
+      "description": "Plateforme de virtualisation"
+    },
+    "office": {
+      "title": "Office 365",
+      "description": "Suite de productivité Microsoft 365"
+    }
+  },
+  "quicklinks": {
+    "title": "Accès rapide",
+    "cpanel": "Licences cPanel",
+    "plesk": "Licences Plesk",
+    "windows": "Licences Windows",
+    "office": "Licences Office 365"
+  },
+  "modal": {
+    "changeIp": {
+      "title": "Changer l'adresse IP",
+      "currentIp": "IP actuelle",
+      "newIp": "Nouvelle IP",
+      "submit": "Changer"
+    },
+    "terminate": {
+      "title": "Résilier la licence",
+      "confirm": "Voulez-vous vraiment résilier cette licence ?",
+      "warning": "Cette action prendra effet à la fin de la période de facturation."
+    },
+    "renew": {
+      "title": "Renouveler la licence",
+      "duration": "Durée",
+      "submit": "Renouveler"
+    },
+    "upgrade": {
+      "title": "Mettre à niveau la licence",
+      "currentPlan": "Formule actuelle",
+      "newPlan": "Nouvelle formule",
+      "submit": "Mettre à niveau"
+    }
+  },
+  "historique": {
+    "title": "Historique de la licence",
+    "filterAll": "Tout",
+    "filterDone": "Terminé",
+    "filterDoing": "En cours",
+    "filterError": "Erreur",
+    "filterCancelled": "Annulé",
+    "empty": "Aucun historique",
+    "columns": {
+      "date": "Date",
+      "action": "Action",
+      "status": "Statut"
+    }
+  }
+}

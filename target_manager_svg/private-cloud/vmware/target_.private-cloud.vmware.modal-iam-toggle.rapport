@@ -1,0 +1,25 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-iam-toggle.svg
+Type: Component (modal)
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+ANALYSE DESIGN SYSTEM:
+- Type: Modal component (dimensions variables OK)
+- Couleurs conformes au design system OVH
+- Warning banner #FEF3C7 (OK)
+- Typographie conforme
+
+STRUCTURE:
+- Modal header avec titre
+- IAM toggle confirmation
+- Warning message
+- Footer avec Annuler/Confirmer
+
+REMARQUES:
+- Component modal conforme au design system
+================================================================================

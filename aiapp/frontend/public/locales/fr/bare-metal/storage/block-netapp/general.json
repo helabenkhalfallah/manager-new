@@ -1,0 +1,21 @@
+{
+  "title": "Informations générales",
+  "fields": {
+    "serviceName": "Nom du service",
+    "status": "Statut",
+    "region": "Région",
+    "protocol": "Protocole",
+    "capacity": "Capacité",
+    "usedSpace": "Espace utilisé",
+    "availableSpace": "Espace disponible"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente"
+  },
+  "actions": {
+    "rename": "Renommer",
+    "delete": "Supprimer"
+  }
+}

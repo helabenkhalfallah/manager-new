@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-error { fill: #DC2626; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .text-purple { fill: #7C3AED; font-family: 'Source Sans Pro', sans-serif; }
+      .table-header { fill: #F9FAFB; }
+      .badge-public { fill: #EFF6FF; }
+      .badge-vrack { fill: #F3E8FF; }
+      .badge-ipmi { fill: #FEF3C7; }
+      .badge-up { fill: #DCFCE7; }
+      .badge-down { fill: #FEE2E2; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Home</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="120" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-primary" font-size="14" font-weight="600">Dedicated Servers</text>
+  <rect x="35" y="85" width="110" height="3" class="bg-primary"/>
+  <text x="170" y="75" class="text-muted" font-size="14">VPS</text>
+
+  <!-- Content Area -->
+  <g transform="translate(40, 120)">
+    <!-- Header -->
+    <text x="0" y="24" class="text-dark" font-size="22" font-weight="600">Network Interfaces</text>
+    <text x="0" y="54" class="text-muted" font-size="13">Network interface configuration for your dedicated server.</text>
+
+    <!-- Interfaces table -->
+    <g transform="translate(0, 90)">
+      <rect x="0" y="0" width="1360" height="500" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1360" height="500" rx="8" class="border"/>
+
+      <!-- Table Header -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="1360" height="45" rx="8" class="table-header"/>
+        <text x="40" y="28" class="text-muted" font-size="12" font-weight="500">Interface</text>
+        <text x="200" y="28" class="text-muted" font-size="12" font-weight="500">MAC</text>
+        <text x="450" y="28" class="text-muted" font-size="12" font-weight="500">Type</text>
+        <text x="650" y="28" class="text-muted" font-size="12" font-weight="500">Bandwidth</text>
+        <text x="850" y="28" class="text-muted" font-size="12" font-weight="500">Status</text>
+        <text x="1050" y="28" class="text-muted" font-size="12" font-weight="500">Actions</text>
+      </g>
+
+      <!-- Row 1: Public interface -->
+      <g transform="translate(0, 50)">
+        <line x1="0" y1="0" x2="1360" y2="0" stroke="#E5E7EB"/>
+        <text x="40" y="35" class="text-dark" font-size="13" font-weight="500">eth0</text>
+        <text x="200" y="35" class="text-dark" font-size="13">00:1a:2b:3c:4d:5e</text>
+        <g transform="translate(450, 18)">
+          <rect x="0" y="0" width="60" height="22" rx="4" class="badge-public"/>
+          <text x="30" y="15" class="text-primary" font-size="11" text-anchor="middle">Public</text>
+        </g>
+        <text x="650" y="35" class="text-dark" font-size="13">1 Gbps</text>
+        <g transform="translate(850, 18)">
+          <rect x="0" y="0" width="55" height="22" rx="4" class="badge-up"/>
+          <text x="27" y="15" class="text-success" font-size="11" text-anchor="middle">Up</text>
+        </g>
+        <g transform="translate(1050, 18)">
+          <rect x="0" y="0" width="30" height="30" rx="4" class="bg-neutral-100" stroke="#E5E7EB"/>
+          <text x="15" y="22" class="text-muted" font-size="14" text-anchor="middle">&#8942;</text>
+        </g>
+      </g>
+
+      <!-- Row 2: vRack interface -->
+      <g transform="translate(0, 115)">
+        <line x1="0" y1="0" x2="1360" y2="0" stroke="#E5E7EB"/>
+        <text x="40" y="35" class="text-dark" font-size="13" font-weight="500">eth1</text>
+        <text x="200" y="35" class="text-dark" font-size="13">00:1a:2b:3c:4d:5f</text>
+        <g transform="translate(450, 18)">
+          <rect x="0" y="0" width="60" height="22" rx="4" class="badge-vrack"/>
+          <text x="30" y="15" class="text-purple" font-size="11" text-anchor="middle">vRack</text>
+        </g>
+        <text x="650" y="35" class="text-dark" font-size="13">10 Gbps</text>
+        <g transform="translate(850, 18)">
+          <rect x="0" y="0" width="55" height="22" rx="4" class="badge-up"/>
+          <text x="27" y="15" class="text-success" font-size="11" text-anchor="middle">Up</text>
+        </g>
+        <g transform="translate(1050, 18)">
+          <rect x="0" y="0" width="30" height="30" rx="4" class="bg-neutral-100" stroke="#E5E7EB"/>
+          <text x="15" y="22" class="text-muted" font-size="14" text-anchor="middle">&#8942;</text>
+        </g>
+      </g>
+
+      <!-- Row 3: IPMI interface -->
+      <g transform="translate(0, 180)">
+        <line x1="0" y1="0" x2="1360" y2="0" stroke="#E5E7EB"/>
+        <text x="40" y="35" class="text-dark" font-size="13" font-weight="500">ipmi</text>
+        <text x="200" y="35" class="text-dark" font-size="13">00:1a:2b:3c:4d:60</text>
+        <g transform="translate(450, 18)">
+          <rect x="0" y="0" width="60" height="22" rx="4" class="badge-ipmi"/>
+          <text x="30" y="15" class="text-warning" font-size="11" text-anchor="middle">IPMI</text>
+        </g>
+        <text x="650" y="35" class="text-dark" font-size="13">100 Mbps</text>
+        <g transform="translate(850, 18)">
+          <rect x="0" y="0" width="55" height="22" rx="4" class="badge-up"/>
+          <text x="27" y="15" class="text-success" font-size="11" text-anchor="middle">Up</text>
+        </g>
+        <g transform="translate(1050, 18)">
+          <rect x="0" y="0" width="30" height="30" rx="4" class="bg-neutral-100" stroke="#E5E7EB"/>
+          <text x="15" y="22" class="text-muted" font-size="14" text-anchor="middle">&#8942;</text>
+        </g>
+      </g>
+
+      <!-- Row 4: Secondary public (Down) -->
+      <g transform="translate(0, 245)">
+        <line x1="0" y1="0" x2="1360" y2="0" stroke="#E5E7EB"/>
+        <text x="40" y="35" class="text-dark" font-size="13" font-weight="500">eth2</text>
+        <text x="200" y="35" class="text-dark" font-size="13">00:1a:2b:3c:4d:61</text>
+        <g transform="translate(450, 18)">
+          <rect x="0" y="0" width="60" height="22" rx="4" class="badge-public"/>
+          <text x="30" y="15" class="text-primary" font-size="11" text-anchor="middle">Public</text>
+        </g>
+        <text x="650" y="35" class="text-dark" font-size="13">1 Gbps</text>
+        <g transform="translate(850, 18)">
+          <rect x="0" y="0" width="55" height="22" rx="4" class="badge-down"/>
+          <text x="27" y="15" class="text-error" font-size="11" text-anchor="middle">Down</text>
+        </g>
+        <g transform="translate(1050, 18)">
+          <rect x="0" y="0" width="30" height="30" rx="4" class="bg-neutral-100" stroke="#E5E7EB"/>
+          <text x="15" y="22" class="text-muted" font-size="14" text-anchor="middle">&#8942;</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-update-schedule.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de programmation d'une mise à jour vSphere.
+Affiche les versions actuelle/cible et l'impact de la maintenance.
+
+# STRUCTURE MODAL
+- Header gris: "Programmation de la mise à jour"
+- Body:
+  - Version actuelle / Version cible
+  - Message d'indisponibilité (2h)
+  - Bannière info email notification
+- Footer: Annuler / Programmer la mise à jour
+
+# INTERACTIONS
+- Clic "Programmer" → POST API + fermeture modal
+- Notification email automatique
+
+# API ENDPOINTS
+- GET /dedicatedCloud/{sn}/upgrade → versions disponibles
+- POST /dedicatedCloud/{sn}/upgrade/schedule → programmer upgrade
+
+================================================================================

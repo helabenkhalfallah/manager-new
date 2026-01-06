@@ -1,0 +1,15 @@
+{
+  "title": "Storage space",
+  "description": "View space usage.",
+  "loading": "Loading...",
+  "totalSpace": "Total space",
+  "usedSpace": "Used space",
+  "availableSpace": "Available space",
+  "usagePercent": "Usage",
+  "perPool": "Per pool",
+  "chart": {
+    "title": "Space distribution",
+    "used": "Used",
+    "available": "Available"
+  }
+}

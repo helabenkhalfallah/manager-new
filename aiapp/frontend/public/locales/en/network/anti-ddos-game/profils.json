@@ -1,0 +1,42 @@
+{
+  "title": "Protection profiles",
+  "description": "Configure DDoS protection profiles.",
+  "loading": "Loading profiles...",
+  "empty": "No profiles",
+  "create": "Create a profile",
+  "selectIp": "Select an IP address",
+  "columns": {
+    "name": "Name",
+    "game": "Game",
+    "ports": "Ports",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "games": {
+    "minecraft": "Minecraft",
+    "csgo": "CS:GO",
+    "ark": "ARK",
+    "rust": "Rust",
+    "custom": "Custom"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "enable": "Enable",
+    "disable": "Disable",
+    "apply": "Apply profile"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a profile",
+      "name": "Profile name",
+      "game": "Game",
+      "ports": "Ports",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete profile",
+      "confirm": "Do you really want to delete this profile?"
+    }
+  }
+}

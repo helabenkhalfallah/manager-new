@@ -1,0 +1,365 @@
+# =============================================================================
+# PROMPT_TRAD_MOTS.TXT - Dictionnaire de traduction FR -> EN
+# =============================================================================
+# Version: 1.0
+# Date: 2026-01-04
+# Usage: Reference par TOUS les prompts du projet
+# =============================================================================
+
+# OBJECTIF
+Ce document definit les termes francais a remplacer par leur equivalent anglais.
+TOUS les agents et prompts DOIVENT respecter ces conventions.
+JAMAIS creer de nouveaux fichiers/repertoires/composants avec des noms francais.
+
+# =============================================================================
+# DICTIONNAIRE FR -> EN
+# =============================================================================
+
+| #  | Francais            | Anglais             | Type      |
+|----|---------------------|---------------------|-----------|
+| 1  | ReseauTab           | NetworkTab          | component |
+| 2  | facturation         | invoicing           | directory |
+| 3  | CommandesTab        | OrdersTab           | component |
+| 4  | FacturesTab         | InvoicesTab         | component |
+| 5  | PaiementsTab        | PaymentsTab         | component |
+| 6  | AvoirsTab           | RefundsTab          | component |
+| 7  | ContratsTab         | ContractsTab        | component |
+| 8  | BonsTab             | VouchersTab         | component |
+| 9  | renouvellement      | renewal             | directory |
+| 10 | FideliteTab         | FidelityTab         | component |
+| 11 | MoyensPaiementTab   | PaymentMethodsTab   | component |
+| 12 | PrepayeTab          | PrepaidTab          | component |
+| 13 | EchangeTab          | ExchangeTab         | component |
+| 14 | niveau-support      | support-level       | directory |
+| 15 | NiveauSupportPage   | SupportLevelPage    | component |
+| 16 | RecapitulatifTab    | SummaryTab          | component |
+| 17 | TachesTab           | TasksTab            | component |
+| 18 | DomainesTab         | DomainsTab          | component |
+| 19 | UtilisateursTab     | UsersTab            | component |
+| 20 | LicenceTab          | LicenseTab          | component |
+| 21 | projet              | project             | directory |
+| 22 | stockage            | storage             | directory |
+| 23 | DisquesTab          | DisksTab            | component |
+| 24 | ModemPersoTab       | ModemPersonalTab    | component |
+| 25 | offre               | offer               | directory |
+| 26 | FermesTab           | FarmsTab            | component |
+| 27 | GraphiquesTab       | ChartsTab           | component |
+| 28 | ClesTab             | KeysTab             | component |
+| 29 | TraficTab           | TrafficTab          | component |
+| 30 | ProfilsTab          | ProfilesTab         | component |
+| 31 | HistoriqueTab       | HistoryTab          | component |
+| 32 | StatsTab            | StatisticsTab       | component |
+
+# =============================================================================
+# ZONES D'APPLICATION
+# =============================================================================
+
+## ZONE A : Code React (aiapp/frontend/src/)
+
+### Exemple 1 : Repertoire + fichiers entierement FR (a corriger)
+
+AVANT:
+```
+pages/general/billing/facturation/FacturesTab/
+    FacturesTab.tsx
+    FacturesTab.service.ts
+    FacturesTab.css
+    FacturesTab.icons.tsx
+```
+
+APRES:
+```
+pages/general/billing/invoicing/InvoicesTab/
+    InvoicesTab.tsx
+    InvoicesTab.service.ts
+    InvoicesTab.css
+    InvoicesTab.icons.tsx
+```
+
+### Exemple 2 : Repertoire FR avec fichiers EN (cas hybride existant)
+
+AVANT:
+```
+pages/license/cpanel/general/TachesTab/
+    TasksTab.tsx        <- deja EN
+    TasksTab.service.ts <- deja EN
+    TasksTab.css        <- deja EN
+```
+
+APRES:
+```
+pages/license/cpanel/general/TasksTab/   <- repertoire renomme
+    TasksTab.tsx
+    TasksTab.service.ts
+    TasksTab.css
+```
+
+### Exemple 3 : Imports a mettre a jour
+
+AVANT (index.tsx):
+```typescript
+import FacturesTab from "./facturation/FacturesTab/FacturesTab";
+import * as facturesService from "./FacturesTab.service";
+```
+
+APRES (index.tsx):
+```typescript
+import InvoicesTab from "./invoicing/InvoicesTab/InvoicesTab";
+import * as invoicesService from "./InvoicesTab.service";
+```
+
+## ZONE B : Fichiers i18n (aiapp/frontend/public/locales/)
+
+Les cles de traduction dans les JSON doivent aussi utiliser les termes EN.
+
+AVANT:
+```
+locales/fr/facturation.json
+locales/en/facturation.json
+```
+
+APRES:
+```
+locales/fr/invoicing.json
+locales/en/invoicing.json
+```
+
+## ZONE C : Fichiers SVG/TXT/JSON dans les repertoires manager_svg
+
+Les repertoires old_manager_svg/, target_manager_svg/, new_manager_svg/ contiennent
+des fichiers avec la convention de nommage: target_.NAV1.NAV2.NAV3.NAV4.{ext}
+
+### C.1 Fichiers .ss (SVG)
+
+Convention: `target_.{nav1}.{nav2}.{nav3}.{nav4}.ss`
+
+AVANT:
+```
+target_manager_svg/general/billing/
+    target_.general.billing.facturation.avoirs.ss
+    target_.general.billing.facturation.avoirs-empty.ss
+    target_.general.billing.facturation.avoirs-error.ss
+    target_.general.billing.facturation.avoirs-loading.ss
+    target_.general.billing.facturation.commandes.ss
+    target_.general.billing.facturation.factures.ss
+    target_.general.billing.facturation.paiements.ss
+```
+
+APRES:
+```
+target_manager_svg/general/billing/
+    target_.general.billing.invoicing.refunds.ss
+    target_.general.billing.invoicing.refunds-empty.ss
+    target_.general.billing.invoicing.refunds-error.ss
+    target_.general.billing.invoicing.refunds-loading.ss
+    target_.general.billing.invoicing.orders.ss
+    target_.general.billing.invoicing.invoices.ss
+    target_.general.billing.invoicing.payments.ss
+```
+
+### C.2 Fichiers .txt (Descriptions/Cahier des charges)
+
+Les fichiers TXT accompagnent les SVG et decrivent le contenu.
+
+AVANT:
+```
+target_.general.billing.facturation.factures.txt
+```
+Contenu:
+```
+# FACTURES TAB
+Ce composant affiche la liste des factures...
+Navigation: General > Billing > Facturation > Factures
+```
+
+APRES:
+```
+target_.general.billing.invoicing.invoices.txt
+```
+Contenu:
+```
+# INVOICES TAB
+This component displays the invoice list...
+Navigation: General > Billing > Invoicing > Invoices
+```
+
+### C.3 Fichiers .json (Metadonnees structurees)
+
+Les fichiers JSON contiennent les metadonnees pour la generation HTML/React.
+
+AVANT:
+```json
+{
+  "meta": {
+    "svg_source": "target_.general.billing.facturation.factures.svg",
+    "html_target": "/static/general/billing/facturation/factures.html",
+    "section": "general",
+    "subsection": "billing",
+    "page": "factures",
+    "title": "Factures"
+  },
+  "nav3": {
+    "active": "Facturation",
+    "items": ["Factures", "Commandes", "Paiements", "Avoirs"]
+  }
+}
+```
+
+APRES:
+```json
+{
+  "meta": {
+    "svg_source": "target_.general.billing.invoicing.invoices.svg",
+    "html_target": "/static/general/billing/invoicing/invoices.html",
+    "section": "general",
+    "subsection": "billing",
+    "page": "invoices",
+    "title": "Invoices"
+  },
+  "nav3": {
+    "active": "Invoicing",
+    "items": ["Invoices", "Orders", "Payments", "Refunds"]
+  }
+}
+```
+
+### C.4 Contenu interne (labels, actions)
+
+Dans les fichiers JSON, les labels et actions FR doivent aussi etre EN.
+
+AVANT:
+```json
+"actions": [
+  { "label": "Modifier", "type": "edit" },
+  { "label": "Supprimer", "type": "delete" },
+  { "label": "Telecharger", "type": "download" }
+]
+```
+
+APRES:
+```json
+"actions": [
+  { "label": "Edit", "type": "edit" },
+  { "label": "Delete", "type": "delete" },
+  { "label": "Download", "type": "download" }
+]
+```
+
+### C.5 Tableau recapitulatif termes dans noms de fichiers
+
+| FR (dans nom fichier) | EN (remplacement) |
+|-----------------------|-------------------|
+| facturation           | invoicing         |
+| factures              | invoices          |
+| commandes             | orders            |
+| paiements             | payments          |
+| avoirs                | refunds           |
+| renouvellement        | renewal           |
+| fidelite              | fidelity          |
+| prepaye               | prepaid           |
+| taches                | tasks             |
+| domaines              | domains           |
+| utilisateurs          | users             |
+| recapitulatif         | summary           |
+| contrats              | contracts         |
+| bons                  | vouchers          |
+| licence               | license           |
+| reseau                | network           |
+| disques               | disks             |
+| niveau-support        | support-level     |
+| echange               | exchange          |
+| projet                | project           |
+| stockage              | storage           |
+| offre                 | offer             |
+
+## ZONE D : Prompts (prompt_target.*.txt)
+
+### Noms de fichiers
+
+Les prompts qui contiennent des termes FR dans leur nom doivent etre renommes.
+
+AVANT:
+```
+prompt_target.licence.cpanel.txt
+```
+
+APRES:
+```
+prompt_target.license.cpanel.txt
+```
+
+Note: "licence" (FR) -> "license" (EN)
+
+### Contenu des prompts
+
+Tout contenu mentionnant des termes FR doit utiliser les termes EN.
+
+AVANT (dans prompt_target.general.billing.txt):
+```
+NAV3: facturation
+  - FacturesTab
+  - CommandesTab
+  - PaiementsTab
+```
+
+APRES:
+```
+NAV3: invoicing
+  - InvoicesTab
+  - OrdersTab
+  - PaymentsTab
+```
+
+## ZONE E : Tous les autres prompts
+
+Ajouter la reference suivante dans TOUS les prompts existants.
+
+# =============================================================================
+# BLOC DE REFERENCE A AJOUTER
+# =============================================================================
+
+Ajouter ce bloc au debut de chaque prompt (apres le header):
+
+```
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+```
+
+# =============================================================================
+# LISTE DES PROMPTS A MODIFIER
+# =============================================================================
+
+Prompts dans /home/ubuntu/ qui doivent inclure la reference:
+
+| Prompt                          | Description              |
+|---------------------------------|--------------------------|
+| prompt_target.txt               | Design system global     |
+| prompt_target_check.txt         | Verification conformite  |
+| prompt_split.txt                | Defactorisation          |
+| prompt_split_layout_method.txt  | Specs CSS                |
+| prompt_svg.txt                  | Generation SVG           |
+| prompt_svg2txt.txt              | Generation TXT           |
+| prompt_static.txt               | Prototype HTML           |
+| prompt_react.txt                | Code React               |
+| prompt_api.txt                  | Architecture API         |
+| prompt_methode.txt              | Methode migration        |
+| prompt_doc_api.txt              | Documentation API        |
+| prompt_howto_*.txt              | Tous les howto           |
+| prompt_target.*.txt             | Tous les targets section |
+
+# =============================================================================
+# REGLES
+# =============================================================================
+
+1. NOUVEAU CODE    : Toujours utiliser les termes EN du dictionnaire
+2. CODE EXISTANT   : Renommer progressivement lors des modifications
+3. PROMPTS         : Toujours referencer ce document
+4. SVG/TXT/JSON    : Utiliser les termes EN dans les noms et contenus
+5. IMPORTS         : Mettre a jour tous les chemins lors d'un renommage
+
+# =============================================================================
+# FIN DU DOCUMENT
+# =============================================================================

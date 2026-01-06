@@ -1,0 +1,86 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.modal-byoip-aggregate.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: CONFORME (MODAL)
+
+================================================================================
+STRUCTURAL ANALYSIS
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+   Expected: Modal - variable size acceptable
+   Found:    viewBox="0 0 600 450" width="600" height="450"
+   Status:   OK - Modal dimensions acceptable
+
+2. MODAL STRUCTURE
+   - Overlay: Present (rgba(0,0,0,0.5))
+   - Container: 500x390 at position (50, 30)
+   - Header: #EFF6FF background with title
+   - Title: "Agreger le bloc 192.0.2.0/24"
+   - Close button: Present (x symbol)
+   - Content area with select and preview
+   - Footer: Annuler/Agreger buttons
+   Status:   OK - Standard modal structure
+
+3. HEADER STYLING
+   - Background: #EFF6FF (info blue)
+   - Text: #1E40AF
+   Status:   OK - Info-style header
+
+4. FORM CONTENT
+   - Label: "Selectionnez la taille du bloc parent"
+   - Select dropdown: 192.0.2.0/23 selected
+   - Configuration preview section
+   Status:   OK - Proper form layout
+
+5. CONFIGURATION PREVIEW
+   - Background: #F3F4F6
+   - Title: "Configuration resultante"
+   - Subtitle explaining aggregation
+   - Bullet list of child blocks:
+     * 192.0.2.0/24
+     * 192.0.3.0/24
+   - Blue bullet points (#0050D7)
+   Status:   OK - Clear aggregation preview
+
+6. TYPOGRAPHY
+   - Font family: system-ui (should be Source Sans Pro)
+   - Title: 16px, font-weight 600
+   - Body: 13px
+   - Labels: 13px, font-weight 500
+   Status:   MINOR - Font family differs from standard
+
+7. COLORS
+   - Primary: #0050D7
+   - Info header: #EFF6FF / #1E40AF
+   - Neutral: #F3F4F6
+   - Text dark: #1F2937
+   - Text muted: #6B7280
+   Status:   OK - Follows color tokens
+
+8. BUTTON STYLING
+   - Annuler: White background, #E5E7EB stroke
+   - Agreger: #0050D7 background, white text
+   Status:   OK - Standard button styles
+
+================================================================================
+ISSUES SUMMARY
+================================================================================
+
+Minor Issues:
+- Font family uses system-ui instead of Source Sans Pro
+
+No critical structural issues found.
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+This modal SVG is CONFORME to design specifications.
+Minor recommendation: Update font-family to 'Source Sans Pro'
+
+================================================================================

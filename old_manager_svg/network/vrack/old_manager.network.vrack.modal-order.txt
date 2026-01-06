@@ -1,0 +1,56 @@
+# Cahier des Charges : network/vrack - Modal Orderr
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Order d'un nouveau vRack
+- **Déclencheur** : Bouton "Orderr un vRack"
+- **Objectif** : Orderr un vRack gratuitement
+
+## 2. DIMENSIONS
+- Largeur : 600px
+- Hauteur : 450px
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsMessage** : Bandeau info gratuit (vert)
+- **OdsText** : Conditions d'utilisation
+- **OdsLink** : Liens vers Contracts
+- **OdsCheckbox** : Acceptation Contracts
+- **OdsButton** : Annuler / Orderr
+
+## 4. STRUCTURE MODAL
+| Section | Contenu |
+|---------|---------|
+| Header | "← Orderr un vRack" |
+| Info | Bandeau "Gratuit" |
+| Contracts | Liens + checkbox |
+| Footer | Boutons Annuler / Orderr |
+
+## 5. BANDEAU INFORMATION
+| Propriété | Valeur |
+|-----------|--------|
+| Style | Success (vert #DEF7EC) |
+| Icône | ✓ |
+| Texte | "La Order d'un vRack est entièrement gratuite" |
+
+## 6. CONTRACTS
+| Contract | Type |
+|---------|------|
+| Conditions particulières vRack | Lien externe ↗ |
+
+## 7. CHECKBOX ACCEPTATION
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "J'ai pris connaissance et j'accepte les termes des Contracts" |
+| Requis | Oui |
+
+## 8. BOUTONS
+| Bouton | Style | Condition |
+|--------|-------|-----------|
+| Annuler | Secondary | Toujours actif |
+| Orderr | Primary | Actif si checkbox coché |
+
+## 9. APIS & ENDPOINTS
+- GET /order/vrack/new - Récupérer bon de Order
+- POST /order/vrack/new - Valider Order
+- GET /me/order - Historique Orders
+

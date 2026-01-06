@@ -1,0 +1,49 @@
+# Cahier des Charges : web-cloud/domain - Modal Code de transfert (Auth Info)
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Affichage du code de transfert
+- **Type** : Modal informative (lecture seule)
+- **Objectif** : Afficher le code AUTH nécessaire pour un transfert sortant
+
+## 2. STRUCTURE MODAL
+- Header avec titre et bouton fermer (×)
+- Bandeau info bleu
+- Bandeau warning jaune
+- Zone affichage code
+- Astuce
+- Footer avec bouton
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Conteneur avec overlay
+- **OdsMessage** : Bandeau info bleu
+- **OdsMessage** : Bandeau warning jaune
+- **OdsCard** : Zone code (fond gris)
+- **OdsButton** : Fermer
+
+## 4. TITRE
+"Code de transfert (Auth Info)"
+
+## 5. BANDEAU INFO
+Fond bleu (#E8F0FE), bordure bleue :
+"ℹ️ Le code de transfert permet de transférer votre Domain **example.com** vers un autre registrar."
+
+## 6. BANDEAU WARNING
+Fond jaune (#FEF3C7), bordure orange :
+- "⚠️ Attention"
+- "Ce code est confidentiel et ne doit être communiqué qu'au nouveau registrar"
+- "lors d'une procédure de transfert sortant."
+
+## 7. AFFICHAGE CODE
+- Label : "Code de transfert :"
+- Zone grise avec code monospace : `X7k#mP2$nQ9@wL5`
+- Police : monospace, grande taille, gras
+
+## 8. ASTUCE
+"💡 Astuce : Copiez ce code et conservez-le en lieu sûr."
+
+## 9. BOUTON FOOTER
+- Fermer (primaire, à droite)
+
+## 10. APIS & ENDPOINTS
+- GET /domain/{serviceName}/authInfo : Récupérer code AUTH
+

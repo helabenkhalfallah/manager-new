@@ -1,0 +1,32 @@
+A) preparer from prompt_target* a): syncroniser / changer l'arbo de repertoires du new_manager avec l'arbo NAV1.NAV2.NAV3.NAV4 sur l'arbo de prompt_target.NAV1.NAV2.txt
+   0) nettoyer action-code/todo/sync-arbo*
+   1) lister tous les ls prompt_target.*.txt et donc créer une liste de prompt_target à lire et à utiliser.
+      write cette liste dans action-code/todo/sync-arbo-prompt_target.txt
+   2) a) - lire, par lot de 5, les prompt_target* l'un après l'autre, un seul à la fois,
+           pour créer "l'arbo repertoire cible complete" aiapp/frontend/src/pages/..
+           les prompt_target sont très gros. il faut lire l'un apres l'autre et decrire chaque prompt_target au niveau des repertoires
+           et ajouter dans action-code/todo/sync-arbo.NAV1.NAV2.target-wip.txt les informations sur les repertoires venant de chaque prompt_target
+         - on n'utilise pas le repertoire ../tabs/.. ni ../Modal/..
+         - documente cette structure de fichiers et repertoires en ajoutant des annotations de niveau comme ceci :
+            ├── section/          # NAV1
+            │   ├── sous-section/ # NAV2
+           en indiquant quel est le son niveau dans la nav: NAV1 NAV2 NAV3 NAV4 ou NAV1 NAV2 NAV3a NAV3b NAV4
+      b) - verifier que tous les prompt_target qui sont dans action-code/todo/sync-arbo-prompt_target.txt
+           ont maintenant son equivalent sync-arbo.NAV1.NAV2.target-wip.txt dans action-code/todo/
+         - si ce n'est pas le cas, revenir au 2a) et finir le job
+      c) - pour chaque NAV1, lire tous les arbo de repertoires action-code/todo/sync-arbo.NAV1.*.target-wip.txt
+           puis decrire, sans rien oublier, l'arbo de repertoires complete target aiapp/frontend/src/pages/..
+           de chaque NAV1 dans son fichier action-code/todo/sync-arbo.NAV1.target.txt
+      d) - verifier que tous les NAV1 qui sont dans action-code/todo/sync-arbo-prompt_target.txt
+           ont maintenant son equivalent avec l'arbo de repertoires target sync-arbo.NAV1.target.txt dans action-code/todo/
+         - si ce n'est pas le cas, revenir au 2c) et finir le job
+      e) - finir la tache 2) ENTIEREMENT avant de passer à la tache 3)
+   3) a) - lire tous les action-code/todo/sync-arbo.*.target.txt et decrire, sans rien oublier, l'arbo de repertoires global COMPLETE
+           aiapp/frontend/src/pages/.. dans action-code/todo/sync-arbo.global.target-wip.txt
+      b) - relire action-code/todo/sync-arbo.global.target-wip.txt pour ecrire un gros action-code/todo/sync-arbo.global.target.txt
+      c) - verifier que tous les arbo de repertoires aiapp/frontend/src/pages/.. de action-code/todo/sync-arbo.global.target-wip.txt
+           se retrouve bien dans action-code/todo/sync-arbo.global.target.txt
+         - si ce n'est pas le cas, revenir à 3a) et finir le job
+      d) - finir la tache 3) ENTIEREMENT avant de passer à la tache 4)
+    AUCUN SCRIPT BASH PYTHON NE EST PAS AUTORISE. tout doit se faire avec l'aide de LLM.
+    AUCUNE HALUCINATION !

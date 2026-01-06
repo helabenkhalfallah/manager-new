@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-neutral-100 { fill: #F3F4F6; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .btn-outline { stroke: #0050D7; stroke-width: 1; fill: #FFFFFF; }
+      .btn-primary { fill: #0050D7; }
+      .table-header { fill: #F9FAFB; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #03543F; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #92400E; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 - Header OVH (Web Cloud actif) -->
+  <rect width="1440" height="50" fill="#000E9C"/>
+  <text x="40" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Accueil</text>
+  <text x="110" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Bare Metal Cloud</text>
+  <text x="510" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" font-weight="600">Web Cloud</text>
+  <rect x="505" y="46" width="75" height="3" fill="#FFFFFF"/>
+  <text x="620" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Network</text>
+  <text x="700" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">IAM / Securite</text>
+  <text x="810" y="32" fill="#FFFFFF" font-family="Source Sans Pro" font-size="14" opacity="0.7">Licences</text>
+  <rect x="1280" y="12" width="140" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+  <text x="1320" y="29" fill="#FFFFFF" font-size="12">{nicHandle}</text>
+
+  <!-- NAV2 - Web Cloud (Wordpress actif) -->
+  <rect x="0" y="50" width="1440" height="40" fill="#FFFFFF"/>
+  <line x1="0" y1="89" x2="1440" y2="89" stroke="#E5E7EB"/>
+  <text x="40" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Accueil</text>
+  <text x="110" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Domains et DNS</text>
+  <text x="240" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Hebergement</text>
+  <text x="345" y="75" fill="#0050D7" font-family="Source Sans Pro" font-size="14" font-weight="600">Wordpress</text>
+  <rect x="340" y="85" width="70" height="3" fill="#0050D7"/>
+  <text x="430" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Emails</text>
+  <text x="500" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">VoIP</text>
+  <text x="550" y="75" fill="#6B7280" font-family="Source Sans Pro" font-size="14">Acces</text>
+  <text x="1350" y="75" fill="#0050D7" font-family="Source Sans Pro" font-size="13">Guides</text>
+
+  <!-- CONTENT AREA -->
+  <g transform="translate(0, 105)">
+    <g transform="translate(24, 0)">
+
+      <!-- LEFT PANEL (280px x 765px) -->
+      <rect x="0" y="0" width="280" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="280" height="765" rx="8" class="border"/>
+
+      <!-- Recherche -->
+      <rect x="12" y="16" width="256" height="34" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <text x="26" y="38" class="text-muted" font-size="12">Search...</text>
+
+      <!-- Compteur -->
+      <text x="12" y="72" class="text-muted" font-size="11">3 services</text>
+
+      <!-- Service items -->
+      <g transform="translate(0, 84)">
+        <!-- Item 1 selected -->
+        <rect x="0" y="0" width="280" height="56" fill="#E8F0FE"/>
+        <text x="12" y="24" class="text-dark" font-size="12" font-weight="500">mwp-abc123def456</text>
+        <text x="12" y="42" class="text-muted" font-size="10">5 sites - Pro</text>
+        <rect x="220" y="16" width="46" height="18" rx="9" fill="#DEF7EC"/>
+        <text x="243" y="29" fill="#03543F" font-size="10" text-anchor="middle">Active</text>
+
+        <!-- Item 2 -->
+        <rect x="0" y="56" width="280" height="56" fill="#FFFFFF"/>
+        <line x1="12" y1="56" x2="268" y2="56" stroke="#E5E7EB"/>
+        <text x="12" y="80" class="text-dark" font-size="12" font-weight="500">mwp-xyz789ghi012</text>
+        <text x="12" y="98" class="text-muted" font-size="10">10 sites - Business</text>
+        <rect x="220" y="72" width="46" height="18" rx="9" fill="#DEF7EC"/>
+        <text x="243" y="85" fill="#03543F" font-size="10" text-anchor="middle">Active</text>
+
+        <!-- Item 3 -->
+        <rect x="0" y="112" width="280" height="56" fill="#FFFFFF"/>
+        <line x1="12" y1="112" x2="268" y2="112" stroke="#E5E7EB"/>
+        <text x="12" y="136" class="text-dark" font-size="12" font-weight="500">mwp-jkl345mno678</text>
+        <text x="12" y="154" class="text-muted" font-size="10">3 sites - Starter</text>
+        <rect x="210" y="128" width="56" height="18" rx="9" fill="#FEF3C7"/>
+        <text x="238" y="141" fill="#92400E" font-size="10" text-anchor="middle">En cours</text>
+      </g>
+
+    </g>
+
+    <g transform="translate(320, 0)">
+
+      <!-- RIGHT PANEL (1096px x 765px) -->
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="bg-white"/>
+      <rect x="0" y="0" width="1096" height="765" rx="8" class="border"/>
+
+      <g transform="translate(20, 0)">
+        <!-- HEADER PAGE -->
+        <text x="0" y="28" class="text-dark" font-size="18" font-weight="600">WordPress Manage</text>
+        <text x="0" y="48" class="text-muted" font-size="12">Gerez vos services WordPress manage</text>
+
+        <!-- Toolbar -->
+        <g transform="translate(0, 70)">
+          <rect x="0" y="0" width="32" height="32" rx="4" class="btn-outline"/>
+          <text x="16" y="22" class="text-primary" font-size="14" text-anchor="middle">&#x21bb;</text>
+
+          <rect x="950" y="0" width="100" height="32" rx="4" class="btn-primary"/>
+          <text x="1000" y="21" class="text-white" font-size="11" text-anchor="middle">+ Commander</text>
+        </g>
+
+        <!-- Table Header -->
+        <g transform="translate(0, 120)">
+          <rect x="0" y="0" width="1056" height="40" rx="4" class="table-header"/>
+          <text x="20" y="26" class="text-muted" font-size="11" font-weight="600">RESSOURCE</text>
+          <text x="280" y="26" class="text-muted" font-size="11" font-weight="600">OFFRE</text>
+          <text x="450" y="26" class="text-muted" font-size="11" font-weight="600">STATUT</text>
+          <text x="600" y="26" class="text-muted" font-size="11" font-weight="600">SITES INSTALLES</text>
+          <text x="800" y="26" class="text-muted" font-size="11" font-weight="600">ACTIONS</text>
+        </g>
+
+        <!-- Row 1 -->
+        <g transform="translate(0, 160)">
+          <rect x="0" y="0" width="1056" height="45" fill="#FFFFFF"/>
+          <line x1="0" y1="45" x2="1056" y2="45" stroke="#E5E7EB"/>
+          <text x="20" y="28" class="text-primary" font-size="12">mwp-abc123def456</text>
+          <text x="280" y="28" class="text-dark" font-size="12">5 sites</text>
+          <rect x="450" y="10" width="50" height="22" rx="11" fill="#DEF7EC"/>
+          <text x="475" y="25" fill="#03543F" font-size="10" text-anchor="middle">READY</text>
+          <text x="600" y="28" class="text-dark" font-size="12">3 / 5</text>
+          <text x="810" y="28" class="text-muted" font-size="16">&#x22ee;</text>
+        </g>
+
+        <!-- Row 2 -->
+        <g transform="translate(0, 205)">
+          <rect x="0" y="0" width="1056" height="45" fill="#FFFFFF"/>
+          <line x1="0" y1="45" x2="1056" y2="45" stroke="#E5E7EB"/>
+          <text x="20" y="28" class="text-primary" font-size="12">mwp-xyz789ghi012</text>
+          <text x="280" y="28" class="text-dark" font-size="12">10 sites</text>
+          <rect x="450" y="10" width="50" height="22" rx="11" fill="#DEF7EC"/>
+          <text x="475" y="25" fill="#03543F" font-size="10" text-anchor="middle">READY</text>
+          <text x="600" y="28" class="text-dark" font-size="12">7 / 10</text>
+          <text x="810" y="28" class="text-muted" font-size="16">&#x22ee;</text>
+        </g>
+
+        <!-- Row 3 -->
+        <g transform="translate(0, 250)">
+          <rect x="0" y="0" width="1056" height="45" fill="#FFFFFF"/>
+          <line x1="0" y1="45" x2="1056" y2="45" stroke="#E5E7EB"/>
+          <text x="20" y="28" class="text-primary" font-size="12">mwp-jkl345mno678</text>
+          <text x="280" y="28" class="text-dark" font-size="12">3 sites</text>
+          <rect x="445" y="10" width="70" height="22" rx="11" fill="#FEF3C7"/>
+          <text x="480" y="25" fill="#92400E" font-size="10" text-anchor="middle">CREATING</text>
+          <text x="600" y="28" class="text-dark" font-size="12">0 / 3</text>
+          <text x="810" y="28" class="text-muted" font-size="16">&#x22ee;</text>
+        </g>
+
+        <!-- Pagination -->
+        <g transform="translate(0, 320)">
+          <text x="0" y="16" class="text-muted" font-size="11">Affichage 1-3 sur 3</text>
+        </g>
+
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+# Cahier des Charges : account - Gestion des users IAM
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Gestion des users IAM
+- **Type** : Liste avec datagrid
+- **Objectif** : Gérer les users et leurs accès IAM
+
+## 2. STRUCTURE PAGE
+- Header avec titre + bouton ajouter
+- Datagrid users
+- ActionMenu par ligne
+- Pagination
+
+## 3. COMPOSANTS UI
+- **OdsButton** : Ajouter User
+- **OdsDatagrid** : Liste users
+- **OdsBadge** : Statut (Actif, Inactif)
+- **OdsActionMenu** : Actions par User
+- **OdsPagination** : Navigation pages
+
+## 4. HEADER
+| Élément | Type | Position |
+|---------|------|----------|
+| Titre | H1 | Gauche |
+| Bouton Ajouter | Primary | Droite |
+
+## 5. COLONNES DATAGRID
+| Colonne | Type | Tri | Description |
+|---------|------|-----|-------------|
+| Identifiant | Text | Oui | Login User |
+| Email | Text | Oui | Adresse email |
+| Groupe | Text | Oui | Groupe IAM |
+| Statut | Badge | Oui | Actif/Inactif |
+| Dernière connexion | Date | Oui | Date dernière connexion |
+| Actions | ActionMenu | Non | Menu actions |
+
+## 6. ACTION MENU
+| Action | Icône | Description |
+|--------|-------|-------------|
+| Modifier | ✏️ | Éditer User |
+| Réinitialiser MDP | 🔑 | Reset mot de passe |
+| Désactiver | ⏸ | Désactiver compte |
+| Supprimer | 🗑 | Supprimer User |
+
+## 7. BADGES STATUT
+| Statut | Couleur |
+|--------|---------|
+| Actif | Vert |
+| Inactif | Gris |
+| En attente | Orange |
+
+## 8. APIS & ENDPOINTS
+- GET /me/identity/user - Liste users
+- POST /me/identity/user - Créer User
+- PUT /me/identity/user/{id} - Modifier User
+- DELETE /me/identity/user/{id} - Supprimer User
+- POST /me/identity/user/{id}/disable - Désactiver
+- POST /me/identity/user/{id}/resetPassword - Reset MDP
+

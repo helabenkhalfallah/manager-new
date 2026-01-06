@@ -1,0 +1,42 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.dashboard.svg
+Route:   /general/account/profile/identity (dashboard view)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| Jean DUPONT           | GET /me → firstname + name      |
+| jean.dupont@...       | GET /me → email                 |
+| ab12345-ovh           | GET /me → nichandle             |
+| +33 6 12...           | GET /me → phone                 |
+| FR123456789           | GET /me/bill → last reference   |
+| 01/01/2026            | GET /me/bill → last date        |
+| 24.99 EUR             | GET /me/bill → last amount      |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. LEFT PANEL (280px)
+   - NAV3a: [Profil*] [Securite]
+   - NAV3b: [Identite*] selected
+4. RIGHT PANEL
+   - Header: My profile
+   - NAV4: [Dashboard*] [Security]
+   - 3 Cards: Profile, Quick links, Last invoice
+
+INTERACTIONS
+- Edit profile → Go to identity form
+- Quick links → Navigate to respective pages
+- View all invoices → Go to billing
+
+API ENDPOINTS
+- GET /me - User profile
+- GET /me/bill - Last invoices
+
+================================================================================

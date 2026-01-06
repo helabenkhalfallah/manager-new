@@ -1,0 +1,66 @@
+# Cahier des Charges : home/billing - Détails du Contract
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page de consultation et acceptation
+- **URL** : /billing/agreements/{agreementId}
+- **Objectif** : Consulter et accepter les conditions générales de vente
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Largeur | 1200px |
+| Hauteur | 750px |
+
+## 3. COMPOSANTS UI
+- **OdsHeader** : En-tête OVHcloud
+- **OdsBreadcrumb** : Mon compte / Facturation / contracts / Détails
+- **OdsLink** : Retour, Annexes
+- **OdsCard** : Contenu du Contract (scrollable)
+- **OdsCheckbox** : Acceptation des CGV
+- **OdsButton** : Accepter le Contract
+- **OdsBadge** : Déjà accepté (vert)
+
+## 4. HEADER PAGE
+| Élément | Description |
+|---------|-------------|
+| Lien retour | "← Détails du Contract" |
+| Titre | "Conditions Générales de Vente" |
+| Description | "Ce document définit les conditions générales de vente applicables à tous les services OVHcloud." |
+
+## 5. ZONE CONTRACT
+| Propriété | Valeur |
+|-----------|--------|
+| Dimensions | 1100x380px |
+| Fond | Blanc |
+| Bordure | Grise |
+| Scroll | Vertical avec indicateur |
+
+### Structure du Contract
+| Section | Contenu |
+|---------|---------|
+| ARTICLE 1 - OBJET | Définition des CGV et relation OVHcloud/Client |
+| ARTICLE 2 - DÉFINITIONS | Compte Client, Services |
+| ARTICLE 3 - orders | Processus de Order |
+| ... | Suite du document |
+
+## 6. SECTION ACCEPTATION
+| Élément | Description |
+|---------|-------------|
+| Checkbox | "J'ai lu et j'accepte les Conditions Générales de Vente" |
+| Lien | "Consulter les annexes du Contract" |
+
+## 7. ACTIONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Accepter le Contract | Primary | Valide l'acceptation |
+
+### Badge statut
+| État | Badge |
+|------|-------|
+| Déjà accepté | Vert "✓ Déjà accepté" |
+
+## 8. APIS & ENDPOINTS
+- GET /me/agreements - Liste des contracts
+- GET /me/agreements/{id} - Détails d'un Contract
+- POST /me/agreements/{id}/accept - Accepter le Contract
+

@@ -1,0 +1,48 @@
+# Cahier des Charges : network/vrack-services - Modal Create subnet
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Creation de sous-network (modal)
+- **Déclencheur** : Bouton "+ Create un subnet"
+- **Objectif** : Create un nouveau sous-network
+
+## 2. DIMENSIONS
+- Largeur : 600px
+- Hauteur : 620px
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsInput** : Champs texte
+- **OdsMessage** : Info CIDR (bleu)
+- **OdsCheckbox** : Options
+- **OdsButton** : Cancel / Create
+
+## 4. CHAMPS FORMULAIRE
+| Champ | Type | Obligatoire | Exemple |
+|-------|------|-------------|---------|
+| Nom du subnet | Input | Oui | subnet-frontend |
+| Plage d'addresss (CIDR) | Input | Oui | 10.0.2.0/24 |
+| VLAN ID | Input | Non | 100 |
+| Passerelle (Gateway) | Input | Non | 10.0.2.1 (auto) |
+| Plage de services | 2 inputs | Non | 10.0.2.10 — 10.0.2.250 |
+
+## 5. MESSAGE INFO CIDR
+| Propriété | Valeur |
+|-----------|--------|
+| Style | Info (bleu #E8F0FE) |
+| Texte | "ℹ️ Le CIDR doit être dans la plage 10.0.0.0/8, 172.16.0.0/12 ou 192.168.0.0/16" |
+
+## 6. OPTIONS CHECKBOXES
+| Option | État |
+|--------|------|
+| Activer DHCP | ✓ Coché |
+| Autoriser le routage externe | Non coché |
+
+## 7. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Cancel | Outline | Close |
+| Create | Primary | Valider |
+
+## 8. APIS & ENDPOINTS
+- POST /vrackServices/{id}/subnets - Create subnet
+

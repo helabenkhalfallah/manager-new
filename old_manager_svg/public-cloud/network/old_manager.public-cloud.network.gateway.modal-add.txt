@@ -1,0 +1,82 @@
+# Cahier des Charges : public-cloud/gateway - Créer une Gateway
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Créer une instance Gateway
+- **Type** : Wizard création (page complète)
+- **Objectif** : Créer une nouvelle Gateway pour accès sécurisé aux Networkx externes
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud avec navigation Public Cloud
+- Sidebar avec menu NETWORK (Gateway actif)
+- Breadcrumb : Mon Project / Gateway / Créer une instance Gateway
+- Lien retour "← Retour"
+- Titre principal
+- Description avec lien documentation
+- Formulaire en 3 étapes numérotées
+- Champ nom
+- Bouton de soumission
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation hiérarchique
+- **OdsLink** : Retour, En sRefund plus
+- **OdsText** : Titre, descriptions
+- **OdsCard** : Cartes de sélection taille (radio cards)
+- **OdsRadio** : Sélection taille, région
+- **OdsSelect** : Network privé
+- **OdsInput** : Nom du gateway
+- **OdsButton** : Créer une Gateway
+
+## 4. TITRE
+"Créer une instance Gateway"
+
+## 5. DESCRIPTION
+"Créez une nouvelle instance Gateway pour accéder en toute sécurité aux Networkx externes. Il s'agit du meilleur choix pour accéder à des ressources internet à partir d'instances privées (SNAT)."
+
+Lien : "En sRefund plus"
+
+## 6. ÉTAPES DU WIZARD
+
+### Étape 1 : Sélectionner la taille
+Texte : "Sélectionnez la taille de votre Gateway. * Les prix n'incluent pas la TVA."
+
+| Taille | Bande passante | Prix HT/mois |
+|--------|----------------|--------------|
+| Taille S (sélectionné) | Jusqu'à 200 Mbps | 9,99 € |
+| Taille M | Jusqu'à 500 Mbps | 24,99 € |
+| Taille L | Jusqu'à 2 Gbps | 49,99 € |
+
+### Étape 2 : Sélectionner une localisation
+Régions disponibles (chips) :
+- 🇫🇷 GRA (sélectionné)
+- 🇫🇷 SBG
+- 🇩🇪 DE
+- 🇬🇧 UK
+- 🇵🇱 WAW
+
+### Étape 3 : AtTaskr à un Network privé spécifique
+Texte : "Pour utiliser Gateway, vous devez sélectionner un Network privé auquel vous connecter. Les instances de ce dernier pourront accéder à Internet de manière sécurisée."
+
+| Champ | Type | Placeholder | Exemple |
+|-------|------|-------------|---------|
+| Sélectionner un Network privé | Select | - | my-private-network (192.168.0.0/24) |
+
+Lien : "+ Ajouter un Network privé"
+
+## 7. CHAMP NOM
+| Champ | Type | Placeholder |
+|-------|------|-------------|
+| Nom du gateway | Input | gateway-gra-001 |
+
+## 8. BOUTONS
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Créer une Gateway | Primary bleu | POST création gateway |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/region
+  - Liste des régions disponibles
+- GET /cloud/project/{projectId}/network/private
+  - Liste des Networkx privés
+- POST /cloud/project/{projectId}/gateway
+  - Body: { name, size, region, networkId }
+  - Créer une nouvelle Gateway

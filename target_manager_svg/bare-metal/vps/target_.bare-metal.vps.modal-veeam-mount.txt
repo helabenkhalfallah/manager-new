@@ -1,0 +1,74 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.bare-metal.vps.modal-veeam-mount.svg
+Route: /bare-metal/vps/{serviceName}/backup/mount
+Version: v1 (2026-01-04)
+================================================================================
+
+DESCRIPTION
+Modal dialog to mount a Veeam automated backup on the VPS. The backup becomes
+accessible via NFS or SMB mount point for file-level recovery.
+
+================================================================================
+
+DYNAMIC DATA
+| SVG Example                  | API Source                                    |
+|------------------------------|-----------------------------------------------|
+| vps-abc123def                | GET /vps/{serviceName} → displayName          |
+| 2026-01-01 14:30:00 UTC      | GET /vps/{serviceName}/automatedBackup/{id}   |
+|                              | → creationDate                                |
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - VPS active
+3. Modal Overlay (rgba(0,0,0,0.5))
+4. Modal Container (600x420px, centered)
+   - Header: "Mount Backup" title
+   - Content:
+     - Confirmation question with VPS name
+     - Information about NFS/SMB access
+     - Backup info card (creation date)
+     - Warning: unmount current backup first (conditional)
+   - Footer: Cancel / Confirm buttons
+
+================================================================================
+
+INTERACTIONS
+| Element          | Action                                              |
+|------------------|-----------------------------------------------------|
+| × Close          | Close modal, return to backup tab                   |
+| Cancel           | Close modal without action                          |
+| Confirm          | POST mount request, show progress, close on success |
+
+================================================================================
+
+API ENDPOINTS
+POST /vps/{serviceName}/automatedBackup/{id}/mount
+- Mounts the backup for file access
+- Returns: task object with operation status
+
+GET /vps/{serviceName}/automatedBackup
+- List available backups with mount status
+
+================================================================================
+
+STATES
+| State            | Visual                                              |
+|------------------|-----------------------------------------------------|
+| Default          | Confirm button enabled                              |
+| Already mounted  | Warning banner shown, Confirm disabled              |
+| Loading          | Confirm shows spinner                               |
+| Error            | Error toast notification                            |
+
+================================================================================
+
+NOTES
+- Warning banner appears if another backup is currently mounted
+- User must unmount current backup before mounting a new one
+- Mount operation can take several minutes
+- Mounted backup accessible via NFS (Linux) or SMB (Windows)
+
+================================================================================

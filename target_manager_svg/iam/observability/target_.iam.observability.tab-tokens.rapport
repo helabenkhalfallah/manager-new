@@ -1,0 +1,26 @@
+================================================================================
+CONFORMITY CHECK REPORT
+================================================================================
+File: target_.iam.observability.tab-tokens.svg
+Date: 2026-01-04
+================================================================================
+
+RESULT: CONFORME
+
+================================================================================
+CRITERIA ANALYSIS:
+================================================================================
+
+[OK] viewBox: "0 0 1440 900" - CORRECT
+[OK] NAV1 height: 50px (rect width="1440" height="50") - CORRECT
+[OK] NAV2 y position: y="50" (rect x="0" y="50") - CORRECT
+[OK] LEFT PANEL: x=24, width=280 (rect x="24" y="0" width="280") - CORRECT
+[OK] RIGHT PANEL: x=320, width=1096 (rect x="320" y="0" width="1096") - CORRECT
+
+================================================================================
+STRUCTURE VERIFIED:
+- NAV1: Header OVH with "IAM / Securite" active
+- NAV2: Sous-header with "Logs Data Platform" active
+- LEFT PANEL: Service list with search
+- RIGHT PANEL: Tokens tab with table and action dropdown
+================================================================================

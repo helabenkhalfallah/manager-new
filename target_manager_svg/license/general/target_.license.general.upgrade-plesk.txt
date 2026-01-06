@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-plesk.svg
+Route: /license/plesk/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# Plesk license upgrade form page with multiple options.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - Two-column layout:
+     - Left: Current license summary
+     - Right: Upgrade form (3 steps)
+
+# CURRENT LICENSE SUMMARY
+- Version (Web Admin, Web Pro, Web Host)
+- Number of domains
+- Language Pack count
+- Antivirus status
+
+# UPGRADE FORM STEPS
+1. Choose your options
+   - Version dropdown
+   - Number of domains dropdown
+   - Language Pack dropdown
+   - Antivirus dropdown
+   - Powerpack checkbox
+2. Choose a duration
+   - Duration dropdown (1/6/12 months)
+3. Validation
+   - Generate purchase order button
+
+# PLESK-SPECIFIC OPTIONS
+- Edition: Web Admin, Web Pro, Web Host
+- Domains: 10, 30, 100, Unlimited
+- Language Pack: 0, 1, 5, Unlimited
+- Antivirus: None, Kaspersky
+- Powerpack: Yes/No (checkbox)
+
+# API ENDPOINTS
+GET /license/plesk/{serviceName} - Get current license info
+GET /license/plesk/{serviceName}/upgrade - Get available upgrades
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/upgrade - Add upgrade to cart
+
+================================================================================

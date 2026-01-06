@@ -1,0 +1,76 @@
+#!/bin/bash
+# old_manager.telecom.pack.xdsl-modem.txt
+# Gestion modem depuis accès xDSL
+# Source: OVH Manager Telecom - Pack xDSL
+
+OUTPUT_SVG="old_manager.telecom.pack.xdsl-modem.svg"
+
+cat << 'EOF'
+PAGE: Telecom > Pack xDSL > xDSL > Modem
+
+DESCRIPTION:
+Gestion du modem depuis la vue accès xDSL (alternative à pack > modem).
+
+LAYOUT:
+┌─────────────────────────────────────────────────────────────────┐
+│ [Logo OVH]  Télécom > Pack > {packName} > xDSL > Modem          │
+├─────────────────────────────────────────────────────────────────┤
+│ [Accès] [Statistiques] [Modem*] [Diagnostic] [Tasks]           │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  📡 Modem xDSL                                                  │
+│                                                                 │
+│  ┌─────────────────────────┐ ┌─────────────────────────┐        │
+│  │ Équipement              │ │ Connectivité            │        │
+│  │                         │ │                         │        │
+│  │ Modèle: Zyxel VMG8825   │ │ WAN: 🟢 Connecté        │        │
+│  │ MAC: AA:BB:CC:DD:EE:FF  │ │ IP: 86.XX.XX.XX        │        │
+│  │ Firmware: V5.50(ABLS.0) │ │ IPv6: 2001:XX::1       │        │
+│  │ Dernier reboot: 15j     │ │ MTU: 1492              │        │
+│  │                         │ │                         │        │
+│  │ Mode: Routeur           │ │ LAN: 192.168.1.1/24    │        │
+│  └─────────────────────────┘ └─────────────────────────┘        │
+│                                                                 │
+│  Services modem:                                                │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │                                                             ││
+│  │  WiFi 2.4GHz     WiFi 5GHz       DHCP         Firewall     ││
+│  │  [🟢 Actif]      [🟢 Actif]      [🟢 Actif]   [🟢 Actif]   ││
+│  │  [Configurer]    [Configurer]    [Configurer] [Configurer] ││
+│  │                                                             ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Actions modem:                                                 │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │                                                             ││
+│  │  [🔄 Redémarrer modem]     ⚠️ Coupure ~2 min               ││
+│  │                                                             ││
+│  │  [⚙️ Réinitialiser config] ⚠️ Retour config usine          ││
+│  │                                                             ││
+│  │  [📥 Mettre à jour FW]     Version dispo: V5.51            ││
+│  │                                                             ││
+│  │  [🔁 Changer de modem]     Orderr un nouveau modem      ││
+│  │                                                             ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│  Accès interface locale:                                        │
+│  URL: http://192.168.1.1  |  Identifiants: [Afficher]           │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+API_ENDPOINTS:
+GET /xdsl/{serviceName}/modem
+POST /xdsl/{serviceName}/modem/reboot
+POST /xdsl/{serviceName}/modem/reset
+POST /xdsl/{serviceName}/modem/firmware
+GET /xdsl/{serviceName}/modem/availableWLAN
+
+COMPONENTS:
+- oui-tile (équipement, connectivité)
+- oui-status (indicateurs services)
+- oui-button (actions, configurer)
+- oui-message (avertissements)
+- oui-clipboard (identifiants)
+
+STATE: pack-xdsl-modem
+EOF

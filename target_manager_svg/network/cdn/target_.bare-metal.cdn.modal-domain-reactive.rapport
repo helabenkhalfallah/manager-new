@@ -1,0 +1,49 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+Fichier: target_.bare-metal.cdn.modal-domain-reactive.svg
+Date: 2026-01-04
+================================================================================
+
+CONFORMITY CHECK: MODAL OVERLAY SUR PAGE
+
+1. DIMENSIONS
+   [X] viewBox: "0 0 1440 900" - CONFORME
+   [X] width/height: 1440x900 - CONFORME
+
+2. NAV1 (Header OVH)
+   [X] height: 50px - CONFORME
+   [X] y position: 0 - CONFORME
+   [X] background: #000E9C - CONFORME
+   [X] Bare Metal Cloud actif - CONFORME
+
+3. NAV2
+   [X] y position: 50 - CONFORME
+   [X] height: 40px - CONFORME
+   [X] border-bottom a y=89 - CONFORME
+   [X] CDN actif avec indicateur - CONFORME
+
+4. MODAL OVERLAY
+   [X] Overlay semi-transparent sur page complete
+   [X] Modal: 600x260 a position (420, 280)
+   [X] Header standard avec titre et bouton fermer
+
+5. CONTENU MODAL
+   - Titre: "Reactiver le cache"
+   - Message confirmation pour domaine example.com
+   - Info box bleue:
+     * Information sur reactivation
+     * Trafic passera a nouveau par CDN
+   - Boutons: Annuler / Reactiver
+
+6. VERDICT
+   TYPE: Modal confirmation reactivation
+   STATUS: CONFORME - Layout page + modal overlay correct
+
+   NOTES:
+   - Page complete avec NAV1/NAV2 visible sous overlay
+   - Modal bien centree
+   - Info box informative appropriee
+   - Action inverse du bypass
+
+================================================================================

@@ -1,0 +1,40 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.subnet.modal-block-split.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (standalone)
+
+CONFORMITE LAYOUT STANDARD: NON APPLICABLE
+- Les modals sont des composants autonomes, non soumis au layout 1440x900
+
+ANALYSE DU FICHIER:
+- viewBox: "0 0 600 420" (modal standalone)
+- Dimensions: 600x420px
+- Type: Modal de configuration
+
+STRUCTURE MODAL:
+[OK] Overlay sombre (opacity 0.5)
+[OK] Container modal avec coins arrondis (rx=8)
+[OK] Header avec fond bleu clair (#EFF6FF)
+[OK] Bouton fermeture (x)
+[OK] Zone contenu avec formulaire
+[OK] Boutons action (Cancel / Decouper)
+
+CONTENU FONCTIONNEL:
+- Titre: "Decouper le bloc IP"
+- Info bloc source et IPs disponibles
+- Select taille sous-blocs
+- Preview du resultat avec liste sous-blocs
+- Actions: Cancel, Decouper
+
+ELEMENTS UI:
+[OK] Affichage infos readonly (bloc source, IPs)
+[OK] Select dropdown pour taille
+[OK] Zone preview avec fond gris (#F3F4F6)
+[OK] Liste a puces des sous-blocs resultants
+
+VERDICT: CONFORME (modal configuration standalone)
+================================================================================

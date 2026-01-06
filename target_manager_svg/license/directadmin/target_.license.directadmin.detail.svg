@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-success { fill: #DEF7EC; }
+      .bg-info { fill: #DBEAFE; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-success { fill: #059669; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="800" y="32" class="text-white" font-size="14" font-weight="600">Licenses</text>
+  <rect x="795" y="46" width="65" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="110" y="75" class="text-primary" font-size="14" font-weight="600">DirectAdmin</text>
+  <rect x="105" y="85" width="80" height="3" class="bg-primary"/>
+
+  <!-- Full width content -->
+  <g transform="translate(24, 105)">
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="1392" height="765" rx="8" class="border"/>
+
+    <g transform="translate(24, 24)">
+      <text x="0" y="24" class="text-dark" font-size="18" font-weight="600">License Details - DirectAdmin</text>
+      <text x="0" y="50" class="text-primary" font-size="13">← Back to license management</text>
+
+      <!-- Actions -->
+      <g transform="translate(1000, 10)">
+        <rect x="0" y="0" width="100" height="36" rx="4" class="bg-primary"/>
+        <text x="18" y="24" class="text-white" font-size="12">Change OS</text>
+        <rect x="110" y="0" width="80" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+        <text x="130" y="24" class="text-dark" font-size="12">Move</text>
+        <rect x="200" y="0" width="36" height="36" rx="4" class="bg-white" stroke="#E5E7EB"/>
+        <text x="212" y="24" class="text-muted" font-size="14">⋮</text>
+      </g>
+
+      <!-- License info -->
+      <g transform="translate(0, 80)">
+        <rect x="0" y="0" width="600" height="300" rx="8" class="border"/>
+        <text x="20" y="35" class="text-dark" font-size="15" font-weight="600">License Information</text>
+        <line x1="0" y1="55" x2="600" y2="55" class="divider"/>
+        <text x="20" y="85" class="text-muted" font-size="12">Type</text>
+        <text x="200" y="85" class="text-dark" font-size="12">DirectAdmin</text>
+        <text x="20" y="115" class="text-muted" font-size="12">Version</text>
+        <text x="200" y="115" class="text-dark" font-size="12">DirectAdmin Pro</text>
+        <text x="20" y="145" class="text-muted" font-size="12">Operating System</text>
+        <text x="200" y="145" class="text-dark" font-size="12">Linux</text>
+        <text x="20" y="175" class="text-muted" font-size="12">IP Address</text>
+        <text x="200" y="175" class="text-dark" font-size="12">192.168.1.103</text>
+        <text x="20" y="205" class="text-muted" font-size="12">License ID</text>
+        <text x="200" y="205" class="text-dark" font-size="12">DIRECTADMIN-111222</text>
+        <text x="20" y="235" class="text-muted" font-size="12">Service Name</text>
+        <text x="200" y="235" class="text-dark" font-size="12">ns7654321.ip-192-168-1.eu</text>
+        <text x="20" y="265" class="text-muted" font-size="12">Expiration Date</text>
+        <text x="200" y="265" class="text-dark" font-size="12">August 1, 2025</text>
+        <rect x="360" y="252" width="50" height="20" rx="9" class="bg-success"/>
+        <text x="372" y="266" class="text-success" font-size="10">Active</text>
+      </g>
+
+      <!-- Renewal block -->
+      <g transform="translate(640, 80)">
+        <rect x="0" y="0" width="400" height="150" rx="8" class="bg-info"/>
+        <text x="20" y="35" class="text-info" font-size="14" font-weight="600">Automatic Renewal</text>
+        <text x="20" y="75" class="text-info" font-size="12">Renewal Mode</text>
+        <text x="200" y="75" class="text-dark" font-size="12">Automatic</text>
+        <text x="20" y="105" class="text-info" font-size="12">Next Due Date</text>
+        <text x="200" y="105" class="text-dark" font-size="12">August 1, 2025</text>
+        <text x="20" y="135" class="text-primary" font-size="12">Modify Renewal →</text>
+      </g>
+
+      <!-- DirectAdmin Configuration -->
+      <g transform="translate(640, 250)">
+        <rect x="0" y="0" width="400" height="130" rx="8" class="border"/>
+        <text x="20" y="35" class="text-dark" font-size="14" font-weight="600">DirectAdmin Configuration</text>
+        <line x1="0" y1="55" x2="400" y2="55" class="divider"/>
+        <text x="20" y="85" class="text-muted" font-size="12">Version</text>
+        <text x="200" y="85" class="text-dark" font-size="12">Pro</text>
+        <text x="20" y="115" class="text-muted" font-size="12">OS</text>
+        <text x="200" y="115" class="text-dark" font-size="12">Linux</text>
+      </g>
+    </g>
+  </g>
+</svg>

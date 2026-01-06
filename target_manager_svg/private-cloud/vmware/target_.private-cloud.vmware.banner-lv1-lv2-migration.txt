@@ -1,0 +1,30 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.banner-lv1-lv2-migration.svg
+Type:    Composant (Banner)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Bannière d'avertissement affichée lorsqu'une migration LV1 vers LV2 est requise
+pour le service VMware Dedicated Cloud.
+
+# DIMENSIONS
+- Largeur: 1056px (width du RIGHT PANEL content)
+- Hauteur: 50px
+
+# COULEURS
+- Background: #FEF3C7 (warning)
+- Border: #FCD34D
+- Text: #D97706
+
+# USAGE
+Affiché en haut du RIGHT PANEL quand:
+- Service est en version LV1
+- Migration vers LV2 disponible
+
+# INTERACTIONS
+- Clic sur "guide de migration ↗" → Ouvre documentation externe
+
+================================================================================

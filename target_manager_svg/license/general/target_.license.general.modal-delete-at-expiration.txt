@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-delete-at-expiration.svg
+Route: /license (modal: terminate at expiration)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Warning modal to enable automatic termination at expiration.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Warning modal with:
+   - Warning header (yellow/orange)
+   - Confirmation question
+   - Explanation text
+   - Action buttons (Cancel, Confirm)
+
+# MODAL STYLE
+- Header: bg-warning (#FEF3C7), text-warning (#D97706)
+- Warning icon implicit in header color
+- Clear, reversible action messaging
+
+# USER IMPACT
+- License will not auto-renew
+- License terminates on expiration date
+- User can cancel this before expiration
+- No refunds after termination
+
+# API ENDPOINTS
+PUT /license/{licenseType}/{serviceName}/serviceInfos
+  Body: { renew: { automatic: false, deleteAtExpiration: true } }
+
+================================================================================

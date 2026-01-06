@@ -1,0 +1,43 @@
+{
+  "title": "Informations générales",
+  "description": "Détails de votre installation WordPress.",
+  "loading": "Chargement...",
+  "fields": {
+    "serviceName": "Nom du service",
+    "domain": "Domaine",
+    "version": "Version WordPress",
+    "phpVersion": "Version PHP",
+    "status": "Statut",
+    "adminUrl": "URL d'administration",
+    "offer": "Offre"
+  },
+  "status": {
+    "active": "Actif",
+    "updating": "Mise à jour",
+    "error": "Erreur",
+    "suspended": "Suspendu"
+  },
+  "quickActions": {
+    "title": "Actions rapides",
+    "adminPanel": "Accéder à l'administration",
+    "viewSite": "Voir le site"
+  },
+  "sections": {
+    "info": "Informations",
+    "resources": "Ressources",
+    "security": "Sécurité"
+  },
+  "resources": {
+    "diskUsage": "Utilisation disque",
+    "bandwidth": "Bande passante"
+  },
+  "security": {
+    "ssl": "Certificat SSL",
+    "updates": "Mises à jour automatiques"
+  },
+  "actions": {
+    "update": "Mettre à jour WordPress",
+    "backup": "Sauvegarder",
+    "restore": "Restaurer"
+  }
+}

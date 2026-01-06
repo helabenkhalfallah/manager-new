@@ -1,0 +1,45 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.network.ip.modal-byoip-delete.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 550 280     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 550x280px
+- Modal container: 500x230px
+- Header: Warning style #FEF3C7 (amber/orange)
+- Warning icon: Circle with exclamation mark
+- Close button: Present (x)
+
+CONTENT:
+- Informational message about BYOIP block deletion
+- Link to "mes services" for proper termination
+- Instructions to use "resilier" option
+
+ACTIONS:
+- Close button only (no delete action in this modal)
+
+DESIGN NOTES:
+- Uses Source Sans Pro font - CORRECT
+- Warning header style appropriate for info message
+- Text link to services page
+- This is an informational redirect, not a delete action
+
+VERDICT: CONFORME (Modal type - Informational)
+- This is an informational modal redirecting to proper action
+- Correct use of warning style for important information
+- Proper design with link to correct action location
+- Single close button appropriate (no action to take here)
+
+================================================================================

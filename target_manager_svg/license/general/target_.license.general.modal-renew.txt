@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-renew.svg
+Route: /license (modal: renew license)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Modal to renew a license with duration selection.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Overlay (semi-transparent black)
+4. Info modal with:
+   - Blue header
+   - Current license info
+   - Current expiration date
+   - Duration selection (radio buttons)
+   - New expiration date preview
+   - Action buttons (Cancel, Renew)
+
+# DURATION OPTIONS
+- 1 month: €9.99 excl. VAT
+- 6 months: €54.99 excl. VAT
+- 12 months: €99.99 excl. VAT
+
+# DYNAMIC ELEMENTS
+- New expiration date updates based on selection
+- Price displayed for each duration option
+
+# API ENDPOINTS
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/renew - Add renewal to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

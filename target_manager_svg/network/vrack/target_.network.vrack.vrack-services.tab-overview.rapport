@@ -1,0 +1,19 @@
+RAPPORT SVG VERIFICATION
+========================
+File: target_.network.vrack-services.tab-overview.svg
+
+CHECKS:
+- Canvas: OK - viewBox="0 0 1440 900" width=1440 height=900
+- NAV1: PARTIAL - Header present at y=0, height=60px (expected 50px), fill=#000E9C
+- NAV2: FAIL - Missing standard sub-header (y=50, height=40px)
+- Content: FAIL - Starts at y=60 instead of y=105
+- LEFT PANEL: PARTIAL - Sidebar at x=0 width=240px (expected x=24, width=280px)
+- RIGHT PANEL: FAIL - Content starts at x=280 (expected x=320, width=1096px)
+
+DEVIATIONS:
+- NAV1 height: 60px instead of 50px
+- LEFT PANEL: x=0 instead of x=24, width=240px instead of 280px
+- No NAV2 sub-header
+- Main content starts at x=280 instead of x=320
+
+STATUS: FAIL

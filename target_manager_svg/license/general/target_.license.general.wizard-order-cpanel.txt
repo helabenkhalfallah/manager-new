@@ -1,0 +1,49 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-order-cpanel.svg
+Route: /license/order/cpanel
+Version: v1 (2026-01-04)
+================================================================================
+
+# cPanel license order wizard page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - 4-step order form
+   - Product image display
+
+# FORM STEPS
+1. Choose an IP address
+   - IP Block dropdown (dedicated server blocks)
+   - IP Address dropdown (available IPs)
+2. Choose your options
+   - cPanel Version dropdown (required field)
+3. Choose a duration
+   - Radio buttons: 1 month / 12 months
+4. Validation
+   - Generate purchase order button
+
+# CPANEL VERSIONS
+- cPanel Admin Cloud (5 accounts)
+- cPanel Pro Cloud (30 accounts)
+- cPanel Plus Cloud (50 accounts)
+- cPanel Premier Cloud (100 accounts)
+
+# INFO BANNER
+- Blue info banner explaining cPanel features
+- Web control panel for website hosting management
+
+# API ENDPOINTS
+GET /ip - List IP blocks
+GET /ip/{ip}/license/cpanel/available - Check license availability
+GET /license/cpanel/orderableVersions - Get available versions
+GET /order/cart/{cartId}/cpanel/options - Get pricing options
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/cpanel - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

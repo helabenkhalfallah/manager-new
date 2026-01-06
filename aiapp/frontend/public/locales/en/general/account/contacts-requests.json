@@ -1,0 +1,52 @@
+{
+  "title": "Change requests",
+  "description": "Manage contact change requests",
+  "loading": "Loading...",
+  "errors": {
+    "authRequired": "Authentication required",
+    "loadError": "Error loading",
+    "acceptError": "Error accepting",
+    "refuseError": "Error refusing"
+  },
+  "status": {
+    "todo": "To process",
+    "doing": "In progress",
+    "done": "Done",
+    "refused": "Refused",
+    "validating": "Validating"
+  },
+  "contactTypes": {
+    "admin": "Administrator",
+    "tech": "Technical",
+    "billing": "Billing"
+  },
+  "filters": {
+    "pending": "Pending",
+    "all": "All"
+  },
+  "empty": {
+    "pending": "No pending requests",
+    "all": "No requests"
+  },
+  "columns": {
+    "service": "Service",
+    "contactType": "Contact type",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "accept": "Accept",
+    "refuse": "Refuse"
+  },
+  "modal": {
+    "acceptTitle": "Accept request",
+    "refuseTitle": "Refuse request",
+    "description": "Confirm this action",
+    "tokenLabel": "Validation code",
+    "tokenPlaceholder": "Enter the code received by email",
+    "tokenHint": "A code was sent to your email"
+  }
+}

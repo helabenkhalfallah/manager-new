@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-page { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-header { fill: #000E9C; }
+      .bg-primary { fill: #0050D7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-dark { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #1F2937; }
+      .text-muted { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; fill: #6B7280; }
+      .text-white { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #FFFFFF; }
+      .text-primary { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; fill: #0050D7; }
+      .text-title { font-family: 'Source Sans Pro', sans-serif; font-size: 20px; font-weight: 600; fill: #1F2937; }
+      .text-section { font-family: 'Source Sans Pro', sans-serif; font-size: 14px; font-weight: 600; fill: #1F2937; }
+      .text-label { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; fill: #6B7280; }
+      .card { fill: #FFFFFF; stroke: #E5E7EB; }
+      .badge-success { fill: #DEF7EC; }
+      .text-success { fill: #03543F; font-family: 'Source Sans Pro', sans-serif; font-size: 12px; }
+      .btn-primary { fill: #0050D7; }
+      .btn-secondary { fill: #FFFFFF; stroke: #E5E7EB; }
+      .progress-bg { fill: #E5E7EB; }
+      .progress-bar { fill: #0050D7; }
+    </style>
+  </defs>
+
+  <!-- Background page -->
+  <rect width="1440" height="900" class="bg-page"/>
+
+  <!-- Header NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="40" y="32" class="text-white" font-size="14" opacity="0.7">Home</text>
+  <text x="110" y="32" class="text-white" font-size="14" opacity="0.7">Public Cloud</text>
+  <text x="210" y="32" class="text-white" font-size="14" opacity="0.7">Hosted Private Cloud</text>
+  <text x="370" y="32" class="text-white" font-size="14" font-weight="600">Bare Metal Cloud</text>
+  <rect x="365" y="46" width="120" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+  <text x="40" y="75" class="text-muted" font-size="14">Dedicated Servers</text>
+  <text x="170" y="75" class="text-primary" font-size="14" font-weight="600">VPS</text>
+  <rect x="165" y="85" width="35" height="3" fill="#0050D7"/>
+
+  <!-- LEFT PANEL -->
+  <g transform="translate(24, 105)">
+    <rect width="280" height="765" rx="8" class="bg-white" stroke="#E5E7EB"/>
+    <text x="16" y="30" class="text-section">VPS</text>
+    <rect x="16" y="50" width="248" height="36" rx="4" fill="#F3F4F6" stroke="#E5E7EB"/>
+    <text x="28" y="74" class="text-muted" font-size="12">Search...</text>
+
+    <!-- Selected VPS -->
+    <rect x="0" y="100" width="280" height="50" fill="#E8F0FE"/>
+    <text x="16" y="130" class="text-primary" font-size="13" font-weight="500">vps-abc123.vps.ovh.net</text>
+  </g>
+
+  <!-- RIGHT PANEL -->
+  <g transform="translate(320, 105)">
+    <rect width="1096" height="765" rx="8" class="bg-white" stroke="#E5E7EB"/>
+
+    <g transform="translate(24, 15)">
+      <!-- Breadcrumb -->
+      <text class="text-muted" font-size="12">Bare Metal Cloud › VPS › vps-abc123</text>
+
+      <!-- Title + Status -->
+      <text x="0" y="40" class="text-title">VPS - vps-abc123.vps.ovh.net</text>
+      <g transform="translate(350, 25)">
+        <rect width="70" height="24" rx="12" class="badge-success"/>
+        <text x="12" y="16" class="text-success">Started</text>
+      </g>
+
+      <!-- NAV4 Tabs -->
+      <g transform="translate(0, 70)">
+        <text x="0" y="14" class="text-primary" font-size="13" font-weight="600">Dashboard</text>
+        <rect x="0" y="20" width="75" height="3" fill="#0050D7"/>
+        <text x="100" y="14" class="text-muted" font-size="13">Backup</text>
+        <text x="165" y="14" class="text-muted" font-size="13">Snapshot</text>
+        <text x="240" y="14" class="text-muted" font-size="13">IP</text>
+        <text x="275" y="14" class="text-muted" font-size="13">Disks</text>
+        <text x="330" y="14" class="text-muted" font-size="13">Monitoring</text>
+      </g>
+    </g>
+
+    <!-- Info Cards Row -->
+    <g transform="translate(24, 120)">
+      <!-- Card 1: General Info -->
+      <g>
+        <rect width="340" height="195" rx="4" class="card"/>
+        <text x="20" y="28" class="text-section">General Information</text>
+
+        <g transform="translate(20, 50)">
+          <text class="text-label">Name</text>
+          <text x="140" class="text-dark" font-size="13">vps-abc123</text>
+        </g>
+        <g transform="translate(20, 75)">
+          <text class="text-label">Model</text>
+          <text x="140" class="text-dark" font-size="13">VPS Starter</text>
+        </g>
+        <g transform="translate(20, 100)">
+          <text class="text-label">vCPU</text>
+          <text x="140" class="text-dark" font-size="13">2 vCores</text>
+        </g>
+        <g transform="translate(20, 125)">
+          <text class="text-label">RAM</text>
+          <text x="140" class="text-dark" font-size="13">4 GB</text>
+        </g>
+        <g transform="translate(20, 150)">
+          <text class="text-label">Storage</text>
+          <text x="140" class="text-dark" font-size="13">80 GB SSD NVMe</text>
+        </g>
+        <g transform="translate(20, 175)">
+          <text class="text-label">Datacenter</text>
+          <text x="140" class="text-dark" font-size="13">rbx (Roubaix)</text>
+        </g>
+      </g>
+
+      <!-- Card 2: System & Access -->
+      <g transform="translate(360, 0)">
+        <rect width="340" height="195" rx="4" class="card"/>
+        <text x="20" y="28" class="text-section">System & Access</text>
+
+        <g transform="translate(20, 50)">
+          <text class="text-label">OS</text>
+          <text x="140" class="text-dark" font-size="13">Ubuntu 22.04 LTS</text>
+        </g>
+        <g transform="translate(20, 75)">
+          <text class="text-label">IPv4</text>
+          <text x="140" class="text-primary" font-size="13">51.38.123.45</text>
+        </g>
+        <g transform="translate(20, 100)">
+          <text class="text-label">IPv6</text>
+          <text x="140" class="text-primary" font-size="13">2001:41d0:xxx::1</text>
+        </g>
+        <g transform="translate(20, 125)">
+          <text class="text-label">Reverse DNS</text>
+          <text x="140" class="text-dark" font-size="13">vps-abc123.vps.ovh.net</text>
+        </g>
+
+        <g transform="translate(20, 155)">
+          <rect width="90" height="28" rx="4" class="btn-secondary"/>
+          <text x="30" y="19" class="text-dark" font-size="12">KVM</text>
+        </g>
+        <g transform="translate(125, 155)">
+          <rect width="130" height="28" rx="4" class="btn-secondary"/>
+          <text x="15" y="19" class="text-dark" font-size="12">Reset Password</text>
+        </g>
+      </g>
+
+      <!-- Card 3: Current Status -->
+      <g transform="translate(720, 0)">
+        <rect width="328" height="195" rx="4" class="card"/>
+        <text x="20" y="28" class="text-section">Current Status</text>
+
+        <g transform="translate(20, 50)">
+          <text class="text-label">State</text>
+          <g transform="translate(140, -10)">
+            <rect width="70" height="22" rx="11" class="badge-success"/>
+            <text x="12" y="15" class="text-success">Started</text>
+          </g>
+        </g>
+        <g transform="translate(20, 75)">
+          <text class="text-label">Uptime</text>
+          <text x="140" class="text-dark" font-size="13">15d 3h 45min</text>
+        </g>
+        <g transform="translate(20, 100)">
+          <text class="text-label">Renewal</text>
+          <text x="140" class="text-dark" font-size="13">2026-01-15</text>
+        </g>
+
+        <g transform="translate(20, 130)">
+          <rect width="85" height="32" rx="4" class="btn-primary"/>
+          <text x="18" y="21" class="text-white" font-size="12">Reboot</text>
+        </g>
+        <g transform="translate(115, 130)">
+          <rect width="70" height="32" rx="4" class="btn-secondary"/>
+          <text x="18" y="21" class="text-dark" font-size="12">Stop</text>
+        </g>
+        <g transform="translate(195, 130)">
+          <rect width="90" height="32" rx="4" class="btn-secondary"/>
+          <text x="14" y="21" class="text-dark" font-size="12">Reinstall</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Graphs Row -->
+    <g transform="translate(24, 340)">
+      <!-- CPU Graph -->
+      <g>
+        <rect width="520" height="200" rx="4" class="card"/>
+        <text x="20" y="28" class="text-section">CPU Usage</text>
+        <text x="430" y="28" class="text-muted" font-size="11">Last hour</text>
+
+        <g transform="translate(40, 45)">
+          <line x1="0" y1="0" x2="440" y2="0" stroke="#E5E7EB"/>
+          <line x1="0" y1="35" x2="440" y2="35" stroke="#E5E7EB"/>
+          <line x1="0" y1="70" x2="440" y2="70" stroke="#E5E7EB"/>
+          <line x1="0" y1="105" x2="440" y2="105" stroke="#E5E7EB"/>
+
+          <text x="-10" y="5" class="text-muted" text-anchor="end" font-size="10">100%</text>
+          <text x="-10" y="40" class="text-muted" text-anchor="end" font-size="10">75%</text>
+          <text x="-10" y="75" class="text-muted" text-anchor="end" font-size="10">50%</text>
+          <text x="-10" y="110" class="text-muted" text-anchor="end" font-size="10">25%</text>
+
+          <path d="M0,85 L73,80 L146,70 L219,75 L292,55 L365,60 L440,65" stroke="#0050D7" stroke-width="2" fill="none"/>
+        </g>
+
+        <text x="260" y="180" class="text-dark" text-anchor="middle" font-size="12">Average: 23%</text>
+      </g>
+
+      <!-- RAM Graph -->
+      <g transform="translate(540, 0)">
+        <rect width="508" height="200" rx="4" class="card"/>
+        <text x="20" y="28" class="text-section">RAM Usage</text>
+        <text x="420" y="28" class="text-muted" font-size="11">Last hour</text>
+
+        <g transform="translate(40, 45)">
+          <line x1="0" y1="0" x2="420" y2="0" stroke="#E5E7EB"/>
+          <line x1="0" y1="35" x2="420" y2="35" stroke="#E5E7EB"/>
+          <line x1="0" y1="70" x2="420" y2="70" stroke="#E5E7EB"/>
+          <line x1="0" y1="105" x2="420" y2="105" stroke="#E5E7EB"/>
+
+          <text x="-10" y="5" class="text-muted" text-anchor="end" font-size="10">4 GB</text>
+          <text x="-10" y="40" class="text-muted" text-anchor="end" font-size="10">3 GB</text>
+          <text x="-10" y="75" class="text-muted" text-anchor="end" font-size="10">2 GB</text>
+          <text x="-10" y="110" class="text-muted" text-anchor="end" font-size="10">1 GB</text>
+
+          <path d="M0,50 L70,48 L140,45 L210,50 L280,48 L350,46 L420,45" stroke="#10B981" stroke-width="2" fill="none"/>
+        </g>
+
+        <text x="254" y="180" class="text-dark" text-anchor="middle" font-size="12">Used: 2.1 GB / 4 GB (52%)</text>
+      </g>
+    </g>
+
+    <!-- Bandwidth -->
+    <g transform="translate(24, 565)">
+      <rect width="1048" height="160" rx="4" class="card"/>
+      <text x="20" y="28" class="text-section">Bandwidth</text>
+
+      <g transform="translate(20, 55)">
+        <text class="text-label">Monthly quota</text>
+        <rect x="140" y="-10" width="760" height="18" rx="4" class="progress-bg"/>
+        <rect x="140" y="-10" width="266" height="18" rx="4" class="progress-bar"/>
+        <text x="920" y="4" class="text-dark" font-size="12">350 GB / 1 TB</text>
+      </g>
+
+      <g transform="translate(20, 90)">
+        <text class="text-label">Incoming traffic</text>
+        <text x="140" class="text-dark" font-size="13">125 GB</text>
+        <text x="300" class="text-label">Outgoing traffic</text>
+        <text x="430" class="text-dark" font-size="13">225 GB</text>
+      </g>
+
+      <g transform="translate(20, 120)">
+        <text class="text-label">Quota renewal</text>
+        <text x="140" class="text-dark" font-size="13">January 1, 2026</text>
+      </g>
+    </g>
+  </g>
+</svg>

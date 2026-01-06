@@ -1,0 +1,53 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.network.load-balancer.modal-delete-pool.svg
+Route:   /public-cloud/network/load-balancer/{loadBalancerId}/pool/{poolId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| pool-backend-api         | GET /cloud/.../pool/{id} → name               |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 180px
+- Border radius: 8px
+
+# MODAL HEADER
+- Warning icon: yellow circle (#FEF3C7) with ⚠ symbol
+- Title: "Delete un Pool"
+- Separator line below
+
+# MODAL BODY
+- Confirmation text: "Delete \"pool-backend-api\" ?"
+- Pool name in quotes
+
+# BUTTONS
+| Button | Type   | Position | Color   |
+|--------|--------|----------|---------|
+| Cancel | Ghost  | Left     | Gray    |
+| Delete | Danger | Right    | #DC2626 |
+
+# BUTTON STYLES
+- Cancel: transparent background, gray border and text (#6B7280)
+- Delete: red background (#DC2626), white text
+
+# WARNING
+Deleting a pool will also delete:
+- All members in the pool
+- Health monitor if configured
+
+# INTERACTIONS
+- Click "Cancel" → Close modal without action
+- Click "Delete" → Delete pool and all members
+
+# API ENDPOINTS
+DELETE /cloud/project/{serviceName}/loadbalancer/{lbId}/pool/{poolId}
+
+================================================================================

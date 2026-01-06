@@ -1,0 +1,7 @@
+/* ============================================================
+   PUBLIC-CLOUD NETWORK GENERAL GATEWAYSTAB - Tab styles
+   ============================================================ */
+
+.gateways-tab { padding: 0; }
+.gateways-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.gateways-tab .info-text { color: #666; }

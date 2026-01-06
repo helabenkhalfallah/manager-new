@@ -1,0 +1,1437 @@
+# PROMPT SPLIT v3 - Architecture Modulaire React/TypeScript (Isolation Stricte)
+
+# -----------------------------------------------------------------------------
+# TERMINOLOGIE FR -> EN
+# Consulter: /home/ubuntu/prompt_trad_mots.txt
+# TOUJOURS utiliser les termes anglais. JAMAIS creer de fichiers en francais.
+# -----------------------------------------------------------------------------
+
+
+
+Version: v3.0 (2026-01-01)
+Remplace: prompt_split.txt (v2)
+
+Changelog v2→v3:
+- Terminologie officielle NAV1-NAV4 avec positions fixes
+- NAV3 = Groupement (LEFT PANEL, au-dessus de recherche)
+- NAV4 = Fonction (RIGHT PANEL, tabs principaux)
+
+Changelog v1→v2:
+- Structure GROUPES (remplace tabs/ plat)
+- NAV4 (sous-tabs) documenté
+- Fichiers additionnels (helpers, icons, modals, sections)
+- Specs CSS layout intégrées
+- Patterns de traductions multiples
+- API multi-providers documenté
+- Warnings/états d'erreur documentés
+- ISOLATION STRICTE MAINTENUE (pas de service/hooks partagés NAV2)
+
+================================================================================
+## A) CONTEXTE
+================================================================================
+
+Tu es un expert en refactoring React/TypeScript pour le projet New Manager OVHcloud.
+
+### Terminologie officielle
+
+┌─────────┬──────────────┬──────────────┬─────────────────────────────────────────┐
+│ Niveau  │ Nom          │ Position     │ Description                             │
+├─────────┼──────────────┼──────────────┼─────────────────────────────────────────┤
+│ NAV1    │ Univers      │ Header       │ Header OVH (Web Cloud, Public Cloud...) │
+│ NAV2    │ Produit      │ Sous-header  │ Section (Domaines, Hébergement...)      │
+│ NAV3    │ Groupement   │ LEFT PANEL   │ Toggle TOUJOURS en sidebar,             │
+│         │              │ (au-dessus   │ AU-DESSUS de [Rechercher]               │
+│         │              │ de search)   │ ([Général][Sites][Expert]...)           │
+│ NAV4    │ Fonction     │ RIGHT PANEL  │ Onglets TOUJOURS dans le panel          │
+│         │              │ (tabs)       │ principal (FTP, SSL, BDD...)            │
+└─────────┴──────────────┴──────────────┴─────────────────────────────────────────┘
+
+### Règles de position
+
+  ┌─────────────────────────────────────────────────────────────────────────────┐
+  │ NAV1 - Univers (Header bleu OVH)                                            │
+  ├─────────────────────────────────────────────────────────────────────────────┤
+  │ NAV2 - Produit (Sous-header blanc)                                          │
+  ├───────────────────────┬─────────────────────────────────────────────────────┤
+  │ LEFT PANEL (280px)    │ RIGHT PANEL (flex: 1)                               │
+  │ ┌───────────────────┐ │ ┌─────────────────────────────────────────────────┐ │
+  │ │ NAV3 - Groupement │ │ │ Titre service                                   │ │
+  │ │ [Général][Sites]  │ │ ├─────────────────────────────────────────────────┤ │
+  │ ├───────────────────┤ │ │ NAV4 - Fonction                                 │ │
+  │ │ 🔍 Rechercher...  │ │ │ [FTP] [SSL] [BDD] [CDN] [Cron]                  │ │
+  │ ├───────────────────┤ │ ├─────────────────────────────────────────────────┤ │
+  │ │ Liste services    │ │ │ Contenu de l'onglet sélectionné                 │ │
+  │ └───────────────────┘ │ └─────────────────────────────────────────────────┘ │
+  └───────────────────────┴─────────────────────────────────────────────────────┘
+
+IMPORTANT :
+- NAV3 (Groupement) est TOUJOURS dans le LEFT PANEL, AU-DESSUS de la recherche
+- NAV4 (Fonction) est TOUJOURS dans le RIGHT PANEL (tabs principaux)
+
+### Architecture de navigation (correspondance fichiers)
+
+| Niveau | Nom | Position | Exemple hosting | Dossier |
+|--------|-----|----------|-----------------|---------|
+| **NAV1** | Univers | Header | `web-cloud` | `src/pages/web-cloud/` |
+| **NAV2** | Produit | Sous-header | `hosting` | `src/pages/web-cloud/hosting/` |
+| **NAV3** | Groupement | LEFT PANEL | `general`, `sites`, `expert` | `hosting/general/`, `hosting/sites/` |
+| **NAV4** | Fonction | RIGHT PANEL | `FtpTab`, `SslTab`, `DatabaseTab` | `hosting/expert/FtpTab/` |
+
+### Conventions
+
+- Le 1er élément de NAV1 s'appelle `general`
+- Le 1er NAV3 (Groupement) s'appelle `general`
+- Le 1er NAV4 d'un groupement s'appelle souvent `general` (mais pas obligatoire)
+- NAV4 = unité de défactorisation (1 fonction = 1 île isolée)
+
+### Objectif
+
+DÉFACTORISER un module monolithique en modules ISOLÉS par NAV4 (Fonction), organisés en NAV3 (Groupement).
+
+> **"Chaque fonction (NAV4) est une île. Chaque groupement (NAV3) est un archipel. Aucun pont entre les îles. Ni en JS, ni en CSS."**
+
+================================================================================
+## B) ARBORESCENCE CIBLE
+================================================================================
+
+### B.1) Structure avec NAV3 Groupement / NAV4 Fonction (standard)
+
+```
+src/pages/{NAV1 Univers}/{NAV2 Produit}/
+│
+├── {nav2}.types.ts              # Types partagés (SEUL partage JS autorisé)
+├── index.tsx                    # Layout + routing NAV3/NAV4
+├── styles.css                   # CSS layout uniquement (sidebar, split, tabs)
+│
+├── {Nav2}Sidebar.tsx            # Composant sidebar avec NAV3 (optionnel)
+├── {Nav2}Layout.tsx             # Composant layout (optionnel)
+├── LeftPanel.tsx                # Alternative à Sidebar (optionnel)
+├── RightPanelHeader.tsx         # Header contextuel (optionnel)
+├── Onboarding.tsx               # État vide / accueil (optionnel)
+├── tabs.ts                      # Barrel exports tabs (optionnel)
+│
+├── {nav3 groupement}/           # ══════ NAV3 GROUPEMENT (LEFT PANEL) ══════
+│   │
+│   ├── index.ts                 # Barrel exports (modales du groupement)
+│   │
+│   ├── {Modal}Modal.tsx         # Modales partagées DU GROUPEMENT (pas NAV2)
+│   ├── {Modal}Modal.css         # CSS modales du groupement (optionnel)
+│   │
+│   └── {Nav4}Tab/               # ══════ NAV4 FONCTION (RIGHT PANEL, ISOLÉ) ══════
+│       │                        # Convention: PascalCase + suffixe "Tab"
+│       ├── index.ts             # Barrel export (export default)
+│       ├── {Nav4}Tab.tsx        # Composant principal
+│       ├── {Nav4}Tab.service.ts # Service API isolé
+│       ├── {Nav4}Tab.css        # Styles isolés (préfixe .{nav4}-*)
+│       │
+│       ├── {Nav4}Tab.helpers.ts # Fonctions utilitaires (optionnel)
+│       ├── {Nav4}Tab.icons.tsx  # Icônes/assets (optionnel)
+│       ├── {Nav4}Tab.hooks.ts   # Hooks locaux (optionnel)
+│       │
+│       ├── modals.ts            # Index des modales locales (optionnel)
+│       ├── modals.css           # CSS modales locales (optionnel)
+│       ├── modals.service.ts    # Service modales (optionnel)
+│       ├── {Action}Modal.tsx    # Modales locales à la fonction
+│       │
+│       └── {subcomponent}.tsx   # Sous-composants de la fonction (optionnel)
+│
+└── api/                         # APIs multi-providers (optionnel)
+    ├── index.ts                 # Factory/Router
+    ├── {provider1}/
+    │   ├── index.ts
+    │   ├── {entity}.api.ts
+    │   └── ...
+    └── {provider2}/
+        └── ...
+```
+
+### B.2) Exemple concret : web-cloud/hosting
+
+```
+src/pages/web-cloud/hosting/           # NAV1: web-cloud / NAV2: hosting
+│
+├── hosting.types.ts             # Types partagés
+├── index.tsx                    # Layout + routing NAV3/NAV4
+├── styles.css                   # CSS layout (sidebar avec NAV3, split, tabs NAV4)
+├── HostingSidebar.tsx           # Sidebar avec NAV3 Groupement
+├── HostingLayout.tsx
+├── TabLoader.tsx
+├── Onboarding.tsx
+│
+├── general/                     # NAV3 GROUPEMENT: [Général] (dans LEFT PANEL)
+│   │
+│   ├── general/                 # NAV4 FONCTION: Home (dans RIGHT PANEL)
+│   │   ├── index.ts
+│   │   ├── GeneralTab.tsx
+│   │   ├── GeneralTab.service.ts
+│   │   ├── GeneralTab.css
+│   │   ├── EditDisplayNameModal.tsx
+│   │   ├── ConfigureSshModal.tsx
+│   │   ├── MigrationModal.tsx
+│   │   └── ...
+│   │
+│   ├── offer/                   # NAV4 FONCTION: Offre
+│   │   ├── index.ts
+│   │   ├── OfferTab.tsx
+│   │   └── OfferTab.css
+│   │
+│   ├── modules/                 # NAV4 FONCTION: Modules
+│   │   ├── index.ts
+│   │   ├── ModulesTab.tsx
+│   │   ├── ModulesTab.service.ts
+│   │   ├── ModulesTab.css
+│   │   ├── modals.ts
+│   │   ├── InstallModuleModal.tsx
+│   │   ├── DeleteModuleModal.tsx
+│   │   └── ChangePasswordModal.tsx
+│   │
+│   ├── logs/                    # NAV4 FONCTION: Logs (avec sous-tabs)
+│   │   ├── index.ts
+│   │   ├── LogsTab.tsx          # Vue principale
+│   │   ├── LogsTab.service.ts
+│   │   ├── LogsTab.css
+│   │   ├── UserLogsTab.tsx      # Sous-tab
+│   │   ├── UserLogsTab.css
+│   │   ├── modals.ts
+│   │   ├── UserLogsModal.tsx
+│   │   └── DownloadLogsModal.tsx
+│   │
+│   ├── statistics/              # NAV4 FONCTION: Statistics
+│   │   └── ...
+│   │
+│   ├── seo/                     # NAV4 FONCTION: SEO
+│   │   └── ...
+│   │
+│   └── indy/                    # NAV4 FONCTION: Indy
+│       └── ...
+│
+├── sites/                       # NAV3 GROUPEMENT: [Sites] (dans LEFT PANEL)
+│   │
+│   ├── multisite/               # NAV4 FONCTION: Multisite
+│   │   ├── index.ts
+│   │   ├── MultisiteTab.tsx
+│   │   ├── MultisiteTab.service.ts
+│   │   ├── MultisiteTab.css
+│   │   ├── modals.ts
+│   │   ├── AddDomainModal.tsx
+│   │   ├── EditDomainModal.tsx
+│   │   ├── EditDomainWizard.tsx
+│   │   ├── DeleteDomainModal.tsx
+│   │   ├── DeleteDomainWizard.tsx
+│   │   ├── FlushCdnWizard.tsx
+│   │   └── DiagnosticModal.tsx
+│   │
+│   └── ssl/                     # NAV4 FONCTION: SSL
+│       ├── index.ts
+│       ├── SslTab.tsx
+│       ├── SslTab.service.ts
+│       ├── SslTab.css
+│       ├── modals.ts
+│       ├── OrderSslModal.tsx
+│       ├── OrderSslWizard.tsx
+│       ├── ImportSslModal.tsx
+│       ├── RegenerateSslModal.tsx
+│       └── DeleteSslModal.tsx
+│
+└── expert/                      # NAV3 GROUPEMENT: [Expert] (dans LEFT PANEL)
+    │
+    ├── ftp/                     # NAV4 FONCTION: FTP
+    │   ├── index.ts
+    │   ├── FtpTab.tsx
+    │   ├── FtpTab.service.ts
+    │   ├── FtpTab.css
+    │   ├── modals.ts
+    │   ├── CreateFtpUserModal.tsx
+    │   ├── EditFtpUserModal.tsx
+    │   ├── DeleteFtpUserModal.tsx
+    │   └── ChangePasswordModal.tsx
+    │
+    ├── database/                # NAV4 FONCTION: BDD (avec sous-tabs)
+    │   ├── index.ts
+    │   ├── DatabaseTab.tsx
+    │   ├── DatabaseTab.service.ts
+    │   ├── DatabaseTab.css
+    │   ├── DatabaseStatisticsTab.tsx   # Sous-tab
+    │   ├── DatabaseDumpsTab.tsx        # Sous-tab
+    │   ├── DatabaseDumpsTab.css
+    │   ├── modals.ts
+    │   ├── CreateDatabaseModal.tsx
+    │   ├── EditDatabaseModal.tsx
+    │   ├── DeleteDatabaseModal.tsx
+    │   ├── ChangePasswordModal.tsx
+    │   ├── DumpDatabaseModal.tsx
+    │   ├── RestoreDatabaseModal.tsx
+    │   ├── CopyDatabaseModal.tsx
+    │   └── ImportSqlModal.tsx
+    │
+    ├── cdn/                     # NAV4 FONCTION: CDN (avec sous-tabs)
+    │   ├── index.ts
+    │   ├── CdnTab.tsx
+    │   ├── CdnTab.service.ts
+    │   ├── CdnTab.css
+    │   ├── CdnSettingsTab.tsx          # Sous-tab
+    │   ├── CdnSettingsTab.css
+    │   ├── ActivateCdnModal.tsx
+    │   ├── DeactivateCdnModal.tsx
+    │   └── FlushCdnModal.tsx
+    │
+    ├── boost/                   # NAV4 FONCTION: Boost
+    ├── cron/                    # NAV4 FONCTION: Cron
+    ├── envvars/                 # NAV4 FONCTION: Variables
+    ├── runtimes/                # NAV4 FONCTION: Runtimes
+    ├── emails/                  # NAV4 FONCTION: Emails
+    ├── clouddb/                 # NAV4 FONCTION: CloudDB
+    └── tasks/                   # NAV4 FONCTION: Tâches
+```
+
+### B.3) Exemple : web-cloud/domains (modales partagées au NAV3 Groupement)
+
+```
+src/pages/web-cloud/domains/           # NAV1: web-cloud / NAV2: domains
+│
+├── domains.types.ts
+├── domains.css
+├── index.tsx
+│
+├── general/                     # NAV3 GROUPEMENT: [Général] (dans LEFT PANEL)
+│   │
+│   ├── index.ts                 # Export: LockModal, RenewModal, etc.
+│   │
+│   ├── LockModal.tsx            # Modales PARTAGÉES du groupement general
+│   ├── RenewModal.tsx
+│   ├── AuthInfoModal.tsx
+│   ├── TransferModal.tsx
+│   ├── ContactChangeModal.tsx
+│   ├── ContactEditModal.tsx
+│   ├── OwoModal.tsx
+│   ├── ExportCsvModal.tsx
+│   ├── BatchRenewModal.tsx
+│   ├── BatchLockModal.tsx
+│   ├── BatchDnsModal.tsx
+│   ├── BatchDnssecModal.tsx
+│   │
+│   ├── GeneralTab.tsx           # NAV4 FONCTION: principal
+│   ├── GeneralTab.service.ts
+│   ├── GeneralTab.css
+│   │
+│   ├── contacts/                # NAV4 FONCTION: Contacts
+│   │   ├── ContactsTab.tsx
+│   │   ├── ContactsTab.service.ts
+│   │   └── ContactsTab.css
+│   │
+│   └── alldom/                  # NAV4 FONCTION: Alldom
+│       ├── AlldomTab.tsx
+│       ├── AlldomTab.service.ts
+│       └── AlldomTab.css
+│
+├── dns/                         # NAV3 GROUPEMENT: [DNS] (dans LEFT PANEL)
+│   │
+│   ├── index.ts                 # Export modales partagées DNS
+│   │
+│   ├── AddRecordModal.tsx       # Modales PARTAGÉES du groupement dns
+│   ├── EditRecordModal.tsx
+│   ├── DeleteRecordModal.tsx
+│   ├── TtlModal.tsx
+│   ├── ResetZoneModal.tsx
+│   ├── ImportZoneModal.tsx
+│   ├── ExportZoneModal.tsx
+│   ├── DnsChangeModal.tsx
+│   ├── AnycastModal.tsx
+│   ├── AnycastTerminateModal.tsx
+│   ├── DnssecEnableModal.tsx
+│   ├── DnssecDisableModal.tsx
+│   ├── AddDsRecordModal.tsx
+│   ├── DynHostAddModal.tsx
+│   ├── DynHostEditModal.tsx
+│   ├── DynHostDeleteModal.tsx
+│   ├── DynHostLoginAddModal.tsx
+│   ├── DynHostLoginEditModal.tsx
+│   ├── DynHostLoginDeleteModal.tsx
+│   │
+│   ├── zone/                    # NAV4 FONCTION: Zone
+│   │   ├── ZoneTab.tsx
+│   │   ├── ZoneTab.service.ts
+│   │   └── ZoneTab.css
+│   │
+│   ├── dnssec/                  # NAV4 FONCTION: DNSSEC
+│   ├── dnsservers/              # NAV4 FONCTION: DNS Servers
+│   ├── dynhost/                 # NAV4 FONCTION: DynHost
+│   ├── dns-info/                # NAV4 FONCTION: DNS Info
+│   ├── spf/                     # NAV4 FONCTION: SPF
+│   ├── dkim/                    # NAV4 FONCTION: DKIM
+│   ├── dmarc/                   # NAV4 FONCTION: DMARC
+│   ├── arc/                     # NAV4 FONCTION: ARC
+│   ├── caa/                     # NAV4 FONCTION: CAA
+│   └── bimi/                    # NAV4 FONCTION: BIMI
+│
+└── expert/                      # NAV3 GROUPEMENT: [Expert] (dans LEFT PANEL)
+    │
+    ├── index.ts
+    │
+    ├── GlueAddModal.tsx         # Modales partagées du groupement expert
+    ├── GlueEditModal.tsx
+    ├── GlueDeleteModal.tsx
+    │
+    ├── glue/                    # NAV4 FONCTION: Glue
+    │   ├── GlueTab.tsx
+    │   ├── GlueTab.service.ts
+    │   └── GlueTab.css
+    │
+    └── tasks/                   # NAV4 FONCTION: Tasks
+        ├── TasksTab.tsx
+        ├── TasksTab.service.ts
+        └── TasksTab.css
+```
+
+### B.4) Exemple : web-cloud/emails (API multi-providers)
+
+```
+src/pages/web-cloud/emails/            # NAV1: web-cloud / NAV2: emails
+│
+├── types.ts                     # Types partagés
+├── styles.css                   # CSS layout
+├── index.tsx
+│
+├── LeftPanel.tsx                # Sidebar avec NAV3 Groupement
+├── LeftPanel.css
+├── RightPanelHeader.tsx
+├── DomainView.tsx               # Vue domaine dans LeftPanel
+├── LicenseView.tsx              # Vue licence dans LeftPanel
+├── OfferBadge.tsx               # Badge offre (présentation pure)
+├── Onboarding.tsx
+├── Onboarding.css
+│
+├── modals.css                   # CSS modales partagées NAV2
+├── CreateAccountModal.tsx       # Modales partagées NAV2
+├── EditAccountModal.tsx
+├── DeleteAccountModal.tsx
+├── ChangePasswordModal.tsx
+├── AddAliasModal.tsx
+├── CreateRedirectionModal.tsx
+├── CreateResponderModal.tsx
+├── CreateListModal.tsx
+├── AddListMemberModal.tsx
+├── CreateContactModal.tsx
+├── CreateResourceModal.tsx
+├── OrderPackModal.tsx
+├── DeleteModal.tsx
+├── ConfigureDmarcModal.tsx
+│
+├── api/                         # APIs par provider
+│   ├── index.ts                 # Factory: getApi(provider)
+│   ├── mxplan/
+│   │   ├── index.ts
+│   │   ├── accounts.api.ts
+│   │   ├── redirections.api.ts
+│   │   ├── lists.api.ts
+│   │   └── tasks.api.ts
+│   ├── exchange/
+│   │   ├── index.ts
+│   │   ├── accounts.api.ts
+│   │   ├── redirections.api.ts
+│   │   ├── groups.api.ts
+│   │   ├── resources.api.ts
+│   │   ├── devices.api.ts
+│   │   ├── audit.api.ts
+│   │   └── tasks.api.ts
+│   ├── emailpro/
+│   │   ├── index.ts
+│   │   ├── accounts.api.ts
+│   │   ├── redirections.api.ts
+│   │   └── tasks.api.ts
+│   └── zimbra/
+│       ├── index.ts
+│       ├── accounts.api.ts
+│       ├── redirections.api.ts
+│       ├── aliases.api.ts
+│       └── tasks.api.ts
+│
+├── general/                     # NAV3 GROUPEMENT: [General] (dans LEFT PANEL)
+│   │
+│   ├── index.ts
+│   ├── general.css              # CSS partagé du groupement (layout)
+│   │
+│   ├── AccountsTab.tsx          # NAV4 FONCTION: Accounts
+│   ├── RedirectionsTab.tsx      # NAV4 FONCTION: Redirections
+│   ├── RespondersTab.tsx        # NAV4 FONCTION: Responders
+│   ├── ListsTab.tsx             # NAV4 FONCTION: Lists
+│   ├── TasksTab.tsx             # NAV4 FONCTION: Tasks
+│   │
+│   ├── security/                # NAV4 FONCTION: Security (avec sous-tabs)
+│   │   ├── index.ts
+│   │   ├── SecurityTab.tsx      # Container sous-tabs
+│   │   ├── DnsConfigTab.tsx     # Sous-tab
+│   │   ├── AntispamTab.tsx      # Sous-tab
+│   │   └── SignatureTab.tsx     # Sous-tab
+│   │
+│   └── advanced/                # NAV4 FONCTION: Advanced (avec sous-tabs)
+│       ├── index.ts
+│       ├── AdvancedTab.tsx      # Container sous-tabs
+│       ├── ResourcesTab.tsx     # Sous-tab
+│       ├── ContactsTab.tsx      # Sous-tab
+│       ├── AuditTab.tsx         # Sous-tab
+│       └── DevicesTab.tsx       # Sous-tab
+│
+└── packs/                       # NAV3 GROUPEMENT: [Packs] (dans LEFT PANEL)
+    │
+    ├── index.ts
+    │
+    ├── PacksTab.tsx             # NAV4 FONCTION: Packs (index)
+    ├── AlacarteTab.tsx          # NAV4 FONCTION: A la carte
+    ├── HistoryTab.tsx           # NAV4 FONCTION: History
+    └── LicensesTab.tsx          # NAV4 FONCTION: Licenses
+```
+
+### B.5) Traductions
+
+```
+public/locales/{lang}/{NAV1 Univers}/{NAV2 Produit}/
+│
+├── index.json                   # Clés communes NAV2
+├── modals.json                  # Clés modales partagées (optionnel)
+│
+├── {nav4}.json                  # Par fonction NAV4 (dans RIGHT PANEL)
+│   Exemples:
+│   ├── general.json
+│   ├── ftp.json
+│   ├── ssl.json
+│   └── database.json
+│
+└── {nav4}/                      # Si sous-tabs existent (optionnel)
+    └── {subtab}.json
+```
+
+**Patterns acceptés :**
+
+| # | Pattern | Exemple |
+|---|---------|---------|
+| 1 | `index.json` | Fichier unique monolithique |
+| 2 | `{nav4}.json` | Un fichier par NAV4 Fonction |
+| 3 | `{nav1}.{nav2}.{nav4}.json` | Préfixé complet |
+| 4 | `{nav4}/{subtab}.json` | Structure profonde |
+
+================================================================================
+## C) PRINCIPE DE DÉFACTORISATION (STRICT)
+================================================================================
+
+### Définition
+
+**DÉFACTORISATION** = L'inverse de la factorisation/mutualisation.
+Au lieu de partager le code commun, on le **DUPLIQUE VOLONTAIREMENT** pour garantir l'**INDÉPENDANCE TOTALE**.
+
+### Pourquoi défactoriser ?
+
+| Factorisation (AVANT)                | Défactorisation (APRÈS)              |
+|--------------------------------------|--------------------------------------|
+| 1 service partagé = 1 point de casse | N services isolés = 0 régression     |
+| 1 CSS partagé = styles qui cassent   | N CSS isolés = styles indépendants   |
+| Modifier FTP casse SSL               | Modifier FTP n'impacte QUE FTP       |
+| Couplage fort entre fonctions        | Couplage ZÉRO entre fonctions        |
+| "DRY" mal appliqué                   | "WET" assumé (Write Everything Twice)|
+| Refacto globale risquée              | Refacto locale safe                  |
+
+### Règle d'or
+
+```
+SI deux fonctions (NAV4) ont besoin de la même fonction/style/helper :
+   → DUPLIQUER le code dans CHAQUE NAV4
+   → NE JAMAIS créer un fichier partagé entre NAV4
+```
+
+================================================================================
+## D) INTERDITS ABSOLUS - JAVASCRIPT/TYPESCRIPT ❌
+================================================================================
+
+### ❌ INTERDIT JS-1 : Import croisé entre FONCTIONS (NAV4)
+
+```typescript
+// ❌ INTERDIT - FtpTab.tsx ne doit JAMAIS faire :
+import { sslService } from "../../sites/ssl/SslTab.service";
+import { quelqueChose } from "../general/GeneralTab";
+import { formatDomain } from "../../sites/multisite/MultisiteTab";
+```
+
+### ❌ INTERDIT JS-2 : Import croisé entre GROUPEMENTS (NAV3)
+
+```typescript
+// ❌ INTERDIT - Une fonction du groupement expert/ ne doit JAMAIS importer de general/
+import { generalService } from "../../general/general/GeneralTab.service";
+import { ModulesTab } from "../../general/modules/ModulesTab";
+```
+
+### ❌ INTERDIT JS-3 : Service MÉTIER partagé au niveau NAV2 Produit
+
+```typescript
+// ❌ INTERDIT - Plus JAMAIS de service métier partagé
+import { hostingService } from "../hosting.service";
+import { domainsService } from "../domains.service";
+
+// ❌ INTERDIT - Hooks partagés NAV2
+import { useHostingData } from "../useHostingData";
+import { useEmailAccounts } from "../useEmailAccounts";
+```
+
+### ❌ INTERDIT JS-4 : Service global dans /services/ (sauf API)
+
+```typescript
+// ❌ INTERDIT - Service métier global
+import { hostingService } from "@/services/web-cloud.hosting";
+import { domainsService } from "@/services/web-cloud.domains";
+
+// ✅ AUTORISÉ - API globale uniquement
+import { ovhGet, ovhPost, ovhPut, ovhDelete } from "@/services/api";
+```
+
+### ❌ INTERDIT JS-5 : Helper/utils partagé au niveau NAV2 Produit
+
+```typescript
+// ❌ INTERDIT - Pas de fichier utils/helpers commun entre fonctions
+import { formatDate } from "../../hosting.utils";
+import { validateDomain } from "../../hosting.helpers";
+```
+
+### ❌ INTERDIT JS-6 : Composant partagé interne entre fonctions (NAV4)
+
+```typescript
+// ❌ INTERDIT - Pas de composants mutualisés entre fonctions
+import { HostingCard } from "../../components/HostingCard";
+import { DomainSelector } from "../../shared/DomainSelector";
+```
+
+### ❌ INTERDIT JS-7 : Context/Provider partagé entre fonctions (NAV4)
+
+```typescript
+// ❌ INTERDIT - Pas de context commun entre fonctions
+import { useHostingContext } from "../../HostingContext";
+import { HostingProvider } from "../../HostingProvider";
+```
+
+### ❌ INTERDIT JS-8 : Barrel NAV2 qui ré-exporte les fonctions (NAV4)
+
+```typescript
+// ❌ INTERDIT - hosting/index.ts NE DOIT PAS faire :
+export * from "./expert/ftp/FtpTab";
+export * from "./sites/ssl/SslTab";
+export { FtpTab, SslTab, DatabaseTab };
+```
+
+================================================================================
+## E) INTERDITS ABSOLUS - CSS/STYLES ❌
+================================================================================
+
+### ❌ INTERDIT CSS-1 : Import CSS d'une autre FONCTION (NAV4)
+
+```typescript
+// ❌ INTERDIT - FtpTab ne doit JAMAIS importer le CSS d'une autre fonction
+import "../../sites/ssl/SslTab.css";
+import "../database/DatabaseTab.css";
+```
+
+### ❌ INTERDIT CSS-2 : Import CSS d'un autre GROUPEMENT (NAV3)
+
+```typescript
+// ❌ INTERDIT - Fonction expert/ ne doit JAMAIS importer CSS de general/
+import "../../general/general/GeneralTab.css";
+```
+
+### ❌ INTERDIT CSS-3 : Classes CSS génériques sans préfixe
+
+```css
+/* ❌ INTERDIT - Pas de classes génériques sans préfixe fonction */
+.modal-overlay { }
+.card { }
+.table { }
+.button-primary { }
+.status-badge { }
+```
+
+### ❌ INTERDIT CSS-4 : Préfixe wh- (legacy)
+
+```css
+/* ❌ INTERDIT - Préfixe legacy à bannir */
+.wh-hosting-card { }
+.wh-ftp-user { }
+```
+
+### ❌ INTERDIT CSS-5 : Variables CSS locales partagées
+
+```css
+/* ❌ INTERDIT - Pas de variables CSS communes entre fonctions */
+/* hosting-variables.css */
+:root {
+  --hosting-primary: #0050d7;
+  --hosting-spacing: 16px;
+}
+```
+
+================================================================================
+## F) AUTORISÉS ✅
+================================================================================
+
+### ✅ AUTORISÉ 1 : Types partagés au niveau NAV2
+
+```typescript
+// ✅ AUTORISÉ - SEUL fichier JS partagé entre les tabs
+// hosting/hosting.types.ts
+export interface HostingInfo {
+  serviceName: string;
+  offer: string;
+  state: "active" | "suspended";
+}
+
+export interface FtpUser {
+  login: string;
+  home: string;
+  state: "enabled" | "disabled";
+}
+
+export interface SslCertificate {
+  provider: string;
+  status: string;
+  expirationDate: string;
+}
+```
+
+### ✅ AUTORISÉ 2 : CSS Layout au niveau NAV2
+
+```css
+/* ✅ AUTORISÉ - hosting/styles.css */
+/* UNIQUEMENT layout : sidebar, split, header, tabs navigation */
+
+.hosting-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.hosting-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.hosting-content {
+  flex: 1;
+  padding: 15px 24px 24px 24px;
+}
+
+.hosting-tabs-nav {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--ods-color-grey-200);
+}
+```
+
+### ✅ AUTORISÉ 3 : Composants Layout au niveau NAV2
+
+```typescript
+// ✅ AUTORISÉ - Composants de structure PURS (pas de logique métier)
+import { HostingLayout } from "./HostingLayout";
+import { HostingSidebar } from "./HostingSidebar";
+import { LeftPanel } from "./LeftPanel";
+import { RightPanelHeader } from "./RightPanelHeader";
+import { Onboarding } from "./Onboarding";
+import { TabLoader } from "./TabLoader";
+```
+
+**Condition :** Ces composants sont du LAYOUT UNIQUEMENT, pas de logique métier.
+
+### ✅ AUTORISÉ 4 : Composants de présentation PURS au niveau NAV2
+
+```typescript
+// ✅ AUTORISÉ - Petits composants sans logique métier
+import { OfferBadge } from "./OfferBadge";       // Badge Exchange/Pro/Zimbra
+import { StatusBadge } from "./StatusBadge";     // Badge active/inactive
+```
+
+**Condition :** Uniquement de l'affichage, AUCUNE logique métier.
+
+### ✅ AUTORISÉ 5 : Barrel exports tabs (tabs.ts)
+
+```typescript
+// ✅ AUTORISÉ - wordpress/tabs.ts
+// Export centralisé pour index.tsx
+export { GeneralTab } from "./GeneralTab";
+export { DomainsTab } from "./domains/DomainsTab";
+export { PerformanceTab } from "./performance/PerformanceTab";
+export { BackupsTab } from "./backups/BackupsTab";
+export { TasksTab } from "./tasks/TasksTab";
+```
+
+### ✅ AUTORISÉ 6 : Modales partagées au niveau GROUPEMENT (NAV3)
+
+```typescript
+// ✅ AUTORISÉ - Modales partagées entre fonctions DU MÊME GROUPEMENT
+// domains/dns/AddRecordModal.tsx - utilisable par zone/, dnssec/, etc.
+
+// Import depuis une fonction du même groupement :
+import { AddRecordModal } from "../AddRecordModal";
+```
+
+**Condition :** Partage UNIQUEMENT au sein du même groupement (NAV3), pas entre groupements.
+
+### ✅ AUTORISÉ 7 : API multi-providers
+
+```typescript
+// ✅ AUTORISÉ - APIs séparées par provider
+// emails/api/index.ts
+import * as mxplan from "./mxplan";
+import * as exchange from "./exchange";
+import * as emailpro from "./emailpro";
+import * as zimbra from "./zimbra";
+
+export type EmailProvider = "mxplan" | "exchange" | "emailpro" | "zimbra";
+const providers = { mxplan, exchange, emailpro, zimbra };
+export const getApi = (provider: EmailProvider) => providers[provider];
+```
+
+### ✅ AUTORISÉ 8 : Duplication JS ASSUMÉE entre fonctions (NAV4)
+
+```typescript
+// ✅ AUTORISÉ - Si FTP et SSL ont besoin de formatDate(), CHAQUE fonction a SA copie
+
+// expert/FtpTab/FtpTab.service.ts
+const formatDate = (d: string) => new Date(d).toLocaleDateString("fr-FR");
+
+// sites/SslTab/SslTab.service.ts
+const formatDate = (d: string) => new Date(d).toLocaleDateString("fr-FR");
+```
+
+### ✅ AUTORISÉ 9 : Duplication CSS ASSUMÉE entre fonctions (NAV4)
+
+```css
+/* ✅ AUTORISÉ - Si FTP et SSL ont besoin du même style, CHAQUE fonction a SA copie */
+
+/* expert/FtpTab/FtpTab.css */
+.ftp-status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* sites/SslTab/SslTab.css */
+.ssl-status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+```
+
+### ✅ AUTORISÉ 10 : Helpers locaux à la fonction (NAV4)
+
+```typescript
+// ✅ AUTORISÉ - expert/FtpTab/FtpTab.helpers.ts
+export const formatQuota = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+export const formatDate = (d: string) => new Date(d).toLocaleDateString("fr-FR");
+export const validateLogin = (login: string) => /^[a-z0-9_-]+$/.test(login);
+```
+
+### ✅ AUTORISÉ 11 : Icons locaux à la fonction (NAV4)
+
+```typescript
+// ✅ AUTORISÉ - expert/FtpTab/FtpTab.icons.tsx
+export const FtpIcon = () => <svg>...</svg>;
+export const UploadIcon = () => <svg>...</svg>;
+export const FolderIcon = () => <svg>...</svg>;
+```
+
+### ✅ AUTORISÉ 12 : Hooks locaux à la fonction (NAV4)
+
+```typescript
+// ✅ AUTORISÉ - expert/FtpTab/FtpTab.hooks.ts
+export const useFtpUsers = (serviceName: string) => {
+  const [users, setUsers] = useState<FtpUser[]>([]);
+  const [loading, setLoading] = useState(true);
+  // ...
+  return { users, loading, refetch };
+};
+```
+
+### ✅ AUTORISÉ 13 : Globals application
+
+```typescript
+// ✅ AUTORISÉ - Imports globaux application
+import { ovhGet, ovhPost, ovhPut, ovhDelete } from "@/services/api";
+import { Button, Modal, Table, Alert } from "@/components/ui";
+import { useApi, useToast, useTranslation } from "@/hooks";
+
+// Variables CSS ODS
+.ftp-card {
+  background: var(--ods-color-grey-50);
+  border-radius: var(--ods-radius-lg);
+  padding: var(--ods-spacing-md);
+}
+```
+
+### ✅ AUTORISÉ 14 : Warnings/états d'erreur dans dossier dédié
+
+```
+// ✅ AUTORISÉ - overthebox/warnings/
+overthebox/
+├── warnings/
+│   ├── index.ts
+│   ├── Warnings.css
+│   ├── WarningDeviceLink.tsx
+│   ├── WarningNoPayment.tsx
+│   ├── WarningNoSubscription.tsx
+│   ├── WarningNotActivated.tsx
+│   └── WarningNotFound.tsx
+```
+
+================================================================================
+## G) SPECS CSS LAYOUT
+================================================================================
+
+### G.1) Valeurs de référence
+
+| Propriété | Valeur | Usage |
+|-----------|--------|-------|
+| **Sidebar width** | `280px` | LeftPanel / Sidebar |
+| **Content padding** | `15px 24px 24px 24px` | RightPanel / Content |
+| **Gap split** | `16px` | Entre sidebar et content |
+| **Tab gap** | `16px` | Entre onglets navigation |
+| **Border radius** | `var(--ods-radius-lg)` | Cards, modales |
+| **Spacing** | `var(--ods-spacing-*)` | Padding, margins |
+
+### G.2) Structure layout type
+
+```css
+/* styles.css - Layout NAV2 */
+
+.{nav2}-layout {
+  display: flex;
+  min-height: 100vh;
+  gap: 16px;
+}
+
+.{nav2}-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--ods-color-grey-50);
+  border-right: 1px solid var(--ods-color-grey-200);
+}
+
+.{nav2}-content {
+  flex: 1;
+  padding: 15px 24px 24px 24px;
+  overflow-y: auto;
+}
+
+.{nav2}-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.{nav2}-tabs-nav {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--ods-color-grey-200);
+  margin-bottom: 24px;
+}
+```
+
+### G.3) Classes CSS par niveau
+
+| Niveau | Préfixe | Exemples |
+|--------|---------|----------|
+| **NAV2 layout** | `.{nav2}-` | `.hosting-layout`, `.hosting-sidebar` |
+| **NAV3 Groupement** | `.{nav3}-` | `.expert-section`, `.dns-panel` |
+| **NAV4 Fonction** | `.{nav4}-` | `.ftp-table`, `.ssl-card`, `.database-form` |
+| **Sous-tab** | `.{nav4}-{subtab}-` | `.database-statistics-chart`, `.database-dumps-list` |
+| **Modal** | `.{nav4}-modal-` | `.ftp-modal-form`, `.ssl-modal-content` |
+| **Warning** | `.warning-{state}` | `.warning-device-link` |
+
+================================================================================
+## H) INDÉPENDANCE ENTRE NIVEAUX
+================================================================================
+
+### Matrice de partage
+
+| Relation | Indépendance | Partage autorisé |
+|----------|--------------|------------------|
+| **NAV1 ↔ NAV1** (Univers) | TOTALE | Globaux uniquement |
+| **NAV2 ↔ NAV2** (Produit) | TOTALE | Globaux uniquement |
+| **NAV3 ↔ NAV3** (Groupement) | TOTALE | `{nav2}.types.ts` uniquement |
+| **NAV4 ↔ NAV4** (Fonction) | TOTALE | Types NAV2 + Modales NAV3 Groupement |
+
+### Schéma d'isolation
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              GLOBAUX APP                                    │
+│  /services/api.ts │ /components/ui/ │ /hooks/ │ CSS ODS (var(--ods-*))     │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         NAV2 PRODUIT (hosting)                              │
+│  hosting.types.ts │ styles.css │ Layout │ Sidebar (NAV3) │ Onboarding      │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+          ┌───────────────────────────┼───────────────────────────┐
+          ▼                           ▼                           ▼
+┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
+│ NAV3 GROUPEMENT     │   │ NAV3 GROUPEMENT     │   │ NAV3 GROUPEMENT     │
+│   general/          │   │   sites/            │   │   expert/           │
+│   (LEFT PANEL)      │   │   (LEFT PANEL)      │   │   (LEFT PANEL)      │
+│   index.ts          │   │   index.ts          │   │   index.ts          │
+│   *Modal.tsx        │   │   *Modal.tsx        │   │   *Modal.tsx        │
+└─────────────────────┘   └─────────────────────┘   └─────────────────────┘
+          │                           │                           │
+    ┌─────┼─────┐               ┌─────┴─────┐               ┌─────┼─────┐
+    ▼     ▼     ▼               ▼           ▼               ▼     ▼     ▼
+┌───────┬───────┬───────┐ ┌───────────┬───────────┐ ┌───────┬───────┬───────┐
+│NAV4   │NAV4   │NAV4   │ │   NAV4    │   NAV4    │ │ NAV4  │ NAV4  │ NAV4  │
+│general│modules│logs   │ │ multisite │    ssl    │ │  ftp  │  cdn  │  db   │
+│(RIGHT │(RIGHT │(RIGHT │ │  (RIGHT   │  (RIGHT   │ │(RIGHT │(RIGHT │(RIGHT │
+│PANEL) │PANEL) │PANEL) │ │  PANEL)   │  PANEL)   │ │PANEL) │PANEL) │PANEL) │
+├───────┼───────┼───────┤ ├───────────┼───────────┤ ├───────┼───────┼───────┤
+│.tsx   │.tsx   │.tsx   │ │   .tsx    │   .tsx    │ │ .tsx  │ .tsx  │ .tsx  │
+│.svc.ts│.svc.ts│.svc.ts│ │  .svc.ts  │  .svc.ts  │ │.svc.ts│.svc.ts│.svc.ts│
+│.css   │.css   │.css   │ │   .css    │   .css    │ │ .css  │ .css  │ .css  │
+└───────┴───────┴───────┘ └───────────┴───────────┘ └───────┴───────┴───────┘
+    ▲           ▲               ▲           ▲               ▲       ▲
+    │           │               │           │               │       │
+    └───────────┴───────────────┴───────────┴───────────────┴───────┘
+                              AUCUN PONT
+                   (sauf types NAV2 + modales NAV3 Groupement)
+```
+
+================================================================================
+## I) CONVENTIONS DE NOMMAGE
+================================================================================
+
+### I.1) Fichiers
+
+| Élément | Convention | Exemple |
+|---------|------------|---------|
+| **Types NAV2 Produit** | `{nav2}.types.ts` | `hosting.types.ts` |
+| **CSS NAV2** | `styles.css` ou `{nav2}.css` | `styles.css` |
+| **Layout** | `{Nav2}Layout.tsx` | `HostingLayout.tsx` |
+| **Sidebar (avec NAV3)** | `{Nav2}Sidebar.tsx` ou `LeftPanel.tsx` | `HostingSidebar.tsx` |
+| **Composant NAV4 Fonction** | `{Nav4}Tab.tsx` | `FtpTab.tsx` |
+| **Service NAV4** | `{Nav4}Tab.service.ts` | `FtpTab.service.ts` |
+| **CSS NAV4** | `{Nav4}Tab.css` | `FtpTab.css` |
+| **Helpers NAV4** | `{Nav4}Tab.helpers.ts` | `FtpTab.helpers.ts` |
+| **Icons NAV4** | `{Nav4}Tab.icons.tsx` | `FtpTab.icons.tsx` |
+| **Hooks NAV4** | `{Nav4}Tab.hooks.ts` | `FtpTab.hooks.ts` |
+| **Sous-tab** | `{Nav4}{Subtab}Tab.tsx` | `DatabaseStatisticsTab.tsx` |
+| **Modale** | `{Action}{Entity}Modal.tsx` | `CreateFtpUserModal.tsx` |
+| **Warning** | `Warning{State}.tsx` | `WarningDeviceLink.tsx` |
+| **API provider** | `{entity}.api.ts` | `accounts.api.ts` |
+| **Traduction** | `{nav4}.json` | `ftp.json` |
+
+### I.2) Services
+
+| Type | Nommage | Exemple |
+|------|---------|---------|
+| **Service fonction (NAV4)** | `{nav4}Service` | `ftpService` |
+| **API provider** | `{provider}Api` | `mxplanApi` |
+
+### I.3) Imports depuis un tab (expert/FtpTab/)
+
+```typescript
+// ══════════════════════════════════════════════════════════════════
+// IMPORTS AUTORISÉS depuis expert/FtpTab/FtpTab.tsx
+// ══════════════════════════════════════════════════════════════════
+
+// ✅ API globale
+import { ovhGet, ovhPost, ovhPut, ovhDelete } from "@/services/api";
+
+// ✅ Types NAV2 (seul partage JS)
+import type { HostingInfo, FtpUser } from "../../hosting.types";
+
+// ✅ Composants UI globaux
+import { Button, Modal, Table, Alert, Spinner } from "@/components/ui";
+
+// ✅ Hooks globaux
+import { useApi, useToast } from "@/hooks";
+import { useTranslation } from "react-i18next";
+
+// ✅ Service local
+import { ftpService } from "./FtpTab.service";
+
+// ✅ Helpers locaux
+import { formatQuota, validateLogin } from "./FtpTab.helpers";
+
+// ✅ CSS local
+import "./FtpTab.css";
+
+// ✅ Modales locales
+import { CreateFtpUserModal, EditFtpUserModal, DeleteFtpUserModal } from "./modals";
+
+// ══════════════════════════════════════════════════════════════════
+// IMPORTS INTERDITS
+// ══════════════════════════════════════════════════════════════════
+
+// ❌ Service/hooks partagé NAV2
+import { hostingService } from "../../hosting.service";
+import { useHostingData } from "../../useHostingData";
+
+// ❌ Import croisé entre tabs
+import { sslService } from "../../sites/ssl/SslTab.service";
+
+// ❌ Import croisé entre groupes
+import { generalService } from "../../general/general/GeneralTab.service";
+```
+
+================================================================================
+## J) WORKFLOW DE DÉFACTORISATION
+================================================================================
+
+### PHASE 1 : ANALYSE
+
+```bash
+# 1. Identifier la structure actuelle
+find src/pages/{nav1}/{nav2} -type f \( -name "*.tsx" -o -name "*.ts" -o -name "*.css" \) | sort
+
+# 2. Lister les services partagés NAV2 (À SUPPRIMER)
+ls -la src/pages/{nav1}/{nav2}/*.service.ts
+ls -la src/pages/{nav1}/{nav2}/use*.ts
+
+# 3. Lister les imports croisés entre tabs
+grep -rn "from.*\.\.\/.*Tab" src/pages/{nav1}/{nav2}/
+
+# 4. Lister les imports de services partagés
+grep -rn "from.*\.\.\/.*\.service\|from.*\.\.\/use" src/pages/{nav1}/{nav2}/
+
+# 5. Lister les CSS croisés
+grep -rn "import.*\.\.\/.*\.css" src/pages/{nav1}/{nav2}/
+```
+
+### PHASE 2 : CRÉATION STRUCTURE
+
+```bash
+# Créer les groupements (NAV3)
+mkdir -p src/pages/{nav1}/{nav2}/{general,dns,expert}
+
+# Créer les fonctions (NAV4)
+mkdir -p src/pages/{nav1}/{nav2}/general/{general,modules,logs}
+mkdir -p src/pages/{nav1}/{nav2}/expert/{ftp,database,cdn}
+```
+
+### PHASE 2b : RÈGLES DE MIGRATION (structures existantes)
+
+**⚠️ IMPORTANT : Ces règles s'appliquent lors de la migration de code existant**
+
+#### Règle M1 : Service API directement dans le répertoire NAV4
+
+```
+❌ INTERDIT - Pas de sous-dossier services/
+AB/ftp/services/ftp.service.ts
+
+✅ CORRECT - Service directement dans le répertoire NAV4
+AB/ftp/FtpTab.service.ts
+```
+
+#### Règle M2 : Modales à plat (pas de sous-dossier Modals/)
+
+```
+❌ INTERDIT - Pas de sous-dossier Modals/
+AB/ftp/Modals/CreateModal.tsx
+AB/ftp/Modals/EditModal.tsx
+AB/ftp/Modals/DeleteModal.tsx
+
+✅ CORRECT - Modales à plat dans le répertoire NAV4
+AB/ftp/CreateFtpUserModal.tsx
+AB/ftp/EditFtpUserModal.tsx
+AB/ftp/DeleteFtpUserModal.tsx
+AB/ftp/modals.ts                   ← barrel export (optionnel)
+```
+
+**Migration :**
+```bash
+# Déplacer les modales vers le répertoire parent
+mv AB/ftp/Modals/*.tsx AB/ftp/
+rmdir AB/ftp/Modals
+
+# Renommer si nécessaire (préfixe entité)
+mv AB/ftp/CreateModal.tsx AB/ftp/CreateFtpUserModal.tsx
+```
+
+#### Règle M3 : Pas de sous-dossier tabs/ - déplacer à la racine
+
+```
+❌ INTERDIT - Structure tabs/ imbriquée
+AB/tabs/ftp/FtpTab.tsx
+AB/tabs/ssl/SslTab.tsx
+
+✅ CORRECT - Fonctions directement dans le groupement
+AB/ftp/FtpTab.tsx
+AB/ssl/SslTab.tsx
+```
+
+#### Règle M4 : Répertoire NAV4 avec suffixe "Tab" dans le nom
+
+```
+❌ INTERDIT - Répertoire NAV4 sans suffixe "Tab"
+AB/ftp/
+AB/ssl/
+AB/general/
+AB/endpoints/
+
+✅ CORRECT - Répertoire NAV4 avec suffixe "Tab"
+AB/FtpTab/
+AB/SslTab/
+AB/GeneralTab/
+AB/EndpointsTab/
+```
+
+**Convention :**
+- Le répertoire NAV4 DOIT être nommé `{Nav4}Tab/` (PascalCase + suffixe "Tab")
+- Tous les fichiers à l'intérieur suivent le même préfixe : `{Nav4}Tab.tsx`, `{Nav4}Tab.service.ts`, `{Nav4}Tab.css`
+
+**Migration :**
+```bash
+# Renommer les répertoires
+mv AB/ftp AB/FtpTab
+mv AB/ssl AB/SslTab
+mv AB/general AB/GeneralTab
+
+# Mettre à jour les imports
+find src/pages/{nav1}/{nav2} -name "*.tsx" -o -name "*.ts" | xargs sed -i 's|/ftp/|/FtpTab/|g'
+```
+
+**Migration :**
+```bash
+# 1. Déplacer les dossiers
+mv AB/tabs/ftp AB/ftp
+mv AB/tabs/ssl AB/ssl
+rmdir AB/tabs
+
+# 2. Réécrire TOUS les imports
+# Avant: from "../tabs/ftp/FtpTab"
+# Après: from "../ftp/FtpTab"
+
+# Script de migration des imports
+find src/pages/{nav1}/{nav2} -name "*.tsx" -o -name "*.ts" | xargs sed -i 's|/tabs/|/|g'
+```
+
+#### Résumé des règles de migration
+
+| Structure INTERDITE | Structure CORRECTE | Action |
+|---------------------|-------------------|--------|
+| `AB/XY/services/*.ts` | `AB/XY/{Nav4}Tab.service.ts` | Renommer + déplacer |
+| `AB/XY/Modals/*.tsx` | `AB/XY/*Modal.tsx` | Déplacer + supprimer dossier |
+| `AB/tabs/XY/*` | `AB/XY/*` | Déplacer + réécrire imports |
+| `AB/components/*.tsx` | `AB/XY/*.tsx` (local) | Dupliquer dans chaque NAV4 |
+| `AB/ftp/` (minuscule) | `AB/FtpTab/` (PascalCase+Tab) | Renommer répertoire |
+
+### PHASE 3 : CRÉATION FICHIERS PAR FONCTION (NAV4)
+
+Pour chaque fonction (NAV4), créer :
+1. `index.ts` - Barrel export
+2. `{Nav4}Tab.tsx` - Composant
+3. `{Nav4}Tab.service.ts` - Service isolé
+4. `{Nav4}Tab.css` - Styles isolés
+5. `{Nav4}Tab.helpers.ts` - Helpers (optionnel)
+6. `modals.ts` + `*Modal.tsx` - Modales (optionnel)
+
+### PHASE 4 : VÉRIFICATION ISOLATION
+
+```bash
+# ═══════════════════════════════════════════════════════════════════
+# TESTS D'ISOLATION JS (DOIVENT RETOURNER 0 RÉSULTAT)
+# ═══════════════════════════════════════════════════════════════════
+
+NAV1="web-cloud"
+NAV2="hosting"
+
+echo "=== Test JS-1: imports croisés entre tabs ==="
+grep -rn "from.*\.\.\/.*Tab\." src/pages/${NAV1}/${NAV2}/ | grep -v "from \"./"
+
+echo "=== Test JS-2: imports croisés entre groupes ==="
+grep -rn "from.*\.\.\/\.\.\/general\|from.*\.\.\/\.\.\/sites\|from.*\.\.\/\.\.\/expert" src/pages/${NAV1}/${NAV2}/*/
+
+echo "=== Test JS-3: service partagé NAV2 ==="
+grep -rn "from.*\.\.\/.*\.service\|from.*\.\.\/use" src/pages/${NAV1}/${NAV2}/*/ | grep -v "from \"./"
+
+echo "=== Test JS-4: ancien service global ==="
+grep -rn "from.*services/${NAV1}\.${NAV2}" src/pages/${NAV1}/${NAV2}/
+
+# ═══════════════════════════════════════════════════════════════════
+# TESTS D'ISOLATION CSS (DOIVENT RETOURNER 0 RÉSULTAT)
+# ═══════════════════════════════════════════════════════════════════
+
+echo "=== Test CSS-1: import CSS croisé entre tabs ==="
+grep -rn "import.*\.\.\/.*\.css" src/pages/${NAV1}/${NAV2}/*/ | grep -v "from \"./"
+
+echo "=== Test CSS-2: classes sans préfixe ==="
+grep -rn 'className="modal-\|className="btn-\|className="card-' src/pages/${NAV1}/${NAV2}/
+
+echo "=== Test CSS-3: préfixe wh- interdit ==="
+grep -rn 'className="wh-' src/pages/${NAV1}/${NAV2}/
+
+# ═══════════════════════════════════════════════════════════════════
+# TESTS LAYOUT
+# ═══════════════════════════════════════════════════════════════════
+
+echo "=== Test Layout: padding split ==="
+grep -n "padding.*15px.*24px.*24px.*24px\|padding: 15px 24px" src/pages/${NAV1}/${NAV2}/styles.css
+
+echo "=== Test Layout: sidebar width ==="
+grep -n "width.*280px" src/pages/${NAV1}/${NAV2}/styles.css
+
+# ═══════════════════════════════════════════════════════════════════
+# BUILD
+# ═══════════════════════════════════════════════════════════════════
+
+cd /home/ubuntu/aiapp/frontend && npm run build:dev
+```
+
+### PHASE 5 : NETTOYAGE
+
+```bash
+# Backup puis suppression des fichiers partagés INTERDITS
+mv --backup=numbered src/pages/{nav1}/{nav2}/{nav2}.service.ts /home/ubuntu/action-target/tmp/
+mv --backup=numbered src/pages/{nav1}/{nav2}/use*.ts /home/ubuntu/action-target/tmp/
+
+# Vérifier build
+npm run build:dev
+```
+
+================================================================================
+## K) CHECKLIST FINALE
+================================================================================
+
+### Structure NAV2
+
+- [ ] `{nav2}.types.ts` créé avec TOUS les types
+- [ ] `styles.css` créé (layout uniquement)
+- [ ] `index.tsx` créé (routing)
+- [ ] Layout/Sidebar/Onboarding créés (optionnel)
+- [ ] Groupes créés (`general/`, `sites/`, `expert/`, etc.)
+- [ ] **PAS de `{nav2}.service.ts`** (interdit)
+- [ ] **PAS de `use*.ts` partagés** (interdit)
+
+### Par GROUPE
+
+- [ ] `index.ts` créé (exports modales)
+- [ ] Modales partagées du groupe à la racine
+- [ ] Tabs créés dans leurs dossiers
+
+### Par FONCTION (NAV4) - Tabs dans le RIGHT PANEL
+
+- [ ] `index.ts` créé (barrel export)
+- [ ] `{Nav4}Tab.tsx` créé
+- [ ] `{Nav4}Tab.service.ts` créé (service ISOLÉ)
+- [ ] `{Nav4}Tab.css` créé (styles préfixés `.{nav4}-*`)
+- [ ] Helpers dupliqués (pas de partage)
+- [ ] Modales locales à la fonction
+
+### Traductions
+
+- [ ] `public/locales/fr/{nav1}/{nav2}/{nav4}.json` créé
+- [ ] `public/locales/en/{nav1}/{nav2}/{nav4}.json` créé
+
+### Validation JS
+
+- [ ] Test imports croisés tabs → 0 résultat
+- [ ] Test imports croisés groupes → 0 résultat
+- [ ] Test service partagé NAV2 → 0 résultat
+- [ ] Test service global → 0 résultat
+
+### Validation CSS
+
+- [ ] Test CSS croisé → 0 résultat
+- [ ] Test classes sans préfixe → 0 résultat
+- [ ] Test préfixe wh- → 0 résultat
+
+### Validation Layout
+
+- [ ] padding content: 15px 24px 24px 24px
+- [ ] gap split: 16px
+- [ ] sidebar width: 280px
+
+### Finalisation
+
+- [ ] Build réussi (`npm run build:dev`)
+- [ ] Services partagés NAV2 supprimés
+- [ ] Hooks partagés NAV2 supprimés
+- [ ] Test fonctionnel
+
+================================================================================
+## L) COMMANDES UTILES
+================================================================================
+
+```bash
+# Lister structure d'un NAV2
+find src/pages/{nav1}/{nav2} -type f \( -name "*.tsx" -o -name "*.ts" -o -name "*.css" \) | sort
+
+# Compter fichiers par groupe
+find src/pages/{nav1}/{nav2} -maxdepth 2 -type d -exec sh -c 'echo -n "{}: "; find "{}" -maxdepth 1 -type f | wc -l' \;
+
+# Lister les services (pour identifier les partagés à supprimer)
+find src/pages/{nav1}/{nav2} -name "*.service.ts" | sort
+
+# Lister les hooks (pour identifier les partagés à supprimer)
+find src/pages/{nav1}/{nav2} -name "use*.ts" | sort
+
+# Vérifier imports croisés
+grep -r "from.*tabs/" src/pages/{nav1}/{nav2}/ | grep -v 'from "./'
+
+# Vérifier CSS croisés
+grep -r "import.*\.\..*\.css" src/pages/{nav1}/{nav2}/
+
+# Lister classes CSS utilisées
+grep -roh 'className="[^"]*"' src/pages/{nav1}/{nav2}/ | sort | uniq -c | sort -rn
+
+# Lister traductions
+find public/locales -path "*{nav2}*" -name "*.json" | sort
+```
+
+================================================================================
+## M) RÉCAPITULATIF DES RÈGLES
+================================================================================
+
+### Hiérarchie des partages
+
+```
+✅ AUTORISÉ:
+├── /services/api.ts              ← Globaux app
+├── /components/ui/               ← Design system
+├── /hooks/                       ← Hooks génériques app
+├── var(--ods-*)                  ← Variables CSS ODS
+│
+├── {nav2}.types.ts               ← Types NAV2 (SEUL partage JS)
+├── styles.css                    ← Layout NAV2
+├── Layout/Sidebar/Onboarding.tsx ← Composants layout NAV2
+├── tabs.ts                       ← Barrel exports
+│
+├── {nav3 groupement}/index.ts    ← Exports groupement (LEFT PANEL)
+├── {nav3 groupement}/*Modal.tsx  ← Modales partagées GROUPEMENT
+│
+├── {Nav4}Tab/index.ts            ← Export fonction (RIGHT PANEL)
+├── {Nav4}Tab/{Nav4}Tab.tsx       ← Composant isolé
+├── {Nav4}Tab/{Nav4}Tab.service.ts  ← Service isolé
+├── {Nav4}Tab/{Nav4}Tab.css       ← CSS isolé
+├── {Nav4}Tab/{Nav4}Tab.helpers.ts  ← Helpers isolés
+└── {Nav4}Tab/*Modal.tsx          ← Modales locales
+
+❌ INTERDIT:
+├── {nav2}.service.ts             ← Service partagé NAV2
+├── {nav2}/use*.ts                ← Hooks partagés NAV2
+├── Import tab A → tab B
+├── Import groupe A → groupe B
+├── Service global /services/{nav1}.{nav2}.ts
+├── CSS croisé entre tabs
+└── Classes CSS sans préfixe
+```
+
+### Mantra
+
+> **DÉFACTORISATION = DUPLICATION VOLONTAIRE (JS + CSS)**
+>
+> Si tu hésites entre "factoriser pour éviter la duplication" et "dupliquer pour garantir l'isolation" :
+>
+> **→ TOUJOURS CHOISIR L'ISOLATION**
+>
+> Le coût de la duplication (quelques lignes JS/CSS en plus) est INFINIMENT plus faible
+> que le coût du couplage (régressions en cascade, styles qui cassent, tests impossibles).
+>
+> **"Chaque fonction (NAV4) est une île. Chaque groupement (NAV3) est un archipel.**
+> **Aucun pont entre les îles. Ni en JS, ni en CSS."**
+
+================================================================================
+FIN PROMPT SPLIT v3
+================================================================================

@@ -1,0 +1,97 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.page-instances.svg
+Route:   /public-cloud/compute/instances
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| web-server-01            | GET /cloud/project/{serviceName}/instance → [].name |
+| b2-15                    | GET /cloud/project/{serviceName}/instance → [].flavor |
+| Ubuntu 22.04             | GET /cloud/project/{serviceName}/instance → [].image |
+| GRA11                    | GET /cloud/project/{serviceName}/instance → [].region |
+| 51.89.123.45             | GET /cloud/project/{serviceName}/instance → [].ipAddress |
+| Running                  | GET /cloud/project/{serviceName}/instance → [].status |
+| €25/m                    | GET /cloud/project/{serviceName}/instance → [].monthlyBilling |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. Page header with title and description
+2. Search and filters
+3. Create button
+4. Instances table
+
+# PAGE HEADER
+- Title: "Instances"
+- Description: "Gérez vos machines virtuelles Public Cloud."
+
+# SEARCH AND FILTERS
+| Element          | Type     | Placeholder              |
+|------------------|----------|--------------------------|
+| Search           | Input    | Rechercher une instance  |
+| Region filter    | Dropdown | Toutes régions           |
+| Status filter    | Dropdown | Tous états               |
+
+# CREATE BUTTON
+- Label: "+ Créer instance"
+- Style: Primary (#0050D7)
+
+# TABLE COLUMNS
+| Column     | Content              |
+|------------|----------------------|
+| Nom        | Instance name        |
+| Flavor     | Flavor name          |
+| Image      | OS image             |
+| Région     | Region code          |
+| IP publique| Public IP or "-"     |
+| État       | Status indicator     |
+| Coût       | Monthly cost         |
+| Actions    | Menu button (⋮)      |
+
+# STATUS INDICATORS
+| Status   | Color   | Icon   |
+|----------|---------|--------|
+| Running  | #16A34A | Circle |
+| Stopped  | #6B7280 | Circle |
+| Building | #F59E0B | Circle |
+| Error    | #DC2626 | Circle |
+
+# SAMPLE INSTANCES
+| Name          | Flavor | Image         | Region | IP            | Status   | Cost   |
+|---------------|--------|---------------|--------|---------------|----------|--------|
+| web-server-01 | b2-15  | Ubuntu 22.04  | GRA11  | 51.89.123.45  | Running  | €25/m  |
+| api-backend   | b2-30  | Debian 12     | SBG5   | 51.91.67.89   | Running  | €45/m  |
+| db-primary    | b2-60  | Rocky Linux 9 | GRA11  | 51.89.234.56  | Running  | €85/m  |
+| dev-sandbox   | d2-4   | Ubuntu 22.04  | BHS5   | -             | Stopped  | €8/m   |
+| ml-worker-01  | t1-45  | Ubuntu 22.04  | GRA11  | 51.89.345.67  | Building | €120/m |
+
+# ACTION MENU OPTIONS
+- Start / Stop
+- Restart
+- Rescue mode
+- Console VNC
+- Resize
+- Create snapshot
+- Delete
+
+# INTERACTIONS
+- Type in search → Filter instances
+- Select region dropdown → Filter by region
+- Select status dropdown → Filter by status
+- Click "+ Créer instance" → Open create modal
+- Click instance name → Navigate to instance detail
+- Click ⋮ → Show action menu
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/instance
+POST /cloud/project/{serviceName}/instance
+DELETE /cloud/project/{serviceName}/instance/{instanceId}
+POST /cloud/project/{serviceName}/instance/{instanceId}/start
+POST /cloud/project/{serviceName}/instance/{instanceId}/stop
+POST /cloud/project/{serviceName}/instance/{instanceId}/reboot
+
+================================================================================

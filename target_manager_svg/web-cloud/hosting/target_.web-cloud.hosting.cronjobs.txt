@@ -1,0 +1,82 @@
+# Cahier des Charges : web-cloud/hosting - Cronjobs
+
+## 1. VUE D'ENSEMBLE
+
+**Type:** Page listing
+**Fonction:** Gérer les Tasks planifiées (CRON)
+**Contexte:** Hébergement Web
+
+## 2. DIMENSIONS
+
+- Page: 1440x750px
+- Background: #F9FAFB
+
+## 3. NAVIGATION
+
+### Breadcrumb
+- Web Cloud > Hébergements > hosting123 > Tasks planifiées (CRON)
+
+### Titre section
+- "Tasks planifiées (CRON)" (18px, font-weight: 600)
+
+### Lien guide
+- "Consultez notre guide sur les Tasks planifiées : Configurer une Task CRON ↗"
+
+## 4. ACTIONS
+
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Ajouter une Task CRON | Secondary outline (#0050D7) | Ouvrir modal |
+
+## 5. DATAGRID
+
+### Colonnes
+| Colonne | Contenu |
+|---------|---------|
+| Order | ./www/cron/backup.php |
+| Description | Sauvegarde quotidienne |
+| Fréquence | 0 2 * * * (cron format) |
+| Langage | PHP 8.2 |
+| Statut | Badge (Activé/Désactivé/Suspendu) |
+| E-mail | Admin/Autre/Non |
+| Actions | Menu ⋮ |
+
+### Badges statut
+| Statut | Style |
+|--------|-------|
+| Activé | #DEF7EC, text #03543F |
+| Désactivé | #FEE2E2, text #991B1B |
+| Suspendu | #FEF3C7, text #92400E |
+
+### Menu actions
+- Modifier
+- Supprimer
+
+## 6. APIS & ENDPOINTS
+
+```
+GET /hosting/web/{serviceName}/cron
+POST /hosting/web/{serviceName}/cron
+PUT /hosting/web/{serviceName}/cron/{id}
+DELETE /hosting/web/{serviceName}/cron/{id}
+```
+
+## 7. TRADUCTIONS (i18n)
+
+```json
+{
+  "scheduled_tasks": "Tasks planifiées (CRON)",
+  "add_cron_task": "Ajouter une Task CRON",
+  "command": "Order",
+  "description": "Description",
+  "frequency": "Fréquence",
+  "language": "Langage",
+  "status": "Statut",
+  "email": "E-mail",
+  "enabled": "Activé",
+  "disabled": "Désactivé",
+  "suspended": "Suspendu",
+  "edit": "Modifier",
+  "delete": "Supprimer"
+}
+```

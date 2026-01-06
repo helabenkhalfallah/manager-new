@@ -1,0 +1,50 @@
+# Cahier des Charges : web-cloud/domains - Modal Activer DNSSEC
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Activation DNSSEC
+- **Type** : Modal de confirmation
+- **Objectif** : Activer DNSSEC sur un Domain
+
+## 2. STRUCTURE MODAL
+- Header avec titre + bouton fermer
+- Icône bouclier (succès)
+- Message de confirmation
+- Bandeau explicatif
+- Boutons action
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Modal principale
+- **OdsIcon** : Bouclier 🛡️ (fond vert)
+- **OdsText** : Message confirmation
+- **OdsMessage** : Info DNSSEC
+- **OdsButton** : Annuler, Activer
+
+## 4. ICÔNE CENTRALE
+| Propriété | Valeur |
+|-----------|--------|
+| Icône | 🛡️ Bouclier |
+| Fond | Vert clair (#DEF7EC) |
+| Taille | Grande (cercle 80px) |
+
+## 5. MESSAGE CONFIRMATION
+| Élément | Texte |
+|---------|-------|
+| Question | Souhaitez-vous activer DNSSEC pour le Domain |
+| Domain | {nom-Domain} (bold) |
+| Ponctuation | ? |
+
+## 6. BANDEAU INFO
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Info (gris) |
+| Texte | DNSSEC protège votre Domain contre les attaques de type cache poisoning et man-in-the-middle |
+
+## 7. BOUTONS
+| Bouton | Style | Position |
+|--------|-------|----------|
+| Annuler | Outline | Gauche |
+| Activer | Primary | Droite |
+
+## 8. APIS & ENDPOINTS
+- POST /domain/{serviceName}/dnssec - Activer DNSSEC
+

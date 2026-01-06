@@ -1,0 +1,77 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File:    target_.bare-metal.vps.modal-backup-storage-add.svg
+Route:   /bare-metal/vps/{serviceName}/backup-storage (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example              | API Source                                    |
+|--------------------------|-----------------------------------------------|
+| 192.168.1.0/24           | Available IP blocks from server configuration |
+| 10.0.0.0/8               | Additional available subnets                  |
+
+================================================================================
+
+# MODAL STRUCTURE
+
+1. Header: "Add Access"
+2. Close button (×)
+3. Body:
+   - Description text
+   - IP Block multi-select list
+   - Info text for selection
+   - Authorization checkboxes (CIFS, FTP, NFS)
+5. Footer: Cancel + Confirm buttons
+
+# FORM FIELDS
+
+| Field          | Type        | Description                     |
+|----------------|-------------|---------------------------------|
+| IP Block       | Multi-select| List of available IP blocks     |
+| CIFS           | Checkbox    | Enable CIFS access              |
+| FTP            | Checkbox    | Enable FTP access               |
+| NFS            | Checkbox    | Enable NFS access               |
+
+# IP BLOCK SELECTION
+
+- Multi-select list with visual selection
+- Selected items have blue background
+- Unselected items have transparent background
+- Multiple blocks can be selected at once
+
+# AUTHORIZATION CHECKBOXES
+
+| Protocol | Default | Description                |
+|----------|---------|----------------------------|
+| CIFS     | Checked | Windows file sharing       |
+| FTP      | Checked | Standard FTP access        |
+| NFS      | Unchecked | Linux NFS mounting       |
+
+# INTERACTIONS
+
+- Click × → Close modal
+- Click IP block → Toggle selection
+- Check/uncheck protocol → Enable/disable access method
+- Click Cancel → Close without saving
+- Click Confirm → Create access rule
+
+# VALIDATION
+
+- At least one IP block must be selected
+- At least one protocol must be enabled
+- Duplicate access rules are prevented
+
+# API ENDPOINTS
+
+POST /dedicated/server/{serviceName}/backupFtp/access
+  → Create new access rule
+  Body: {
+    "ipBlock": "192.168.1.0/24",
+    "cifs": true,
+    "ftp": true,
+    "nfs": false
+  }
+
+================================================================================

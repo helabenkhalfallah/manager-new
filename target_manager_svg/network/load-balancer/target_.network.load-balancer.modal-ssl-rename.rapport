@@ -1,0 +1,46 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.network.load-balancer.modal-ssl-rename.svg
+Date: 2026-01-04
+================================================================================
+
+## ANALYSE CONFORMITE
+
+### Dimensions Canvas
+| Critere | Attendu | Trouve | Statut |
+|---------|---------|--------|--------|
+| viewBox | 0 0 1440 900 | 0 0 500 250 | N/A (Modal) |
+| width | 1440 | 500 | N/A (Modal) |
+| height | 900 | 250 | N/A (Modal) |
+
+## NOTE
+Ce SVG est une MODAL (fenetre modale).
+Les modales ne suivent pas le layout standard de page.
+Elles sont affichees en superposition sur une page existante.
+
+### Structure Modal
+| Element | Trouve | Statut |
+|---------|--------|--------|
+| Overlay fond | rgba(0,0,0,0.5) | OK |
+| Container modal | 450x200px | OK |
+| Header modal | #000E9C | OK |
+| Bouton fermer | × | OK |
+| Input field | Nom d'affichage | OK |
+| Footer avec boutons | Annuler / Confirmer | OK |
+
+### Contenu
+- Titre: "Renommer le certificat SSL"
+- Champ: Nom d'affichage
+- Valeur exemple: mon-certificat-ssl
+
+## RESUME
+- Type: Modal
+- Conformite Modal: OK
+- Les modales n'ont pas besoin du layout NAV1/NAV2/LEFT/RIGHT
+
+## CORRECTIONS REQUISES
+Aucune correction majeure requise.
+Modal correctement structuree.
+
+================================================================================

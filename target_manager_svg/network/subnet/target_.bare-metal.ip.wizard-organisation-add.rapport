@@ -1,0 +1,87 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.ip.wizard-organisation-add.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+CONFORMITY STATUS: CONFORME (MODAL/WIZARD)
+
+================================================================================
+STRUCTURAL ANALYSIS
+================================================================================
+
+1. VIEWBOX & DIMENSIONS
+   Expected: Modal - variable size acceptable
+   Found:    viewBox="0 0 700 700" width="700" height="700"
+   Status:   OK - Wizard modal dimensions acceptable
+
+2. MODAL STRUCTURE
+   - Overlay: Present (rgba(0,0,0,0.5))
+   - Container: 600x660 at position (50, 20)
+   - Header: #EFF6FF background with title
+   - Close button: Present (x symbol)
+   - Stepper: 2-step wizard indicator
+   - Form content: Organisation fields
+   - Footer: Annuler/Suivant buttons
+   Status:   OK - Standard wizard structure
+
+3. WIZARD STEPPER
+   - Step 1: Informations (active - #0050D7 filled)
+   - Step 2: Confirmation (inactive - white with border)
+   - Connecting line between steps
+   Status:   OK - Proper stepper UI
+
+4. INFO MESSAGE
+   - Background: #EFF6FF
+   - Text: #1E40AF
+   - Message about WHOIS registration
+   Status:   OK - Informational banner
+
+5. FORM FIELDS
+   - Type (select dropdown)
+   - Prenom / Nom (two columns)
+   - Pays / Email (two columns)
+   - Adresse (full width)
+   - Ville / Code postal (two columns)
+   - Telephone
+   All with proper labels marked with *
+   Status:   OK - Comprehensive form layout
+
+6. TYPOGRAPHY
+   - Font family: system-ui (should be Source Sans Pro)
+   - Labels: 12px, font-weight 500
+   - Input text: 13px
+   - Placeholder: #9CA3AF
+   Status:   MINOR - Font family differs from standard
+
+7. COLORS
+   - Primary: #0050D7
+   - Info background: #EFF6FF
+   - Info text: #1E40AF
+   - Input border: #E5E7EB
+   - Text dark: #1F2937
+   Status:   OK - Follows color tokens
+
+8. BUTTON STYLING
+   - Annuler: White background, #E5E7EB stroke
+   - Suivant: #0050D7 background, white text
+   Status:   OK - Standard button styles
+
+================================================================================
+ISSUES SUMMARY
+================================================================================
+
+Minor Issues:
+- Font family uses system-ui instead of Source Sans Pro
+
+No critical structural issues found.
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+This wizard modal SVG is CONFORME to design specifications.
+Minor recommendation: Update font-family to 'Source Sans Pro'
+
+================================================================================

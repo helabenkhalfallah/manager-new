@@ -1,0 +1,197 @@
+{
+  "title": "My account",
+  "description": "Manage your personal information and settings.",
+  "loading": "Loading...",
+  "tabs": {
+    "identity": "Identity",
+    "security": "Security",
+    "emails": "Emails",
+    "preferences": "Preferences"
+  },
+  "identity": {
+    "title": "Personal information",
+    "fields": {
+      "firstname": "First name",
+      "lastname": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "zip": "Zip code",
+      "country": "Country",
+      "language": "Language"
+    }
+  },
+  "security": {
+    "title": "Security",
+    "password": "Password",
+    "twoFactor": "Two-factor authentication",
+    "sessions": "Active sessions"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit"
+  },
+  "errors": {
+    "loadFailed": "Loading error",
+    "saveFailed": "Save error"
+  },
+  "accept": "Accept",
+  "refuse": "Refuse",
+  "sessions": {
+    "active": {
+      "title": "Active sessions",
+      "empty": "No active sessions"
+    },
+    "history": {
+      "title": "Session history",
+      "empty": "No history"
+    },
+    "current": "Current session",
+    "revoke": "Revoke",
+    "revokeAll": "Revoke all",
+    "date": "Date",
+    "ip": "IP address",
+    "browser": "Browser",
+    "location": "Location",
+    "action": "Action",
+    "status": "Status"
+  },
+  "address": {
+    "title": "Address",
+    "street": "Street",
+    "city": "City",
+    "zip": "Zip code",
+    "country": "Country",
+    "phone": "Phone"
+  },
+  "backup": {
+    "title": "Backup codes",
+    "info": "These codes allow you to sign in if you lose access to your 2FA device.",
+    "remaining": "{{count}} codes remaining",
+    "regenerate": "Regenerate codes",
+    "download": "Download"
+  },
+  "account": {
+    "delete": {
+      "title": "Delete account",
+      "warning": "This action is irreversible.",
+      "confirmRequest": "Confirm request",
+      "requestPending": "Request pending",
+      "scheduledFor": "Scheduled deletion on",
+      "cancelRequest": "Cancel request",
+      "blockers": "Blockers",
+      "pendingItems": "Pending items",
+      "pendingServices": "Active services",
+      "pendingOrders": "Pending orders",
+      "pendingInvoices": "Unpaid invoices",
+      "requestDeletion": "Request deletion"
+    },
+    "iam": {
+      "title": "Access Management (IAM)",
+      "settings": "Settings",
+      "identities": "Identities",
+      "identitiesDesc": "Manage users and groups",
+      "policies": "Policies",
+      "policiesDesc": "Manage access policies",
+      "resourceGroups": "Resource groups",
+      "resourceGroupsDesc": "Organize your resources",
+      "goToIam": "Go to IAM"
+    }
+  },
+  "comm": {
+    "emails": {
+      "title": "Received emails",
+      "empty": "No emails"
+    },
+    "prefs": {
+      "title": "Communication preferences",
+      "commercial": "Commercial offers",
+      "commercialDesc": "Receive our offers and promotions",
+      "newsletter": "Newsletter",
+      "newsletterDesc": "OVHcloud news and tips",
+      "technical": "Technical notifications",
+      "technicalDesc": "Alerts and maintenance"
+    }
+  },
+  "gdpr": {
+    "title": "GDPR",
+    "export": {
+      "title": "Data export",
+      "desc": "Download a copy of your personal data.",
+      "btn": "Export my data"
+    },
+    "delete": {
+      "title": "Data deletion",
+      "desc": "Request deletion of your personal data.",
+      "btn": "Request deletion"
+    },
+    "history": "Request history"
+  },
+  "idcard": {
+    "title": "ID card",
+    "status": "Status",
+    "expires": "Expires on",
+    "upload": "Upload an ID card"
+  },
+  "ip": {
+    "title": "IP restrictions",
+    "desc": "Limit access to your account by IP address.",
+    "address": "IP address",
+    "rule": "Rule",
+    "accept": "Allow",
+    "deny": "Deny",
+    "add": "Add a restriction"
+  },
+  "password": {
+    "title": "Password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm password",
+    "rules": "Password must be at least 8 characters.",
+    "change": "Change password",
+    "mismatch": "Passwords do not match",
+    "error": "Error changing password"
+  },
+  "proofs": {
+    "title": "Proofs",
+    "empty": "No proofs",
+    "upload": "Upload a proof"
+  },
+  "contacts": {
+    "received": {
+      "title": "Received requests",
+      "empty": "No received requests"
+    },
+    "sent": {
+      "title": "Sent requests",
+      "empty": "No sent requests"
+    },
+    "services": {
+      "title": "Contacts by service",
+      "empty": "No services"
+    },
+    "service": "Service",
+    "admin": "Administrator",
+    "tech": "Technical",
+    "billing": "Billing"
+  },
+  "ssh": {
+    "title": "SSH Keys",
+    "name": "Key name",
+    "key": "Public key",
+    "add": "Add SSH key"
+  },
+  "2fa": {
+    "title": "Two-factor authentication",
+    "status": "Status",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "setup": "Set up 2FA",
+    "scan": "Scan this QR code with your authenticator app",
+    "code": "Verification code",
+    "enable": "Enable 2FA",
+    "disable": "Disable 2FA"
+  }
+}

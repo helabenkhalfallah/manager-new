@@ -1,0 +1,223 @@
+/* ============================================================
+   OFFICE - Create Tenant Modal Styles
+   ============================================================ */
+
+.office-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.office-modal-container {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.office-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.office-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.office-modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+.office-modal-close:hover {
+  color: #111827;
+}
+
+.office-modal-body {
+  padding: 20px;
+}
+
+.office-modal-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #dc2626;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.office-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #dc2626;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.office-form-group {
+  margin-bottom: 16px;
+}
+
+.office-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.office-form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.office-form-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #111827;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.office-form-input:focus {
+  outline: none;
+  border-color: #d83b01;
+  box-shadow: 0 0 0 3px rgba(216, 59, 1, 0.1);
+}
+
+.office-form-input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.office-form-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 6px 0 0 0;
+}
+
+.office-plan-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.office-plan-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.office-plan-btn:hover {
+  border-color: #d83b01;
+  background: #fffbf8;
+}
+
+.office-plan-btn.selected {
+  border-color: #d83b01;
+  background: #fff4ed;
+}
+
+.office-plan-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.office-plan-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.office-plan-desc {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.office-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.office-btn-cancel {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.office-btn-cancel:hover {
+  background: #f3f4f6;
+}
+
+.office-btn-cancel:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.office-btn-confirm {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: #d83b01;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.office-btn-confirm:hover {
+  background: #c23401;
+}
+
+.office-btn-confirm:disabled {
+  background: #e5a88a;
+  cursor: not-allowed;
+}

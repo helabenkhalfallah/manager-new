@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.wizard-upgrade-plesk.svg
+Route: /bare-metal/licenses/plesk/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# Plesk license upgrade page with left panel service list.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Bare Metal Cloud active)
+2. NAV2 - Sub-header (Licenses active)
+3. Left Panel:
+   - Search field
+   - Service list with selected item
+4. Right Panel:
+   - Page title
+   - Current license info
+   - Upgrade form
+   - Price summary
+   - Action buttons
+
+# CURRENT LICENSE INFO
+- Gray box showing current plan
+- Edition name and domain count
+
+# UPGRADE FORM
+- Version dropdown (Plesk editions)
+- Number of domains dropdown
+- Language pack dropdown (No change option)
+- Antivirus dropdown (No change option)
+- Power Pack checkbox
+
+# PRICE SUMMARY
+- Gray box with new monthly rate
+- Price difference from current offer
+
+# ACTIONS
+- Upgrade button (primary)
+- Cancel button (outline)
+
+# PLESK UPGRADE OPTIONS
+- Version: Web Admin → Web Pro → Web Host
+- Domains: 10, 30, 100, Unlimited
+- Language pack: None, Unlimited
+- Antivirus: None, Kaspersky, Dr.Web
+- Power Pack: Enable/disable
+
+# API ENDPOINTS
+GET /license/plesk/{serviceName} - Get current license
+GET /license/plesk/{serviceName}/upgrade - Get upgrade options
+POST /license/plesk/{serviceName}/upgrade - Apply upgrade
+GET /order/cart/{cartId}/plesk/options - Get pricing
+
+================================================================================

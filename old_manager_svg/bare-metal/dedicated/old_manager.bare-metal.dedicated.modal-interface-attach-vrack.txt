@@ -1,0 +1,52 @@
+# Cahier des Charges : bare-metal/dedicated - Modal AtTaskr Interface vRack
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de configuration avec sélecteur
+- **Contexte** : Gestion Network serveur dédié
+- **Objectif** : Connecter une interface Network à un vRack (Network privé)
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 450px |
+| Modal hauteur | 260px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsSelect** : Sélection du vRack
+- **OdsText** : Labels et aide
+- **OdsButton** : Annuler, AtTaskr
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "AtTaskr au Network privé" |
+| Fond | Bleu clair (#EFF6FF) |
+| Couleur texte | Bleu (#1E40AF) |
+| Bouton fermer | × |
+
+## 5. CONTENU
+
+### Sélecteur vRack
+| Propriété | Valeur |
+|-----------|--------|
+| Label | "Sélectionner un vRack" |
+| Type | OdsSelect (dropdown) |
+| Exemple | pn-123456 |
+
+### Texte d'aide
+| Ligne | Contenu |
+|-------|---------|
+| 1 | "L'interface Network sera connectée au vRack sélectionné." |
+| 2 | "Vous pourrez ensuite configurer le VLAN si nécessaire." |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary (bordure grise) | Ferme modal |
+| AtTaskr | Primary (bleu #0050D7) | Connecte au vRack |
+
+## 7. APIS & ENDPOINTS
+- GET /vrack - Liste des vRacks du compte
+- POST /vrack/{serviceName}/dedicatedServerInterface - AtTaskr interface
+

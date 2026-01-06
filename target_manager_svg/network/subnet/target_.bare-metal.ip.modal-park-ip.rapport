@@ -1,0 +1,38 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.bare-metal.ip.modal-park-ip.svg
+Date: 2026-01-04
+================================================================================
+
+TYPE: MODAL (not full-page layout)
+
+CONFORMITY CHECK:
+================================================================================
+
+| Criteria                  | Expected        | Actual          | Status  |
+|---------------------------|-----------------|-----------------|---------|
+| viewBox                   | 0 0 1440 900    | 0 0 550 320     | MODAL   |
+| Type                      | Full page       | Modal dialog    | OK      |
+
+MODAL ANALYSIS:
+- Modal dimensions: 550x320px
+- Modal container: 450x260px
+- Header: Blue #EFF6FF (info style)
+- Close button: Present (x)
+- Content: Park IP confirmation with IP and service info
+- Info banner: Present (blue #EFF6FF)
+- Action buttons: Cancel + Parker (primary)
+
+DESIGN NOTES:
+- Uses system-ui font instead of Source Sans Pro
+- Header uses info blue instead of OVH blue #000E9C
+- Good use of info banner for reassurance message
+
+VERDICT: CONFORME (Modal type)
+- This is a modal dialog for parking an IP
+- Functional modal design with proper layout
+- Minor: Should use Source Sans Pro font
+- Minor: Header could use OVH blue for consistency
+
+================================================================================

@@ -1,0 +1,77 @@
+{
+  "title": "Carrier SIP",
+  "description": "Manage your SIP trunks and endpoints.",
+  "serviceUnit": "service(s)",
+  "noResults": "No service found",
+  "calls": "call(s)",
+  "error": {
+    "title": "Error",
+    "loading": "Error loading service"
+  },
+  "empty": {
+    "title": "Select a service",
+    "description": "Choose a Carrier SIP service from the list."
+  },
+  "tabs": {
+    "general": "Information",
+    "endpoints": "Endpoints",
+    "cdr": "Call history",
+    "routing": "Routing",
+    "settings": "Settings"
+  },
+  "general": {
+    "title": "General information",
+    "status": "Status",
+    "billingAccount": "Billing account",
+    "noDescription": "No description",
+    "fields": {
+      "serviceName": "Service name",
+      "description": "Description",
+      "maxCalls": "Max calls",
+      "currentUsage": "Current usage"
+    },
+    "sipConfig": {
+      "title": "SIP Configuration",
+      "server": "Server",
+      "port": "Port",
+      "transport": "Transport"
+    }
+  },
+  "endpoints": {
+    "title": "SIP Endpoints",
+    "description": "Manage your SIP endpoints.",
+    "add": "Add endpoint",
+    "ip": "IP",
+    "port": "Port",
+    "protocol": "Protocol",
+    "priority": "Priority",
+    "weight": "Weight",
+    "empty": "No endpoint",
+    "columns": {
+      "ip": "IP",
+      "priority": "Priority",
+      "weight": "Weight",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "cdr": {
+    "title": "Call history (CDR)",
+    "description": "View call history.",
+    "date": "Date",
+    "from": "From",
+    "to": "To",
+    "caller": "Caller",
+    "callee": "Callee",
+    "duration": "Duration",
+    "empty": "No call",
+    "status": "Status",
+    "columns": {
+      "caller": "Caller",
+      "callee": "Callee",
+      "date": "Date",
+      "duration": "Duration",
+      "status": "Status"
+    }
+  }
+}

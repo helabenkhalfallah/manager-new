@@ -1,0 +1,38 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.private-cloud.vmware.users-vsphere.svg
+Type: Component (Datagrid) - 1300x550
+Date: 2026-01-04
+================================================================================
+
+VERDICT: CONFORME
+
+================================================================================
+ANALYSE STRUCTURE
+================================================================================
+
+[OK] Type: Composant datagrid autonome
+[OK] Dimensions: 1300x550
+[OK] Design system colors: Correct
+
+================================================================================
+DETAILS
+================================================================================
+
+- Toolbar:
+  - Bouton "+ Ajouter un Utilisateur"
+  - Bouton "+ Creer role IAM"
+  - Bouton refresh
+- Datagrid utilisateurs:
+  - Colonnes: Nom, Email, Token validator, IP, IP Failover, NSX, Chiffrement, Etat, Actions
+  - 3 lignes: admin, operator1, Admins (groupe SAML)
+  - Badges statut "Actif" (vert)
+- Menu action ouvert:
+  - Modifier
+  - Voir/modifier droits par DC
+  - Changer le mot de passe
+  - Supprimer l'Utilisateur (rouge)
+- Pagination: "1 - 3 sur 3"
+
+================================================================================

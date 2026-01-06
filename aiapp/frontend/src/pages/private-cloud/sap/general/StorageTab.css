@@ -1,0 +1,7 @@
+/* ============================================================
+   PRIVATE-CLOUD SAP GENERAL STORAGETAB - Tab styles
+   ============================================================ */
+
+.storage-tab { padding: 0; }
+.storage-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
+.storage-tab .info-text { color: #666; }

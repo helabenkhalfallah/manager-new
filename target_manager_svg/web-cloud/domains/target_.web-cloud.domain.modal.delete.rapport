@@ -1,0 +1,48 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domain.modal.delete.svg
+Date: 2026-01-05
+================================================================================
+
+1. DIMENSIONS CANVAS
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE NAV1 (Header OVH)
+   [N/A] Modal - NAV1 non requis (overlay sur page existante)
+
+3. STRUCTURE NAV2 (Sous-header)
+   [N/A] Modal - NAV2 non requis (overlay sur page existante)
+
+4. STRUCTURE CONTENT
+   [N/A] Modal - Structure LEFT/RIGHT PANEL non applicable
+
+5. STRUCTURE MODAL
+   [OK] Modal centre sur la page avec overlay
+   [OK] Largeur modal: 500px - Conforme (modal confirmation)
+   [OK] Hauteur modal: 340px - Conforme
+   [OK] Pas de header classique - icone warning a la place
+   [OK] Footer modal avec boutons Annuler/Resilier definitivement
+   [OK] Contenu: confirmation resiliation
+
+6. ELEMENTS VISUELS
+   [OK] Overlay fond: rgba(0,0,0,0.4)
+   [OK] Modal shadow: drop-shadow
+   [OK] Border radius: 8px
+   [OK] Icone warning (cercle rouge avec !)
+   [OK] Titre "Resilier exemple.com ?"
+   [OK] Message d'avertissement irreversible
+   [OK] Champ confirmation (saisir nom domaine)
+   [OK] Bouton danger rouge
+
+7. COULEURS
+   [OK] bg-main: #F6F6F9
+   [OK] bg-white: #FFFFFF
+   [OK] bg-error: #FEE2E2
+   [OK] btn-danger: #DC2626
+   [OK] text-error: #DC2626
+
+================================================================================
+VERDICT: CONFORME (Modal Confirmation Danger)
+================================================================================

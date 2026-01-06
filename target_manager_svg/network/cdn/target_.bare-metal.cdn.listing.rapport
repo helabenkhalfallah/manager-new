@@ -1,0 +1,50 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.listing.svg
+Date: 2026-01-04
+================================================================================
+
+## CONFORMITY CHECK
+
+| Criteria                  | Expected        | Actual          | Status |
+|---------------------------|-----------------|-----------------|--------|
+| viewBox                   | 0 0 1440 900    | 0 0 1200 550    | FAIL   |
+| Canvas width              | 1440            | 1200            | FAIL   |
+| Canvas height             | 900             | 550             | FAIL   |
+| NAV1 height               | 50px            | 60px            | FAIL   |
+| NAV1 y position           | 0               | 0               | OK     |
+| NAV1 background           | #000E9C         | #000E9C         | OK     |
+| NAV2 y position           | 50              | N/A             | FAIL   |
+| NAV2 height               | 40px            | N/A             | FAIL   |
+| Content y position        | 105             | 80              | FAIL   |
+| LEFT PANEL x              | 24              | N/A             | FAIL   |
+| LEFT PANEL width          | 280px           | N/A             | FAIL   |
+| RIGHT PANEL x             | 320             | 80              | FAIL   |
+| RIGHT PANEL width         | 1096px          | 1040px          | FAIL   |
+
+## ISSUES FOUND
+
+1. CRITICAL: Canvas is 1200x550 instead of 1440x900
+2. CRITICAL: NAV1 height is 60px instead of 50px
+3. CRITICAL: Missing NAV2 layer
+4. CRITICAL: Missing LEFT PANEL structure
+5. CRITICAL: Content starts at y=80 instead of y=105
+
+## STRUCTURE ANALYSIS
+
+Current structure:
+- Header (60px) with OVH branding
+- Page title "CDN Dedie" at y=110
+- Search bar at y=135
+- Datagrid at y=195 with CDN listing
+
+Expected structure:
+- NAV1 (50px) header at y=0
+- NAV2 (40px) sub-header at y=50
+- LEFT PANEL (280px) at x=24, y=105
+- RIGHT PANEL (1096px) at x=320, y=105
+
+## RECOMMENDATION
+
+REDESIGN REQUIRED - Add full page structure with LEFT PANEL.

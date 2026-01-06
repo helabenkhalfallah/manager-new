@@ -1,0 +1,65 @@
+{
+  "title": "Keys",
+  "description": "Manage your KMS encryption keys",
+  "loading": "Loading...",
+  "error": "Error loading",
+  "create": "Create key",
+  "confirmDeactivate": "Do you really want to deactivate this key?",
+  "deactivate": "Deactivate",
+  "empty": {
+    "title": "No keys",
+    "description": "Create your first encryption key"
+  },
+  "columns": {
+    "name": "Name",
+    "type": "Type",
+    "algorithm": "Algorithm",
+    "state": "State",
+    "created": "Creation date",
+    "actions": "Actions"
+  },
+  "field": {
+    "id": "ID",
+    "name": "Name",
+    "type": "Type",
+    "state": "State",
+    "algorithm": "Algorithm",
+    "size": "Size",
+    "createdAt": "Creation date",
+    "expiresAt": "Expiration date",
+    "operations": "Allowed operations"
+  },
+  "type": {
+    "symmetric": "Symmetric",
+    "asymmetric": "Asymmetric",
+    "rsa": "RSA",
+    "ec": "Elliptic curve"
+  },
+  "state": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "compromised": "Compromised",
+    "deactivated": "Deactivated",
+    "destroyed": "Destroyed"
+  },
+  "operation": {
+    "encrypt": "Encrypt",
+    "decrypt": "Decrypt",
+    "sign": "Sign",
+    "verify": "Verify",
+    "wrap": "Wrap",
+    "unwrap": "Unwrap"
+  },
+  "action": {
+    "add": "Create key",
+    "edit": "Edit",
+    "delete": "Delete",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "rotate": "Rotate"
+  },
+  "confirm": {
+    "delete": "Do you really want to delete this key? This action is irreversible.",
+    "deactivate": "Do you really want to deactivate this key?"
+  }
+}

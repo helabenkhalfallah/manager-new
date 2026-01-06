@@ -1,0 +1,42 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-contact-change.svg
+Route:   /general/account/profile/contacts/services/change (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| ns12345.ip-...        | Service name from context       |
+| ab12345-ovh           | GET /me/contact → contacts[]    |
+| cd67890-ovh           | GET /me/contact → contacts[]    |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x500)
+   - Header: Edit contacts
+   - Service name display
+   - Form fields:
+     - Administrator contact (dropdown)
+     - Technical contact (dropdown, active)
+     - Billing contact (dropdown)
+   - Info box: Email notification reminder
+   - Buttons: Cancel / Save
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Contact dropdowns → Select from contacts list
+- Save → POST /service/{serviceId}/changeContact
+
+API ENDPOINTS
+- GET /me/contact - Get available contacts
+- POST /service/{serviceId}/changeContact - Request contact change
+
+================================================================================

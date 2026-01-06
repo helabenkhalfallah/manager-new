@@ -1,0 +1,74 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.modal.agent-add.svg
+Modal:   Ajout d'un agent à une file d'attente
+Context: Page Number - Configuration - Agents
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| Lines dropdown       | GET /telephony/{ba}/line → liste              |
+| Priorité par défaut   | Prochaine priorité disponible                 |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre + bouton close
+2. CONTENT
+   - Sélecteur type d'agent (2 cards)
+   - Dropdown sélection line (si interne)
+   - Champ number (si externe)
+   - Champ nom agent
+   - Champ priorité (spinner)
+   - Options (checkboxes)
+3. FOOTER - Boutons Add / Cancel
+
+# DIMENSIONS
+- Width: 550px
+- Height: 480px
+- Padding: 24px
+
+# TYPES D'AGENT
+| Type | Description |
+|------|-------------|
+| Line interne | Line SIP appartenant au groupe |
+| Number externe | N'importe quel number de phone |
+
+# PRIORITÉ
+- 1 = plus haute priorité
+- Callé en premier si stratégie séquentielle
+- Les agents de même priorité sont callés selon la stratégie
+
+# OPTIONS
+| Option | Description |
+|--------|-------------|
+| Active immédiatement | L'agent reçoit les calls dès l'ajout |
+| Débordement uniquement | N'est callé qu'en cas de timeout |
+
+# INTERACTIONS
+- Clic ✕ → Close modal
+- Clic type agent → Change le champ line/number
+- Dropdown line → Sélectionner line interne
+- Spinner priorité → Incrémenter/décrémenter
+- Checkbox → Activer/désactiver option
+- Clic "Add" → POST API + close
+
+# API ENDPOINTS
+GET /telephony/{ba}/line                   → Liste lines disponibles
+POST /telephony/{ba}/number/{sn}/easyHunting/hunting/agent → Add agent
+
+# PAYLOAD ATTENDU
+```json
+{
+  "agentNumber": "0033912345678",
+  "agentName": "Jean Dupont",
+  "priority": 1,
+  "enabled": true,
+  "overflowOnly": false
+}
+```
+
+================================================================================

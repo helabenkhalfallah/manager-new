@@ -1,0 +1,43 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.modal-order.svg
+Route: /license/order (full page order form)
+Version: v1 (2026-01-04)
+================================================================================
+
+# Full page license order form (not a modal).
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content with:
+   - Title "Order a License"
+   - Back link
+   - Step 1: IP selection
+   - Step 2: License options
+   - Price summary card
+   - Generate order button
+
+# FORM STEPS
+
+## Step 1: Choose IP and license type
+- IP Block dropdown (user's IP blocks)
+- IP input (specific IP address)
+
+## Step 2: Choose options
+- License Type dropdown (Plesk, cPanel, etc.)
+- Version dropdown (edition/tier)
+
+# PRICE SUMMARY
+- Blue info card on right side
+- Shows selected license name
+- Shows monthly price (excl. VAT)
+
+# API ENDPOINTS
+GET /ip - List user's IP blocks
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license - Add license to cart
+POST /order/cart/{cartId}/checkout - Generate order
+
+================================================================================

@@ -1,0 +1,70 @@
+# Cahier des Charges : public-cloud/instances - Onboarding
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Page empty state / onboarding instances
+- **Contexte** : Public Cloud Instances
+- **Objectif** : Guider l'User pour créer sa première instance
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Page largeur | 1200px |
+| Page hauteur | 790px |
+| Background | white |
+
+## 3. COMPOSANTS UI
+- **OdsText** : Titres et descriptions
+- **OdsButton** : CTA création
+- **OdsCard** : Cartes tutoriels
+
+## 4. ILLUSTRATION
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Placeholder illustration cloud |
+| Fond | #E8F0FE |
+| Position | Centré |
+
+## 5. TITRE PRINCIPAL
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "Vous n'avez pas encore créé d'instance." |
+| Taille | 28px bold |
+
+## 6. DESCRIPTION
+| Ligne | Texte |
+|-------|-------|
+| 1 | "Déployez des instances parmi une large gamme de modèles" |
+| 2 | "et profitez de la flexibilité du cloud pour croître selon vos besoins." |
+
+### Description détaillée
+| Contenu |
+|---------|
+| Gamme Sandbox (ressources partagées) |
+| Gamme Guaranteed Resources (performances constantes) |
+| Gamme GPU (calculs parallélisés) |
+| Gamme IOPS (bases de données, big data) |
+
+## 7. BOUTON CTA
+| Propriété | Valeur |
+|-----------|--------|
+| Texte | "Créer une instance" |
+| Style | Primary #0050D7 |
+| Largeur | 200px |
+| Hauteur | 44px |
+
+## 8. SECTION TUTORIELS
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "Tutoriel" |
+
+### Cartes tutoriels
+| Carte | Titre | Description |
+|-------|-------|-------------|
+| 1 | Créer une instance depuis l'espace client | Comment créer une instance sur Public Cloud |
+| 2 | Sauvegarder une instance | Comment sauvegarder une instance en quelques clics |
+| 3 | Lancer un script lors de la création | Introduction aux instances et notions cloud |
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/instance - Liste instances (vide)
+
+

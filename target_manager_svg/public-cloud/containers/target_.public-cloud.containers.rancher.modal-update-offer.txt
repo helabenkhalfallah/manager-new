@@ -1,0 +1,81 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.containers.rancher.modal-update-offer.svg
+Route:   /public-cloud/containers/rancher/{rancherId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| Standard                 | Available offer tier                          |
+| OVHcloud Edition         | Available offer tier                          |
+| Current offer selection  | GET /cloud/project/{serviceName}/rancher/{id} → plan |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 700px, Height: 460px
+- Border radius: 12px
+- Drop shadow
+
+# MODAL HEADER
+- Title: "Edit l'offre"
+- Close button (×) top right
+- Separator line below
+
+# DESCRIPTION
+- Text: "Sélectionnez l'offre de votre service Rancher."
+
+# OFFER CARDS (Radio selection)
+
+## Standard Card
+- Title: "Standard"
+- Description: "Offre d'entrée de gamme"
+- Feature: "Jusqu'à 15 clusters downstream"
+- Price: "Gratuit"
+- State: unselected (gray border)
+
+## OVHcloud Edition Card (Selected)
+- Title: "OVHcloud Edition"
+- Description: "Pour les environnements de production"
+- Features: "Clusters illimités, SLA 99.9%"
+- Price: "0,05 €/vCPU/heure"
+- State: selected (blue border, light blue background)
+
+# OFFER CARD STATES
+- Default: gray border (#E5E7EB), white background
+- Selected: blue border (#0050D7), blue background (#E8F0FE)
+
+# RADIO BUTTON STATES
+- Unchecked: white with gray border (#D1D5DB)
+- Checked: blue (#0050D7) with white inner circle
+
+# INFO TEXT
+- Text: "Le changement d'offre sera effectif immédiatement."
+- Position: below offer cards
+
+# FOOTER
+- Separator line above buttons
+
+# BUTTONS
+| Button  | Type      | Position |
+|---------|-----------|----------|
+| Cancel  | Secondary | Left     |
+| Confirm | Primary   | Right    |
+
+# INTERACTIONS
+- Click × → Close modal
+- Click offer card → Select offer
+- Click "Cancel" → Close without changes
+- Click "Confirm" → Update to selected offer
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/rancher/{rancherId}
+GET /cloud/project/{serviceName}/capabilities/rancher/plan
+PUT /cloud/project/{serviceName}/rancher/{rancherId}
+
+================================================================================

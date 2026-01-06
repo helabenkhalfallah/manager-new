@@ -1,0 +1,51 @@
+{
+  "title": "Snapshots",
+  "description": "Manage snapshots of your partitions.",
+  "loading": "Loading snapshots...",
+  "empty": "No snapshots",
+  "create": "Create a snapshot",
+  "columns": {
+    "name": "Name",
+    "partition": "Partition",
+    "createdAt": "Creation date",
+    "date": "Date",
+    "type": "Type",
+    "actions": "Actions"
+  },
+  "types": {
+    "manual": "Manual",
+    "automatic": "Automatic"
+  },
+  "actions": {
+    "restore": "Restore",
+    "delete": "Delete"
+  },
+  "scheduling": {
+    "title": "Scheduling",
+    "enabled": "Automatic snapshots",
+    "frequency": "Frequency",
+    "retention": "Retention"
+  },
+  "frequency": {
+    "hourly": "Hourly",
+    "daily": "Daily",
+    "weekly": "Weekly"
+  },
+  "modal": {
+    "create": {
+      "title": "Create a snapshot",
+      "name": "Snapshot name",
+      "partition": "Partition",
+      "submit": "Create"
+    },
+    "delete": {
+      "title": "Delete snapshot",
+      "confirm": "Do you really want to delete this snapshot?"
+    },
+    "restore": {
+      "title": "Restore snapshot",
+      "confirm": "Do you want to restore this snapshot?",
+      "warning": "Current data will be replaced."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.license.general.dashboard.svg
+Route:   /license/general (or /license)
+Version: v1 (2026-01-04)
+================================================================================
+
+DYNAMIC DATA
+| SVG Example           | API Source                      |
+|-----------------------|---------------------------------|
+| 47 total              | Aggregated count from all APIs  |
+| 45 active             | Count where status=active       |
+| 2 expiring            | Count where expires < 30 days   |
+| €892/month            | Sum of all license costs        |
+| 12 cPanel             | GET /license/cpanel → count     |
+| 8 Plesk               | GET /license/plesk → count      |
+| 5 DirectAdmin         | GET /license/directadmin → count|
+| 6 CloudLinux          | GET /license/cloudLinux → count |
+| 4 Windows             | GET /license/windows → count    |
+| 3 SQL Server          | GET /license/sqlserver → count  |
+| 2 Virtuozzo           | GET /license/virtuozzo → count  |
+| 7 Office 365          | GET /license/office/domain → count|
+
+================================================================================
+
+PAGE STRUCTURE
+1. NAV1 - Header OVH (Licenses active) - height: 50px
+2. NAV2 - Sub-header (General active) - height: 40px
+3. FULL WIDTH content (no sidebar) - width: 1392px
+
+SECTIONS
+- Page Header: Title + "Order" action button
+- KPI Cards: 4 cards (Total, Active, Expiring, Monthly Cost)
+- License Types Grid: 8 cards (4x2) for each license type
+
+INTERACTIONS
+- Click license type card → Navigate to /license/{type}
+- Click "Order" button → Open order modal
+
+API ENDPOINTS
+GET /license/cpanel - List cPanel licenses
+GET /license/plesk - List Plesk licenses
+GET /license/directadmin - List DirectAdmin licenses
+GET /license/cloudLinux - List CloudLinux licenses
+GET /license/windows - List Windows licenses
+GET /license/sqlserver - List SQL Server licenses
+GET /license/virtuozzo - List Virtuozzo licenses
+GET /license/office/domain - List Office 365 licenses
+
+================================================================================

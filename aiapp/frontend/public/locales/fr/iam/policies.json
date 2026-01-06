@@ -1,0 +1,85 @@
+{
+  "title": "Politiques",
+  "description": "Gérez les politiques d'accès.",
+  "loading": "Chargement des politiques...",
+  "empty": "Aucune politique",
+  "create": "Créer une politique",
+  "columns": {
+    "name": "Nom",
+    "description": "Description",
+    "type": "Type",
+    "identities": "Identités",
+    "resources": "Ressources",
+    "actions": "Actions"
+  },
+  "type": {
+    "custom": "Personnalisée",
+    "managed": "Gérée par OVH"
+  },
+  "actions": {
+    "view": "Voir",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "duplicate": "Dupliquer",
+    "attach": "Attacher"
+  },
+  "modal": {
+    "create": {
+      "title": "Créer une politique",
+      "name": "Nom de la politique",
+      "description": "Description",
+      "permissions": "Permissions",
+      "resources": "Ressources",
+      "submit": "Créer"
+    },
+    "delete": {
+      "title": "Supprimer la politique",
+      "confirm": "Voulez-vous vraiment supprimer cette politique ?",
+      "warning": "Les identités attachées perdront ces permissions."
+    },
+    "attach": {
+      "title": "Attacher la politique",
+      "selectIdentities": "Sélectionner les identités",
+      "submit": "Attacher"
+    }
+  },
+  "errors": {
+    "loadFailed": "Erreur lors du chargement des politiques",
+    "createFailed": "Erreur lors de la création"
+  },
+  "myPolicies": {
+    "title": "Mes politiques",
+    "create": "Créer une politique",
+    "noPolicies": "Aucune politique personnalisée"
+  },
+  "ovhPolicies": {
+    "title": "Politiques OVH",
+    "description": "Politiques prédéfinies par OVH",
+    "noPolicies": "Aucune politique OVH disponible"
+  },
+  "policies": {
+    "name": "Nom",
+    "description": "Description",
+    "identities": "Identités",
+    "permissions": "Permissions",
+    "duplicate": "Dupliquer"
+  },
+  "resourceGroups": {
+    "title": "Groupes de ressources",
+    "create": "Créer un groupe de ressources",
+    "noGroups": "Aucun groupe de ressources",
+    "name": "Nom",
+    "owner": "Propriétaire",
+    "resources": "Ressources",
+    "createdAt": "Créé le"
+  },
+  "common": {
+    "search": "Rechercher",
+    "loading": "Chargement...",
+    "actions": "Actions",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "view": "Voir",
+    "readOnly": "Lecture seule"
+  }
+}

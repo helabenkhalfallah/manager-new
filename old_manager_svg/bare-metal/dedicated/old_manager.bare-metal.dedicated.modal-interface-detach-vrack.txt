@@ -1,0 +1,53 @@
+# Cahier des Charges : bare-metal/dedicated - Modal DéTaskr Interface vRack
+
+## 1. VUE D'ENSEMBLE
+- **Type** : Modal de confirmation warning
+- **Contexte** : Gestion Network serveur dédié
+- **Objectif** : Déconnecter une interface Network d'un vRack
+
+## 2. DIMENSIONS
+| Propriété | Valeur |
+|-----------|--------|
+| Modal largeur | 450px |
+| Modal hauteur | 220px |
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container principal
+- **OdsText** : Message de confirmation
+- **OdsMessage** : Warning
+- **OdsButton** : Annuler, DéTaskr
+
+## 4. HEADER MODAL
+| Propriété | Valeur |
+|-----------|--------|
+| Titre | "DéTaskr du Network privé" |
+| Fond | Warning (#FEF3C7) |
+| Couleur texte | Orange foncé (#92400E) |
+| Bouton fermer | × |
+
+## 5. CONTENU
+
+### Message de confirmation
+| Propriété | Valeur |
+|-----------|--------|
+| Ligne 1 | "Êtes-vous sûr de vouloir déTaskr l'interface" |
+| Ligne 2 | "{interface_name} du vRack {vrack_name} ?" |
+| Noms | Bleu (#0050D7), font-weight 500 |
+
+### Warning
+| Propriété | Valeur |
+|-----------|--------|
+| Type | Warning (#FEF3C7) |
+| Icône | ⚠ |
+| Texte | "L'interface perdra sa connectivité au Network privé." |
+| Couleur texte | #92400E |
+
+## 6. FOOTER MODAL
+| Bouton | Style | Action |
+|--------|-------|--------|
+| Annuler | Secondary (bordure grise) | Ferme modal |
+| DéTaskr | Warning (orange #F59E0B) | Déconnecte du vRack |
+
+## 7. APIS & ENDPOINTS
+- DELETE /vrack/{serviceName}/dedicatedServerInterface/{serverInterface} - DéTaskr interface
+

@@ -1,0 +1,44 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.access.onboarding.svg
+Route:   /web-cloud/access (état vide)
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| ab12345-ovh              | Session user                           |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Section (Access actif)
+3. CONTENU CENTRÉ - Onboarding
+   - Titre "Bienvenue dans Access Internet"
+   - Sous-titre explicatif
+   - Illustration placeholder
+   - 3 features cards:
+     - Connexions Internet (FTTH, VDSL, ADSL, 4G/5G)
+     - OverTheBox (Agrégation multi-WAN)
+     - Monitoring (Diagnostic, Statistics)
+   - Bannière info (commande)
+   - 2 CTA buttons: Commander / Voir les offres
+
+# CONDITION D'AFFICHAGE
+Cette page s'affiche quand:
+- GET /access/connections retourne 0 résultat
+- ET GET /overTheBox retourne 0 résultat
+
+# INTERACTIONS
+- Clic "Commander un access" → Redirige vers page commande
+- Clic "Voir les offres" → Redirige vers page offres
+
+# API ENDPOINTS
+GET /access/connections - Vérifie si connexions existent
+GET /overTheBox        - Vérifie si OTB existe
+
+================================================================================

@@ -1,0 +1,38 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.general.account.modal-2fa-sms-delete.svg
+Route:   /general/account/profile/security/2fa/sms/delete (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| +33 6 ** ** ** 42     | GET /me/accessRestriction/sms → phone (masked) |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (50px)
+2. NAV2 - Mon compte actif (40px)
+3. Modal Overlay
+4. Modal (600x420)
+   - Header: Delete SMS authentication + close button
+   - Wizard step indicator (1/1)
+   - Section: Delete phone number
+   - Warning banner (red) - irreversible action
+   - Form: Validation code input
+   - Help text: code sent by SMS
+   - Buttons: Cancel / Delete (danger)
+
+INTERACTIONS
+- Close → Dismiss modal
+- Cancel → Dismiss modal
+- Delete → DELETE /me/accessRestriction/sms/{id}
+
+API ENDPOINTS
+- GET /me/accessRestriction/sms - Get SMS 2FA devices
+- DELETE /me/accessRestriction/sms/{id} - Delete SMS 2FA device
+
+================================================================================

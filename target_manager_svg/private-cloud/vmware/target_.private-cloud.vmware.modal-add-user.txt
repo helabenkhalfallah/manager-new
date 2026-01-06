@@ -1,0 +1,37 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.modal-add-user.svg
+Route:   N/A (Modal overlay)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Modal de création d'un utilisateur vSphere.
+Formulaire avec login, nom, email, téléphone et permissions.
+
+# STRUCTURE MODAL
+- Header: "Créer un utilisateur"
+- Body:
+  - Champs: Login*, Nom complet*, Email*, Téléphone
+  - Permissions checkboxes
+  - Bannière info
+- Footer: Annuler / Créer
+
+# PERMISSIONS
+| Permission | Description |
+|------------|-------------|
+| Accès NSX | Gestion du réseau virtuel |
+| Accès IP | Gestion des blocs IP |
+| Accès VM Network | Réseau des VMs |
+| Validation par token | Requis pour la sécurité |
+
+# INTERACTIONS
+- Input focus → Bordure bleue
+- Checkbox toggle → Activer/désactiver permission
+- Clic "Créer" → POST API + fermeture modal
+
+# API ENDPOINTS
+- POST /dedicatedCloud/{sn}/user → créer utilisateur
+
+================================================================================

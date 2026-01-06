@@ -1,0 +1,48 @@
+================================================================================
+SVG CONFORMITY RAPPORT
+================================================================================
+File: target_.web-cloud.dns-zone.onboarding.svg
+Date: 2026-01-05
+================================================================================
+
+CONFORMITY CHECK RESULTS
+================================================================================
+
+[FAIL] viewBox: "0 0 1440 700" (expected: "0 0 1440 900")
+[FAIL] Canvas height: 700px (expected: 900px)
+[FAIL] NAV1 Header: height=60px at y=0 (expected: height=50px)
+[PASS] NAV1 Background: #000E9C (correct)
+[FAIL] NAV2 Sub-header: NOT PRESENT as standard structure
+[FAIL] LEFT PANEL: width=240px at x=0 (expected: width=280px at x=24)
+[FAIL] RIGHT PANEL: Non-standard layout (expected: x=320, width=1096px)
+
+ANALYSIS
+================================================================================
+Type: ONBOARDING PAGE
+Description: This is an onboarding/empty state page for DNS Zone.
+Layout issues:
+- Canvas height is 700px instead of 900px
+- Header height is 60px instead of 50px
+- Left panel width is 240px instead of 280px
+- Left panel starts at x=0 instead of x=24
+- No standard NAV2 sub-header
+- Main content is centered onboarding layout
+
+Content structure:
+- OVHcloud logo header
+- Left sidebar with navigation
+- Centered onboarding content with icon, title, description
+- "Creer une zone DNS" CTA button
+- Feature cards (Gestion complete, DNSSEC, Anycast DNS)
+
+RECOMMENDATION
+================================================================================
+Needs adjustment to match standard layout:
+1. Change viewBox to "0 0 1440 900"
+2. Reduce NAV1 height to 50px
+3. Add NAV2 at y=50 with height=40px
+4. Move LEFT PANEL to x=24 with width=280px
+5. Add proper margins (24px left/right)
+
+STATUS: NON-CONFORMANT
+================================================================================

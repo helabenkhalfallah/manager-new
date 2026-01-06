@@ -1,0 +1,89 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.group.portability.svg
+Route:   /web-cloud/voip/{billingAccount}/portability
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| ovh-telecom-123       | Route param {billingAccount}                  |
+| +33 1 23 45 67 89     | GET portability → number                      |
+| Entrante / Sortante   | portability[].direction                       |
+| Orange                | portability[].operator                        |
+| En validation         | portability[].status                          |
+| 15/12/2024            | portability[].requestDate                     |
+| 02/01/2025            | portability[].portingDate                     |
+| 2 en cours            | Compteur portabilités actives                 |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des groupes
+4. RIGHT PANEL
+   - Header: Groupe + breadcrumb /Portabilité
+   - NAV3: Dashboard | General | Services | Commandes | [Portabilité] | Facturation
+   - Bannière info: Explication portabilité
+   - Toolbar: Refresh, Recherche, Filtres, + Demander portabilité
+   - Stats cards: En cours, Entrantes 12 mois, Sortantes 12 mois
+   - Table portabilités: Number, Direction, Opérateur, Statut, Dates, Actions
+
+# QU'EST-CE QUE LA PORTABILITÉ ?
+La portabilité des numbers permet de :
+- Conserver ses numbers lors d'un changement d'opérateur
+- Importer des numbers d'autres opérateurs vers OVH (entrante)
+- Exporter des numbers OVH vers d'autres opérateurs (sortante)
+
+# COLONNES TABLE
+| Colonne | Largeur | Contenu |
+|---------|---------|---------|
+| Number | 160px | Format +33 X XX XX XX XX |
+| Direction | 120px | Badge Entrante/Sortante |
+| Opérateur | 180px | Nom opérateur tiers |
+| Statut | 150px | Badge état portabilité |
+| Date demande | 150px | Date de la demande |
+| Date portage | 140px | Date effective prévue |
+| Actions | 100px | Details / Cancel |
+
+# STATUTS PORTABILITÉ
+| Statut | Couleur | Description |
+|--------|---------|-------------|
+| RIO reçu | Bleu #DBEAFE | Code RIO reçu, en attente validation |
+| En validation | Orange #FEF3C7 | Validation en cours chez l'opérateur |
+| Programmée | Bleu #DBEAFE | Date de portage confirmée |
+| Terminée | Vert #DEF7EC | Portabilité effectuée |
+| Rejetée | Rouge #FEE2E2 | Portabilité refusée |
+| Annulée | Gris #F3F4F6 | Annulée par l'user |
+
+# DIRECTIONS
+| Direction | Couleur | Description |
+|-----------|---------|-------------|
+| Entrante ↓ | Vert #DEF7EC | Import depuis autre opérateur |
+| Sortante ↑ | Rouge #FEE2E2 | Export vers autre opérateur |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic ↻ → Rafraîchir liste
+- Clic filtre Direction → Entrante/Sortante/Tous
+- Clic filtre Statut → Filtrer par statut
+- Clic "+ Demander portabilité" → Assistant portabilité
+- Clic "Details" → Page detail portabilité
+- Clic "Cancel" → Cancel portabilité (si possible)
+
+# API ENDPOINTS
+GET /telephony/{ba}/portability → Liste portabilités
+GET /telephony/{ba}/portability/{id} → Detail portabilité
+POST /telephony/{ba}/portability → Nouvelle demande
+DELETE /telephony/{ba}/portability/{id} → Cancel portabilité
+GET /telephony/{ba}/portability/{id}/document → Documents requis
+
+# CODE RIO
+Le RIO (Relevé d'Identité Opérateur) est un code à 12 caractères
+nécessaire pour toute portabilité. Il s'obtient en callant le 3179
+depuis la line concernée.
+
+================================================================================

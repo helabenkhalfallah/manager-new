@@ -1,0 +1,49 @@
+{
+  "nav3": {
+    "general": "Général",
+    "packs": "Packs"
+  },
+  "tabs": {
+    "accounts": "Comptes",
+    "redirections": "Redirections",
+    "responders": "Répondeurs",
+    "lists": "Listes",
+    "security": "Sécurité",
+    "advanced": "Avancé",
+    "licenses": "Licences",
+    "tasks": "Tâches",
+    "packs": "Mes packs",
+    "alacarte": "À la carte",
+    "history": "Historique"
+  },
+  "rightPanel": {
+    "manage": "Gérer",
+    "selectItem": "Sélectionnez un élément",
+    "selectHint": "Choisissez un domaine ou une licence dans le panneau de gauche"
+  },
+  "viewMode": {
+    "domain": "Par domaine",
+    "license": "Par licence"
+  },
+  "leftPanel": {
+    "byDomain": "Par domaine",
+    "byLicense": "Par licence",
+    "searchDomain": "Rechercher un domaine...",
+    "searchLicense": "Rechercher une licence...",
+    "searchPack": "Rechercher un pack...",
+    "filter": "Filtrer",
+    "allOffers": "Toutes les offres",
+    "domains": "domaines",
+    "licenses": "licences",
+    "packs": "packs",
+    "noDomain": "Aucun domaine trouvé",
+    "noLicense": "Aucune licence trouvée",
+    "sectionPacks": "PACKS",
+    "sectionAlacarte": "À LA CARTE",
+    "sectionIncluded": "INCLUS",
+    "page": "Page {{current}} sur {{total}}",
+    "addDomain": "Ajouter un domaine",
+    "orderPack": "Commander un pack",
+    "addLicense": "Ajouter une licence"
+  }
+}

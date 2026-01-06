@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-header { fill: #000E9C; }
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-primary { fill: #0050D7; }
+      .bg-info { fill: #DBEAFE; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .divider { stroke: #E5E7EB; stroke-width: 1; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-primary { fill: #0050D7; font-family: 'Source Sans Pro', sans-serif; }
+      .text-info { fill: #1E40AF; font-family: 'Source Sans Pro', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" class="bg-main"/>
+
+  <!-- NAV1 -->
+  <rect width="1440" height="50" class="bg-header"/>
+  <text x="800" y="32" class="text-white" font-size="14" font-weight="600">Licenses</text>
+  <rect x="795" y="46" width="65" height="3" fill="#FFFFFF"/>
+
+  <!-- NAV2 -->
+  <rect x="0" y="50" width="1440" height="40" class="bg-white"/>
+  <line x1="0" y1="89" x2="1440" y2="89" class="divider"/>
+
+  <!-- Overlay -->
+  <rect x="0" y="90" width="1440" height="810" class="bg-overlay"/>
+
+  <!-- Modal - View Purchase Order -->
+  <g transform="translate(370, 200)">
+    <rect x="0" y="0" width="700" height="450" rx="8" class="bg-white" filter="url(#shadow)"/>
+
+    <!-- Header info -->
+    <rect x="0" y="0" width="700" height="60" rx="8" class="bg-info"/>
+    <rect x="0" y="50" width="700" height="10" class="bg-info"/>
+    <text x="24" y="38" class="text-info" font-size="16" font-weight="600">Purchase Order - cPanel Pro Cloud</text>
+    <text x="660" y="38" class="text-info" font-size="18" cursor="pointer">×</text>
+
+    <!-- Content -->
+    <g transform="translate(24, 80)">
+      <text x="0" y="20" class="text-dark" font-size="14" font-weight="600">Purchase Order Details</text>
+
+      <!-- Order info box -->
+      <rect x="0" y="40" width="652" height="200" rx="4" class="border"/>
+
+      <text x="20" y="70" class="text-muted" font-size="12">Order Number</text>
+      <text x="200" y="70" class="text-dark" font-size="12">BC-2024-123456789</text>
+
+      <text x="20" y="100" class="text-muted" font-size="12">Order Date</text>
+      <text x="200" y="100" class="text-dark" font-size="12">March 15, 2024</text>
+
+      <text x="20" y="130" class="text-muted" font-size="12">Product</text>
+      <text x="200" y="130" class="text-dark" font-size="12">cPanel license Pro Cloud</text>
+
+      <text x="20" y="160" class="text-muted" font-size="12">Duration</text>
+      <text x="200" y="160" class="text-dark" font-size="12">12 months</text>
+
+      <text x="20" y="190" class="text-muted" font-size="12">Amount (excl. VAT)</text>
+      <text x="200" y="190" class="text-dark" font-size="12" font-weight="600">€99.99</text>
+
+      <text x="20" y="220" class="text-muted" font-size="12">Status</text>
+      <text x="200" y="220" class="text-dark" font-size="12">Paid</text>
+
+      <!-- Download links -->
+      <text x="0" y="280" class="text-primary" font-size="12">📄 Download purchase order (PDF)</text>
+      <text x="0" y="320" class="text-primary" font-size="12">🧾 View associated invoice</text>
+    </g>
+
+    <!-- Footer button -->
+    <g transform="translate(24, 390)">
+      <rect x="556" y="0" width="100" height="40" rx="4" class="bg-primary"/>
+      <text x="590" y="26" class="text-white" font-size="13">Close</text>
+    </g>
+  </g>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="16" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+</svg>

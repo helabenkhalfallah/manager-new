@@ -1,0 +1,42 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.bare-metal.cdn.modal-flush-domain.svg
+Analysis Date: 2026-01-04
+================================================================================
+
+TYPE: Modal Dialog (domain cache purge)
+
+DIMENSIONS ANALYSIS:
+- Actual viewBox: "0 0 500 220" (500x220)
+- Expected viewBox: "0 0 1440 900" (1440x900) for full pages
+- Status: MODAL - Different dimensions expected
+
+STRUCTURE ANALYSIS:
+- NAV1 (Header OVH): NOT APPLICABLE - Modal overlay
+- NAV2 (Section): NOT APPLICABLE - Modal overlay
+- Content Area: NOT APPLICABLE - Modal overlay
+- LEFT PANEL: NOT APPLICABLE - Modal overlay
+- RIGHT PANEL: NOT APPLICABLE - Modal overlay
+
+MODAL SPECIFICATIONS:
+- Width: 500px
+- Height: 220px
+- Header: White with border (standard style)
+- Title: "Purger le cache"
+- Buttons: Annuler + Purger (warning #F59E0B)
+- Content: Domain name + warning message
+
+DESIGN TOKENS CHECK:
+[OK] Background: #F9FAFB
+[OK] Header: #FFFFFF with border #E5E7EB
+[OK] Warning button: #F59E0B
+[OK] Text dark: #1F2937
+[OK] Text muted: #6B7280
+[OK] Border color: #E5E7EB
+
+VERDICT: CONFORME (Modal dialog)
+- Modal dialogs have different dimensions by design
+- Warning action styling correctly applied
+- Design tokens correctly applied
+================================================================================

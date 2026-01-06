@@ -1,0 +1,62 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.voip.number.general.svg
+Route:   /web-cloud/voip/{billingAccount}/number/{serviceName}
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                                    |
+|-----------------------|-----------------------------------------------|
+| 0033912345680         | Route param {serviceName}                     |
+| Accueil principal     | GET /telephony/{ba}/number/{sn} → description |
+| Active                 | GET /telephony/{ba}/number/{sn} → status      |
+| France (+33)          | GET /telephony/{ba}/number/{sn} → country     |
+| File d'calls         | GET /telephony/{ba}/number/{sn} → featureType |
+| 5 agents              | GET /telephony/{ba}/easyHunting/{sn}/agent    |
+| 2 files               | GET /telephony/{ba}/easyHunting/{sn}/hunting  |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (VoIP actif)
+3. LEFT PANEL - Liste des numbers
+4. RIGHT PANEL
+   - Header: Number + badge statut + description
+   - NAV3: [General] | Configuration | Consommation | Statistics
+   - Bannière info "Qu'est-ce qu'un number"
+   - Card "Informations": Number, Pays, Description, État, bouton edit
+   - Card "Configuration actuelle": Type, Agents, Files, liens gestion
+   - Section "Types de configuration": 4 cards (Redirection, File, Conférence, SVI)
+   - Section "Actions": Convertir en line, Résilier
+
+# TYPES DE CONFIGURATION
+| Type         | featureType    | Description                       |
+|--------------|----------------|-----------------------------------|
+| Redirection  | redirect       | Renvoi simple vers une line      |
+| File d'calls| easyHunting    | Contact Center Solution           |
+| Conférence   | conference     | Calls multi-participants         |
+| SVI          | svi            | Serveur Vocal Interactif          |
+
+# INTERACTIONS
+- Clic NAV3 tab → Navigation onglet
+- Clic "Edit les informations →" → Modal édition description
+- Clic "Gérer les agents →" → Page agents file d'calls
+- Clic "Tableau de bord →" → Dashboard file d'calls
+- Clic "Edit le type →" → Modal changement type
+- Clic card type → Configure ce type
+- Clic "Convertir en line" → Modal conversion
+- Clic "Résilier" → Modal confirmation résiliation
+
+# API ENDPOINTS
+GET /telephony/{ba}/number/{sn}                    → Details number
+PUT /telephony/{ba}/number/{sn}                    → Edit description
+GET /telephony/{ba}/number/{sn}/serviceInfos       → Infos abonnement
+POST /telephony/{ba}/number/{sn}/changeFeatureType → Changer type
+GET /telephony/{ba}/easyHunting/{sn}               → Config file d'calls
+GET /telephony/{ba}/easyHunting/{sn}/agent         → Liste agents
+DELETE /telephony/{ba}/number/{sn}                 → Résilier
+
+================================================================================

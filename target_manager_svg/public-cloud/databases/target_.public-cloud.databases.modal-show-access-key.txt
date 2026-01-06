@@ -1,0 +1,55 @@
+# Cahier des Charges : public-cloud/databases - Modal Key d'accès
+
+## 1. VUE D'ENSEMBLE
+- **Modal** : Key d'accès
+- **Type** : Modal information (lecture seule)
+- **Objectif** : Afficher et permettre le téléloading de la key RSA
+
+## 2. STRUCTURE MODAL
+- Overlay sombre
+- Container blanc 500x260px
+- Header avec titre
+- Bloc de code avec key RSA
+- Footer avec bouton close
+
+## 3. COMPOSANTS UI
+- **OdsModal** : Container
+- **OdsCode** : Bloc de code sombre
+- **OdsButton** : Télécharger (dans le bloc), Close
+
+## 4. TITRE
+"Key d'accès"
+
+## 5. BLOC DE CODE
+### Structure
+- Header gris foncé (#374151) avec label "Key d'accès"
+- Bouton "Télécharger" dans le header
+- Corps noir (#1F2937) avec la key
+
+### Contenu
+```
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEA2Z3qX2BTLS4e
+...
+-----END RSA PRIVATE KEY-----
+```
+
+## 6. ACTIONS
+| Action | Description |
+|--------|-------------|
+| Télécharger | Télécharger la key en fichier .pem |
+| Close | Close la modal |
+
+## 7. BOUTONS
+| Bouton | Style | Position | Action |
+|--------|-------|----------|--------|
+| Télécharger | Small gris | Header du bloc | Download fichier |
+| Close | Outline | Footer droite | Close modal |
+
+## 8. SÉCURITÉ
+- La key privée n'est visible qu'une fois
+- Recommandation de stocker dans un endroit sécurisé
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/database/service/{serviceId}/user/{userId}/key
+  - Récupérer la key d'accès

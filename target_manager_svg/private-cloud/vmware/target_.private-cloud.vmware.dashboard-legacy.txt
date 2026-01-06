@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.private-cloud.vmware.dashboard-legacy.svg
+Route:   /private-cloud/vmware?id={serviceName} (version LV1)
+Version: v1.0 (2026-01-04)
+================================================================================
+
+# DESCRIPTION
+Dashboard pour services VMware en version legacy (LV1).
+Affiche une bannière d'avertissement et fonctionnalités réduites.
+
+# DIFFÉRENCES AVEC DASHBOARD-MAIN
+- Bannière warning "Version Legacy"
+- Badge "Legacy" dans le header
+- Moins de tiles (fonctionnalités réduites)
+- Tabs NAV4 réduits (General, Hosts, Tasks seulement)
+- Lien "Planifier migration" vers wizard LV2
+
+# STRUCTURE PAGE
+1. NAV1 - Hosted Private Cloud actif
+2. NAV2 - VMware actif
+3. LEFT PANEL - Liste services avec badge legacy
+4. RIGHT PANEL
+   - Bannière warning LV1
+   - Dashboard simplifié
+   - NAV4 réduit
+
+# INTERACTIONS
+- Clic "Planifier migration" → Wizard migration LV2
+
+# API
+- GET /dedicatedCloud/{sn} → version (détecte LV1)
+- GET /dedicatedCloud/{sn}/migration → options migration
+
+================================================================================

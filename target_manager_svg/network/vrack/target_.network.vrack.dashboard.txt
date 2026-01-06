@@ -1,0 +1,42 @@
+# Cahier des Charges : network/vrack-services - Vue d'ensemble
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Detail d'un vRack Services
+- **URL** : /network/vrack-services/{id}
+- **Objectif** : Afficher les informations generales
+
+## 2. STRUCTURE PAGE
+- Breadcrumb (vRack Services › {nom})
+- Titre avec icône edit
+- Onglets de navigation
+- Tile informations generales
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsText** : Titre service
+- **OdsTabs** : Vue d'ensemble / Sous-networkx / Service Endpoints
+- **OdsTile** : Informations generales
+- **OdsBadge** : Statut "Active"
+- **OdsIcon** : Edit (✏️)
+
+## 4. ONGLETS
+| Onglet | URL | Active |
+|--------|-----|-------|
+| Vue d'ensemble | /general | ✓ |
+| Sous-networkx | /subnets | - |
+| Service Endpoints | /endpoints | - |
+
+## 5. TILE INFORMATIONS
+| Champ | Valeur | Action |
+|-------|--------|--------|
+| Nom | vs-production-01 | ✏️ Edit |
+| Statut | Active (badge vert) | - |
+| Région | 🇫🇷 France, Gravelines (GRA) | - |
+| vRack | pn-123456 | ✏️ Edit |
+| Date de creation | 15 juin 2024 | - |
+
+## 6. APIS & ENDPOINTS
+- GET /vrackServices/{id} - Details service
+- PUT /vrackServices/{id} - Edit nom
+- GET /vrackServices/{id}/vrack - vRack associé
+

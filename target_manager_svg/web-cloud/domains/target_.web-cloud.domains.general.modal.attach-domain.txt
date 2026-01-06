@@ -1,0 +1,34 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.domain.modal-attach-domain.svg
+Route:   /web-cloud/domain/{domainName}/attach
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                              |
+|-----------------------|-----------------------------------------|
+| example.com           | /domain → item (domain principal)      |
+| sub.example.com       | /domain → item (domains disponibles)   |
+
+================================================================================
+
+# STRUCTURE MODAL
+1. HEADER - Titre "Rattacher un domain" + bouton close (×)
+2. CONTENT
+   - Description avec nom du domain principal
+   - Select dropdown pour choisir le domain à rattacher
+   - Info text sur l'héritage de la zone DNS
+3. FOOTER - Boutons Cancel / Confirm
+
+# FONCTIONNALITÉ
+Permet de rattacher un sous-domain au domain principal
+pour qu'il hérite automatiquement de la zone DNS.
+
+# API ENDPOINTS
+POST /domain/{domain}/attachedDomain - Rattacher un domain
+GET /domain/{domain}/attachedDomain - Liste domains rattachés
+DELETE /domain/{domain}/attachedDomain/{id} - Détacher
+
+================================================================================

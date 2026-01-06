@@ -1,0 +1,78 @@
+# Cahier des Charges : public-cloud/object-storage - Liste Conteneurs
+
+## 1. VUE D'ENSEMBLE
+- **Page** : Object Storage - Liste des conteneurs
+- **Type** : Page liste avec datagrid et onglets
+- **Objectif** : Gérer les conteneurs Object Storage
+
+## 2. STRUCTURE PAGE
+- Header OVHcloud
+- Sidebar (Object Storage actif)
+- Breadcrumb
+- Titre + description
+- Bouton créer
+- Onglets (Mes conteneurs, Users)
+- Barre de recherche + filtres
+- Tableau conteneurs
+
+## 3. COMPOSANTS UI
+- **OdsBreadcrumb** : Navigation
+- **OdsButton** : "+ Créer un conteneur" (primary)
+- **OdsTabs** : Mes conteneurs (actif) | Users
+- **OdsInput** : Recherche
+- **OdsButton** : Filtrer (outline)
+- **OdsDatagrid** : Liste conteneurs
+- **OdsBadge** : Type (S3 bleu, Swift jaune)
+- **OdsActionMenu** : Actions (⋮)
+- **OdsPagination** : Navigation pages
+
+## 4. HEADER
+- **Titre** : "Object Storage"
+- **Description** : "Hébergez votre catalogue de données dans notre solution de Storage d'objets."
+- **Action** : "+ Créer un conteneur" (primary)
+
+## 5. ONGLETS
+| Onglet | Actif |
+|--------|-------|
+| Mes conteneurs | ✅ |
+| Users | - |
+
+## 6. TABLEAU
+
+### Colonnes
+| Colonne | Description |
+|---------|-------------|
+| Nom | Lien vers détail |
+| Type | Badge S3/Swift |
+| Région | Code région |
+| Objets | Nombre d'objets |
+| Taille | Taille totale |
+| Conteneur | Type accès (Privé/Public/Statique) |
+| Actions | Menu ⋮ |
+
+### Données exemple
+| Nom | Type | Région | Objets | Taille | Conteneur |
+|-----|------|--------|--------|--------|-----------|
+| backup-prod-2024 | 🔵 S3 | GRA | 1,247 | 45.8 Go | Privé |
+| media-assets | 🔵 S3 | SBG | 8,932 | 128.4 Go | Public |
+| logs-archive | 🟡 Swift | DE | 523 | 12.1 Go | Privé |
+| static-website | 🔵 S3 | UK | 89 | 2.3 Go | Statique |
+
+## 7. ACTION MENU
+Options (menu ouvert) :
+- Voir les objets
+- ---
+- Modifier
+- Ajouter un User
+- Copier l'endpoint
+- ---
+- Supprimer (rouge)
+
+## 8. PAGINATION
+"Affichage de 1 à 5 sur 12 conteneurs" | Pagination numérotée
+
+## 9. APIS & ENDPOINTS
+- GET /cloud/project/{projectId}/storage
+  - Liste des conteneurs
+- DELETE /cloud/project/{projectId}/storage/{containerId}
+  - Supprime un conteneur

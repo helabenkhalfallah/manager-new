@@ -1,0 +1,38 @@
+{
+  "title": "Load Balancers",
+  "description": "Manage your load balancers.",
+  "loading": "Loading...",
+  "empty": {
+    "title": "No load balancers",
+    "message": "No load balancers in this project"
+  },
+  "create": "Create a load balancer",
+  "columns": {
+    "name": "Name",
+    "region": "Region",
+    "ip": "IP",
+    "listeners": "Listeners",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "Pending",
+    "error": "Error"
+  },
+  "actions": {
+    "create": "Create load balancer",
+    "configure": "Configure",
+    "delete": "Delete"
+  },
+  "table": {
+    "name": "Name",
+    "region": "Region",
+    "ip": "IP Address",
+    "vip": "Virtual IP",
+    "flavor": "Flavor",
+    "listeners": "Listeners",
+    "status": "Status",
+    "actions": "Actions"
+  }
+}

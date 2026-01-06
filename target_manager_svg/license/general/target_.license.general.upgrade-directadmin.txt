@@ -1,0 +1,41 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+File: target_.license.general.upgrade-directadmin.svg
+Route: /license/directadmin/{serviceName}/upgrade
+Version: v1 (2026-01-04)
+================================================================================
+
+# DirectAdmin license upgrade form page.
+
+# STRUCTURE
+1. NAV1 - OVH Header (Licenses active)
+2. NAV2 - Sub-header
+3. Full-width content panel with:
+   - Page title and back link
+   - Two-column layout:
+     - Left: Current license summary
+     - Right: Upgrade form (3 steps)
+
+# CURRENT LICENSE SUMMARY
+- Version (Standard, Pro, etc.)
+- Operating System (Linux/FreeBSD)
+- IP address
+- Service name
+
+# UPGRADE FORM STEPS
+1. Choose your options
+   - DirectAdmin Version dropdown
+   - Operating System dropdown
+2. Choose a duration
+   - Duration dropdown (1/6/12 months)
+3. Validation
+   - Generate purchase order button
+
+# API ENDPOINTS
+GET /license/directadmin/{serviceName} - Get current license info
+GET /license/directadmin/{serviceName}/upgrade - Get available upgrades
+POST /order/cart - Create cart
+POST /order/cart/{cartId}/license/upgrade - Add upgrade to cart
+
+================================================================================

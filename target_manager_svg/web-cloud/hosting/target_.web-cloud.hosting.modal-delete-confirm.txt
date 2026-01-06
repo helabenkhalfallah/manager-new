@@ -1,0 +1,56 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.modal-delete-confirm.svg
+Route:   (modal generique de confirmation deletion)
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG                  | Source API                                    |
+|------------------------------|-----------------------------------------------|
+| Nom ressource                | Context (BDD, FTP user, multisite...)         |
+| Details ressource            | Context                                       |
+
+================================================================================
+
+STRUCTURE MODAL
+1. Header rouge avec titre
+2. Icone warning
+3. Message de confirmation
+4. Details de la ressource
+5. Warning irreversibilite
+6. Checkbox confirmation obligatoire
+7. Footer avec boutons
+
+ELEMENTS
+| Element             | Description                       |
+|---------------------|-----------------------------------|
+| Icone               | Triangle warning rouge            |
+| Message             | Question de confirmation          |
+| Bloc details        | Infos sur la ressource            |
+| Warning             | Rcall action irreversible        |
+| Checkbox            | Confirmation user requise  |
+
+INTERACTIONS
+- Clic checkbox → Activer bouton Delete
+- Clic Cancel → Close sans action
+- Clic Delete → Executer deletion (si checkbox cochee)
+- Clic &#10005; → Close sans action
+
+UTILISATIONS
+- Deletion base de donnees
+- Deletion user FTP
+- Deletion multisite
+- Deletion tache CRON
+- Deletion variable env
+- Resiliation service
+
+API ENDPOINTS
+DELETE /hosting/web/{sn}/database/{name}           → Delete BDD
+DELETE /hosting/web/{sn}/user/{login}              → Delete FTP user
+DELETE /hosting/web/{sn}/attachedDomain/{domain}   → Delete multisite
+DELETE /hosting/web/{sn}/cron/{id}                 → Delete CRON
+DELETE /hosting/web/{sn}/envVar/{key}              → Delete envvar
+
+================================================================================

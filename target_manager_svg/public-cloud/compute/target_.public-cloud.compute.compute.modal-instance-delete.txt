@@ -1,0 +1,67 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.public-cloud.compute.compute.modal-instance-delete.svg
+Route:   /public-cloud/compute/instances/{instanceId} (modal)
+Version: v1 (2026-01-04)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                    |
+|--------------------------|-----------------------------------------------|
+| web-server-01            | GET /cloud/project/{serviceName}/instance/{id} → name |
+| b2-15                    | GET /cloud/project/{serviceName}/instance/{id} → flavorId |
+| GRA11                    | GET /cloud/project/{serviceName}/instance/{id} → region |
+
+================================================================================
+
+# STRUCTURE MODAL
+- Overlay: black 50% opacity
+- Modal card: white, centered
+- Width: 400px, Height: 260px
+- Border radius: 8px
+
+# MODAL HEADER
+- Background: error red (#FEE2E2)
+- Title: "Supprimer l'instance" (red)
+- Close button (×) red, top right
+
+# MODAL CONTENT
+- Confirmation question
+- Instance info card
+- Warning banner
+
+# INSTANCE INFO CARD
+- Background: light gray (#F9FAFB)
+- Label: "Instance"
+- Content: "{instanceName} ({flavor} • {region})"
+
+# WARNING BANNER
+- Background: error red (#FEE2E2)
+- Icon: ⚠ Attention
+- Message: "Les volumes attachés ne seront pas supprimés."
+- Text color: red (#DC2626)
+
+# BUTTONS
+| Button    | Type    | Color   | Position |
+|-----------|---------|---------|----------|
+| Annuler   | Outline | Gray    | Left     |
+| Supprimer | Filled  | Red     | Right    |
+
+# DELETE BUTTON
+- Background: #DC2626 (red)
+- Text: white
+
+# CONFIRMATION TEXT
+"Êtes-vous sûr de vouloir supprimer cette instance ?"
+
+# INTERACTIONS
+- Click "Supprimer" → Delete instance, close modal
+- Click "Annuler" → Close modal without action
+- Click × → Close modal
+
+# API ENDPOINTS
+GET /cloud/project/{serviceName}/instance/{instanceId}
+DELETE /cloud/project/{serviceName}/instance/{instanceId}
+
+================================================================================

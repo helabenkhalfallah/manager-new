@@ -1,0 +1,58 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.hosting.expert.clouddb.svg
+Route:   /web-cloud/hosting/{serviceName}/expert/clouddb
+Version: v1 (2026-01-02)
+================================================================================
+
+DONNEES DYNAMIQUES
+| Exemple SVG              | Source API                                       |
+|--------------------------|--------------------------------------------------|
+| monsite.example.com      | GET /hosting/web → serviceName                   |
+| clouddb-abc123.ovh.net   | GET /hosting/privateDatabase → serviceName       |
+| MySQL 8.0                | GET /hosting/privateDatabase/{sn} → type+version |
+| 35123                    | GET /hosting/privateDatabase/{sn} → port         |
+| 512 Mo                   | GET /hosting/privateDatabase/{sn} → ram          |
+| prod_database            | GET /hosting/privateDatabase/{sn}/database → name|
+| 1.2 Go                   | GET /hosting/privateDatabase/{sn}/database/{n} → quotaUsed |
+| dbuser_prod              | GET /hosting/privateDatabase/{sn}/user → user    |
+
+================================================================================
+
+STRUCTURE PAGE
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Section (Hebergement actif)
+3. LEFT PANEL (280px)
+   - NAV3 Groupement: General Sites Offre [Expert]
+   - Recherche + Liste services
+4. RIGHT PANEL (1096px)
+   - Header: Titre service
+   - NAV4: General Boost Indy Emails Variables OvhConfig Runtimes Cron Taches [CloudDb]
+   - Contenu:
+     - Banniere info CloudDb
+     - Toolbar: Refresh, + Commander CloudDb
+     - Bloc CloudDb associe (serveur, type, port, RAM, statut)
+     - Actions: Statistics, Configuration, Gerer les BDD
+     - Bloc Bases de donnees: Table + jauge espace
+
+INTERACTIONS
+- Bouton + Commander CloudDb -> Tunnel vers order CloudDb
+- Bouton Statistics -> Page statistics CloudDb
+- Bouton Configuration -> Modal configuration serveur
+- Bouton Gerer les BDD -> Liste complete des bases
+- Clic ✎ -> Modal modification base
+- Clic 📥 -> Telecharger dump
+- Clic × -> Modal confirmation deletion
+
+API ENDPOINTS
+GET /hosting/web/{sn}                                  # Details hebergement
+GET /hosting/privateDatabase                           # Liste CloudDb
+GET /hosting/privateDatabase/{sn}                      # Details serveur
+GET /hosting/privateDatabase/{sn}/database             # Liste bases
+GET /hosting/privateDatabase/{sn}/database/{name}      # Details base
+GET /hosting/privateDatabase/{sn}/user                 # Liste users
+POST /hosting/privateDatabase/{sn}/database            # Creer base
+DELETE /hosting/privateDatabase/{sn}/database/{name}   # Delete base
+
+================================================================================

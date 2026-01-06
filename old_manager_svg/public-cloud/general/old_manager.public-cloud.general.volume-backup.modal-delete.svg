@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .bg-main { fill: #F6F6F9; }
+      .bg-white { fill: #FFFFFF; }
+      .bg-overlay { fill: rgba(0,0,0,0.5); }
+      .bg-primary { fill: #0050D7; }
+      .bg-warning { fill: #FEF3C7; }
+      .border { stroke: #E5E7EB; stroke-width: 1; fill: none; }
+      .text-dark { fill: #1F2937; font-family: 'Source Sans Pro', sans-serif; }
+      .text-muted { fill: #6B7280; font-family: 'Source Sans Pro', sans-serif; }
+      .text-white { fill: #FFFFFF; font-family: 'Source Sans Pro', sans-serif; }
+      .text-warning { fill: #D97706; font-family: 'Source Sans Pro', sans-serif; }
+      .modal-shadow { filter: drop-shadow(0 4px 20px rgba(0,0,0,0.15)); }
+    </style>
+  </defs>
+
+  <!-- Background page (dimmed) -->
+  <rect width="1440" height="900" class="bg-main"/>
+  <rect width="1440" height="900" class="bg-overlay"/>
+
+  <!-- Modal Container -->
+  <g transform="translate(420, 250)" class="modal-shadow">
+    <rect x="0" y="0" width="600" height="400" rx="8" class="bg-white"/>
+    <rect x="0" y="0" width="600" height="400" rx="8" class="border"/>
+
+    <!-- Modal Header (warning style) -->
+    <rect x="0" y="0" width="600" height="60" rx="8" fill="#FEF3C7"/>
+    <rect x="0" y="52" width="600" height="8" fill="#FEF3C7"/>
+
+    <!-- Warning icon -->
+    <circle cx="35" cy="30" r="16" fill="#D97706"/>
+    <text x="35" y="36" class="text-white" font-size="16" text-anchor="middle" font-weight="600">!</text>
+
+    <!-- Modal Title -->
+    <text x="65" y="37" class="text-warning" font-size="16" font-weight="600">Supprimer le backup de volume</text>
+
+    <!-- Close button -->
+    <g transform="translate(555, 15)">
+      <rect x="0" y="0" width="30" height="30" rx="4" fill="transparent" stroke="#E5E7EB"/>
+      <text x="15" y="21" class="text-muted" font-size="18" text-anchor="middle">×</text>
+    </g>
+
+    <!-- Modal Content -->
+    <g transform="translate(25, 85)">
+      <!-- Warning message -->
+      <text x="0" y="0" class="text-dark" font-size="14">Êtes-vous sûr de vouloir supprimer le backup</text>
+      <text x="0" y="25" class="text-dark" font-size="14" font-weight="600">backup-web-prod</text>
+      <text x="145" y="25" class="text-dark" font-size="14">?</text>
+
+      <text x="0" y="65" class="text-muted" font-size="13">Cette action est irréversible. Toutes les données du backup</text>
+      <text x="0" y="85" class="text-muted" font-size="13">seront définitivement supprimées.</text>
+
+      <!-- Confirmation input -->
+      <text x="0" y="135" class="text-dark" font-size="13" font-weight="500">Pour confirmer, tapez "DELETE"</text>
+      <rect x="0" y="150" width="550" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="15" y="177" class="text-muted" font-size="13">DELETE</text>
+    </g>
+
+    <!-- Modal Footer -->
+    <g transform="translate(25, 330)">
+      <!-- Secondary button (Cancel) -->
+      <rect x="0" y="0" width="120" height="42" rx="4" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="60" y="27" class="text-muted" font-size="13" text-anchor="middle">Annuler</text>
+
+      <!-- Primary button (Delete - warning) -->
+      <rect x="430" y="0" width="120" height="42" rx="4" fill="#DC2626"/>
+      <text x="490" y="27" class="text-white" font-size="13" text-anchor="middle">Supprimer</text>
+    </g>
+  </g>
+</svg>

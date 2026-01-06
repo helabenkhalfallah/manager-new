@@ -1,0 +1,29 @@
+cd /home/ubuntu/
+
+mv *2026* archives
+find aiapp/static -type f -name '*\.2026*' -exec rm -f {} +
+find aiapp/frontend -type f -name '*\.2026*' -exec rm -f {} +
+find old_manager_svg -type f -name '*\.2026*' -exec rm -f {} +
+find target_manager_svg -type f -name '*\.2026*' -exec rm -f {} +
+
+mv new_manager.tar new_manager.tar-$(date +%Y%m%d-%H%M%S)
+#rm *tar
+tar -cf new_manager.tar --exclude='*2025*' aiapp/frontend/src/
+tar -cf new_manager_local.tar --exclude='*2025*' aiapp/frontend/public/
+ls -al new_manager.tar new_manager_local.tar 
+cp -a aiapp/frontend aiapp/frontend-$(date +%Y%m%d-%H%M%S)
+
+/home/ubuntu/update_files.sh 
+
+git add action-*/CLAUDE.md
+git add old_manager_svg target_manager_svg new_manager_svg
+git add prompt*txt super_patch.py
+git add gen_tar_*.py
+find aiapp/frontend -maxdepth 1 -type f -print0 | xargs -0 git add
+git add aiapp/frontend/src/ aiapp/frontend/public/ aiapp/static
+
+python3 /home/ubuntu/gen_tar_new_code.py
+python3 /home/ubuntu/gen_tar_old_code.py
+python3 /home/ubuntu/gen_tar_new_svg.py
+python3 /home/ubuntu/gen_tar_old_svg.py
+python3 /home/ubuntu/gen_tar_target_svg.py

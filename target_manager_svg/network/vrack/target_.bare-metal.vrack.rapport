@@ -1,0 +1,32 @@
+VERIFICATION RAPPORT: target_.bare-metal.vrack.svg
+================================================================================
+
+SPECIFICATION CHECK:
+--------------------------------------------------------------------------------
+
+[OK] Canvas: viewBox="0 0 1440 900" width="1440" height="900" (correct)
+
+[FAIL] NAV1: height=60px (expected 50px), fill=#000E9C (OK)
+       - Y position: 0 (OK)
+       - Header text at y=38 (would be y=32 for 50px header)
+
+[FAIL] NAV2: Missing standard NAV2 section
+       - No subheader at y=50 with height=40px
+
+[FAIL] LEFT PANEL: Uses sidebar layout x=0, width=240px
+       - Expected: x=24, width=280px
+       - Found: x=0, width=240px (at y=60)
+
+[FAIL] RIGHT PANEL: Content at x=280 (expected x=320)
+       - Content uses translate(280, 100)
+       - No standard right panel at x=320, width=1096px
+
+[FAIL] Content area: starts at y=100 (expected y=105)
+       - Close but still non-standard layout
+
+SUMMARY: FAIL - Multiple deviations from specification
+- Canvas size correct (1440x900)
+- NAV1 height incorrect (60px vs 50px)
+- Missing NAV2 section
+- Sidebar layout instead of standard LEFT PANEL
+- Content area close to spec but layout is non-standard

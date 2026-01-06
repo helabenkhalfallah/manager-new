@@ -1,0 +1,29 @@
+================================================================================
+CONFORMITY REPORT
+================================================================================
+File: target_.general.billing.ovhaccount-movements.svg
+Date: 2026-01-04
+================================================================================
+
+STATUS: CONFORME
+
+SPECIFICATIONS CHECK:
+[OK] Canvas: viewBox="0 0 1440 900" width="1440" height="900"
+[OK] NAV1: height=50px, background=#000E9C
+[OK] NAV2: y=50, height=40px
+[OK] LEFT PANEL: x=24, y=105, width=280px
+[OK] RIGHT PANEL: x=320, y=105, width=1096px
+
+PANEL STRUCTURE:
+- LEFT PANEL: Present at x=24, y=105, width=280px, height=765px
+- RIGHT PANEL: Present at x=320, y=105, width=1096px, height=765px
+- Layout: Two-panel structure (page type)
+
+NOTES:
+- Correct new format layout
+- Proper NAV1/NAV2 structure
+- NAV3 tabs in LEFT PANEL (Payment, fidelity, Credits)
+- Table with movements history in RIGHT PANEL
+- Pagination present
+
+================================================================================

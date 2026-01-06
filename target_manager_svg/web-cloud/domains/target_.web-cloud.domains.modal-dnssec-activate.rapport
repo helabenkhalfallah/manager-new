@@ -1,0 +1,39 @@
+================================================================================
+RAPPORT DE CONFORMITE SVG
+================================================================================
+Fichier: target_.web-cloud.domains.modal-dnssec-activate.svg
+Date: 2026-01-05
+================================================================================
+
+1. CANVAS & VIEWBOX
+   [OK] viewBox="0 0 1440 900" - Conforme
+   [OK] width="1440" height="900" - Conforme
+
+2. STRUCTURE MODALE (SVG Modal - pas de NAV1/NAV2/panels)
+   [N/A] NAV1 - Non applicable (modal)
+   [N/A] NAV2 - Non applicable (modal)
+   [N/A] LEFT PANEL - Non applicable (modal)
+   [N/A] RIGHT PANEL - Non applicable (modal)
+   [OK] Background overlay present (rgba(0,0,0,0.5))
+   [OK] Modal centree
+
+3. DESIGN SYSTEM
+   [OK] Couleurs conformes (#FFFFFF, #0050D7, #DEF7EC success, #F9FAFB)
+   [OK] Font-family: Source Sans Pro
+   [OK] Boutons avec rx=4
+   [OK] Modal avec rx=8
+   [OK] Icone bouclier (shield emoji)
+
+4. CONTENU MODAL
+   [OK] Header "Activer DNSSEC"
+   [OK] Bouton close (x)
+   [OK] Icone succes (cercle vert + bouclier)
+   [OK] Message confirmation avec nom domaine
+   [OK] Zone info (protection cache poisoning, man-in-middle)
+   [OK] Boutons Cancel/Activer
+
+5. CONFORMITE GLOBALE
+   Score: 100%
+   Statut: CONFORME
+
+================================================================================

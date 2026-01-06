@@ -1,0 +1,106 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.web-cloud.emails.advanced-devices.svg
+Route:   /web-cloud/emails/{domain}/advanced-devices
+Version: v1 (2025-12-30)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG                   | Source API                              |
+|-------------------------------|----------------------------------------|
+| iPhone 15 Pro                 | GET /email/exchange/{d}/devices → name |
+| APPL5A3B2C1D                  | → deviceId                             |
+| admin@example.com             | → user                                 |
+| Mobile/Tablette/Desktop       | → deviceType                           |
+| iOS 17.2                      | → os + version                         |
+| 30/12/2025 14:45              | → lastSync                             |
+| Autorisé/Bloqué/En attente    | → status                               |
+
+================================================================================
+
+# STRUCTURE PAGE
+
+1. NAV1 - Header OVH (Web Cloud actif)
+2. NAV2 - Web Cloud (Emails actif)
+3. LEFT PANEL (280px) - Liste domains
+4. RIGHT PANEL (1096px)
+   - Header: Nom domain
+   - NAV3: 8 tabs (Avancé ACTIF)
+   - NAV4: General | Contacts | Audit | Appareils (actif)
+   - Filtre user + Recherche
+   - Bannière info
+   - Table appareils
+   - Cards résumé
+   - Pagination
+
+# NAV4 - SOUS-TABS AVANCÉ
+
+| # | Tab       | Route               | Contenu                     |
+|---|-----------|---------------------|-----------------------------|
+| 1 | General   | /advanced           | Dashboard fonctionnalités   |
+| 2 | Contacts  | /advanced-contacts  | Contacts partagés Exchange  |
+| 3 | Audit     | /advanced-audit     | Logs d'activité             |
+| 4 | Appareils | /advanced-devices   | Appareils mobiles connectés |
+
+# TYPES D'APPAREILS
+
+| Type      | Badge      | Exemples                    |
+|-----------|------------|------------------------------|
+| Mobile    | ⚪ Gris    | iPhone, Android phones       |
+| Tablette  | 🔵 Bleu    | iPad, Android tablets        |
+| Desktop   | 🟡 Jaune   | Outlook Desktop, Mac Mail    |
+
+# STATUTS APPAREILS
+
+| Statut     | Badge      | Description                  |
+|------------|------------|------------------------------|
+| Autorisé   | 🟢 Vert    | Synchronisation active       |
+| Bloqué     | 🔴 Rouge   | Access refusé                 |
+| En attente | 🟡 Jaune   | Approbation requise          |
+
+# COLONNES TABLE
+
+| Colonne       | Largeur | Contenu                        |
+|---------------|---------|--------------------------------|
+| Appareil      | 180px   | Icône + nom + ID              |
+| User   | 180px   | Email propriétaire            |
+| Type          | 120px   | Badge type                    |
+| OS            | 140px   | Système d'exploitation        |
+| Dernière sync | 140px   | Date + heure                  |
+| Statut        | 120px   | Badge statut                  |
+| Actions       | 100px   | 🔒 Bloquer/✓ Autoriser, × Sup |
+
+# CARDS RÉSUMÉ
+
+| Card           | Description                    |
+|----------------|--------------------------------|
+| Total appareils| Nombre total enregistrés       |
+| Autorisés      | Appareils avec access           |
+| Bloqués        | Appareils refusés              |
+| En attente     | En attente d'approbation       |
+
+# INTERACTIONS
+
+- Sélecteur user → Filtre par user
+- Clic 🔒 (sur appareil autorisé) → Modal confirm blocage
+- Clic ✓ (sur appareil bloqué) → Modal confirm autorisation
+- Clic × → Modal confirm deletion (efface l'association)
+
+# RESTRICTIONS
+
+⚠️ La gestion des appareils est disponible UNIQUEMENT pour :
+- Exchange (toutes versions)
+
+Les appareils se connectent via ActiveSync (protocole Microsoft).
+
+# API ENDPOINTS
+
+GET    /email/exchange/{org}/{domain}/devices           → Liste appareils
+GET    /email/exchange/{org}/{d}/devices/{id}           → Details appareil
+PUT    /email/exchange/{org}/{d}/devices/{id}           → Edit statut
+DELETE /email/exchange/{org}/{d}/devices/{id}           → Delete appareil
+POST   /email/exchange/{org}/{d}/devices/{id}/wipe      → Effacement à distance
+GET    /email/exchange/{org}/{domain}/devices/stats     → Statistics
+
+================================================================================

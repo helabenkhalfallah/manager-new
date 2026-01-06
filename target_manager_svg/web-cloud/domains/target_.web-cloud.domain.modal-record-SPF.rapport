@@ -1,0 +1,64 @@
+================================================================================
+SVG CONFORMITY REPORT
+================================================================================
+File: target_.web-cloud.domain.modal-record-SPF.svg
+Type: MODAL
+Date: 2026-01-05
+================================================================================
+
+CANVAS DIMENSIONS
+--------------------------------------------------------------------------------
+Expected: viewBox="0 0 1440 900" width="1440" height="900"
+Found:    viewBox="0 0 1440 900" width="1440" height="900"
+Status:   PASS
+
+MODAL STRUCTURE (Modal-specific validation)
+--------------------------------------------------------------------------------
+This is a modal dialog overlay, not a full-page layout.
+Standard NAV1/NAV2/LEFT PANEL/RIGHT PANEL rules do NOT apply.
+
+Modal Analysis:
+- Background overlay: PRESENT (rgba(0,0,0,0.5))
+- Modal container: 700x800px at (370, 50)
+- Modal header: 60px height with title "Ajouter un enregistrement SPF"
+- Modal footer: Present at y=780 with action buttons
+- Close button: Present (X symbol)
+
+DESIGN SYSTEM COMPLIANCE
+--------------------------------------------------------------------------------
+Colors:
+- bg-overlay (rgba 0.5): PASS
+- bg-white (#FFFFFF): PASS
+- bg-info (#E8F0FE): PASS
+- bg-warning (#FEF3C7): PASS
+- bg-muted (#F9FAFB): PASS
+- checkbox-checked (#0050D7): PASS
+- btn-primary (#0050D7): PASS
+- input border (#D1D5DB): PASS
+
+Typography:
+- Font family: Source Sans Pro - PASS
+- Modal title: 20px font-weight 600 - PASS
+
+MODAL-SPECIFIC ELEMENTS
+--------------------------------------------------------------------------------
+- Info banner explaining SPF: PRESENT
+- Warning banner (one SPF per domain): PRESENT
+- Subdomain input field: PRESENT
+- Domain suffix display: PRESENT
+- Authorized servers checkboxes:
+  - Include OVH servers: PRESENT
+  - Authorize hosting IP (a): PRESENT
+  - Authorize MX servers (mx): PRESENT
+  - Custom include option: PRESENT
+- Additional IP addresses input: PRESENT
+- Policy radio buttons:
+  - +all (allow all): PRESENT
+  - ~all (softfail - recommended): PRESENT
+  - -all (reject - strict): PRESENT
+  - ?all (neutral): PRESENT
+- Record preview: PRESENT
+- Cancel/Add buttons: PRESENT
+
+VERDICT: PASS (Modal - Standard layout rules not applicable)
+================================================================================
