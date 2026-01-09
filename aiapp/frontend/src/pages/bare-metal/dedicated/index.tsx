@@ -167,8 +167,9 @@ export default function DedicatedPage() {
   };
 
   return (
-    <div className="dedicated-page-container">
-      <aside className="dedicated-page-sidebar">
+    <div className="dedicated-page">
+      <div className="dedicated-page-split">
+        <aside className="dedicated-page-sidebar">
         <div className="dedicated-page-sidebar-header">
           <h2>{t("title")}</h2>
           <span className="dedicated-page-count-badge">{servers.length}</span>
@@ -214,7 +215,7 @@ export default function DedicatedPage() {
         {selected && current ? (
           <>
             <header className="dedicated-page-header">
-              <div>
+              <div className="dedicated-page-header-info">
                 <h1>{selected}</h1>
                 {current.details && (
                   <p className="dedicated-page-description">
@@ -259,6 +260,7 @@ export default function DedicatedPage() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }

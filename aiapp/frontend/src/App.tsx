@@ -49,6 +49,7 @@ const NutanixPage = lazy(() => import("./pages/private-cloud/nutanix"));
 const BareMetalDashboard = lazy(() => import("./pages/bare-metal"));
 const VpsPage = lazy(() => import("./pages/bare-metal/vps"));
 const DedicatedPage = lazy(() => import("./pages/bare-metal/dedicated"));
+const HousingPage = lazy(() => import("./pages/bare-metal/housing"));
 const NashaPage = lazy(() => import("./pages/bare-metal/storage/file/nasha"));
 const NetappPage = lazy(() => import("./pages/bare-metal/storage/file/netapp"));
 
@@ -185,6 +186,7 @@ function AppContent() {
                 case "bm-home": return <BareMetalDashboard />;
                 case "bm-dedicated": return <DedicatedPage />;
                 case "bm-vps": return <VpsPage />;
+                case "bm-housing": return <HousingPage />;
                 case "bm-nasha": return <NashaPage />;
                 case "bm-netapp": return <NetappPage />;
                 default: return <BareMetalDashboard />;

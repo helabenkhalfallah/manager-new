@@ -1,7 +1,0 @@
-/* ============================================================
-   BARE-METAL DEDICATED GENERAL FIREWALLTAB - Tab styles
-   ============================================================ */
-
-.firewall-tab { padding: 0; }
-.firewall-tab h3 { font-size: 18px; font-weight: 600; margin: 0 0 16px 0; }
-.firewall-tab .info-text { color: #666; }
