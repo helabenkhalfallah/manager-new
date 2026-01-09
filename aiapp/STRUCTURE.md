@@ -37,7 +37,7 @@ aiapp/
 ### 2. **Meilleure Scalabilité** 📈
 - Facile d'ajouter d'autres packages (mobile, desktop, etc.)
 - Structure proche des monorepos professionnels
-- Prêt pour Yarn/NPM workspaces
+- Prêt pour Yarn/pnpm workspaces
 
 ### 3. **Déploiement Indépendant** 🚀
 - Backend et frontend peuvent être déployés séparément
@@ -55,15 +55,15 @@ aiapp/
 
 ### Package Root (`aiapp/package.json`)
 
-Fichier de coordination avec workspaces NPM:
+Fichier de coordination avec workspaces PNPM:
 
 ```json
 {
   "name": "ovh-manager-root",
   "workspaces": ["server", "frontend"],
   "scripts": {
-    "dev": "cd server && npm run dev",
-    "install:all": "cd server && npm install && cd ../frontend && npm install",
+    "dev": "cd server && pnpm dev",
+    "install:all": "cd server && pnpm install && cd ../frontend && pnpm install",
     "clean": "rm -rf server/node_modules frontend/node_modules"
   }
 }
@@ -71,12 +71,12 @@ Fichier de coordination avec workspaces NPM:
 
 **Commandes disponibles depuis la racine:**
 ```bash
-npm run dev           # Démarre serveur + frontend
-npm run dev:server    # Démarre uniquement le serveur
-npm run dev:frontend  # Démarre uniquement le frontend
-npm run install:all   # Installe toutes les dépendances
-npm run clean         # Nettoie tous les node_modules
-npm run build         # Build le frontend
+pnpm dev           # Démarre serveur + frontend
+pnpm dev:server    # Démarre uniquement le serveur
+pnpm dev:frontend  # Démarre uniquement le frontend
+pnpm install:all   # Installe toutes les dépendances
+pnpm clean         # Nettoie tous les node_modules
+pnpm build         # Build le frontend
 ```
 
 ### Package Server (`server/package.json`)
@@ -93,18 +93,18 @@ Backend Express avec SSO:
     "base64url": "^3.0.1"
   },
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:frontend\"",
+    "dev": "concurrently \"pnpm dev:server\" \"pnpm dev:frontend\"",
     "dev:server": "node server.js",
-    "dev:frontend": "cd ../frontend && npm run dev"
+    "dev:frontend": "cd ../frontend && pnpm dev"
   }
 }
 ```
 
 **Commandes disponibles depuis `server/`:**
 ```bash
-npm run dev           # Démarre serveur + frontend (concurrently)
-npm run dev:server    # Démarre uniquement le serveur
-npm run dev:frontend  # Démarre uniquement le frontend
+pnpm dev           # Démarre serveur + frontend (concurrently)
+pnpm dev:server    # Démarre uniquement le serveur
+pnpm dev:frontend  # Démarre uniquement le frontend
 ```
 
 ### Package Frontend (`frontend/package.json`)
@@ -124,9 +124,9 @@ Frontend React/Vite:
 
 **Commandes disponibles depuis `frontend/`:**
 ```bash
-npm run dev       # Démarre Vite dev server
-npm run build     # Build production
-npm run preview   # Preview du build
+pnpm dev       # Démarre Vite dev server
+pnpm build     # Build production
+pnpm preview   # Preview du build
 ```
 
 ---
@@ -138,7 +138,7 @@ npm run preview   # Preview du build
 ```bash
 # Depuis n'importe où dans le projet
 cd aiapp
-npm run dev
+pnpm dev
 ```
 
 Cette commande unique:
@@ -151,7 +151,7 @@ Cette commande unique:
 
 ```bash
 cd aiapp/server
-npm run dev:server
+pnpm dev:server
 ```
 
 Utile pour:
@@ -163,7 +163,7 @@ Utile pour:
 
 ```bash
 cd aiapp/frontend
-npm run dev
+pnpm dev
 ```
 
 Utile pour:
@@ -178,13 +178,13 @@ Utile pour:
 **Terminal 1 - Backend:**
 ```bash
 cd aiapp/server
-npm run dev:server
+pnpm dev:server
 ```
 
 **Terminal 2 - Frontend:**
 ```bash
 cd aiapp/frontend
-npm run dev
+pnpm dev
 ```
 
 Utile pour:
@@ -201,7 +201,7 @@ Utile pour:
 ```bash
 # Depuis la racine
 cd aiapp
-npm run install:all
+pnpm install:all
 ```
 
 Cette commande:
@@ -213,20 +213,20 @@ Cette commande:
 **Backend uniquement:**
 ```bash
 cd aiapp/server
-npm install <package>
+pnpm install <package>
 ```
 
 **Frontend uniquement:**
 ```bash
 cd aiapp/frontend
-npm install <package>
+pnpm install <package>
 ```
 
 **Réinstallation complète:**
 ```bash
 cd aiapp
-npm run clean         # Supprime tous les node_modules
-npm run install:all   # Réinstalle tout
+pnpm clean         # Supprime tous les node_modules
+pnpm install:all   # Réinstalle tout
 ```
 
 ---
@@ -268,8 +268,8 @@ aiapp/
 **Note:** Si vous tirez les derniers changements du repo, exécutez simplement:
 ```bash
 cd aiapp
-npm run install:all
-npm run dev
+pnpm install:all
+pnpm dev
 ```
 
 ---
@@ -281,7 +281,7 @@ npm run dev
 ```bash
 # ✅ BON
 cd aiapp
-npm run dev
+pnpm dev
 
 # ❌ ÉVITER (sauf debug spécifique)
 cd aiapp/server
@@ -293,11 +293,11 @@ node server.js
 ```bash
 # Dépendance backend (Express, middleware, etc.)
 cd aiapp/server
-npm install express-rate-limit
+pnpm install express-rate-limit
 
 # Dépendance frontend (React, UI libs, etc.)
 cd aiapp/frontend
-npm install @radix-ui/react-dialog
+pnpm install @radix-ui/react-dialog
 ```
 
 ### 3. Ne Jamais Commit `node_modules`
@@ -348,7 +348,7 @@ Lors de l'ajout de nouveaux packages:
 2. **Ajouter package.json**: Avec nom et scripts appropriés
 3. **Mettre à jour workspaces**: Dans `aiapp/package.json`
 4. **Documenter**: Mettre à jour STRUCTURE.md et README.md
-5. **Tester**: `npm run install:all && npm run dev`
+5. **Tester**: `pnpm install:all && pnpm dev`
 
 ---
 

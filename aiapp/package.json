@@ -4,15 +4,11 @@
   "private": true,
   "description": "OVH Manager - Root package for managing server and frontend",
   "scripts": {
-    "dev": "cd server && npm run dev",
-    "dev:server": "cd server && npm run dev:server",
-    "dev:frontend": "cd frontend && npm run dev",
-    "build": "cd frontend && npm run build",
-    "install:all": "cd server && npm install && cd ../frontend && npm install",
+    "dev": "cd server && pnpm dev",
+    "dev:server": "cd server && pnpm dev:server",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "build": "cd frontend && pnpm build",
+    "install:all": "cd server && pnpm install && cd ../frontend && pnpm install",
     "clean": "rm -rf server/node_modules frontend/node_modules"
-  },
-  "workspaces": [
-    "server",
-    "frontend"
-  ]
+  }
 }
