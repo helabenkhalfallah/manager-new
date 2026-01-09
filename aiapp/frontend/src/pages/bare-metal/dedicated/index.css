@@ -1,23 +1,53 @@
 /* ############################################################
-   #  DEDICATED/PAGE - CSS STRICTEMENT ISOLÉ                  #
-   #  PRÉFIXE OBLIGATOIRE : .dedicated-page-                  #
-   #  Ce fichier remplace styles.css                          #
-   ############################################################ */
+ * DEDICATED/PAGE - STYLES LAYOUT STRICTEMENT ISOLÉS
+ * Préfixe : .dedicated-page-
+ * Specs layout : padding 15px 24px 24px 24px, gap 16px, sidebar 280px
+ * ############################################################
+ */
 
-/* === LAYOUT PRINCIPAL === */
-.dedicated-page-container {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  height: calc(100vh - 60px);
+/* ============================================================
+ * CONTAINER PRINCIPAL
+ * ============================================================
+ */
+.dedicated-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 
-/* === SIDEBAR === */
+/* ============================================================
+ * SPLIT LAYOUT (LEFT PANEL + RIGHT PANEL)
+ * SPECS CRITIQUES : padding 15px 24px 24px 24px, gap 16px
+ * ============================================================
+ */
+.dedicated-page-split {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 15px 24px 24px 24px; /* top=15px (gap NAV2), autres=24px */
+  gap: 16px; /* gap entre sidebar et main */
+}
+
+/* ============================================================
+ * LEFT PANEL - SIDEBAR
+ * SPECS CRITIQUES : width 280px (min/max aussi)
+ * ============================================================
+ */
 .dedicated-page-sidebar {
-  background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  flex-shrink: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -25,77 +55,81 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  padding: 16px;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
 }
 
 .dedicated-page-sidebar-header h2 {
   margin: 0;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
 }
 
 .dedicated-page-count-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 var(--space-2);
-  background: var(--color-primary);
-  color: white;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  border-radius: var(--radius-full);
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  background: #0050D7;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 12px;
 }
 
 .dedicated-page-sidebar-search {
-  padding: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
+  padding: 12px;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
 }
 
 .dedicated-page-sidebar-search input {
   width: 100%;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
-  background: var(--color-bg);
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #F9FAFB;
 }
 
 .dedicated-page-sidebar-search input:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-primary-100);
+  border-color: #0050D7;
+  background: #FFFFFF;
 }
 
 .dedicated-page-list {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-2);
+  padding: 8px;
 }
 
 .dedicated-page-item {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
   width: 100%;
-  padding: var(--space-3);
+  padding: 12px;
   background: none;
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   cursor: pointer;
   text-align: left;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
+  margin-bottom: 4px;
 }
 
 .dedicated-page-item:hover {
-  background: var(--color-bg);
+  background: #F9FAFB;
 }
 
 .dedicated-page-item.dedicated-page-item-active {
-  background: var(--color-primary-50);
-  border-color: var(--color-primary-200);
+  background: #E8F0FE;
+  border-left: 3px solid #0050D7;
 }
 
 /* === STATUS DOT === */
@@ -103,7 +137,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--color-text-secondary);
+  background: #9CA3AF;
   flex-shrink: 0;
 }
 
@@ -124,93 +158,112 @@
 
 .dedicated-page-item-name {
   display: block;
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
+  font-weight: 500;
+  color: #1F2937;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: var(--font-size-sm);
+  font-size: 13px;
 }
 
 .dedicated-page-item-meta {
   display: block;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
+  font-size: 11px;
+  color: #6B7280;
   margin-top: 2px;
 }
 
-/* === MAIN CONTENT === */
+/* ============================================================
+ * RIGHT PANEL - MAIN CONTENT
+ * SPECS CRITIQUES : flex 1, min-width 0
+ * ============================================================
+ */
 .dedicated-page-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--color-bg);
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
 }
 
 .dedicated-page-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding: var(--space-5) var(--space-6);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  padding: 20px 24px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.dedicated-page-header-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .dedicated-page-header h1 {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  font-weight: 600;
   margin: 0;
   font-family: monospace;
+  color: #1F2937;
 }
 
 .dedicated-page-description {
-  margin: var(--space-1) 0 0 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: #6B7280;
 }
 
-/* === TABS === */
+/* === TABS NAVIGATION (NAV4) === */
 .dedicated-page-tabs-container {
-  padding: 0 var(--space-6);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
 }
 
 .dedicated-page-tabs-list {
   display: flex;
-  gap: var(--space-1);
+  gap: 4px;
 }
 
 .dedicated-page-tab-btn {
-  padding: var(--space-3) var(--space-4);
+  padding: 12px 20px;
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7280;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
 }
 
 .dedicated-page-tab-btn:hover {
-  color: var(--color-text);
+  color: #374151;
+  background: #F9FAFB;
 }
 
 .dedicated-page-tab-btn.dedicated-page-tab-active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
+  color: #0050D7;
+  border-bottom-color: #0050D7;
 }
 
 .dedicated-page-tab-content {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: var(--space-6);
+  padding: 24px;
 }
 
 /* === STATE TEXT === */
 .dedicated-page-state-text {
-  font-weight: var(--font-weight-medium);
+  font-weight: 500;
 }
 
 .dedicated-page-state-text.dedicated-page-running {
@@ -224,25 +277,26 @@
 /* === HEADER ACTIONS === */
 .dedicated-page-actions {
   display: flex;
-  gap: var(--space-2);
+  gap: 8px;
 }
 
 .dedicated-page-btn-action {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
+  gap: 8px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
 }
 
 .dedicated-page-btn-action:hover {
-  background: var(--color-bg);
-  border-color: var(--color-primary-300);
+  background: #F9FAFB;
+  border-color: #0050D7;
 }
 
 .dedicated-page-btn-action:disabled {
@@ -257,17 +311,17 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-lg);
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-size: 18px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
 }
 
 .dedicated-page-btn-refresh:hover {
-  background: var(--color-bg);
-  border-color: var(--color-primary-300);
+  background: #F9FAFB;
+  border-color: #0050D7;
 }
 
 /* === NO SELECTION === */
@@ -276,25 +330,27 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--color-text-secondary);
+  color: #6B7280;
+  font-size: 14px;
 }
 
 /* === LOADING / EMPTY === */
 .dedicated-page-loading-state {
-  padding: var(--space-4);
+  padding: 16px;
 }
 
 .dedicated-page-skeleton-item {
   height: 60px;
   background: linear-gradient(
     90deg,
-    var(--color-bg-secondary) 25%,
-    var(--color-bg-tertiary) 50%,
-    var(--color-bg-secondary) 75%
+    #F3F4F6 25%,
+    #E5E7EB 50%,
+    #F3F4F6 75%
   );
   background-size: 200% 100%;
   animation: dedicated-page-shimmer 1.5s infinite;
-  border-radius: var(--radius-md);
+  border-radius: 6px;
+  margin-bottom: 8px;
 }
 
 @keyframes dedicated-page-shimmer {
@@ -304,6 +360,6 @@
 
 .dedicated-page-empty-state {
   text-align: center;
-  padding: var(--space-8);
-  color: var(--color-text-secondary);
+  padding: 48px;
+  color: #6B7280;
 }
