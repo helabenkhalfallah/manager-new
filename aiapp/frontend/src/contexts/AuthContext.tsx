@@ -1,70 +1,73 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
-import type { AuthState, OvhCredentials, OvhUser } from "../types/auth.types";
-import * as authService from "../services/auth";
-
-const STORAGE_KEY = "ovh_credentials";
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import type { AuthState, OvhUser } from "../types/auth.types";
+import { ovhDirectGet } from "../services/api";
 
 interface AuthContextType extends AuthState {
-  login: (appKey: string, appSecret: string) => Promise<string>;
-  logout: () => void;
+    checkAuth: () => Promise<void>;
+    logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AuthState>({
-    isAuthenticated: false,
-    isLoading: false,
-    user: null,
-    credentials: null,
-    error: null,
-  });
-
-  const login = useCallback(async (appKey: string, appSecret: string): Promise<string> => {
-    setState((s) => ({ ...s, isLoading: true, error: null }));
-
-    try {
-      const redirectUrl = window.location.origin + window.location.pathname;
-      const response = await authService.requestCredential(appKey, appSecret, redirectUrl);
-
-      const credentials: OvhCredentials = { 
-        appKey, 
-        appSecret, 
-        consumerKey: response.consumerKey 
-      };
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(credentials));
-
-      setState((s) => ({ ...s, isLoading: false }));
-      return response.validationUrl;
-    } catch (err) {
-      const error = err instanceof Error ? err.message : "Echec de connexion";
-      setState((s) => ({ ...s, isLoading: false, error }));
-      throw err;
-    }
-  }, []);
-
-  const logout = useCallback(() => {
-    sessionStorage.removeItem(STORAGE_KEY);
-    setState({
-      isAuthenticated: false,
-      isLoading: false,
-      user: null,
-      credentials: null,
-      error: null,
+    const [state, setState] = useState<AuthState>({
+        isAuthenticated: false,
+        isLoading: true,
+        user: null,
+        credentials: null,
+        error: null,
     });
-  }, []);
 
-  return (
-    <AuthContext.Provider value={{ ...state, login, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
+    const checkAuth = useCallback(async () => {
+        console.log('[AuthContext] Checking authentication...');
+        setState((s) => ({ ...s, isLoading: true, error: null }));
+
+        try {
+            // Call /me via cookie-based auth
+            console.log('[AuthContext] Calling /api/apiv6/me...');
+            const user = await ovhDirectGet<OvhUser>("/me", { skipAuthRedirect: true });
+
+            console.log('[AuthContext] Authentication successful:', user);
+            setState({
+                isAuthenticated: true,
+                isLoading: false,
+                user,
+                credentials: null,
+                error: null,
+            });
+        } catch (err) {
+            console.error('[AuthContext] Authentication failed:', err);
+            setState({
+                isAuthenticated: false,
+                isLoading: false,
+                user: null,
+                credentials: null,
+                error: null,
+            });
+        }
+    }, []);
+
+    const logout = useCallback(() => {
+        // Clear session by redirecting to auth (which will clear cookies)
+        window.location.href = "https://www.ovh.com/auth/logout";
+    }, []);
+
+    // Check auth on mount
+    useEffect(() => {
+        checkAuth();
+    }, [checkAuth]);
+
+    return (
+        <AuthContext.Provider value={{ ...state, checkAuth, logout }}>
+            {children}
+        </AuthContext.Provider>
+    );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
-  return context;
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error("useAuth must be used within AuthProvider");
+    }
+    return context;
 }

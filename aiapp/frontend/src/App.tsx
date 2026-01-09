@@ -22,8 +22,6 @@ import { AccountSidebar } from "./components/AccountSidebar";
 import { UniversTabs, SectionTabs, UserMenu, LoadingFallback } from "./components/HeaderNav";
 import { useAppNavigation } from "./hooks/useAppNavigation";
 import { log } from "./services/logger";
-import * as authService from "./services/auth";
-import type { OvhCredentials, OvhUser } from "./types/auth.types";
 import "./design-system/tokens.css";
 import "./i18n";
 
@@ -80,236 +78,208 @@ const SecretManagerPage = lazy(() => import("./pages/iam/secrets"));
 const OkmsPage = lazy(() => import("./pages/iam/keys"));
 const ObservabilityPage = lazy(() => import("./pages/iam/observability"));
 
-const STORAGE_KEY = "ovh_credentials";
-
 // ============================================================
 // MAIN APP CONTENT
 // ============================================================
 function AppContent() {
-  const { t } = useTranslation('common');
-  const { t: _tNav } = useTranslation('navigation');
-  const { isLoading, logout } = useAuth();
+    const { t } = useTranslation('common');
+    const { t: _tNav } = useTranslation('navigation');
+    const { isLoading, isAuthenticated, user, logout } = useAuth();
 
-  // ---------- AUTH STATE ----------
-  const [user, setUser] = useState<OvhUser | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [checking, setChecking] = useState(true);
-  const [accountSidebarOpen, setAccountSidebarOpen] = useState(false);
+    // ---------- LOCAL STATE ----------
+    const [accountSidebarOpen, setAccountSidebarOpen] = useState(false);
 
-  // ---------- NAVIGATION ----------
-  const nav = useAppNavigation();
+    // ---------- NAVIGATION ----------
+    const nav = useAppNavigation();
 
-  // ---------- LOGGER NAV1/NAV2 (reset NAV3/NAV4 on section change) ----------
-  useEffect(() => {
-    log.setNav({ nav1: nav.activeUniverseId, nav2: nav.activeSectionId, nav3: null, nav4: null });
-  }, [nav.activeUniverseId, nav.activeSectionId]);
+    // ---------- LOGGER NAV1/NAV2 (reset NAV3/NAV4 on section change) ----------
+    useEffect(() => {
+        log.setNav({ nav1: nav.activeUniverseId, nav2: nav.activeSectionId, nav3: null, nav4: null });
+    }, [nav.activeUniverseId, nav.activeSectionId]);
 
-  // ---------- LOGGER USER ID ----------
-  useEffect(() => {
-    if (user?.nichandle) log.setUserId(user.nichandle);
-  }, [user]);
+    // ---------- LOGGER USER ID ----------
+    useEffect(() => {
+        if (user?.nichandle) log.setUserId(user.nichandle);
+    }, [user]);
 
-  // ---------- AUTH CHECK ----------
-  useEffect(() => {
-    const checkSession = async () => {
-      const stored = sessionStorage.getItem(STORAGE_KEY);
-      if (!stored) { setChecking(false); return; }
-      try {
-        const credentials: OvhCredentials = JSON.parse(stored);
-        if (credentials.consumerKey) {
-          const me = await authService.getMe(credentials);
-          setUser(me);
-          sessionStorage.setItem("ovh_user", JSON.stringify(me));
-          setIsAuthenticated(true);
-        }
-      } catch { sessionStorage.removeItem(STORAGE_KEY); }
-      setChecking(false);
+    // ---------- HANDLERS ----------
+    const handleLogout = () => {
+        setAccountSidebarOpen(false);
+        logout();
     };
-    checkSession();
-  }, []);
 
-  // ---------- HANDLERS ----------
-  const handleLogout = () => {
-    sessionStorage.removeItem(STORAGE_KEY);
-    sessionStorage.removeItem("ovh_user");
-    setUser(null);
-    setIsAuthenticated(false);
-    setAccountSidebarOpen(false);
-    logout();
-  };
+    // ---------- LOADING ----------
+    if (isLoading) {
+        return (
+            <div className="app-loading">
+                <div className="loading-text">{t('loading')}</div>
+            </div>
+        );
+    }
 
-  // ---------- LOADING ----------
-  if (checking || isLoading) {
+    // ---------- NOT AUTHENTICATED ----------
+    if (!isAuthenticated) {
+        return <Login />;
+    }
+
+    // ---------- CONTENT ROUTING ----------
+    const renderContent = () => {
+        // GENERAL Universe (ex-HOME)
+        if (nav.activeUniverseId === "general") {
+            switch (nav.activeSectionId) {
+                case "general-general": return <GeneralPage />;
+                case "general-account": return <AccountPage user={user} isActive={true} onNavigate={nav.handleNavigate} initialTab={nav.activeTabId} />;
+                case "general-billing": return <BillingPage isActive={true} initialTab={nav.activeTabId} />;
+                case "general-support": return <SupportPage initialTab={nav.activeTabId} />;
+                case "general-carbon": return <CarbonPage />;
+                case "general-api": return <ApiPage initialTab={nav.activeTabId} />;
+                default: return <GeneralPage />;
+            }
+        }
+
+        // IAM Universe
+        if (nav.activeUniverseId === "iam") {
+            switch (nav.activeSectionId) {
+                case "iam-home": return <IamPage initialTab={nav.activeTabId} />;
+                case "iam-secret": return <SecretManagerPage />;
+                case "iam-okms": return <OkmsPage />;
+                case "iam-observability": return <ObservabilityPage />;
+                default: return <IamPage initialTab={nav.activeTabId} />;
+            }
+        }
+
+        // LICENCE Universe
+        if (nav.activeUniverseId === "licence") {
+            return <LicenceDashboard />;
+        }
+
+        // PUBLIC CLOUD Universe - Structure cible NAV2
+        if (nav.activeUniverseId === "public-cloud") {
+            switch (nav.activeSectionId) {
+                case "pci-home": return <PublicCloudDashboard />;
+                case "pci-project": return <CloudProjectPage />;
+                case "pci-compute": return <PciComputePage />;
+                case "pci-storage": return <PciStoragePage />;
+                case "pci-network": return <PciNetworkPage />;
+                case "pci-databases": return <PciDatabasesPage />;
+                case "pci-containers": return <PciContainersPage />;
+                case "pci-ai-ml": return <PciAiMlPage />;
+                case "pci-quantum": return <PciQuantumPage />;
+                default: return <PublicCloudDashboard />;
+            }
+        }
+
+        // PRIVATE CLOUD Universe
+        if (nav.activeUniverseId === "private-cloud") {
+            switch (nav.activeSectionId) {
+                case "hpc-home": return <PrivateCloudDashboard />;
+                case "hpc-vmware": return <VmwarePage />;
+                case "hpc-nutanix": return <NutanixPage />;
+                default: return <PrivateCloudDashboard />;
+            }
+        }
+
+        // BARE METAL Universe
+        if (nav.activeUniverseId === "bare-metal") {
+            switch (nav.activeSectionId) {
+                case "bm-home": return <BareMetalDashboard />;
+                case "bm-dedicated": return <DedicatedPage />;
+                case "bm-vps": return <VpsPage />;
+                case "bm-nasha": return <NashaPage />;
+                case "bm-netapp": return <NetappPage />;
+                default: return <BareMetalDashboard />;
+            }
+        }
+
+        // WEB CLOUD Universe - 6 sections regroupées
+        if (nav.activeUniverseId === "web-cloud") {
+            switch (nav.activeSectionId) {
+                case "web-home": return <WebCloudDashboard onNavigate={nav.handleNavigate} />;
+                case "web-domains-dns": return <DomainsDnsPage />;
+                case "web-hosting": return <HostingPage />;
+                case "web-wordpress": return <WordPressPage />;
+                case "web-emails": return <EmailsPage />;
+                case "web-voip": return <VoipPage />;
+                case "web-access": return <AccessPage />;
+                default: return <WebCloudDashboard onNavigate={nav.handleNavigate} />;
+            }
+        }
+
+        // NETWORK Universe
+        if (nav.activeUniverseId === "network") {
+            switch (nav.activeSectionId) {
+                case "net-home": return <NetworkDashboard />;
+                case "net-ip": return <IpPage />;
+                case "net-vrack": return <VrackPage />;
+                case "net-lb": return <LoadBalancerPage />;
+                case "net-cdn": return <CdnPage />;
+                case "net-cloud-connect": return <CloudConnectPage />;
+                // case "net-security": security was split into anti-ddos-vac/game
+                case "net-security": return <PlaceholderPage universeI18nKey="network" sectionI18nKey="security" />;
+                default: return <NetworkDashboard />;
+            }
+        }
+
+        // Other universes - Placeholder
+        const activeSection = nav.activeUniverse?.sections.find((s) => s.id === nav.activeSectionId);
+        return (
+            <PlaceholderPage
+                universeI18nKey={nav.activeUniverse?.i18nKey}
+                sectionI18nKey={activeSection?.i18nKey}
+            />
+        );
+    };
+
+    // ---------- RENDER ----------
     return (
-      <div className="app-loading">
-        <div className="loading-text">{t('loading')}</div>
-      </div>
+        <div className="app-layout no-sidebar">
+            <div className="main-area">
+                <header className="main-header">
+                    <UniversTabs
+                        universes={universes}
+                        activeUniverseId={nav.activeUniverseId}
+                        onUniverseChange={nav.setActiveUniverseId}
+                    />
+                    <UserMenu user={user} onClick={() => setAccountSidebarOpen(!accountSidebarOpen)} />
+                </header>
+                {nav.activeUniverse && nav.activeUniverse.sections.length > 0 && (
+                    <SectionTabs
+                        sections={nav.activeUniverse.sections}
+                        activeSectionId={nav.activeSectionId}
+                        onSectionChange={(sectionId) => {
+                            nav.setActiveSectionId(sectionId);
+                            nav.setActiveTabId(undefined);
+                        }}
+                    />
+                )}
+                <main className="content-area">
+                    <Suspense fallback={<LoadingFallback />}>
+                        {renderContent()}
+                    </Suspense>
+                </main>
+            </div>
+            <AccountSidebar
+                user={user}
+                isOpen={accountSidebarOpen}
+                onClose={() => setAccountSidebarOpen(false)}
+                onLogout={handleLogout}
+                onNavigate={nav.handleNavigate}
+            />
+        </div>
     );
-  }
-
-  // ---------- NOT AUTHENTICATED ----------
-  if (!isAuthenticated) {
-    return <Login />;
-  }
-
-  // ---------- CONTENT ROUTING ----------
-  const renderContent = () => {
-    // GENERAL Universe (ex-HOME)
-    if (nav.activeUniverseId === "general") {
-      switch (nav.activeSectionId) {
-        case "general-general": return <GeneralPage />;
-        case "general-account": return <AccountPage user={user} isActive={true} onNavigate={nav.handleNavigate} initialTab={nav.activeTabId} />;
-        case "general-billing": return <BillingPage isActive={true} initialTab={nav.activeTabId} />;
-        case "general-support": return <SupportPage initialTab={nav.activeTabId} />;
-        case "general-carbon": return <CarbonPage />;
-        case "general-api": return <ApiPage initialTab={nav.activeTabId} />;
-        default: return <GeneralPage />;
-      }
-    }
-
-    // IAM Universe
-    if (nav.activeUniverseId === "iam") {
-      switch (nav.activeSectionId) {
-        case "iam-home": return <IamPage initialTab={nav.activeTabId} />;
-        case "iam-secret": return <SecretManagerPage />;
-        case "iam-okms": return <OkmsPage />;
-        case "iam-observability": return <ObservabilityPage />;
-        default: return <IamPage initialTab={nav.activeTabId} />;
-      }
-    }
-
-    // LICENCE Universe
-    if (nav.activeUniverseId === "licence") {
-      return <LicenceDashboard />;
-    }
-
-    // PUBLIC CLOUD Universe - Structure cible NAV2
-    if (nav.activeUniverseId === "public-cloud") {
-      switch (nav.activeSectionId) {
-        case "pci-home": return <PublicCloudDashboard />;
-        case "pci-project": return <CloudProjectPage />;
-        case "pci-compute": return <PciComputePage />;
-        case "pci-storage": return <PciStoragePage />;
-        case "pci-network": return <PciNetworkPage />;
-        case "pci-databases": return <PciDatabasesPage />;
-        case "pci-containers": return <PciContainersPage />;
-        case "pci-ai-ml": return <PciAiMlPage />;
-        case "pci-quantum": return <PciQuantumPage />;
-        default: return <PublicCloudDashboard />;
-      }
-    }
-
-    // PRIVATE CLOUD Universe
-    if (nav.activeUniverseId === "private-cloud") {
-      switch (nav.activeSectionId) {
-        case "hpc-home": return <PrivateCloudDashboard />;
-        case "hpc-vmware": return <VmwarePage />;
-        case "hpc-nutanix": return <NutanixPage />;
-        default: return <PrivateCloudDashboard />;
-      }
-    }
-
-    // BARE METAL Universe
-    if (nav.activeUniverseId === "bare-metal") {
-      switch (nav.activeSectionId) {
-        case "bm-home": return <BareMetalDashboard />;
-        case "bm-dedicated": return <DedicatedPage />;
-        case "bm-vps": return <VpsPage />;
-        case "bm-nasha": return <NashaPage />;
-        case "bm-netapp": return <NetappPage />;
-        default: return <BareMetalDashboard />;
-      }
-    }
-
-    // WEB CLOUD Universe - 6 sections regroupées
-    if (nav.activeUniverseId === "web-cloud") {
-      switch (nav.activeSectionId) {
-        case "web-home": return <WebCloudDashboard onNavigate={nav.handleNavigate} />;
-        case "web-domains-dns": return <DomainsDnsPage />;
-        case "web-hosting": return <HostingPage />;
-        case "web-wordpress": return <WordPressPage />;
-        case "web-emails": return <EmailsPage />;
-        case "web-voip": return <VoipPage />;
-        case "web-access": return <AccessPage />;
-        default: return <WebCloudDashboard onNavigate={nav.handleNavigate} />;
-      }
-    }
-
-    // NETWORK Universe
-    if (nav.activeUniverseId === "network") {
-      switch (nav.activeSectionId) {
-        case "net-home": return <NetworkDashboard />;
-        case "net-ip": return <IpPage />;
-        case "net-vrack": return <VrackPage />;
-        case "net-lb": return <LoadBalancerPage />;
-        case "net-cdn": return <CdnPage />;
-        case "net-cloud-connect": return <CloudConnectPage />;
-        // case "net-security": security was split into anti-ddos-vac/game
-        case "net-security": return <PlaceholderPage universeI18nKey="network" sectionI18nKey="security" />;
-        default: return <NetworkDashboard />;
-      }
-    }
-
-    // Other universes - Placeholder
-    const activeSection = nav.activeUniverse?.sections.find((s) => s.id === nav.activeSectionId);
-    return (
-      <PlaceholderPage
-        universeI18nKey={nav.activeUniverse?.i18nKey}
-        sectionI18nKey={activeSection?.i18nKey}
-      />
-    );
-  };
-
-  // ---------- RENDER ----------
-  return (
-    <div className="app-layout no-sidebar">
-      <div className="main-area">
-        <header className="main-header">
-          <UniversTabs
-            universes={universes}
-            activeUniverseId={nav.activeUniverseId}
-            onUniverseChange={nav.setActiveUniverseId}
-          />
-          <UserMenu user={user} onClick={() => setAccountSidebarOpen(!accountSidebarOpen)} />
-        </header>
-        {nav.activeUniverse && nav.activeUniverse.sections.length > 0 && (
-          <SectionTabs
-            sections={nav.activeUniverse.sections}
-            activeSectionId={nav.activeSectionId}
-            onSectionChange={(sectionId) => {
-              nav.setActiveSectionId(sectionId);
-              nav.setActiveTabId(undefined);
-            }}
-          />
-        )}
-        <main className="content-area">
-          <Suspense fallback={<LoadingFallback />}>
-            {renderContent()}
-          </Suspense>
-        </main>
-      </div>
-      <AccountSidebar
-        user={user}
-        isOpen={accountSidebarOpen}
-        onClose={() => setAccountSidebarOpen(false)}
-        onLogout={handleLogout}
-        onNavigate={nav.handleNavigate}
-      />
-    </div>
-  );
 }
 
 // ============================================================
 // APP ROOT
 // ============================================================
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Suspense fallback={<LoadingFallback />}>
-        <AuthProvider>
-          <AppContent />
-        </AuthProvider>
-      </Suspense>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <Suspense fallback={<LoadingFallback />}>
+                <AuthProvider>
+                    <AppContent />
+                </AuthProvider>
+            </Suspense>
+        </BrowserRouter>
+    );
 }
