@@ -1,0 +1,32 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.housing.modal-reboot.svg
+Route:   /bare-metal/housing/{serviceName} (modal)
+Version: v1 (2026-01-09)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| housing-rbx1-001      | GET /housing/{serviceName}      |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal actif)
+2. NAV2 - Section (Housing actif)
+3. LEFT PANEL - Liste services housing
+4. RIGHT PANEL - Contenu principal
+5. MODAL - Confirmation de redémarrage
+   - Message d'avertissement
+   - Boutons Annuler / Confirmer
+
+# INTERACTIONS
+- Clic Annuler → Fermeture modal
+- Clic Confirmer → Redémarrage du housing
+
+# API ENDPOINTS
+POST /housing/{serviceName}/reboot
+
+================================================================================

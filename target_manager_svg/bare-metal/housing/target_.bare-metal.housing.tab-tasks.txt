@@ -1,0 +1,34 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.housing.tab-tasks.svg
+Route:   /bare-metal/housing/{serviceName}/tasks
+Version: v1 (2026-01-09)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| housing-rbx1-001      | GET /housing/{serviceName}      |
+| Task list             | GET /housing/{serviceName}/tasks |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal actif)
+2. NAV2 - Section (Housing actif)
+3. LEFT PANEL - Liste services housing
+4. RIGHT PANEL
+   - Header: Nom du service housing
+   - NAV4: Tabs (Tasks actif)
+   - Contenu: Liste des tâches en cours et historique
+
+# INTERACTIONS
+- Clic tab → Navigation entre onglets
+- Clic ligne → Détails de la tâche
+- Pagination → Navigation entre pages
+
+# API ENDPOINTS
+GET /housing/{serviceName}/tasks
+
+================================================================================

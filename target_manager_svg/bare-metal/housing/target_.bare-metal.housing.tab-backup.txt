@@ -1,0 +1,35 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.housing.tab-backup.svg
+Route:   /bare-metal/housing/{serviceName}/backup
+Version: v1 (2026-01-09)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| housing-rbx1-001      | GET /housing/{serviceName}      |
+| Backup status         | GET /housing/{serviceName}/backup |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal actif)
+2. NAV2 - Section (Housing actif)
+3. LEFT PANEL - Liste services housing
+4. RIGHT PANEL
+   - Header: Nom du service housing
+   - NAV4: Tabs (Backup actif)
+   - Contenu: Configuration et état des backups
+
+# INTERACTIONS
+- Clic tab → Navigation entre onglets
+- Clic bouton → Actions backup
+
+# API ENDPOINTS
+GET /housing/{serviceName}/backup
+POST /housing/{serviceName}/backup
+DELETE /housing/{serviceName}/backup
+
+================================================================================

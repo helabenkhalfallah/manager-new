@@ -1,0 +1,33 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.housing.modal-backup-access-add.svg
+Route:   /bare-metal/housing/{serviceName}/backup (modal)
+Version: v1 (2026-01-09)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| housing-rbx1-001      | GET /housing/{serviceName}      |
+| IP address            | Input utilisateur               |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal actif)
+2. NAV2 - Section (Housing actif)
+3. LEFT PANEL - Liste services housing
+4. RIGHT PANEL - Onglet Backup
+5. MODAL - Ajout accès backup
+   - Champ IP address
+   - Boutons Annuler / Ajouter
+
+# INTERACTIONS
+- Clic Annuler → Fermeture modal
+- Clic Ajouter → Ajout de l'accès backup pour l'IP
+
+# API ENDPOINTS
+POST /housing/{serviceName}/backup/access
+
+================================================================================
