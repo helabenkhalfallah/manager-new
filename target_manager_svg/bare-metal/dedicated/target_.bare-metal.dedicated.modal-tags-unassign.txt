@@ -1,0 +1,36 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.dedicated.modal-tags-unassign.svg
+Route:   /bare-metal/dedicated/modal-tags-unassign
+Version: v1 (2026-01-09)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| serviceName           | GET /dedicated/server           |
+| Server details        | GET /dedicated/server/{id}      |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal actif)
+2. NAV2 - Section (Dedicated actif)
+3. LEFT PANEL - Liste serveurs dédiés
+4. RIGHT PANEL
+   - Header: Titre + actions
+   - NAV4: Tabs fonction
+   - Contenu: Configuration et management
+
+# INTERACTIONS
+- Clic tab → Navigation
+- Clic bouton → Action/Modal
+- Clic ligne → Sélection
+
+# API ENDPOINTS
+GET /dedicated/server
+GET /dedicated/server/{serviceName}
+POST /dedicated/server/{serviceName}/*
+
+================================================================================

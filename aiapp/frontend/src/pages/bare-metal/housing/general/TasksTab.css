@@ -1,0 +1,215 @@
+/* ############################################################
+ * HOUSING/TASKS - STYLES STRICTEMENT ISOLÉS
+ * Préfixe : .housing-tasks-
+ * ############################################################
+ */
+
+.housing-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============================================================
+ * LOADING & ERROR
+ * ============================================================
+ */
+.housing-tasks-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #6B7280;
+}
+
+.housing-tasks-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #E5E7EB;
+  border-top-color: #0050D7;
+  border-radius: 50%;
+  animation: housing-tasks-spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes housing-tasks-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.housing-tasks-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #DC2626;
+}
+
+.housing-tasks-btn-retry {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid #0050D7;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #0050D7;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.housing-tasks-btn-retry:hover {
+  background: #0050D7;
+  color: #FFFFFF;
+}
+
+.housing-tasks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #6B7280;
+}
+
+.housing-tasks-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+ * TOOLBAR
+ * ============================================================
+ */
+.housing-tasks-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.housing-tasks-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.housing-tasks-btn-refresh {
+  padding: 8px 16px;
+  border: 1px solid #0050D7;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #0050D7;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.housing-tasks-btn-refresh:hover {
+  background: #0050D7;
+  color: #FFFFFF;
+}
+
+/* ============================================================
+ * TABLE
+ * ============================================================
+ */
+.housing-tasks-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.housing-tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.housing-tasks-table thead {
+  background: #F9FAFB;
+}
+
+.housing-tasks-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #6B7280;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.housing-tasks-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #F3F4F6;
+  color: #1F2937;
+}
+
+.housing-tasks-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.housing-tasks-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.housing-tasks-cell-id {
+  font-weight: 500;
+  color: #0050D7;
+  font-family: monospace;
+}
+
+.housing-tasks-cell-function {
+  max-width: 300px;
+}
+
+.housing-tasks-function {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.housing-tasks-comment {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+.housing-tasks-cell-date {
+  font-size: 12px;
+  color: #6B7280;
+  white-space: nowrap;
+}
+
+.housing-tasks-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.housing-tasks-badge-success {
+  background: #DEF7EC;
+  color: #03543F;
+}
+
+.housing-tasks-badge-info {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.housing-tasks-badge-error {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.housing-tasks-badge-neutral {
+  background: #F3F4F6;
+  color: #6B7280;
+}

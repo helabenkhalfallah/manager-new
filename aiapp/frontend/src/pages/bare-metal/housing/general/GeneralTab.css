@@ -1,0 +1,187 @@
+/* ############################################################
+ * HOUSING/GENERAL - STYLES STRICTEMENT ISOLÉS
+ * Préfixe : .housing-general-
+ * ############################################################
+ */
+
+.housing-general {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ============================================================
+ * LOADING & ERROR
+ * ============================================================
+ */
+.housing-general-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #6B7280;
+}
+
+.housing-general-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #E5E7EB;
+  border-top-color: #0050D7;
+  border-radius: 50%;
+  animation: housing-general-spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes housing-general-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.housing-general-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #DC2626;
+}
+
+.housing-general-btn-retry {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid #0050D7;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #0050D7;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.housing-general-btn-retry:hover {
+  background: #0050D7;
+  color: #FFFFFF;
+}
+
+/* ============================================================
+ * BANNER INFO
+ * ============================================================
+ */
+.housing-general-banner {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: #DBEAFE;
+  border-radius: 8px;
+  border-left: 4px solid #0050D7;
+}
+
+.housing-general-banner-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.housing-general-banner-content h3 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E40AF;
+}
+
+.housing-general-banner-content p {
+  margin: 0;
+  font-size: 13px;
+  color: #1E40AF;
+  line-height: 1.5;
+}
+
+/* ============================================================
+ * SECTIONS
+ * ============================================================
+ */
+.housing-general-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.housing-general-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.housing-general-card {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.housing-general-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.housing-general-row:last-child {
+  border-bottom: none;
+}
+
+.housing-general-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7280;
+}
+
+.housing-general-value {
+  font-size: 13px;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.housing-general-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.housing-general-badge-success {
+  background: #DEF7EC;
+  color: #03543F;
+}
+
+.housing-general-badge-warning {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+/* ============================================================
+ * OPTIONS
+ * ============================================================
+ */
+.housing-general-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.housing-general-option-tag {
+  padding: 6px 12px;
+  background: #E8F0FE;
+  color: #0050D7;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}

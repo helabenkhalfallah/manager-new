@@ -1,0 +1,31 @@
+================================================================================
+TARGET SVG DOCUMENTATION
+================================================================================
+Fichier: target_.bare-metal.housing.dashboard.svg
+Route:   /bare-metal/housing
+Version: v1 (2026-01-09)
+================================================================================
+
+⚠️ DONNÉES DYNAMIQUES
+| Exemple SVG           | Source API                      |
+|-----------------------|---------------------------------|
+| housing-rbx1-001      | GET /housing → serviceName      |
+| housing-sbg5-002      | GET /housing → serviceName      |
+
+================================================================================
+
+# STRUCTURE PAGE
+1. NAV1 - Header OVH (Bare Metal actif)
+2. NAV2 - Section (Housing actif)
+3. LEFT PANEL - Liste services housing
+4. RIGHT PANEL
+   - Dashboard: Vue d'ensemble des housing
+
+# INTERACTIONS
+- Clic service → Sélection du housing
+- Recherche → Filtrage des services
+
+# API ENDPOINTS
+GET /housing
+
+================================================================================
